@@ -1274,4 +1274,203 @@ Reading / source anchor: Markowitz; Ledoit &amp; Wolf (2004), Honey, I Shrunk th
 Advanced research laboratory for Chapter 08 - master p. 1,301
 
 
-TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                        MASTER 250</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch08-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch08-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                        MASTER 250</pre></section></div><section id="restored-lab"><h2>Advanced research laboratory — master page 1301</h2><p>Hypothetical original inputs. Chart redrawn from published values, not an extracted original figure.</p><p><strong>Equation:</strong> wA = (σB² − c) / (σA² + σB² − 2c)</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><caption>Original numerical exhibit</caption><thead><tr><th style="padding:8px;border:1px solid #94a3b8">Correlation</th><th style="padding:8px;border:1px solid #94a3b8">Unconstrained A (%)</th><th style="padding:8px;border:1px solid #94a3b8">Long-only A (%)</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-0.25</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">34.38</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">34.38</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">30.77</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">30.77</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0.25</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">25</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">25</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0.5</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">14.29</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">14.29</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0.8</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-23.53</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0</td></tr></tbody></table></div><figure><svg viewBox="0 0 400 220" role="img" aria-label="Long-only A (%) by Correlation" style="width:100%;max-width:600px"><line x1="40" x2="370" y1="175" y2="175" stroke="currentColor" opacity=".5"/><polyline points="65,25 132.5,40.750436300174535 200,65.92495636998257 267.5,112.65270506108203 335,175" fill="none" stroke="#0d9488" stroke-width="2"/><circle cx="65" cy="25" r="4" fill="#0d9488"/><text x="65" y="16" text-anchor="middle" font-size="11" fill="currentColor">34.38</text><text x="65" y="198" text-anchor="middle" font-size="11" fill="currentColor">-0.25</text><circle cx="132.5" cy="40.750436300174535" r="4" fill="#0d9488"/><text x="132.5" y="31.750436300174535" text-anchor="middle" font-size="11" fill="currentColor">30.77</text><text x="132.5" y="198" text-anchor="middle" font-size="11" fill="currentColor">0</text><circle cx="200" cy="65.92495636998257" r="4" fill="#0d9488"/><text x="200" y="56.92495636998257" text-anchor="middle" font-size="11" fill="currentColor">25</text><text x="200" y="198" text-anchor="middle" font-size="11" fill="currentColor">0.25</text><circle cx="267.5" cy="112.65270506108203" r="4" fill="#0d9488"/><text x="267.5" y="103.65270506108203" text-anchor="middle" font-size="11" fill="currentColor">14.29</text><text x="267.5" y="198" text-anchor="middle" font-size="11" fill="currentColor">0.5</text><circle cx="335" cy="175" r="4" fill="#0d9488"/><text x="335" y="166" text-anchor="middle" font-size="11" fill="currentColor">0</text><text x="335" y="198" text-anchor="middle" font-size="11" fill="currentColor">0.8</text><text x="200" y="216" text-anchor="middle" font-size="11" fill="currentColor">Correlation</text></svg><figcaption>Long-only A (%); source values.</figcaption></figure><details><summary>Original laboratory text</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     CHAPTER 08 / ADVANCED RESEARCH LAB
+
+
+
+
+Minimum variance: estimation error can
+change the feasible solution
+Compare unconstrained and long-only allocation when covariance changes.
+METHOD AND INPUTS
+
+For two assets, σA=18%, σB=12%, and covariance c=ρσAσB. Unconstrained weight
+A=(σB²−c)/(σA²+σB²−2c). The long-only solution clips the unconstrained weight to [0,1] because
+the quadratic is convex.
+
+ Correlation                       Unconstrained A                                 Long-only A
+
+ -0.25                             34.38%                                          34.38%
+
+ +0.00                             30.77%                                          30.77%
+
+ +0.25                             25.00%                                          25.00%
+
+ +0.50                             14.29%                                          14.29%
+
+ +0.80                             -23.53%                                         0.00%
+
+Long-only weight in A (%)
+
+                34.38
+                                         30.77
+                                                                 25.00
+
+
+                                                                                        14.29
+
+
+
+                                                                                                               0.00
+     0
+                 -0.25                   +0.00                   +0.25                  +0.50                 +0.80
+
+
+INTERPRETATION AND CRITICAL LIMITS
+
+The allocation can jump toward a boundary as estimates move. This is a minimum-variance problem,
+not a maximum-return or maximum-Sharpe solution. Portfolio weights depend on the estimation
+window and constraints; choose the methodology using training data and report genuine
+out-of-sample performance.
+MASTERY CHALLENGE AND WORKED ANSWER
+
+Why is a negative unconstrained allocation not an instruction to short the asset?
+It belongs to a different feasible set; borrowing, short-sale and leverage restrictions may rule it out.
+
+Evidence basis: Hypothetical inputs; calculations generated for this edition. Not historical performance.
+Reading anchor: Chapter 8; Markowitz (1952); Ledoit &amp; Wolf (2004), covariance shrinkage.
+Return to original chapter: master p. 222 | Prior technical note: p. 250.
+
+
+
+
+ LATEST PORTFOLIO-THEORY REVIEW • Master p. 1,396
+
+
+
+
+ACADEMIC EVIDENCE &amp; MASTERY EDITION / DECEMBER 2026                                                              MASTER 1,301</pre></details><details><summary>Original supplementary research — master page 1389</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         CHAPTER 08 / COMMON HOLDOUT TEST
+
+
+
+
+08 | Optimisation under a common test window
+Extend the existing Chapter 8 walk-forward lab using its archived long_history.csv (1973–2022).
+Compare 50/50 equity/Treasuries with two long-only global-minimum-variance portfolios using 10
+and 20 prior annual observations. Each strategy is rebalanced at the start of each test year
+(1993–2022); no test-year observations enter its covariance estimate. Apply 0.15% per traded
+dollar, counting purchases plus sales and measuring turnover against drifted prior holdings; omit
+initial entry costs for all strategies.
+
+ Strategy                            Gross CAGR        Net CAGR              Net SD             Traded fraction/yr
+
+ 50/50                               7.57%             7.56%                 9.70%              8.02%
+
+ 10-year GMV                         5.78%             5.76%                 8.40%              12.32%
+
+ 20-year GMV                         6.28%             6.27%                 8.63%              5.97%
+
+
+
+
+Figure: target equity weights, calculated before each test-year return. Every analytic GMV weight was checked against a
+10,001-point feasible-grid search.
+
+What the experiment establishes
+The test controls dates, universe and cost assumptions. It does not establish that a particular
+window is optimal for future periods. DeMiguel, Garlappi and Uppal (2009) compare fourteen
+models across seven datasets and find no consistent superiority to naive equal weights in their
+out-of-sample comparison. Ledoit and Wolf (2004) propose covariance shrinkage to address
+estimation noise. A two-asset annual exercise is a useful application of the concern, not a
+replication of either paper.
+
+DeMiguel et al. (2009), original journal article
+Ledoit and Wolf (2004), covariance shrinkage
+New common-date research test completed. Historical 8.17 rating retained pending full chapter-level reassessment.
+
+
+
+
+FOUNDATIONS-REVIEWED EDITION / DECEMBER 2026                                                             MASTER 1,389</pre></details><details><summary>Original supplementary research — master page 1396</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                               CHAPTER 08 / ROBUST OPTIMISATION
+
+
+
+
+08 | Compare six rules on one investable universe
+Extend the original Chapter 8 historical lab with all three archived assets (US equity, Treasury and
+Baa credit). Use the preceding 20 annual observations, 1973–2022 data, common 1993–2022 test
+years, no shorting and weights summing to one. The mean–variance objective is mean minus twice
+variance (decimal return units). The shrinkage alternatives use 50% diagonal covariance and, for
+mean–variance, shrink each mean halfway toward the cross-asset mean. These are fixed teaching
+choices, not fitted optimal shrinkage parameters.
+
+ Rule                                      Gross CAGR   Net CAGR     Net SD           Traded / yr
+
+ Equal weight                              7.38%        7.37%        8.44%            6.50%
+
+ 60/40 equity/Treasury                     8.07%        8.05%        11.00%           7.70%
+
+ GMV: 20y                                  6.92%        6.90%        7.92%            10.77%
+
+ GMV: 50% diagonal shrink                  6.67%        6.66%        7.69%            5.86%
+
+ Mean–variance: 20y                        7.21%        7.18%        11.78%           21.32%
+
+ Mean–variance: shrink means +             7.13%        7.11%        9.48%            11.77%
+ covariance
+
+
+
+
+Execution and independent check
+Optimisation uses a constrained convex solver; every optimised weight vector is checked against a
+0.5%-increment feasible simplex grid. At each rebalancing date, cost = 0.15% × sum of absolute
+target minus drifted weights. Omit initial entry costs equally; net growth is (1 − cost)(1 + gross
+return) − 1. This is an annual index-proxy study, not a fund backtest or a reproduction of DeMiguel
+et al. (2009).
+
+Markowitz (1952), Portfolio Selection
+DeMiguel et al. (2009), out-of-sample comparison
+
+
+
+
+PORTFOLIO-THEORY REVIEWED EDITION / DECEMBER 2026                                        MASTER 1,396</pre></details><details><summary>Original supplementary research — master page 1397</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                           CHAPTER 08 / DECISION AND ASSESSMENT
+
+
+
+
+08 | When is the optimiser worth using?
+Use the same six net return series as the preceding page. Compare annual sample arithmetic mean
+minus twice sample variance, expressed in percentage points. This is the realised analogue of the
+training objective, not compound growth or a formal measure of household welfare. All outcomes
+and rules share the test window.
+
+ Rule                                        Net CAGR         Net SD          Realised mean − 2
+                                                                              variance
+
+ Equal weight                                7.37%            8.44%           6.28 pp
+
+ 60/40 equity/Treasury                       8.05%            11.00%          6.19 pp
+
+ GMV: 20y                                    6.90%            7.92%           5.95 pp
+
+ GMV: 50% diagonal shrink                    6.66%            7.69%           5.76 pp
+
+ Mean–variance: 20y                          7.18%            11.78%          5.04 pp
+
+ Mean–variance: shrink means + covariance    7.11%            9.48%           5.73 pp
+
+
+A worked boundary case
+Suppose the expected returns of two assets are 8% and 5%, their volatilities are 20% and 10%, and
+their correlation is 0.25. Covariance is 0.005. For weight x in the first asset, variance is 0.04x² +
+0.01(1 − x)² + 0.01x(1 − x). The global-minimum-variance weight is (0.01 − 0.005)/(0.04 + 0.01 −
+0.01) = 12.5%. The mean-minus-two-variance objective instead gives an interior solution of
+31.25%, since its marginal mean benefit is 0.03 and marginal variance penalty is 2(0.08x − 0.01).
+These are different objectives, not contradictory answers.
+
+Referee exercise and solution
+A report claims that a shrinkage rule is optimal because it earned more than another rule in this
+sample. Identify the inference error: observed ranking mixes realised shocks, estimated weights
+and the choice of objective. For a better test, keep the universe, dates, constraints and trading
+model common, freeze shrinkage and risk aversion before the holdout, report confidence intervals
+on paired differences, and test external markets. No single historical ranking proves future
+dominance.
+
+Ledoit &amp; Wolf (2004), covariance shrinkage
+
+
+
+
+PORTFOLIO-THEORY REVIEWED EDITION / DECEMBER 2026                                        MASTER 1,397</pre></details><p><a href="references.html">Original academic source register</a></p></section></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch08-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch08-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
