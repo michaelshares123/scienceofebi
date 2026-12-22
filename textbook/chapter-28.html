@@ -1,0 +1,1124 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — How to read and evaluate an academic finance paper</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>How to read and evaluate an academic finance paper</h1><p>Chapter 28 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 685–709. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 685–709, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Identify the claim</h3><p>Separate the research question, theoretical prediction, data and empirical test. Identify the population, return definition, sample and benchmark before interpreting results.</p><small>Master pages 685–691</small></article><article><h3>Read tables carefully</h3><p>A model can improve while failing a joint test. Regression coefficients, intercepts, standard errors and fit answer different questions.</p><small>Master pages 692–693</small></article><article><h3>Replication</h3><p>Revised data can change estimates for the same dates. Freeze slopes before later-period evaluation; report uncertainty rather than treating near-zero alpha as proven zero.</p><small>Master pages 694–696</small></article><article><h3>Critical evaluation</h3><p>Multiple testing, selective reporting and omitted counterfactuals weaken claims. Choose robustness tests that could actually overturn the interpretation.</p><small>Master pages 697–699</small></article><article><h3>Investment relevance</h3><p>Translate evidence into incremental exposure, costs and realistic implementation. Keep a structured reading note and trace claims to the original table or source.</p><small>Master pages 700–702</small></article><article><h3>Research practice</h3><p>Check information availability, economic magnitude, dependence between observations and the limits of conclusions. Maintain a claim-to-evidence ledger.</p><small>Master pages 703–709</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Start with the question, not the abstract's conclusion.</li><li>Check data, dates and benchmark.</li><li>Statistical significance is not economic significance.</li><li>Replication and later-period tests differ.</li><li>Correlation does not establish causality.</li><li>Trace each important claim to evidence.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="685">685</option><option value="686">686</option><option value="687">687</option><option value="688">688</option><option value="689">689</option><option value="690">690</option><option value="691">691</option><option value="692">692</option><option value="693">693</option><option value="694">694</option><option value="695">695</option><option value="696">696</option><option value="697">697</option><option value="698">698</option><option value="699">699</option><option value="700">700</option><option value="701">701</option><option value="702">702</option><option value="703">703</option><option value="704">704</option><option value="705">705</option><option value="706">706</option><option value="707">707</option><option value="708">708</option><option value="709">709</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p685"><h2>Master page 685</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART IX   /   CHAPTER 28
+
+
+
+
+PART IX / THE SCIENTIFIC CREDIBILITY OF FACTOR INVESTING
+
+
+
+How to read and evaluate an
+academic finance paper
+A colleague sends you a sentence over breakfast. “Fama and French showed that value is
+redundant. Why pay for a value ETF?” You open their 2015 paper and find a number close to zero
+in a row labelled HML. What exactly has gone to zero? The historical return on value? Its
+sensitivity to markets? The amount left over after accounting for other factors? Only the last
+question matches the test in that row.
+
+This chapter follows that sentence from the journal article to the underlying monthly returns,
+then to a decision an Australian investor might actually face. The task is to learn where the
+evidence stops. It takes surprisingly little arithmetic. It takes considerably more care over the
+nouns in the claim.
+
+The route through the chapter
+ Pages              Read for                               What you will produce
+
+ 2–6                Question, mechanism and sample         A claim specific enough to test
+
+ 7–12               Tables and reproducibility             An annotated finding and a numerical check
+
+                    Alternative explanations and           A judgement that survives a change of
+ 13–16
+                    implementation                         assumptions
+
+ 17 onwards         Reading note, exercises and sources    A reusable appraisal for the next paper
+
+
+
+  Begin with a pencil test. Complete the sentence “If the authors are right, I should observe ___ in ___
+  compared with ___.” If you cannot fill all three blanks, postpone your verdict.
+
+
+
+
+Current research-methods review and mastery exercise: master p. 1,443
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                28 / 01
+
+                                                                                                      MASTER 685</pre></section><section id="p686"><h2>Master page 686</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART IX   /   CHAPTER 28
+
+
+
+
+28.1 / IDENTIFY THE QUESTION
+
+
+What would count as an answer?
+Consider four researchers with the same spreadsheet of stock returns. One sorts firms by past
+investment and describes their subsequent returns. A second tries to predict the next month's
+return using only public information. A third argues that firms invest more when their cost of
+capital falls. A fourth asks whether adding investment to a pricing model leaves smaller errors
+across portfolios. They can share every observation and still need four different tests.
+
+ Question               Convincing observation                     What would weaken it?
+
+                        A dated portfolio spread, with its units   The reported spread changes sign after
+ Descriptive
+                        and universe specified                     correcting a return field.
+
+                        A rule frozen before evaluation            A simple forecast using the same available
+ Predictive
+                        improves a stated forecast loss            information does as well.
+
+                        Variation in the proposed cause that       An omitted shock moves both investment and
+ Structural
+                        separates it from competing causes         expected returns.
+
+                        Smaller pricing errors on specified test   The improvement disappears outside
+ Evaluative
+                        assets relative to a named model           portfolios built from similar signals.
+
+
+The five-factor paper is primarily asking the fourth question. Its valuation argument helps choose
+characteristics worth testing. Its return regressions ask how much variation in average returns
+those factor portfolios can account for. Neither step requires the authors to pick an ETF, specify a
+household's tax position or forecast next year's market.
+
+
+  Write the counterfactual. For an evaluative paper, the comparator is often a simpler model fitted
+  to the same assets and dates. For an investor, the comparator is the portfolio they would actually
+  hold.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      28 / 02
+
+                                                                                                            MASTER 686</pre></section><section id="p687"><h2>Master page 687</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART IX   /   CHAPTER 28
+
+
+
+
+28.1 / THE ARGUMENT BEFORE THE TEST
+
+
+Reconstruct the proposed mechanism
+Picture two companies at the same price and with the same book equity. Suppose one can earn
+more while reinvesting the same dollars. The extra earnings leave more cash available to owners.
+Holding expected growth and the price fixed, the larger future payouts imply a higher expected
+return. Now hold future earnings and today's price fixed instead. A company that must reinvest
+more to deliver those earnings leaves less to distribute. Under those conditions its implied
+expected return falls.
+
+The fixed quantities do the work. A firm building a highly profitable factory can raise investment
+and expected future earnings together. An acquisition can expand reported assets without
+creating equivalent value for shareholders. An unconditional comparison between two firms can
+therefore look quite different from the conditional reasoning. The paper motivates joint
+examination of price relative to book, profitability and investment [1].
+
+How two explanations can fit the same number
+A risk explanation says some firms pay poorly in economically painful states and must offer
+compensation. A mispricing explanation says investors misjudge future profits and prices later
+correct. Both can produce a high average return in the same historical portfolio. A sorting table
+alone gives the reader little leverage over which story caused it.
+
+A more discriminating test would specify the painful state in advance and measure the strategy's
+payoff when that state occurs. A belief-based account might predict correction around earnings
+releases with unusually large forecast errors. Each design introduces a further assumption, such
+as how to measure an expectation before the news. Record the assumption as carefully as the
+result.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        28 / 03
+
+                                                                                              MASTER 687</pre></section><section id="p688"><h2>Master page 688</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART IX   /   CHAPTER 28
+
+
+
+
+28.1 / SAMPLE AND CALENDAR
+
+
+The dates hiding inside “historical”
+A March financial year-end tells you when a balance sheet was measured. A September release
+tells you when an outside investor could first read it. A vendor might then replace the original
+number with a restatement two years later. Those three dates can all attach to the same
+accounting field. For a June portfolio formation, a March figure released in September is future
+information.
+
+ Date in an
+ illustrative firm          Event                      Consequences for a June 2020 test
+ record
+
+                                                       The accounting period has closed. Public access still
+ 31 March 2020              Year ends
+                                                       needs evidence.
+
+                                                       Use the most recent eligible public figure under the
+ 30 June 2020               Researcher assigns ranks
+                                                       stated lag rule.
+
+                                                       A September release cannot justify a June purchase
+ 15 September 2020          Annual figures released
+                                                       based on those figures.
+
+                                                       An as-reported database can preserve the version
+ March 2022                 Prior figures restated
+                                                       the investor saw.
+
+
+In the original US study, July 1963 through December 2013 gives 606 monthly observations. The
+journal issue appeared in April 2015 [1]. In our audit, May 2015 through December 2025 supplies
+128 later observations. January 2014 through April 2015 falls between those windows. We retain
+those 16 months only in the full-period result. Earlier circulation of a working paper means the
+issue date is an operational boundary, not a precise first date of market awareness.
+
+Record how the universe treats failed firms. Starting from today's survivors and asking how they
+performed in 2008 silently removes firms that vanished. A portfolio can also lose its final delisting
+return even if the firm appeared in the original file. With aggregate monthly series you can check
+arithmetic and dates. Membership, original filings and security-level exits require separate
+records.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               28 / 04
+
+                                                                                                     MASTER 688</pre></section><section id="p689"><h2>Master page 689</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 28
+
+
+
+
+28.1 / CONSTRUCTION
+
+
+Rebuild one portfolio in words
+For the size–investment test assets, imagine ranking eligible firms on market equity and
+separately on recent asset growth at formation. NYSE breakpoints define the quintiles. Allocate
+each firm to the intersection of its two ranks. The labels “small” and “aggressive” together select
+one of 25 cells. Within a cell, a larger company receives a larger dollar weight. A cell count of 100
+therefore tells you little about the effective concentration.
+
+The investment factor CMA is a different object. In the standard construction, separate size and
+investment sorts produce six portfolios. Average the small and big conservative legs and subtract
+the average of the two aggressive legs [2]. A return on the biggest aggressive cell of a 5-by-5 grid
+cannot stand in for the return on CMA.
+
+What the weights can do
+In an illustrative cell two firms return +30% and −2%. At equal weights the portfolio earns 14%. At
+starting weights of 5% and 95%, it earns −0.4%: a 1.5-point gain and a 1.9-point loss. No firm's
+return changed. A small-stock signal can be genuine at the stock level and still have little capacity
+at the portfolio level.
+
+A replication that changes both the weighting and the exchange used to set breakpoints has
+changed two decisions. To diagnose a discrepancy, hold one fixed and vary the other, showing all
+four combinations. Hou, Xue and Zhang's anomaly replication illustrates why microcap treatment
+deserves this attention [4]. The appropriate design depends on whether the paper asks about a
+typical security or a dollar that can realistically be invested.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          28 / 05
+
+                                                                                                MASTER 689</pre></section><section id="p690"><h2>Master page 690</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART IX   /   CHAPTER 28
+
+
+
+
+28.1 / CHOOSING A BENCHMARK
+
+
+What is the model allowed to explain?
+Imagine a fund that holds cheap, conservatively investing firms. Measured against cash its
+average excess return includes the rewards for all the risks the fund took. A market benchmark
+removes the part associated with its broad equity sensitivity. A five-factor attribution also gives
+credit to return patterns associated with size, value, profitability and investment. The same
+realised fund return goes into each test. The question about what remains changes.
+
+ Quantity                    Plain-English reading                     Reader's check
+
+                             What did a dollar of this strategy earn   Confirm currency, dividends, cash
+ Raw average
+                             in an average period?                     treatment and averaging.
+
+                             How much did the asset tend to move
+                                                                       Inspect the factor definition, overlap and
+ Factor loading              when this factor moved, holding the
+                                                                       estimation window.
+                             others fixed?
+
+                             What average return remains after
+                                                                       Identify the benchmark and whether the
+ Intercept or alpha          accounting for those fitted
+                                                                       dependent variable already subtracts cash.
+                             exposures?
+
+                             What share of time-series variation       A high value can coexist with a material
+ R-squared
+                             did the fitted model explain?             persistent error in the mean.
+
+
+A long–short factor return already subtracts the return on its short leg. Subtracting the bill rate
+once more generally creates the wrong outcome for a standard spanning regression. In contrast,
+analysing a long-only portfolio with FF5 normally starts by subtracting the bill return from its
+total return. This small bookkeeping difference can change a seemingly persuasive alpha.
+
+
+  On the margin of the table write “left-hand side = ___”. For the HML spanning row the answer is
+  the monthly value spread itself. It is neither a fund's net asset value return nor its forecast.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      28 / 06
+
+                                                                                                            MASTER 690</pre></section><section id="p691"><h2>Master page 691</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART IX   /   CHAPTER 28
+
+
+
+
+28.2 / READING DESCRIPTIVE EVIDENCE
+
+
+Read across the whole grid
+The figure uses the same 25 US size–investment portfolios in two windows. Each cell is the
+arithmetic mean monthly return above US bills in percentage points. Read across a single row to
+hold the size category fixed. Read down a column to hold the investment category fixed. The
+groups can change membership over time.
+
+
+
+
+Figure 28.1. Revised Kenneth French series. Size increases from top to bottom. Investment increases from left to right. Both
+panels use the same colour scale.
+
+
+In the first row on the left, conservative firms earned 1.008 points and aggressive firms 0.355.
+Using unrounded means, the spread is 0.654 points per month. Yet the middle group earned 1.000,
+above the second group's 0.966. “The endpoints differ” survives inspection. “Returns fall with
+every move to a higher investment group” fails even in the smallest size group.
+
+In the later panel, the largest conservative group earned 0.914 and its aggressive counterpart
+1.347. The conservative-minus-aggressive spread from unrounded data is now −0.434. The
+smallest row still has a positive endpoint spread. Ask which size groups carry a pooled result
+before telling a single story about investment.
+
+
+   These are cell means. Subtracting two of them gives a mean spread, but its uncertainty depends
+   on how the two legs moved together each month. The colour difference supplies no confidence
+   interval.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                             28 / 07
+
+                                                                                                                   MASTER 691</pre></section><section id="p692"><h2>Master page 692</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 28
+
+
+
+
+28.2 / READING MODEL COMPARISONS
+
+
+A model can improve and still fail
+In Table 5 of the original paper the authors compare sets of portfolios under alternative model
+specifications [1]. Start with one block of test assets and one construction. The labels for factor
+combinations omit the market and size factors that the compared specifications share. A row
+labelled “HML” in this table therefore does more than fit a one-variable model.
+
+Consider Panel D's 32 size, book-to-market and profitability portfolios. With the 2-by-3 factors, the
+average absolute intercept is 0.152 points per month for the market, size and HML specification.
+Adding profitability alone reduces it to 0.110. Adding investment alone increases it to 0.169.
+Including both gives 0.134. Selectively citing the best row would favour a different conclusion
+from a general claim that each additional factor improves pricing.
+
+Why can an extra factor make this particular score worse? Least squares fits each portfolio by
+minimising the sum of squared monthly residuals with an intercept. Average absolute intercept
+across portfolios is a different objective. A new regressor can explain sizable monthly swings and
+shift an intercept away from zero. An improved time-series fit and a worse pricing score are
+compatible.
+
+The Gibbons–Ross–Shanken statistic in the same table asks a joint question about all the
+intercepts. Its calculation allows for residual co-movement and factor moments. A smaller
+average absolute error does not guarantee that the joint zero-error restriction will survive. For a
+reader, report the level of the errors, the comparator and where the remaining failures cluster.
+“The model wins” discards all three.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          28 / 08
+
+                                                                                                MASTER 692</pre></section><section id="p693"><h2>Master page 693</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART IX   /   CHAPTER 28
+
+
+
+
+28.2 / READING A REGRESSION
+
+
+The HML row under a magnifying glass
+Turn to Table 6 of Fama and French, journal page 11. Under the 2-by-3 construction, the HML row
+puts value on the left and the other four factors on the right. The published intercept is −0.04
+percentage points per month and its t-statistic is −0.47. The coefficient on CMA is 1.04 and the
+R-squared is 0.51 [1]. Each number answers a different question.
+
+ Entry                  What it licenses                               Inference that needs more evidence
+
+                        Small estimated average HML return left
+ −0.04                                                                 The future value premium will be negative.
+                        over after fitting these controls.
+
+                        The intercept is less than half an estimated   There is a 47% probability the true alpha is
+ −0.47
+                        standard error below zero.                     negative.
+
+                        Holding other regressors fixed, a
+                                                                       Every portfolio holding value stocks has a
+ 1.04                   one-point CMA move is associated with
+                                                                       CMA loading of 1.04.
+                        about a one-point fitted HML move.
+
+                        Around half the monthly variation in HML       The other factors deliver an exact
+ 0.51
+                        was fitted.                                    substitute every month.
+
+
+Approximate the original standard error by dividing the two printed numbers in magnitude. The
+answer is about 0.085 points. A rough normal 95% interval then extends from −0.21 to +0.13.
+Rounding matters because both inputs were printed to two decimals. This back-calculation is a
+reading aid, not a recovery of the unrounded regression.
+
+To establish practical equivalence you would first define the range of residual returns too small to
+matter. If that band were ±0.05 points per month, this rough interval would extend outside both
+edges. Weak evidence against zero does not establish that narrow equivalence claim.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      28 / 09
+
+                                                                                                            MASTER 693</pre></section><section id="p694"><h2>Master page 694</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 28
+
+
+
+
+28.2 / REPLICATION LABORATORY
+
+
+Same months, revised observations
+Our laboratory fits the Table 6 HML specification by ordinary least squares using the standard
+monthly US 2-by-3 series. Every row joins on calendar month. The return columns use percentage
+points: a value of 1 denotes a 1% return. We repeat the regression on the original dates and then
+fit it separately after publication. The companion contains all 750 monthly rows and the script.
+
+ Quantity                         Published paper     Revised, same dates    May 2015–Dec 2025
+
+ Months                           606                 606                    128
+
+ HML intercept, pp/month          −0.040              −0.008                 +0.011
+
+ RMW loading                      0.230               0.159                  0.267
+
+ CMA loading                      1.040               1.008                  0.920
+
+ R-squared                        0.510               0.501                  0.519
+
+ Raw HML mean, pp/month           See paper Table 4   +0.382                 −0.087
+
+
+The revised estimate on the original dates misses the published intercept by +0.032 points a
+month. Both land near zero, while their profitability slopes differ materially at the precision
+printed. The files used here come from the September 2026 database vintage. Holding sample
+dates fixed does not hold the version of the history fixed. Without the exact original inputs we
+cannot apportion the gap among data revisions or construction details.
+
+Read the last column carefully. We refit all four slopes on the later dates. It answers “how much of
+later HML was explained by contemporaneous exposures fitted over that same period?” It does
+not represent a trade with exposures known in April 2015. The next experiment makes that
+distinction visible.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           28 / 10
+
+                                                                                                 MASTER 694</pre></section><section id="p695"><h2>Master page 695</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 28
+
+
+
+
+28.2 / AN HONEST LATER-PERIOD TEST
+
+
+Freeze the slopes before looking ahead
+Suppose you were writing a benchmark mandate once the 2015 paper appeared. You want to
+assess the value spread using the market, size, profitability and investment loadings estimated
+through 2013. You lock the coefficients. After each month closes, record the realised returns on
+those four factors and use the fixed weights to calculate the benchmark contribution. The investor
+can specify the weights in advance even though the monthly factor outcomes are unknown.
+
+ May 2015–December 2025, using the early slopes                 Percentage points per month
+
+ Average observed HML return                                    −0.087
+
+ Average fitted factor contribution, excluding intercept        −0.028
+
+ Average HML left over after the factor contribution            −0.059
+
+ Average error after also including early intercept             −0.051
+
+ Root mean square monthly tracking error                        2.866
+
+
+Contrast the frozen −0.059 with the refitted +0.011 from page 10. They use the same monthly HML
+returns. The later size loading in particular rose from 0.033 in the early fit to 0.468 when
+estimated within the later sample. Giving the model a chance to learn from the evaluation period
+changes the estimated unexplained mean. A result presented simply as “out of sample” could
+conceal this distinction.
+
+The average error is small compared with the month-to-month tracking error. Someone replacing
+a value position with a portfolio of the four other factors would experience those monthly
+differences along the way. Shorting, financing, trading and rebalancing would introduce further
+differences. The fixed-slope experiment evaluates an attribution rule. A live substitution would
+need an investable implementation and its own cost record.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          28 / 11
+
+                                                                                                MASTER 695</pre></section><section id="p696"><h2>Master page 696</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART IX   /   CHAPTER 28
+
+
+
+
+28.2 / UNCERTAINTY
+
+
+How wide is “near zero”?
+
+
+
+
+Figure 28.2. Dots show fitted HML intercepts. Bars are 95% percentile intervals from 3,000 circular twelve-month block
+resamples. The full window overlaps both shorter windows.
+
+
+Think of cutting the data into strips. Each strip holds twelve consecutive months of all five factors
+together. Build a new history by drawing starting positions at random, allowing wraparound, and
+joining strips until you reach the original sample length. Fit the entire regression in each synthetic
+history. This retains much of the local dependence within a strip. A model-based Monte Carlo
+could instead draw innovations from a specified joint process. Both use repeated random draws.
+They make different commitments about how history can recur.
+
+For the original dates, the block interval is −0.230 to +0.255 points per month. In the 128 later
+months it widens to −0.600 to +0.583. A six-lag heteroskedasticity- and autocorrelation-consistent
+standard error gives normal intervals of −0.218 to +0.202 and −0.560 to +0.582 respectively. Both
+methods leave considerable room either side of zero.
+
+Resampling a short history cannot manufacture a missing regime. Changing block length trades
+off preserving longer runs against the number of distinct stretches available. The overlapping
+full-period result supplies a summary of all dates, not an independent third confirmation.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                             28 / 12
+
+                                                                                                                   MASTER 696</pre></section><section id="p697"><h2>Master page 697</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 28
+
+
+
+
+CRITICAL EVALUATION / SELECTION
+
+
+How many chances did a result have to
+win?
+An analyst tests 20 independent signals that in truth have no predictive effect. Each test has a 5%
+false-positive rate. Across the 20 tests the expected number of false positives is one. The chance of
+at least one is about 64%, obtained by subtracting the chance of twenty misses, 0.95 raised to the
+twentieth power, from one. The single published success can look respectable even when all the
+signals are noise.
+
+Actual factor signals are correlated. Twenty slight variations on book-to-market are less like
+twenty independent experiments than twenty different descriptions of similar stocks. The exact
+64% cannot simply be imported into that setting. A Bonferroni screen would compare each
+p-value with 0.05 divided by 20, or 0.0025, to control the chance of any false rejection at 5% or less.
+This bound can be conservative when tests move together. It also assumes that 20 is the relevant
+family. Unrecorded abandoned specifications enlarge the search.
+
+Harvey, Liu and Zhu examine the problem across the wider factor literature and argue for a
+substantially higher discovery hurdle than the familiar t-statistic near two [3]. Their calibration
+addresses discovery in a heavily searched field. A pre-specified audit of an existing coefficient
+answers a different question.
+
+
+  Ask for the denominator of discovery. Record how many signals, transformations, windows, asset
+  classes and weighting schemes were tried. If the number is unknown, describe that uncertainty. A
+  more elaborate correction applied to an invented count yields false precision.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          28 / 13
+
+                                                                                                MASTER 697</pre></section><section id="p698"><h2>Master page 698</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                      PART IX   /   CHAPTER 28
+
+
+
+
+CRITICAL EVALUATION / DESIGNING A CHALLENGE
+
+
+Which robustness test could change your
+mind?
+A robustness appendix earns its space when an alternative construction targets a credible source
+of error. Before opening it, predict the direction of the change under the competing explanation.
+This prevents the comfortable habit of calling a test reassuring whichever way it turns out.
+
+ Concern                          Discriminating test                    Interpretation if the effect weakens
+
+                                  Keep dates and ranking fixed.          The typical stock and typical invested
+ Tiny stocks carry the spread     Compare equal and value weights,       dollar face different evidence. Check
+                                  then report microcaps separately.      turnover and capacity.
+
+ New data were unavailable        Repeat using first-publication dates   A timing advantage may explain some
+ at formation                     or conservative reporting lags.        apparent predictability.
+
+                                  Freeze the benchmark and evaluate
+ Factor and test portfolios                                              Part of the original fit may depend on
+                                  industry or independently defined
+ share characteristics                                                   using closely related test assets.
+                                  portfolios.
+
+                                  Report pre-specified subsamples,       The average is fragile to the regime mix.
+ One exceptional period
+                                  monthly observations and the           A short subsample may also lack
+ dominates
+                                  sensitivity to removing that period.   precision.
+
+                                                                         The strategy could be informative
+ Implementation drives the        Price the same trades at plausible
+                                                                         academically while offering little
+ difference                       spreads and feasible sizes.
+                                                                         scalable net return.
+
+
+A result can weaken for multiple reasons. Removing microcaps changes liquidity, coverage and
+the mix of companies at once. Form matched portfolios within size and industry as a second test.
+If your preferred explanation still cannot be distinguished from a reasonable rival, record that
+ambiguity. “Unresolved” is a legitimate conclusion.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      28 / 14
+
+                                                                                                           MASTER 698</pre></section><section id="p699"><h2>Master page 699</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 28
+
+
+
+
+CRITICAL EVALUATION / CAUSALITY
+
+
+The missing counterfactual
+A paper observes that shares of firms issuing equity underperform over the following year. One
+explanation is that managers issue overpriced stock. Another is that firms issue when their
+required return has recently fallen, making new investment attractive. A third is mechanical: the
+sample overweights young cash-burning firms with unreliable accounts. Finding the same
+negative spread in two decades makes a data accident less likely, but leaves all three mechanisms
+available.
+
+Imagine a regulatory change that alters some firms' ability to issue stock. A researcher compares
+their returns before and after the change with otherwise similar unaffected firms. The
+comparison can remove market-wide movements and persistent group differences. It still
+depends on a substantive assumption: absent the rule, the two groups would have changed
+similarly. If the rule targets distressed firms just as credit conditions turn, the counterfactual is
+doubtful.
+
+Examine pre-event trajectories, the actual date investors learned of the change, group
+composition and other simultaneous reforms. A placebo event before announcement can expose a
+timing error. Similar pre-event trajectories increase plausibility but cannot prove future parallel
+movement. Also ask whether the rule affects returns directly through liquidity or financing costs.
+That channel can defeat a causal story specifically about managers exploiting mispricing.
+
+Apply this reasoning back to the five-factor case. Regressing HML on CMA can establish a
+statistical overlap in realised returns. Changing the CMA weight in a spreadsheet does not
+intervene on corporate investment. The conclusion “investment causes the value premium”
+requires a research design that identifies a causal change.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           28 / 15
+
+                                                                                                 MASTER 699</pre></section><section id="p700"><h2>Master page 700</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART IX   /   CHAPTER 28
+
+
+
+
+PRACTICAL APPLICATION / AUSTRALIAN PORTFOLIO
+
+
+From a paper to a fee decision
+Take an illustrative 70% EXUS and 30% G200 portfolio. A proposed 15% satellite funded
+proportionally leaves 59.5% EXUS, 25.5% G200 and 15% satellite. What must the satellite earn
+above the displaced 70/30 mix to pay its incremental costs? This is a more useful implementation
+question than asking whether an American factor once had positive average returns.
+
+Suppose the satellite has 0.35 more units of the desired factor exposure than the displaced mix.
+Assume an incremental annual fee of 0.25% and annual trading drag of 0.10%, measured on the
+satellite sleeve. For this exercise take other active exposures as zero and assume a common
+currency basis. A factor premium of 2% implies 0.70% extra gross return on the sleeve. Deducting
+0.35% leaves 0.35%. On 15% of A$100,000 that is A$52.50 per year in expectation under the
+assumptions.
+
+                                     Incremental sleeve return after   Annual dollar difference on
+ Assumed annual premium
+                                     costs                             A$100,000
+
+ 0%                                  −0.35%                            −A$52.50
+
+ 1%                                  0.00%                             A$0.00
+
+ 2%                                  +0.35%                            +A$52.50
+
+ 3%                                  +0.70%                            +A$105.00
+
+
+The break-even premium is 1% per year at a 0.35 loading difference. At a loading difference of
+0.10 it rises to 3.5%. The paper's HML intercept estimates neither input. A real comparison
+requires the satellite's holdings and exposures relative to what it replaces, matched AUD total
+returns, currency policy, gearing, fees and trading costs. Replacing some geared exposure can
+change total market sensitivity even if the satellite enters at a modest capital weight.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               28 / 16
+
+                                                                                                     MASTER 700</pre></section><section id="p701"><h2>Master page 701</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                        PART IX   /   CHAPTER 28
+
+
+
+
+28.3 / A STRUCTURED READING NOTE
+
+
+A completed note on Fama and French
+ Field                       Entry to keep with the paper
+
+                             Fama and French (2015), Journal of Financial Economics 116, 1–22. Journal version,
+ 1. Citation and version
+                             Table 5 and Table 6. US sample ends in December 2013.
+
+                             Does adding profitability and investment improve the description of average
+ 2. Precise question
+                             portfolio returns, and how much independent average HML return remains?
+
+                             A valuation identity links expected returns to price, profitability and investment under
+ 3. Mechanism
+                             stated conditioning assumptions. Competing economic mechanisms remain possible.
+
+ 4. Data and                 US monthly factor spreads and characteristics-sorted, value-weighted portfolios. For
+ construction                the HML audit use the 2-by-3 factor construction and four other factors.
+
+                             Table 6 reports an HML intercept of −0.04 points per month, t = −0.47. Table 5 shows
+ 5. Key result
+                             that the degree of pricing improvement depends on the test assets and specification.
+
+                             The estimated intercept is imprecise. A revised-data reproduction is close in
+ 6. Uncertainty
+                             economic magnitude but differs numerically. Later confidence intervals are wider.
+
+                             Shared accounting characteristics and overlapping stocks can explain some fit. An
+ 7. Strong alternative       explanatory regression alone cannot distinguish compensation for risk from
+                             mispricing.
+
+ 8. What would change        A persistent and material residual return on independent dates and universes under
+ my view?                    pre-specified controls would weaken the redundancy claim.
+
+ 9. Possible                 Use FF5 for return attribution. Before funding an Australian satellite, estimate
+ implementation              incremental exposures, costs and tracking risk relative to the actual funding portfolio.
+
+
+The blank version in the workbook adds separate columns for the authors' evidence and your
+judgement. Retain the locator, unit and version with each claim so a second reader can audit it
+without borrowing your interpretation.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       28 / 17
+
+                                                                                                             MASTER 701</pre></section><section id="p702"><h2>Master page 702</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 28
+
+
+
+
+28.3 / EVIDENCE UNDER TIME PRESSURE
+
+
+The five-minute citation audit
+Someone forwards a chart captioned “Academic research proves the five-factor model explains
+95% of investment returns.” There is no sample or table. Start by asking what the percentage
+divides. It could be a time-series R-squared for a diversified fund, a cross-sectional fit across
+average returns, or a reduction in squared pricing errors relative to a baseline. Those statistics
+have different denominators. A number without its denominator cannot settle the claim.
+
+Trace the citation to a full version and locate the table, row and column. In our worked paper the
+0.51 in Table 6 refers specifically to monthly HML variation explained by the other four factors. In
+Table 5 the authors also report ratios involving average pricing errors across assets. Neither
+statistic supplies the forwarded claim as written. If you can access only an abstract, record exactly
+which conclusion it reports and leave the methods and appendix unchecked.
+
+A short response you could send
+“I found a specific result about value in Table 6. In US data from July 1963 to December 2013 the
+other four factors explained roughly half the monthly variation in the value spread, and its
+estimated remaining average return was close to zero. Can you point me to the portfolio and table
+behind the 95% figure?”
+
+The response gives a verifiable finding and requests the one missing piece that would move the
+conversation forward. It leaves open the possibility that 95% is correct for a particular portfolio. If
+the sender supplies that table, check its currency, period, fee basis and definition of explained
+return before extending it to a different portfolio.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           28 / 18
+
+                                                                                                 MASTER 702</pre></section><section id="p703"><h2>Master page 703</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IX   /   CHAPTER 28
+
+
+
+
+SEMINAR / PROBLEMS 1–4
+
+
+Spot the claim that outruns the evidence
+1. Can you trade the accounting signal? A backtest ranks firms on 30 June using
+annual figures for the year ending 31 March. The company published the result
+on 20 July. What trade could a June investor actually have made?
+Worked answer. Use only the most recent figures available at the formation cutoff, or apply the
+documented missing-data rule. One alternative design waits until after July publication for all
+trades under a pre-specified release-based rule. Quietly inserting the later figures into the June
+ranking introduces look-ahead bias. An accounting year-end alone cannot clear the test.
+
+2. Are the rank portfolios monotonic? The smallest US firms in the early period
+earned approximately 1.01, 0.97, 1.00, 0.88 and 0.36 points monthly above bills.
+Summarise that row in one honest sentence.
+Worked answer. The conservative endpoint outperformed the aggressive endpoint by about 0.65
+points per month, with much of the fall between the fourth and fifth groups. The second-to-third
+increase interrupts strict monotonicity. To judge the precision of the endpoint difference, form the
+paired spread each month.
+
+3. Do 606 months give 15,150 independent observations? A reader multiplies
+606 dates by 25 portfolios and treats each portfolio-month as an independent
+observation. What breaks?
+Worked answer. Stocks share market shocks within a date, and the time series may be dependent
+across dates. A panel inference procedure should reflect the relevant clustering. For a portfolio
+spread, resample matched monthly legs together. Counting rows alone cannot establish the
+effective sample size.
+
+4. Is the US result causal? Worked answer. A small intercept after controlling for
+profitability and investment describes a conditional return relationship.
+Distinguishing risk compensation from pricing errors would require evidence
+that separates their predictions, such as pre-specified state-contingent payoffs
+or observable expectation errors.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         28 / 19
+
+                                                                                               MASTER 703</pre></section><section id="p704"><h2>Master page 704</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART IX   /   CHAPTER 28
+
+
+
+
+SEMINAR / PROBLEMS 5–8
+
+
+Read uncertainty and implementation in
+dollars
+5. Is a negligible alpha established? Assume an economically negligible monthly
+alpha lies between −0.10 and +0.10 points. Does the same-date revised block
+interval establish equivalence?
+Worked answer. No. The estimated alpha of −0.008 lies in the range but the interval from −0.230
+to +0.255 extends beyond both endpoints. If designing a formal equivalence test, specify the two
+margins and test level before seeing the data. A conventional failure to reject zero answers a
+different question.
+
+6. Does a high R-squared imply a small intercept? Worked answer. Add 0.30
+points each month to every observation of a dependent return while keeping
+regressors and dates unchanged. In an ordinary regression with an intercept,
+alpha rises by 0.30. The slopes, residuals and R-squared stay the same. This is a
+direct counterexample.
+7. Which later-period figure belongs in a mandate review? An oversight
+committee fixed the four slope coefficients through December 2013 and gave
+the model no credit for a free intercept. Should it use +0.011 or −0.059 points
+per month?
+Worked answer. Use −0.059. This is the later average outcome after deducting the four frozen
+factor contributions. The +0.011 number allows the benchmark to refit its slopes during the
+evaluation period. If the committee had also locked in the early intercept, its mean tracking error
+would instead be −0.051.
+
+8. The satellite is more expensive than expected Incremental fee and trading
+drag now total 0.55% a year. The loading difference stays at 0.35 and the
+assumed premium at 2%. What is the expected annual improvement at 15% of
+A$100,000?
+Worked answer. The gross sleeve advantage is 0.70%. After costs it is 0.15%, worth A$22.50 on the
+A$15,000 sleeve. The break-even premium rises to about 1.57%. Costs should be measured relative
+to the displaced holding to avoid charging its fees twice.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        28 / 20
+
+                                                                                              MASTER 704</pre></section><section id="p705"><h2>Master page 705</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IX   /   CHAPTER 28
+
+
+
+
+SEMINAR / REFEREE EXERCISE
+
+
+Decide which sentence deserves
+publication
+Imagine editing this proposed conclusion. “Our 128-month test proves that value has no
+independent premium. Since the model explains 52% of returns, investors can safely replicate a
+value ETF using the other factors. International replication is unnecessary.” Mark each evidential
+leap and write a replacement paragraph before reading below.
+
+A defensible revision
+“From May 2015 through December 2025, a fitted regression of the US HML spread on market,
+size, profitability and investment produced an intercept of +0.011 percentage points per month.
+The twelve-month block interval ranged from −0.600 to +0.583. The regressors explained about
+52% of monthly HML variation. This sample supplies limited precision about its independent
+mean and leaves substantial month-to-month tracking differences. Relevance to an Australian
+fund depends on its construction, exposures and implementation costs.”
+
+Why those edits matter
+The outcome is now identifiable, the units travel with the estimate and the dates distinguish the
+extension from the original paper. An interval makes clear that several economically different
+outcomes remain compatible with the data. The fitted variation refers to a long–short research
+series. Matching a long-only ETF adds further jobs, including matching its market beta, fees,
+currencies and investable universe.
+
+A strong referee would request one more table before accepting a claim about substitution:
+tracking results for an investable, fee-adjusted benchmark with weights fixed before evaluation.
+Specify the range of tracking differences that the mandate can tolerate. If the claim is instead
+limited to sample attribution, the existing results already speak directly to it. Matching the burden
+of evidence to the actual sentence protects the paper from both overclaiming and unreasonable
+demands.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         28 / 21
+
+                                                                                               MASTER 705</pre></section><section id="p706"><h2>Master page 706</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 28
+
+
+
+
+METHODS CLINIC / FOLLOWING UP THE GRID
+
+
+The two legs share the same calendar
+A referee reads page 7 and asks for the uncertainty behind each endpoint comparison. Start with
+the return on conservative firms in January, subtract the aggressive firms’ return in the very
+same January, and repeat. Both legs share market-wide shocks. Subtracting them before
+calculating uncertainty lets common shocks cancel where they actually occurred.
+
+                                                                    Paired
+ Window and size                    Mean spread   Leg correlation   monthly-data    Block 95% interval
+                                                                    SE¹
+
+ Paper dates, small                 +0.654        0.949             0.094           +0.411 to +0.908
+
+ Paper dates, big                   +0.303        0.767             0.144           −0.008 to +0.625
+
+ Later dates, small                 +0.269        0.860             0.369           −0.440 to +1.010
+
+ Later dates, big                   −0.434        0.684             0.378           −1.217 to +0.402
+
+
+¹ The simple standard error treats the monthly paired differences as independent over time. The
+interval instead resamples twelve-month runs, using 3,000 draws per row. All return and
+uncertainty entries use percentage points per month. Correlation is unitless.
+
+If you assumed the two early small-stock legs were independent of each other, the estimated
+standard error would be 0.415. The paired calculation gives 0.094 because the legs moved together
+so closely. The choice changes what a reader could conclude about the very same 0.654-point
+spread. Preserving dependence does not invariably widen an interval: which dependence you
+preserve matters.
+
+The later big-stock spread reverses sign, but its interval includes zero and positive effects. You can
+report the reversal as a historical description. To claim a structural change you would want a
+direct test of the difference across periods, plus a reason for choosing that boundary. Two
+intervals inspected separately do not supply that test.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           28 / 22
+
+                                                                                                 MASTER 706</pre></section><section id="p707"><h2>Master page 707</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                         PART IX   /   CHAPTER 28
+
+
+
+
+ASSESSMENT / READER'S MARKING GUIDE
+
+
+What makes a reading note worth eight
+out of ten?
+Give up to two marks in each row. One mark means the item is identified. Two means the reader
+could independently check the evidence or follow the reasoning. Zero means the item is missing
+or materially wrong. Apply the rubric to your own one-page note before opening the completed
+example.
+
+ Criterion                        Evidence for full marks
+
+                                  Names the estimand and comparator, gives journal version and exact table or
+ Question and source
+                                  panel, and states the sample dates.
+
+                                  Identifies the unit, weighting and factor definition, and explains what the
+ Construction
+                                  formation date permits an investor to know.
+
+                                  Reports effect size with frequency and uncertainty. Reads a conditional
+ Numerical reading
+                                  intercept, a raw average and a goodness-of-fit measure correctly.
+
+                                  Offers a specific rival explanation and a test that could distinguish it. Recognises
+ Critical judgement
+                                  a limitation that survives the proposed test.
+
+                                  Names the displaced portfolio, incremental exposure and cost. States what
+ Investment application
+                                  further evidence would materially alter the decision.
+
+
+For example, a note can score two each on question, construction and numerical reading, one for
+mentioning microcap sensitivity without testing it, and one for naming fees without pricing them.
+That is 8/10. To improve it, identify a specific weighting comparison, then calculate the fee hurdle
+on the dollars actually reallocated.
+
+Chapter editorial self-assessment: 8.5/10. The two published table audits, matched-date rerun,
+paired-return experiment, reproducible uncertainty intervals and cost worksheet support the
+rating. The chief evidence limits are the absence of the original data vintage, security-level
+records and an international implementation test. The score is an editorial judgement.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                        28 / 23
+
+                                                                                                              MASTER 707</pre></section><section id="p708"><h2>Master page 708</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART IX   /   CHAPTER 28
+
+
+
+
+SOURCES AND LABORATORY NOTES
+
+
+Trace the numbers to their source
+[1] Fama, E. F. and French, K. R. (2015). A five-factor asset pricing model. Journal of Financial Economics
+116, 1–22.
+Read Table 5 for portfolio pricing errors and Table 6 for the HML spanning regression. Separate the July
+1963–December 2013 sample from the journal publication date. Open source.
+
+[2] Kenneth R. French Data Library. Description of the Fama/French five factors.
+Definitions, timing and construction. The companion uses the frozen Chapter 24 extract for reproducibility.
+Open source.
+
+[3] Harvey, C. R., Liu, Y. and Zhu, H. (2016). … and the Cross-Section of Expected Returns. Review of
+Financial Studies 29, 5–68.
+Working-paper version of the multiple-testing study. Its discovery thresholds depend on the research setting.
+Open source.
+
+[4] Hou, K., Xue, C. and Zhang, L. Replicating Anomalies. NBER Working Paper 23394.
+A large-scale application of standardised constructions and microcap controls. Check the version before
+quoting its counts. Open source.
+
+[5] Kenneth R. French Data Library. US research portfolios and historical data.
+Source for the value-weighted monthly 25 size–investment portfolios. The archive accompanying this chapter
+includes the exact inputs used. Open source.
+
+Reproduce or challenge the chapter
+Open the workbook to audit the later-period average, change a premium or fee, or write a fresh
+nine-field note. The two input CSVs identify months by YYYYMM. The script writes the grid,
+regression, fixed-slope series and both figure files. The lab holds currency and factor definitions
+fixed. Extending to an AUD ETF requires additional data.
+
+The main unresolved replication difference is the unavailable original security-level vintage. The
+audit reproduces the small size of the HML intercept on revised data. It cannot identify the exact
+cause of each difference from the journal table.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                28 / 24
+
+                                                                                                      MASTER 708</pre></section><section id="p709"><h2>Master page 709</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         CHAPTER 28 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+An academic claim-to-evidence ledger
+Read a study by tracing each central conclusion to its estimand, sample, table, uncertainty and
+identification design. A statistically significant coefficient does not establish causality, tradability
+or a positive net premium. Preserve the exact published units and distinguish a result you
+transcribe from one you independently reproduce.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   A published monthly mean spread is 0.30 percentage points with standard error 0.20 points.
+   The t-ratio is 1.50; an approximate normal 95% interval is 0.30 ± 1.96×0.20 = [−0.092,
+   +0.692] points. Under an explicitly additive annual arithmetic convention, the point estimate
+   scales to 3.6 percentage points; it is not a CAGR and annual standard errors need a
+   defensible dependence model. A 0.40% annual cost hurdle is a different question from
+   whether the monthly gross mean is zero.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Create a row for the paper's principal result: sample dates, eligible securities, benchmark,
+weighting, dependent variable, estimate, standard error, source table and caveat. Repeat using a
+later period chosen before viewing results, and show missing data or failed replications instead
+of dropping them. An empirical conclusion needs an auditable path to evidence.
+MASTERY CHECK
+
+Does a confidence interval covering zero prove the effect is exactly zero? No. It means the
+specified procedure cannot exclude zero at that confidence level, and may also permit
+meaningful positive or negative effects.
+
+
+Reading / source anchor: Chapter 28 research reading guide; Chapter 29 inference; Chapter 39 reproducibility.
+
+
+
+
+Advanced research laboratory for Chapter 28 - master p. 1,321
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 709</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch28-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch28-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
