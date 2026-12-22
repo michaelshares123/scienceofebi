@@ -1255,4 +1255,111 @@ in this example are assumed certain.
 Advanced research laboratory for Chapter 02 - master p. 1,295
 
 
-TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                            MASTER 51</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch02-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch02-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                            MASTER 51</pre></section></div><section id="restored-lab"><h2>Advanced research laboratory — master page 1295</h2><p>Hypothetical inputs from the original textbook. Chart redrawn from the published table, not an extracted original image.</p><p><strong>Equation:</strong> P(y) = Σ CFₜ / (1 + y)ᵗ</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><caption>Original numerical exhibit</caption><thead><tr><th style="padding:8px;border:1px solid #94a3b8">Yield (%)</th><th style="padding:8px;border:1px solid #94a3b8">Exact price ($)</th><th style="padding:8px;border:1px solid #94a3b8">Exact change (%)</th><th style="padding:8px;border:1px solid #94a3b8">Duration approximation (%)</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">2</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">109.43</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">9.43</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">8.9</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">4</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">100</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">6</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">91.58</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-8.42</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-8.9</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">8</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">84.03</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-15.97</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-17.81</td></tr></tbody></table></div><figure><svg viewBox="0 0 400 220" role="img" aria-label="Exact change (%) by Yield (%)" style="width:100%;max-width:600px"><line x1="40" x2="370" y1="80.68897637795276" y2="80.68897637795276" stroke="currentColor" opacity=".5"/><polyline points="65,25 155,80.68897637795276 245,130.41338582677167 335,175" fill="none" stroke="#0d9488" stroke-width="2"/><circle cx="65" cy="25" r="4" fill="#0d9488"/><text x="65" y="16" text-anchor="middle" font-size="11" fill="currentColor">9.43</text><text x="65" y="198" text-anchor="middle" font-size="11" fill="currentColor">2</text><circle cx="155" cy="80.68897637795276" r="4" fill="#0d9488"/><text x="155" y="71.68897637795276" text-anchor="middle" font-size="11" fill="currentColor">0</text><text x="155" y="198" text-anchor="middle" font-size="11" fill="currentColor">4</text><circle cx="245" cy="130.41338582677167" r="4" fill="#0d9488"/><text x="245" y="121.41338582677167" text-anchor="middle" font-size="11" fill="currentColor">-8.42</text><text x="245" y="198" text-anchor="middle" font-size="11" fill="currentColor">6</text><circle cx="335" cy="175" r="4" fill="#0d9488"/><text x="335" y="166" text-anchor="middle" font-size="11" fill="currentColor">-15.97</text><text x="335" y="198" text-anchor="middle" font-size="11" fill="currentColor">8</text><text x="200" y="216" text-anchor="middle" font-size="11" fill="currentColor">Yield (%)</text></svg><figcaption>Exact change (%); original hypothetical inputs.</figcaption></figure><details><summary>Original laboratory text</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    CHAPTER 02 / ADVANCED RESEARCH LAB
+
+
+
+
+Bond repricing: duration is a local
+approximation
+Distinguish promised cash flows, market price and realised holding-period return.
+METHOD AND INPUTS
+
+Price a five-year annual-pay bond paying $4 plus $100 principal at maturity. P(y)=Σ CFₜ/(1+y)ᵗ. At
+4%, price is $100 and modified duration is 4.452 years. The duration-only estimate is −Dmod × Δy.
+
+ Yield                              Exact price                     Exact change                   Duration approx.
+
+ 2%                                 $109.43                         9.43%                          8.90%
+
+ 4%                                 $100.00                         0.00%                          -0.00%
+
+ 6%                                 $91.58                          -8.42%                         -8.90%
+
+ 8%                                 $84.03                          -15.97%                        -17.81%
+
+Exact price change (%)
+
+                    9.43
+
+
+                                                   0.00
+      0
+
+
+
+                                                                               -8.42
+
+
+                                                                                                             -15.97
+                     2%                            4%                           6%                            8%
+
+
+INTERPRETATION AND CRITICAL LIMITS
+
+The price response is nonlinear; equal positive and negative rate shocks produce unequal changes.
+Duration estimates the local slope, not the full price change. Coupon reinvestment, default, callable
+features and nonparallel curve shifts are separate issues.
+MASTERY CHALLENGE AND WORKED ANSWER
+
+Why is a 4% coupon not a guarantee of a 4% compound holding-period return?
+The resale price and reinvestment rates can vary, and payments may not arrive as promised. Yield is
+a discount rate for the specified cash flows.
+
+Evidence basis: Hypothetical inputs; calculations generated for this edition. Not historical performance.
+Reading anchor: Chapter 2; fixed-income present value and duration; Chapter 12.
+Return to original chapter: master p. 27 | Prior technical note: p. 51.
+
+
+
+
+ACADEMIC EVIDENCE &amp; MASTERY EDITION / DECEMBER 2026                                                                   MASTER 1,295</pre></details><details><summary>Original supplementary evidence — master page 1384</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                CHAPTER 02 / MARKET MECHANICS
+
+
+
+
+02 | When a quoted ETF premium is not arbitrage
+From theory to executable prices
+The earlier Glosten–Milgrom teaching reduction (p. 1,345) models informational spreads; the Kyle
+and Shleifer–Vishny discussions (p. 1,376) explain different mechanisms. ASX describes indicative
+NAV as an estimate based on underlying assets, and market makers as providers of quotes. Neither
+an indicative value nor a displayed quote guarantees execution for a desired order size. ASIC’s
+Moneysmart and ASX currently describe ordinary Australian share settlement as T+2; product and
+market conventions should be rechecked before trading.
+
+Illustration: an ETF has indicative basket value $100, bid $100.25 and ask $100.35. An eligible
+participant can buy the basket at $100.10, sell it at $99.90, and faces $0.20 per unit in conversion
+and other assumed costs. All prices and costs below are fictional and simultaneous.
+
+ Executable route                               Cash received      Cash paid incl. costs            Net/unit
+
+ Buy ETF; redeem; sell basket                   $99.90             $100.55                          −$0.65
+
+ Buy basket; create ETF; sell ETF               $100.25            $100.30                          −$0.05
+
+
+Derive the no-trade band
+The basket sale less conversion cost gives a lower threshold of $99.70 for buying the ETF; the
+basket purchase plus conversion cost gives an upper threshold of $100.30 for selling it. Compare
+the ETF’s executable ask with the lower threshold and bid with the upper threshold. A positive
+midpoint premium is not necessarily a profitable creation trade. At a bid of $100.45, the second
+route would yield $0.15 before any omitted costs and risks.
+
+Research design and boundary
+To study actual ETF price deviations, timestamp the ETF quote and each basket quote, distinguish
+stale foreign-market prices and foreign exchange, use displayed or executable depth, and record
+actual creation eligibility. Compare matched market hours and stress conditions. A result from the
+model cannot estimate ASIC’s aggregate depth or transaction costs without measured order data.
+Retail holders generally trade ETF units rather than redeeming baskets directly.
+
+ASX, buying and selling ETFs / indicative NAV
+ASX, ETP market maker arrangements
+ASIC Moneysmart, buying and selling shares
+Editorial assessment: 9.5 in all six areas (mean 9.50). Earlier source reviews and execution checks are supplemented by
+verified operational guidance and a net-executable-price test. Source-level verification is selective, not an independent
+market-data audit.
+
+
+
+
+FOUNDATIONS-REVIEWED EDITION / DECEMBER 2026                                                               MASTER 1,384</pre></details><p><a href="references.html">Original academic source register</a></p></section></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch02-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch02-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
