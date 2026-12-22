@@ -1,0 +1,1355 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The market portfolio and global diversification</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The market portfolio and global diversification</h1><p>Chapter 09 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 251–276. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 251–276, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Safety is relative</h3><p>Match the currency, date and amount of liabilities. A long bond fund is not equivalent to a known one-period safe return.</p><small>Master pages 252–253</small></article><article><h3>Separation and market portfolio</h3><p>Combining a risky portfolio with cash scales expected excess return and volatility under model assumptions. The tangency portfolio maximises the slope; the theoretical market includes risky claims beyond listed equities.</p><small>Master pages 253–257</small></article><article><h3>Market weighting</h3><p>Market-cap weights change with prices without necessarily requiring trades. Index universes and free-float rules affect exposure.</p><small>Master pages 258–259</small></article><article><h3>Home bias</h3><p>Compare domestic allocation with global benchmark weight. Australian franking, sector concentration, labour income and property exposure complicate the decision; no universal optimal home bias follows.</p><small>Master pages 260–264</small></article><article><h3>Currency and empirical evidence</h3><p>Australian-dollar returns combine foreign asset and exchange-rate movements. International diversification may help over longer horizons without protecting every crisis.</p><small>Master pages 262–266</small></article><article><h3>Simulation and gearing</h3><p>Historical blocks preserve some dependence but cannot recover missing history. Assumed return differences drive projections. Capital weights can conceal economic exposure when funds borrow.</p><small>Master pages 267–276</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Safety depends on the liability being funded.</li><li>A market index is a proxy, not the entire theoretical market.</li><li>Home bias changes country and sector concentration.</li><li>Currency affects Australian-dollar returns.</li><li>Global diversification cannot prevent every crash.</li><li>Gearing changes economic exposure relative to capital weights.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="251">251</option><option value="252">252</option><option value="253">253</option><option value="254">254</option><option value="255">255</option><option value="256">256</option><option value="257">257</option><option value="258">258</option><option value="259">259</option><option value="260">260</option><option value="261">261</option><option value="262">262</option><option value="263">263</option><option value="264">264</option><option value="265">265</option><option value="266">266</option><option value="267">267</option><option value="268">268</option><option value="269">269</option><option value="270">270</option><option value="271">271</option><option value="272">272</option><option value="273">273</option><option value="274">274</option><option value="275">275</option><option value="276">276</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p251"><h2>Master page 251</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART III   /   CHAPTER 9
+
+
+
+
+CHAPTER 9 / DIVERSIFICATION AND MODERN PORTFOLIO THEORY
+
+
+
+The market portfolio and global
+diversification
+An Australian investor can buy shares in companies around the world with one trade. How much
+of that investment should still be in Australia? Before a percentage can mean anything, we need to
+know what it measures. Thirty per cent of listed shares, thirty per cent of super and thirty per cent
+of a household’s wealth are three different positions. Even within shares, a domestic weight can
+be modest in dollars and large relative to Australia’s place in the world market.
+
+Chapter 8 used expected returns and co-movement to compare risky portfolios. Here we give the
+investor somewhere to put money safely for one period. That small change lets us ask two
+questions separately. Which risky portfolio offers the best trade-off? How much of it can this
+investor afford to hold? We then ask what happens when every investor’s holdings must add up to
+the assets in existence. That is the step towards Chapter 10 and the Capital Asset Pricing Model
+(CAPM).
+
+
+  The question to carry through the chapter
+  A committee proposes keeping 30 cents of every equity dollar in Australia. What observations
+  would establish that this is a deliberate, affordable exposure? What additional evidence would
+  justify calling it optimal?
+
+
+Learning outcomes
+By the end, you should be able to construct a cash-and-risky portfolio from dollar amounts,
+explain why its risky component can be shared by different investors, identify what a world
+equity index leaves out, and audit a domestic overweight. You will also be able to distinguish the
+return on a foreign company from the return an Australian shareholder receives, and explain
+why an impressive historical result can disappear when one modelling assumption changes.
+
+Reading route. Start with the one-year balance sheets on pages 2–4. Pages 5–8 follow the
+argument from aggregate wealth to an investable benchmark. Pages 9–14 examine home bias,
+currency and crisis evidence. Pages 15–18 contain the historical and simulation laboratories.
+Pages 19–25 bring the pieces together in an investment memo, assessment, sources and editorial
+review.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              9 / 01
+
+                                                                                                   MASTER 251</pre></section><section id="p252"><h2>Master page 252</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                      PART III   /   CHAPTER 9
+
+
+
+
+9.1 / COMBINING A RISKY PORTFOLIO WITH SAFER ASSETS
+
+
+What exactly is safe?
+Suppose a student owes AUD 10,300 for tuition one year from today. For this example only, an
+issuer certain to pay offers a one-year claim for AUD 10,000 today and AUD 10,300 on that date.
+The student can match the bill to the dollar. The price of the claim might fall next month if market
+yields rise. That price change matters if the student has to sell early. It has no effect on the
+promised payment at maturity under our assumptions. “Safe” has acquired three precise
+coordinates: a date, a currency and a promised amount.
+
+Change the bill to the purchasing power of AUD 10,300 in today’s prices. At 5% inflation the
+student would need AUD 10,815 next year. The same claim leaves a shortfall of AUD 515. Change
+the bill to US dollars and its Australian-dollar cost can move even if the US-dollar payment is
+certain. Finally, move the date five years away. Rolling over a one-year claim four more times
+exposes the student to rates that are unknown today. These changes in risk come from the
+obligation the asset is supposed to meet.
+
+ Obligation                        A closer match                       What remains uncertain
+
+ Known AUD amount in a             Default-free AUD payment on the
+                                                                        An earlier need to sell
+ year                              due date in the model
+
+ Five years of spending linked     A schedule of inflation-linked       Differences between the household
+ to prices                         payments                             basket and the index
+
+                                   A reliable USD claim with matching
+ USD payment in a year                                                  AUD value if plans change
+                                   maturity
+
+ Emergency spending on an          Immediately available liquid
+                                                                        Amount needed and purchasing power
+ unknown date                      balances
+
+
+The safe asset in one-period theory has a known return over the model period. It has no return
+variation to contribute to a portfolio over that period. A short bill can approximate this
+assumption over its own term. A long government bond fund can have substantial price risk even
+where credit risk is low. The word “government” settles neither the holding period nor the
+spending currency.
+
+
+  Check your reasoning. A retiree says that a foreign bill is safe because its issuer will repay at par.
+  Ask what the retiree must buy with the proceeds, in which currency and on what date. The
+  answers determine whether repayment at par solves the problem.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       9 / 02
+
+                                                                                                            MASTER 252</pre></section><section id="p253"><h2>Master page 253</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART III   /   CHAPTER 9
+
+
+
+
+9.1 / PORTFOLIO CHOICE
+
+
+Buying half the risk
+Consider a risky fund expected to return 8% over one year, with volatility of 16%. For this
+illustration, AUD cash delivers a certain 3%. Start with AUD 100. Put AUD 50 into each. Average
+ending wealth under those assumptions is AUD 105.50. If the fund earns ten percentage points
+more than expected, ending wealth rises by five dollars relative to that average. Every surprise is
+halved because only half the capital experiences it. Portfolio volatility is therefore 8%.
+
+ Position per $100 of own
+                                     Risky holding    Expected return            Volatility
+ money
+
+ All cash                            $0               3.00%                      0.00%
+
+ Half invested                       $50              5.50%                      8.00%
+
+ Fully invested                      $100             8.00%                      16.00%
+
+ Borrow $50 at 3%                    $150             10.50%                     24.00%
+
+ Borrow $50 at 6%                    $150             9.00%                      24.00%
+
+
+The fourth row has AUD 150 invested against AUD 50 owed. At the expected risky return the
+investment becomes AUD 162. Repaying AUD 51.50 leaves AUD 110.50. Raising the borrowing rate
+to 6% increases repayment to AUD 53 and leaves AUD 109. The fund’s variability is unchanged, so
+the extra financing cost lowers expected reward for exactly the same exposure to market
+surprises. These are fixed one-year loans with no interim margin calls. An arrangement that can
+force a sale midyear has an additional source of risk.
+
+One dollar story explains the slope of a capital allocation line. Moving from cash to the fund adds
+five percentage points of expected return and sixteen points of volatility. Each unit of additional
+volatility buys roughly 0.31 units of expected excess return. Holding half as much buys half as
+much of both. This is the prospective Sharpe ratio in this particular one-period setting. Measuring
+a ratio from realised returns requires estimating the mean and variation of excess returns.
+Sampling noise can change the ranking of two funds.
+
+
+  A loss in dollars. If the risky fund falls 30%, the fully invested saver has $70. The borrower at 6%
+  holds assets worth $105 and owes $53, leaving $52 of the original $100. A 48% loss is possible
+  without a default by any borrower in the fund itself.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 9 / 03
+
+                                                                                                      MASTER 253</pre></section><section id="p254"><h2>Master page 254</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART III   /   CHAPTER 9
+
+
+
+
+9.1 / RESEARCH LABORATORY 1
+
+
+Where the straight line touches the frontier
+Chapter 8 allowed every mixture of two risky assets. Now add cash. Suppose equities have an
+expected return of 8% and volatility of 18%. Bonds have an expected return of 4.5% and volatility
+of 7%. Their correlation is 0.10. These are invented annual inputs. From the cash rate, draw a line
+through each risky portfolio. At a chosen volatility, the steepest feasible line reaches the highest
+expected return. The point where that line just touches the upper risky frontier is the tangency
+portfolio.
+
+
+
+
+Figure 9.1 • Hypothetical, long-only equity and bond sleeves. L and B are computed from the same forecasts. The accessible
+borrowing segment starts at B. Its backwards extension would assume the borrower could lend at 4%.
+
+
+At a 3% lending rate, L holds 34.83% equity and 65.17% bonds, with a 5.72% expected return and
+8.11% volatility. Someone wanting half that volatility can hold half their capital in L and half in
+cash. A second investor can hold all of L. They disagree about the amount of risk to bear and still
+agree about the composition of each risky dollar. This is the intuition of two-fund separation [1].
+
+At a 4% borrowing rate the best financed risky mix, B, holds 62.96% equity, earns an expected
+6.70% before financing and has 11.88% volatility. A person seeking risk between L and B can
+improve on borrowing against L by moving along the risky frontier with all their own capital
+invested. Further out, borrowing against B becomes efficient. The numerical result follows from
+changing the financing terms alone.
+
+
+   Reading the axes. Each point describes a complete portfolio. The horizontal axis measures total
+   volatility. Chapter 10’s security market line uses sensitivity to the market instead. Confusing these
+   axes leads to the mistaken prediction that individual securities with twice the volatility should
+   earn twice the premium.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                               9 / 04
+
+                                                                                                                    MASTER 254</pre></section><section id="p255"><h2>Master page 255</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART III   /   CHAPTER 9
+
+
+
+
+9.1 / READING TOBIN AND SHARPE
+
+
+From one investor’s choice to everyone’s
+holdings
+Tobin’s starting puzzle was monetary. How could investors voluntarily hold money when
+interest-bearing securities were available? In his model, a long-lived bond could suffer a capital
+loss if yields rose. Cash could reduce uncertainty about the portfolio’s nominal end value. Read
+the aggregation discussion near the end of his 1958 article after its opening pages. Notice how a
+decision about the amount to keep liquid can be separated from the mix of risky holdings under
+the paper’s assumptions. This is a portfolio-choice argument [1].
+
+Sharpe adds a different requirement. Imagine that investors share the same forecasts, face the
+same investment opportunities and financing terms, and choose efficient portfolios over the same
+horizon. They then want the same relative risky weights. Markets must also clear. Each asset in
+positive net supply has to be owned by someone at the prevailing price. Add up everyone’s
+desired risky holdings. If every investor holds risky assets in identical proportions, the aggregate
+holds them in those proportions too. That common risky mix must coincide with the market-value
+weights of the risky assets in the model [2].
+
+ Step                              What makes the step work?
+
+                                   Common beliefs about returns and covariance, a shared feasible set and a
+ Selection                         mean–variance criterion give investors a common risky choice in the textbook
+                                   case.
+
+                                   Different tolerances for risk change the fraction invested. Common lending and
+ Scaling
+                                   borrowing terms allow that fraction to move without changing the risky mix.
+
+                                   Aggregate quantities demanded equal supplies. Prices adjust until individual
+ Clearing
+                                   choices add up to the assets outstanding.
+
+
+A miniature market. There are $80 of Orchard shares and $20 of Wharf shares. If all investors
+collectively want to put 60% of their $100 of risky wealth in Orchard, their orders leave $20 of
+Orchard unheld at the quoted prices. They cannot all transact at those prices. Quantities, prices or
+beliefs must adjust. With fixed supplies, a higher price for Wharf raises its market weight and, for
+an unchanged expected payoff, lowers its prospective return. This is the feedback an individual
+portfolio optimiser leaves out.
+
+Households with different tax positions, labour income or access to credit can hold different risky
+mixes even when they agree on the forecast for every listed company. The accounting
+requirement still holds. The inference that everyone individually wants the aggregate portfolio
+now needs additional justification.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                        9 / 05
+
+                                                                                                             MASTER 255</pre></section><section id="p256"><h2>Master page 256</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART III   /   CHAPTER 9
+
+
+
+
+9.1 / THE MARKET PORTFOLIO
+
+
+Which assets belong in “the market”?
+Imagine selling a tiny fraction of every risky claim in the economy and putting the proceeds into
+one account. The proportions depend on the total value of the claims outstanding. That thought
+experiment defines the market portfolio once the model specifies which claims can trade. “World
+shares”, “all invested assets” and “total household wealth” describe three different universes.
+Each can answer a sensible question.
+
+ Universe                      What enters                           What the measure helps answer
+
+                               Eligible public companies across
+ Broad listed equities                                               How did a dispersed shareholder fare?
+                               covered countries and size groups
+
+ Invested multi-asset          Equities, debt and other measurable   How did an aggregate holder of financial
+ market                        claims held by financial investors    capital fare?
+
+                               Financial assets plus items such as
+ Household economic            owner-occupied housing, a private     Which shocks endanger this
+ balance sheet                 business and future labour income,    household’s consumption?
+                               alongside liabilities
+
+
+There is a subtle counting problem. A listed company owns factories. Its shares are claims on the
+cash flows those factories generate after obligations are met. Adding the entire value of the
+factories to the value of the shares and debt as independent household claims can count the same
+productive assets twice. A bank deposit and the bank’s loan book pose a related problem. The
+analyst has to say whether the exercise measures underlying productive capital, gross financial
+claims or net claims after consolidation. More line items do not automatically make a better
+benchmark.
+
+Doeswijk, Lam and Swinkels assembled capitalisation-weighted returns for ten asset classes over
+1960–2017. They reported a 4.45% compound annual real return in US dollars and 11.2% standard
+deviation of annual returns. Assets outside equities and government bonds grew from 20% of the
+invested market at the end of 1959 to 35% in 2017. Those are published estimates for an invested
+multi-asset proxy [4]. A household cannot infer the return on its home or its next pay rise from
+them.
+
+
+  A measurement decision with consequences. A homeowner might treat stable shelter as partial
+  protection against a rise in local rents. A share index has no measure of that benefit. To study
+  equity market performance, excluding it is sensible. To study the homeowner’s exposure to local
+  conditions, excluding it can distort the answer.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   9 / 06
+
+                                                                                                        MASTER 256</pre></section><section id="p257"><h2>Master page 257</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART III   /   CHAPTER 9
+
+
+
+
+9.1 / BENCHMARKS IN ASSET PRICING
+
+
+Why the choice of proxy can change a
+verdict
+An analyst tests a global fund against Australian shares and reports positive alpha. In plain
+language, the fund earned more than this model attributed to its measured market exposure.
+Suppose foreign equities rallied while Australia lagged. A domestic benchmark cannot fully
+represent the fund’s foreign exposure. The residual could be payment for bearing an omitted risk
+or a run of luck. Calling it skill requires considerably more evidence.
+
+Roll’s 1977 critique makes the problem deeper. The classic CAPM prediction of a linear relation
+between expected returns and market betas is intimately tied to the mean–variance efficiency of
+the true market portfolio. Choose another portfolio to stand in for the market and the exercise
+now tests the efficiency of that proxy within the assets examined. An efficient proxy can produce
+a tidy relation in the sample. An inefficient one can produce an apparent failure even if the
+omitted assets would change the verdict [3].
+
+Try the thought experiment twice. A country fund and a world fund both hold a large miner.
+When a global commodity shock arrives, the domestic index and the stock may move closely
+together. When a US technology shock arrives, the world index can fall with little immediate
+impact on that miner. The estimated sensitivity changes because the definition of a market shock
+changed. Nothing about the miner’s factories or contracts changed between the two regressions. A
+high correlation between the two benchmarks in ordinary months does not settle whether they
+capture the same priced risks.
+
+The Fama–French developed-market data give this distinction an operational meaning. Their
+market factor is the value-weighted equity return for the specified region, in US dollars, in excess
+of the US one-month Treasury bill rate [5]. It is an empirical series with a documented universe
+and currency. A researcher evaluating an unhedged Australian-dollar portfolio must reconcile the
+currency, the cash reference, the frequency and the region before interpreting an intercept.
+Converting an already-computed excess return as though it were an investable asset can
+mishandle the cash leg.
+
+
+  Evidence a referee would request. Name the proxy and explain what it omits. Repeat the analysis
+  with a plausible alternative using identical funds, dates, currency and return conventions. If the
+  alpha vanishes, report its sensitivity. If it survives, investigate remaining exposures,
+  implementation costs and sampling uncertainty before attributing it to skill.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             9 / 07
+
+                                                                                                  MASTER 257</pre></section><section id="p258"><h2>Master page 258</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                      PART III   /   CHAPTER 9
+
+
+
+
+9.1 / INDEX CONSTRUCTION
+
+
+How weights change without a trade
+Imagine two companies with 10 million publicly investable shares each. Harbour trades at $8 and
+Plains at $2. The index holds 80 cents of Harbour and 20 cents of Plains per dollar. An investor
+buying $100 can hold ten shares of each. If Harbour rises to $10 while Plains stays at $2, the
+position becomes $120. Harbour now accounts for $100 of $120, or 83.33%. The benchmark has
+moved to precisely the same weight. No instruction to buy the recent winner was necessary.
+
+An equal-weight investor originally spent $50 on each company, acquiring 6.25 Harbour shares
+and 25 Plains shares. The same price move leaves $62.50 in Harbour and $50 in Plains. To restore
+equal weights they sell $6.25 of Harbour and buy $6.25 of Plains. Two reasonable rules have
+generated different holdings, trades and future exposures. Neither rule has forecast tomorrow’s
+prices.
+
+ Weighting rule                   What determines the weight?          What can require trading?
+
+                                  All eligible shares outstanding at   New shares, buybacks, membership
+ Full capitalisation
+                                  market price                         changes and investor flows
+
+                                  Shares judged available to           The above plus changes to public float or
+ Free-float capitalisation
+                                  investors, at market price           foreign access
+
+                                  Same weight in each constituent      Price drift between resets and changes to
+ Equal companies
+                                  at rebalance                         membership
+
+                                  Same capital per country at          Country return differences and
+ Equal countries
+                                  rebalance                            classification changes
+
+
+If founders lock up half of Harbour’s shares at the outset, its free-float value is $40m against $20m
+for Plains. Its float-adjusted weight falls to two-thirds, although it still represents 80% of the two
+firms’ total equity value. The investability adjustment is particularly important when access to
+overseas shares is restricted. A free-float benchmark answers what can be held at scale under its
+rules.
+
+Capitalisation weighting can leave the investor heavily exposed to a few large companies. Equal
+weighting spreads company weights but generally gives smaller firms more influence and
+requires turnover. Equal countries would give a small exchange the same capital as a much larger
+one. Evaluating these alternatives requires naming the exposure being changed, the extra trading
+and the failure mode of concern. A list of more evenly sized positions alone does not establish a
+better risk–return trade-off.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       9 / 08
+
+                                                                                                            MASTER 258</pre></section><section id="p259"><h2>Master page 259</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                      PART III   /   CHAPTER 9
+
+
+
+
+9.2 / GLOBAL WEIGHTING AND HOME BIAS
+
+
+What a global equity benchmark actually
+owns
+MSCI’s All Country World Investable Market Index (ACWI IMI) covers large, mid-sized and small
+companies across developed and emerging markets. MSCI estimated coverage at about 99% of its
+investable global equity universe in September 2025. At 31 December 2025 the US represented
+62.7%, Australia 1.6% and emerging markets collectively 11.3% [8]. The United States is a country,
+and emerging markets is a group of countries. These weights describe shares available under one
+index provider’s rules at a specific date.
+
+A simple way to build intuition is to split a hypothetical $100,000 equity account using those
+rounded weights. Australia accounts for $1,600, emerging markets $11,300 and the remaining
+developed markets $87,100. About $62,700 of the total is US equity. Holding a US-only index omits
+a substantial part of the opportunity set. Adding a US fund on top of a broad world fund generally
+increases the US position already embedded in that holding.
+
+ Label on a benchmark             Usual question to check                Consequence of overlooking it
+
+                                  Which developed markets and            Emerging markets and small companies
+ World ex Australia
+                                  company sizes are eligible?            may be missing.
+
+                                  Does the version include small         Developed and emerging coverage can
+ All country
+                                  companies?                             still omit the small-cap segment.
+
+                                  Which existing funds already own       An apparent completion trade can
+ Global small companies
+                                  these firms?                           become an overweight.
+
+                                  Are small firms included and what is   A domestic sleeve can have different
+ Broad Australian shares
+                                  the float rule?                        breadth from the reference index.
+
+
+Completion versus a tilt. Suppose small companies have an 8% weight in an illustrative all-cap
+benchmark. Your large/mid fund holds none. An 8% allocation to a non-overlapping
+small-company sleeve can fill the gap if it matches the region and coverage. Putting 15% in that
+sleeve deliberately overweights small companies by seven points. If the first fund already holds
+small companies in market proportions, adding even an 8% sleeve creates a tilt. The exact figures
+depend on the constituent lists at the same date.
+
+A concentrated benchmark can be an accurate description of aggregate investable wealth. It can
+still have a large loss if its biggest companies fall together. Market weighting supplies a reference
+for discussing departures. It cannot tell a household how much aggregate equity risk it should
+accept.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       9 / 09
+
+                                                                                                            MASTER 259</pre></section><section id="p260"><h2>Master page 260</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART III   /   CHAPTER 9
+
+
+
+
+9.2 / MEASURING HOME BIAS
+
+
+What does 30% Australian actually mean?
+Take the December 2025 ACWI IMI snapshot. In a $100,000 share portfolio, a 30% Australian
+weight means $30,000 invested domestically against a benchmark weight of roughly $1,600. The
+active difference is $28,400, or 28.4 percentage points of equity capital. In relative terms the
+domestic weight is 18.75 times the benchmark’s. The large multiple partly reflects the small
+denominator. The dollar difference is the more useful starting point for a stress test.
+
+ Measure                                   Result        Plain-English interpretation
+
+ Domestic share of equities                30%           Thirty cents of each equity dollar is Australian.
+
+                                                         This much equity capital was shifted from abroad
+ Active weight                             +28.4 pp
+                                                         against the benchmark.
+
+                                                         A small benchmark country can have a very large
+ Weight multiple                           18.75 times
+                                                         relative overweight.
+
+ Share of whole account if 70% is                        A $100,000 mixed account holds $21,000 of
+                                           21%
+ equities                                                Australian shares.
+
+
+Now imagine Australia underperforms the rest of the benchmark by 20 percentage points in one
+period. Start-of-period weights alone imply that the 30% policy trails the 1.6% comparator by 5.68
+percentage points on the equity sleeve. If Australia leads by the same amount, the sign reverses.
+That symmetry is arithmetic. Any claim that one side is more likely requires evidence about
+future returns. With 70% in shares and identical defensive assets, the effect on the full account is
+about 3.98 points.
+
+French and Poterba documented domestic equity shares of roughly 94% for US investors, over
+98% for Japanese investors and 82% for British investors in their 1991 paper. They inferred the
+domestic return optimism needed to rationalise holdings under a particular preference model [6].
+Holdings are observable or estimable. Expected returns in investors’ heads are not. Taxes, access
+and different liabilities can also affect the inference. The paper establishes a puzzle and a way of
+studying it. It supplies no universal one-third threshold.
+
+
+  Policy language matters. A 30% ceiling limits an active risk. A 30% target commits to maintaining
+  it. A 30% historical optimum is a result from a specific dataset and objective. Interchanging these
+  statements changes what the committee has authorised.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                  9 / 10
+
+                                                                                                       MASTER 260</pre></section><section id="p261"><h2>Master page 261</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART III   /   CHAPTER 9
+
+
+
+
+9.2 / THE AUSTRALIAN HOUSEHOLD
+
+
+Franking, sectors and the rest of the
+balance sheet
+The case for owning extra domestic shares is strongest when the benefit can be measured in the
+same units as the risk being taken. Australian imputation credits are one possible benefit. Take a
+hypothetical eligible resident receiving a $70 dividend carrying a $30 franking credit. The
+grossed-up assessable distribution is $100, with a $30 tax offset subject to the applicable rules [12].
+A fair return comparison must identify the investor and account, determine what credits can
+actually be used, and handle foreign withholding and fees consistently. The $30 is attached to this
+dividend. It is not a 30% return on the share price.
+
+Suppose the investor estimates that usable credits and other tax differences together favour the
+Australian sleeve by 1 percentage point a year after all relevant adjustments. This is an
+assumption, not an estimate from a tax return. Moving 28.4 percentage points of the equity
+portfolio into Australia then adds about 0.284 points to the equity portfolio’s expected annual
+return, holding pre-tax assumptions fixed. Compare that with the 5.68-point relative loss in the
+one-period stress on page 10. One is a recurring expected benefit and the other is a possible shock.
+They should be reported separately with the time each would take to recover.
+
+The investment also changes which businesses the household owns. On 30 April 2026 financials
+accounted for 42.76% and materials for 22.97% of the MSCI Australia Index [9]. A 30% holding in
+that index puts about 19.72% of the entire equity account in those two sectors through this sleeve
+alone. Overseas holdings may add further exposure. To measure the net sector overweight,
+subtract the sectors sold when the domestic allocation was increased.
+
+Two households, one portfolio. An employee of a local lender with a large mortgage and a
+government employee renting a home may hold identical share funds. Tighter local credit could
+damage the first person’s income prospects, house price and bank shares together. The second
+person may have a different exposure to wages, rents and the local tax base. Listing a job and a
+house on a balance sheet is a diagnostic, not a reason to count every dollar as if it were an
+Australian share. Ask which shocks move these claims and whether they must be sold to meet
+spending.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             9 / 11
+
+                                                                                                  MASTER 261</pre></section><section id="p262"><h2>Master page 262</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART III   /   CHAPTER 9
+
+
+
+
+9.2 / CURRENCY EXPOSURE
+
+
+Same companies, different
+Australian-dollar returns
+At the start of the year AUD 1 buys USD 0.70. AUD 10,000 therefore buys USD 7,000 of foreign
+shares. Assume the holding earns 10% in US dollars, including dividends, so it ends at USD 7,700.
+To obtain the AUD proceeds, divide that balance by the number of US dollars one Australian
+dollar now buys. Quoting the exchange rate in both words and numbers prevents a common
+reversal of the result.
+
+ Year-end quote in USD per
+                                     Foreign wealth   AUD wealth                 AUD return
+ AUD
+
+ 0.70 (unchanged)                    USD 7,700        $11,000                    +10.00%
+
+ 0.63 (AUD weaker)                   USD 7,700        $12,222                    +22.22%
+
+ 0.77 (AUD stronger)                 USD 7,700        $10,000                    0.00%
+
+
+If the share instead falls 20% in USD while the AUD weakens to USD 0.63, the investor receives
+about AUD 8,889, a loss of 11.11%. Currency cushioned the fall on this path. If the AUD strengthens
+to 0.77 the proceeds fall to about AUD 7,273, a loss of 27.27%. An ASX trading price expressed in
+AUD merely quotes whatever the holding is worth in AUD that day. It does not set a future
+conversion rate.
+
+An AUD-hedged index can use forward contracts to sell foreign currency against AUD in advance.
+A hedge set at the start of a month can diverge from the value of the shares as markets move.
+Forward rates reflect, among other things, the interest-rate differential. A hedged return can
+therefore differ from a simple local-currency equity return even before fees. Providers specify
+rules for size, timing and resets [11]. The companies’ exposure to foreign revenue and input costs
+also remains after the investor hedges the translation of the share portfolio.
+
+
+  Separate two decisions. A committee that wants more AUD exposure could keep its international
+  companies and change the hedge ratio. Buying extra Australian banks instead also changes the
+  sector and country exposures. Compare the two proposals against the same spending obligation
+  and currency shock before choosing between them.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              9 / 12
+
+                                                                                                   MASTER 262</pre></section><section id="p263"><h2>Master page 263</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART III   /   CHAPTER 9
+
+
+
+
+9.2 / READING A RESEARCH EXHIBIT
+
+
+What protection was there in October
+1987?
+Asness, Israelov and Liew studied local investors in 22 countries over January 1950–December
+2008, with coverage varying by market. Their global portfolio weighted available country indexes
+equally and left currency exposure unhedged. They adjusted returns for the home investor’s
+inflation. The design allows a comparison of local and international ownership from each
+country’s point of view. It does not replicate a modern market-cap-weighted ETF [7].
+
+ Return observation in the study                     Local equities    Global equities
+
+ Australia’s worst local month, October 1987         −42.3%            −17.9% in that month
+
+ US worst local month, October 1987                  −21.4%            −21.0% in that month
+
+ Average across countries, each local portfolio’s
+                                                     −57%              −16% in those periods
+ worst five-year period
+
+ Average across countries, each global portfolio’s
+                                                     —                 −39% in those periods
+ own worst five-year period
+
+
+Read across, then read down. In Australia’s worst local month, the gap was 24.4 percentage
+points. For the US investor the same month offered little relief. On the third row, the researcher
+starts the clock where each local investor suffered most. On the last row the clock starts where the
+global investor suffered most. Calling −16% the global portfolios’ average worst five-year return
+would materially understate the published loss. Values are selected from Table 1 and the
+discussion of Figure 1 [7].
+
+Longin and Solnik asked a different question. Using 456 monthly observations from 1959–1996,
+they examined US equity returns paired with the UK, France, Germany and Japan. Selecting
+observations beyond a threshold changes measured correlation even in a stable distribution. The
+researchers assessed those changes against a model of what would occur under their null. They
+found stronger evidence of joint extremes on the downside than on the upside [13].
+
+A common discount-rate shock can depress many markets at once. Over longer horizons, local
+earnings, valuation changes, currency and inflation can diverge. Those mechanisms allow a
+severe shared crash to coexist with a long-horizon benefit from spreading country exposures.
+Neither study promises a positive real outcome by a particular withdrawal date. The question for
+a retiree remains how much spending must be funded during the decline.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            9 / 13
+
+                                                                                                 MASTER 263</pre></section><section id="p264"><h2>Master page 264</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART III   /   CHAPTER 9
+
+
+
+
+9.2 / DECISION LABORATORY
+
+
+A country limit changes several risks at
+once
+An investment committee compares 1.6%, 30% and 50% domestic equity. To isolate the country
+decision, hold the total equity exposure, defensive holding, costs and hedge policy constant. The
+overseas sleeve below covers the rest of the benchmark. All returns in this exhibit are invented
+one-period AUD total returns. The experiment asks how ownership changes the outcome
+conditional on each shock. Each column starts from the same equity capital.
+
+                                                                               30%
+ Scenario                             Australia   Rest of world   1.6% home                    50% home
+                                                                               home
+
+ Local credit shock                   −30%        −5%             −5.40%       −12.50%         −17.50%
+
+ Overseas valuation fall              +2%         −20%            −19.65%      −13.40%         −9.00%
+
+ Shared recession                     −35%        −30%            −30.08%      −31.50%         −32.50%
+
+ Australian rebound                   +25%        +8%             +8.27%       +13.10%         +16.50%
+
+
+The overseas valuation fall shows why a domestic overweight can help an Australian shareholder.
+The local credit shock shows the cost of relying on it. In the shared recession all three lose about a
+third. Reducing domestic weight alone does little to protect capital when both sleeves carry large
+equity losses. A committee with a near-term minimum wealth requirement needs to examine its
+total equity exposure as well as its country allocation.
+
+Translate the first row into spending money. With $100,000 invested entirely in equities, the
+difference between the 30% and 1.6% policies is $7,100. With $70,000 in equities and $30,000 held
+in identical safe assets, it falls to $4,970. If a forced withdrawal is due after the market move, the
+smaller balance may require selling more units. Reporting risk only as tracking error against a
+country benchmark would hide the importance of that payment date.
+
+A forward-looking comparison needs probabilities or a decision rule for living without them. A
+committee could specify a maximum tolerable loss under a local shock and choose eligible mixes
+that meet it. A committee maximising long-run after-tax purchasing power might compare
+another set of quantities. Neither objective follows from observing the benchmark’s country
+weight. A universal optimum would require households with different liabilities and access to
+credits to value all these outcomes in the same way.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              9 / 14
+
+                                                                                                   MASTER 264</pre></section><section id="p265"><h2>Master page 265</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                  PART III   /   CHAPTER 9
+
+
+
+
+HISTORICAL LABORATORY / AUSTRALIAN-DOLLAR EVIDENCE
+
+
+Four policies, identical dates and currency
+Use the annual gross total returns of MSCI Australia and MSCI World ex Australia, both expressed
+in AUD [9, 10]. Start with $100 at the end of 2011. Reinvest distributions and reset to the chosen
+country weights at the beginning of each calendar year. There are fourteen full years, 2012–2025.
+“World ex Australia” here covers developed-market large and mid caps. The lab therefore tests
+domestic exposure against that alternative. Its 0% domestic portfolio and the all-country all-cap
+comparator on page 10 serve different purposes.
+
+
+
+
+Figure 9.2 • Historical index inputs, original calculations. End-of-year values, nominal AUD. The chart joins annual
+observations. A straight segment between points does not describe the trading path.
+
+
+ Australian            Compound growth
+                                                     Annual volatility             Worst year                End value
+ equity                p.a.
+
+ 0%                    16.13%                        14.93%                        −12.08%                   $811.10
+
+ 30%                   14.36%                        12.41%                        −7.94%                    $654.63
+
+ 50%                   13.15%                        10.92%                        −5.18%                    $563.57
+
+ 100%                  9.96%                         8.39%                         −2.04%                    $377.68
+
+
+All four outcomes are gross index results before fund costs, investor taxes and transaction costs,
+with no separate allowance for franking. Volatility is the sample standard deviation of the
+fourteen calendar-year returns. It is especially sensitive here to the chosen dates and annual
+frequency. The worst year is the worst December-to-December return. Sharp falls followed by
+recoveries within the same year can largely disappear from that statistic. The tables on the
+factsheets use monthly observations for their annualised risk measures, so those measures
+answer a different question.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                                   9 / 15
+
+                                                                                                                        MASTER 265</pre></section><section id="p266"><h2>Master page 266</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                               PART III   /   CHAPTER 9
+
+
+
+
+HISTORICAL LABORATORY / ATTRIBUTION
+
+
+Why a winning year can still be a losing
+allocation
+In 2022 MSCI Australia returned 1.71% and MSCI World ex Australia lost 12.08% in AUD. The $30
+domestic sleeve of a $100 starting account gained about $0.51, while the $70 overseas sleeve lost
+about $8.46. The account finished near $92.06, after rounding the combined calculation once.
+Australia helped by 4.14 percentage points relative to an all-overseas allocation. The investor still
+lost money. That is the difference between relative success and meeting an absolute spending goal
+[9, 10].
+
+
+
+
+Figure 9.3 • Calendar-year differences from the two MSCI gross AUD series [9, 10]. A bar above zero means Australia led. A
+30% domestic allocation picks up 30% of each difference against an all-ex-Australia starting point.
+
+
+Overseas equities led in eleven of fourteen calendar years. In 2013 the gap was 27.77 points
+against Australia. Exposure to that gap explains 8.33 points of the 30% portfolio’s shortfall against
+the all-overseas holding that year. The two regional return series had a sample correlation of 0.73.
+They often rose and fell together despite sizeable differences in their returns. “They are
+correlated” and “the choice affected wealth” can both be accurate descriptions of the same data.
+
+Try breaking the sample. The 30% policy compounded at 14.13% over 2012–2018 and 14.59%
+over 2019–2025. The all-overseas equivalents were 15.90% and 16.36%. Both halves favour
+overseas equity on growth. They are adjacent seven-year episodes in the same regime of data
+collection, with few independent observations. Repeating the comparison in multiple historical
+markets or a genuinely new period would test its generality more severely.
+
+
+   An audit you can do by hand. The companion workbook lets you change the domestic weight. Set
+   it to 100% and every annual portfolio return should match the domestic column exactly. Set it to
+   zero and it should match the overseas column. These checks catch a reversed weight or a hidden
+   currency conversion.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                                9 / 16
+
+                                                                                                                     MASTER 266</pre></section><section id="p267"><h2>Master page 267</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                               PART III   /   CHAPTER 9
+
+
+
+
+SIMULATION LABORATORY / MONTE CARLO AND BLOCKS
+
+
+What happens when the return lead is an
+assumption?
+Imagine writing each historical year on a card, with the Australian and overseas returns side by
+side. Draw a card and the two markets experience the same historical year. Drawing the two
+columns independently would sometimes pair Australia in 2022 with overseas equities in 2013
+and erase their observed co-movement. A paired draw keeps the country comparison
+economically interpretable.
+
+For a block bootstrap, pick a starting card at random and take it together with the next two
+years. At the end of the file, wrap back to the start. Repeat until there are ten years and discard
+any excess. Each of 10,000 simulated ten-year histories starts at $100 and rebalances to 30%
+Australian shares annually. This is a Monte Carlo experiment: repeated random draws
+approximate the outcomes of the specified experiment. The block rule defines what can be drawn.
+It preserves local sequences within each block, while joins between blocks are artificial.
+
+
+
+
+Figure 9.4 • Conditional simulations. Dots are medians and line ends are the 5th and 95th percentiles of terminal wealth. Same
+paired draws in both columns, three-year blocks, nominal AUD. The dashed line marks the original $100.
+
+
+In the first experiment the cards retain their historical arithmetic means: 10.25% domestic and
+17.01% overseas. In the second, subtract each sleeve’s sample mean from every observation, then
+add 7% to both. This deliberately sets the two arithmetic means equal while preserving dispersion
+and correlation in the input series. The 7% figure is a teaching assumption. The adjusted cards no
+longer represent actual returns in those calendar years.
+
+Changing the means reduces the 30% policy’s median ten-year wealth from $378 to $182. In the
+raw experiment it beats the all-overseas policy in 6 of 10,000 paired paths. With equal assumed
+means it wins in 6,827. Smaller variability can improve typical compounded outcomes when
+arithmetic means are equal. This striking reversal is evidence about the assumptions embedded in
+the exercise. Fourteen observations cannot determine the real-world odds of either policy
+winning.
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                                9 / 17
+
+                                                                                                                     MASTER 267</pre></section><section id="p268"><h2>Master page 268</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART III   /   CHAPTER 9
+
+
+
+
+SIMULATION LABORATORY / MODEL CRITICISM
+
+
+A confidence interval cannot repair
+missing history
+Keep the equal-mean adjustment and vary how much historical sequence survives each draw.
+One-year blocks draw years independently, three-year blocks preserve short runs, and five-year
+blocks use only two draws to fill a decade. All retain the paired market relationship. The reported
+range describes conditional paths for the 30% policy. It is not a statistical confidence interval for
+the true future median.
+
+ Block length               5th percentile   Median             95th percentile    Finish below $100
+
+ One year                   $103             $184               $331               4.19%
+
+ Three years                $118             $182               $290               0.82%
+
+ Five years                 $126             $180               $297               0.00%
+
+
+The last entry means none of those particular 10,000 simulated five-year-block paths ended below
+$100. There are just fourteen possible starting positions for each block. Concatenating long pieces
+of an unusually strong short sample restricts how bad a ten-year path can look. The wrap from
+2025 to 2012 is another artificial transition. Choosing longer blocks does not monotonically
+improve a forecast or give a general lower bound on future losses.
+
+A second limitation is economic. The experiment imposes a common mean while leaving
+measured annual dispersions unequal. If future domestic volatility is higher, or currency hedging
+changes the relationship between the two sleeves, the equal-means results can change. A
+simulation that draws 100 times as many paths from the same data estimates the chosen
+resampling process more precisely. It does not add 100 times as much market history. These
+simulated percentiles should never replace the separately specified shared-recession shock on
+page 14.
+
+Design a stronger test. Choose a developed-market versus all-country comparison in advance.
+Obtain monthly, consistently reinvested AUD returns across several complete cycles, including
+crises preceding 2012. Use matching hedged and unhedged indices where accessible. Estimate
+assumptions only with data known by each decision date, freeze the policy, then evaluate
+subsequent periods. Report spending shortfall, turnover and peak-to-trough loss alongside
+compound return. If domestic exposure helps only under one start date or one franking
+assumption, publish that dependency.
+
+
+  Distinguish three uses of numbers. The observed $654.63 on page 15 is a historical calculation.
+  The $182 median on page 17 is conditional on a model. A 30% domestic policy is a decision. Each
+  needs a different justification.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             9 / 18
+
+                                                                                                  MASTER 268</pre></section><section id="p269"><h2>Master page 269</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART III   /   CHAPTER 9
+
+
+
+
+WORKED APPLICATION / BUILDING A NEUTRAL STARTING POINT
+
+
+A committee memo for an Australian
+investor
+Mandate. An illustrative household has $200,000 of financial assets, an AUD spending obligation,
+and a policy of 70% in equities. The remaining $60,000 is allocated against spending needs. The
+committee wants a global equity reference and is considering a 30% domestic ceiling. It has
+agreed that new contributions can be directed to underweights. Its first task is to describe the
+starting point accurately.
+
+                                           Approximate market   30% domestic
+ Equity sleeve                                                                  Change
+                                           reference            illustration
+
+ Australia                                 $2,240               $42,000         +$39,760
+
+ Developed ex Australia                    $121,940             $86,746         −$35,194
+
+ Emerging markets                          $15,820              $11,254         −$4,566
+
+ Total equities                            $140,000             $140,000        $0
+
+
+The reference uses the rounded 31 December 2025 weights on page 9. In the domestic-tilt column
+the remaining $98,000 retains the reference split within foreign equities, with emerging markets
+receiving about 11.48% of that remainder. Small caps are assumed to be covered in every sleeve.
+Using the large/mid-cap pair from the historical experiment to implement this table would leave
+gaps. The committee must verify market eligibility, fund overlap, hedge policy and costs before
+treating a collection of funds as an all-cap portfolio.
+
+Decision record. Maintain a broad all-cap comparator and show the domestic active dollars
+separately. Treat the 30% figure as an upper limit unless the household has approved a target.
+Estimate the value of usable credits, check local exposures through employment and housing, and
+report how a $39,760 transfer from foreign to domestic equity behaves under the shared and local
+shocks on page 14. In the local credit scenario, the $39,760 shift gives up $9,940 relative to the
+reference. A tax benefit would have to be assessed across time and in light of the household’s
+capacity to absorb that loss.
+
+Execution check. Suppose the existing domestic holding is $46,000 of $140,000 in equities. If
+market values stay fixed, a new $10,000 put entirely into foreign shares lowers domestic weight to
+30.67%. A further $3,333.34 into foreign shares takes it just below 30%. If prices move in the
+meantime, recalculate from current values. This distinction lets the committee specify a gradual
+contribution policy or immediate compliance according to its actual mandate.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               9 / 19
+
+                                                                                                    MASTER 269</pre></section><section id="p270"><h2>Master page 270</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART III   /   CHAPTER 9
+
+
+
+
+WORKED APPLICATION / RISK ACROSS FUNDS
+
+
+When a capital weight hides the economic
+exposure
+A member places 30% of equity-fund capital into an Australian geared sleeve and 70% into an
+ungeared foreign sleeve. Suppose the geared sleeve starts with a loan-to-asset ratio of 55%, fixed
+for this snapshot. For each $45 of investor equity there are $100 of assets and $55 of debt. A $30
+investment therefore controls about $66.67 of domestic shares. The $70 overseas holding adds $70
+of foreign shares. The account owns gross equity exposure of $136.67 per $100 of net equity-fund
+capital.
+
+ What the member measures                   Result               What the denominator captures
+
+ Domestic fund capital                      30.0%                $30 of $100 net fund capital
+
+ Domestic share exposure per $100 capital   66.7%                $66.67 of domestic shares per $100 net
+
+ Domestic share of gross equity exposure    48.8%                $66.67 of $136.67 in gross equities
+
+
+A 30% country ceiling measured on fund capital is met. A ceiling on domestic share of gross equity
+exposure is exceeded. If domestic and foreign sleeves both had the same gearing, gross domestic
+share would return to 30%, while total exposure per dollar of capital would rise. The committee
+must specify both the country denominator and the account’s gross risk budget. It must also look
+through multi-region funds that already own Australian shares.
+
+Suppose domestic shares fall 20% and foreign shares are unchanged over a single interval. Before
+interest, fees, resets and trading, the domestic assets lose $13.33 on $100 of total investor capital.
+The otherwise identical ungeared 30% position would lose $6. A real geared fund may rebalance,
+face changing financing costs, or operate within a gearing range. A snapshot translates today’s
+holdings into exposures. It cannot determine the compounded return of a reset strategy without a
+path and a financing rule.
+
+
+  Bridge to the next chapter. Two portfolios can hold the same countries yet react differently to a
+  market shock because one is geared or owns different sectors. Chapter 10 asks what expected
+  reward should attach to an asset’s contribution to aggregate market risk under equilibrium
+  assumptions. This chapter supplies the question any empirical answer must confront: which
+  market, measured in which currency and financed on what terms?
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               9 / 20
+
+                                                                                                    MASTER 270</pre></section><section id="p271"><h2>Master page 271</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART III   /   CHAPTER 9
+
+
+
+
+STUDY QUESTIONS / ATTEMPT BEFORE READING PAGE 22
+
+
+Can you defend the allocation?
+1 · Explain separation to a colleague. Cash pays 3% for a year. A risky portfolio has expected
+return 7% and volatility 12%. How much of each asset would a $100 investor need for 6%
+volatility? How do the answer and its interpretation change if a second investor wants 18%
+volatility and pays 6% to borrow? State the assumptions behind scaling volatility.
+
+2 · Audit a global label. A $100,000 all-equity account holds $60,000 in a global all-cap index with
+a 2% Australian share and $40,000 in an Australian index. Calculate the domestic equity exposure.
+The committee describes this as “40% home, adequately diversified because both funds are
+broad”. Write the two corrections you would put in the minutes.
+
+3 · Follow the currency. A foreign holding falls 10% in USD. At purchase one AUD buys USD 0.75.
+At sale it buys USD 0.675. What happened to the AUD value? Which assumptions would you have
+to add to calculate the result for a hedged fund?
+
+4 · Interrogate a confident simulation. A consultant reports 0.00% risk of losing money over ten
+years, citing the five-year-block row on page 18. Give a precise account of the event actually
+measured. Identify two possible losses that the statistic cannot describe. Propose one
+improvement to the input data and one change to the evaluation metric.
+
+5 · Interpret the paper. A trustee says global diversification limited the average worst five-year
+loss to 16% in the 1950–2008 study. Explain the importance of the window selection and the
+weighting rule. What would have to change to make this evidence a historical test of a
+market-cap-weighted Australian fund?
+
+6 · Write the policy clause. Draft two sentences defining a 30% domestic equity ceiling for an
+account with geared and ungeared funds. Specify the denominator, the treatment of Australian
+holdings within world funds, the action following a breach, and one separate metric for the
+portfolio’s ability to fund spending.
+
+Seminar prompt
+“An Australian investor ought to own the global market weight because it is the portfolio
+everybody else owns.” Identify the correct aggregation claim, the additional conditions needed for
+an individual prescription, and one counterexample grounded in a household liability. Your
+answer should still work if Australia outperforms international shares over the next decade.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           9 / 21
+
+                                                                                                MASTER 271</pre></section><section id="p272"><h2>Master page 272</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART III   /   CHAPTER 9
+
+
+
+
+STUDY QUESTIONS / WORKED ANSWERS
+
+
+What a satisfactory answer establishes
+1 · Scale and price. Hold $50 in the risky portfolio and $50 in cash. Expected return is 5% and
+volatility is 6%. For 18% volatility the second investor needs $150 in risky assets financed by $50
+of debt. An expected $10.50 risky gain less $3 interest yields $7.50 on $100. Scaling assumes a fixed
+one-period risky position, known financing costs and no margin-driven sale. The two investors
+face different prices for risk scaling once their funding terms differ.
+
+2 · Count every holding. The world fund contains $1,200 in Australian shares. Total domestic
+exposure is $41,200, or 41.2%. Breadth within each fund leaves an active country overweight of
+39.2 percentage points against the stated 2% benchmark. Assess the sector, currency and
+household exposures before judging diversification.
+
+3 · Use one currency convention. AUD 100 initially buys USD 75. After the loss, USD 67.50
+converts to AUD 100 at the new rate. The unhedged AUD return is zero before costs. A hedged
+result requires the contractual forward rate, amount and timing of hedge resets, transaction costs,
+and any cash flows while the hedge is outstanding.
+
+4 · Name the event. No sampled terminal nominal balance fell below the initial $100 in that
+experiment. A mid-decade drawdown and a loss of purchasing power despite an unchanged
+nominal balance would both escape this measure. A longer monthly history with earlier crises
+and a real spending-shortfall measure would improve the usefulness of the test. The recentered
+data also depend on an imposed 7% arithmetic mean for each region.
+
+5 · Select the window fairly. The 16% loss was the global portfolio’s average loss during each
+local portfolio’s worst five years. Its own worst five-year periods averaged a 39% loss. The global
+portfolio weighted countries equally. Use time-appropriate market weights, actual coverage, AUD
+conversions, inflation conventions and fund costs for the proposed alternative. Selecting only the
+local crises changes the question again.
+
+6 · A possible clause. Measure Australian holdings through every fund at current gross
+underlying equity exposure, divided by gross equity exposure across the account, and record any
+value above 30% at each monthly review. While above the ceiling, direct new equity contributions
+to eligible overseas holdings, record the projected correction date, and monitor months of AUD
+spending covered independently of equity sales. A hard immediate ceiling would need a different
+breach rule.
+
+Seminar answer. In aggregate, investors hold the assets outstanding. For every individual to
+want that same risky mix requires common opportunities and beliefs, suitable preferences and
+financing conditions. A household with a known AUD tuition liability may rationally fund it with a
+matching claim before buying equities. The validity of that match does not depend on which
+country subsequently wins.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            9 / 22
+
+                                                                                                 MASTER 272</pre></section><section id="p273"><h2>Master page 273</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART III   /   CHAPTER 9
+
+
+
+
+SOURCES / RESEARCH PAPERS
+
+
+Read the original argument
+[1] Tobin, J. (1958). Liquidity Preference as Behavior Towards Risk. Review of Economic Studies, 25, 65–86.
+Start with the demand for money and the possibility of capital losses on bonds. Compare the paper’s cash
+setting with the positive lending rate used in the chapter’s numerical example. Open source.
+
+[2] Sharpe, W. F. (1964). Capital Asset Prices. Journal of Finance, 19, 425–442.
+Read the transition from the choice of a single investor to market equilibrium. Identify where access to
+financing and shared expectations enter. Open source.
+
+[3] Roll, R. (1977). A Critique of the Asset Pricing Theory’s Tests, Part I. Journal of Financial Economics, 4,
+129–176.
+The opening argument relates the market proxy’s efficiency to the interpretation of a linear beta test. The
+chapter applies this critique conceptually. Open source.
+
+[4] Doeswijk, R., Lam, T. and Swinkels, L. (2020). Historical Returns of the Market Portfolio. Review of Asset
+Pricing Studies, 10, 521–567.
+The introduction, Table 5 and conclusion distinguish an invested multi-asset proxy from an equity index.
+Published full-sample results are quoted to their reported precision. Open source.
+
+[5] French, K. R. Data Library. Description of Fama/French 5 Factors for Developed Markets.
+Use the construction notes to identify currency, market universe and cash reference. This chapter uses the
+definition and does not estimate factor loadings. Open source.
+
+[6] French, K. R. and Poterba, J. M. (1991). Investor Diversification and International Equity Markets.
+American Economic Review, 81, 222–226.
+The NBER working-paper summary reports the three domestic shares used on page 10. The inference about
+beliefs is conditional on the authors’ model. Open source.
+
+[7] Asness, C. S., Israelov, R. and Liew, J. M. (2011). International Diversification Works (Eventually).
+Financial Analysts Journal, 67, 24–38.
+Read the portfolio definitions, Table 1 and discussion of Figure 1 together. They establish the country
+weighting, inflation adjustment and window conventions on page 13. Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      9 / 23
+
+                                                                                                           MASTER 273</pre></section><section id="p274"><h2>Master page 274</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART III   /   CHAPTER 9
+
+
+
+
+SOURCES / INDEX DOCUMENTS AND EVIDENCE CHECKS
+
+
+How to verify the exhibits
+[8] MSCI. A Complete Geographic Breakdown of the MSCI ACWI IMI. February 2026 edition.
+Coverage is dated September 2025. Market weights used here are dated 31 December 2025 and rounded by
+the provider. Open source.
+
+[9] MSCI Australia Index (AUD). Gross returns factsheet, 30 April 2026.
+The first page supplies the domestic calendar-year observations. The second page supplies the financials and
+materials weights. A rolling provider link may open a later edition. Open source.
+
+[10] MSCI World ex Australia Index (AUD). Gross returns factsheet, 30 April 2026.
+The first series in the annual performance table supplies the foreign sleeve. Both indexes have a common
+AUD gross total-return basis. The 2026 year-to-date figure is excluded. Open source.
+
+[11] MSCI. MSCI FX Hedge and MSCI Global Currency Indexes Methodology, May 2025.
+The monthly forward-hedging description explains why the contracted amount and the current equity value
+can diverge. Page 12’s spot examples are hypothetical. Open source.
+
+[12] Australian Taxation Office. Receiving dividends and other distributions.
+The gross-up and offset explain the stylised $70 dividend. The chapter makes no individual eligibility
+assessment or after-tax fund performance estimate. Open source.
+
+[13] Longin, F. and Solnik, B. (2001). Extreme Correlation of International Equity Markets. Journal of
+Finance, 56, 649–676.
+Read the five-market sample description, the threshold design and the difference between positive and
+negative extremes. The finding is discussed without refitting the model. Open source.
+
+Research companion
+Open home_bias_lab.xlsx to change the domestic weight without coding. The workbook shows
+the original observations, annual contributions and year-end balances. The ZIP also contains the
+input CSV, reproducible Python calculations, tables and chart images. The README identifies
+units, source vintages, seeds and what is held fixed. The workbook recalculates the historical
+allocation. The precomputed simulation results and script are separate.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    9 / 24
+
+                                                                                                         MASTER 274</pre></section><section id="p275"><h2>Master page 275</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART III   /   CHAPTER 9
+
+
+
+
+EDITORIAL REVIEW / CHAPTER 9
+
+
+Assessment against the 8/10 standard
+The six scores are editorial judgements against the categories used in revised Chapter 8.
+
+ Criterion                     Score       Basis for the judgement
+
+                                           Cash, financing, tangency, clearing and benchmark construction form
+ Explanatory depth             8.5/10      a continuous dollar-based argument. Formal derivations sit outside
+                                           the conceptual brief.
+
+                                           The text distinguishes original papers, published table values,
+ Academic rigour               8/10        observed index inputs and assumptions. The empirical lab covers
+                                           fourteen annual pairs and omits security-level reconstruction.
+
+                                           An Australian committee works through currency, tax assumptions,
+ Practical examples            8.5/10      look-through gearing and contribution-only adjustments. Personal
+                                           tax outcomes require individual inputs.
+
+                                           Proxy choice, tail conditioning, alternative means and block length
+ Critical evaluation           8.5/10      each change a concrete inference. A full cross-country out-of-sample
+                                           test remains open.
+
+                                           Four computed, labelled figures and worked balance sheets make
+ Illustrations and graphs      8/10        the frontier, terminal wealth, calendar gaps and conditional
+                                           percentiles inspectable.
+
+                                           Primary-paper reading, replicable exhibits, assessment questions
+ University-level quality      8/10        and worked solutions test explanation and evidence appraisal.
+                                           Independent academic review and learner testing remain open.
+
+
+Verification boundaries
+Calculated here. The two tangent portfolios, historical weights and compounding, sensitivity
+tables and paired Monte Carlo experiments. The companion preserves the exact rounded annual
+inputs used in the calculations.
+
+Reported from the literature. The multi-asset return statistics, historical home-equity shares
+and crisis comparisons. These are attributed findings. Their underlying security-level and
+country-level datasets have not been independently reconstructed here.
+
+What the reader can conclude. Global market weights make the size of a domestic decision
+visible. Whether that decision is worth taking depends on the opportunity set, the household’s
+exposures, its funding terms and the after-tax benefit it expects to receive. Replacing one
+historical mean assumption reversed a simulated ranking in this chapter. That is a reason to
+document the investment case before observing the result.
+
+
+  Provisional editorial pass. Lowest criterion 8/10. Equal-weighted mean 8.25/10. External peer
+  review was not performed.
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     9 / 25
+
+                                                                                                          MASTER 275</pre></section><section id="p276"><h2>Master page 276</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         CHAPTER 09 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Geographic risk, currency and economic
+exposure
+A listed fund's domicile, portfolio holdings, revenue geography, trading currency and hedging
+policy are distinct. An AUD-listed unhedged foreign-equity fund can still carry substantial
+foreign-currency exposure. Foreign-company revenues can also create currency sensitivities
+even in an ostensibly domestic portfolio.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   A foreign asset earns 8% in its local currency; one unit of that currency subsequently buys
+   10% fewer Australian dollars. AUD total return = 1.08 × 0.90 − 1 = −2.80%, not −2.00%. If
+   the currency instead strengthens 10%, AUD return is 18.80%. Hedging may reduce the
+   conversion exposure but brings forward-rate carry, transaction cost, hedge-roll and residual
+   exposure; it is not the same as an unconditional zero-cost subtraction of the currency return.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Compare the same underlying holdings, matched dates and fees under unhedged and hedged
+AUD return conventions. Use a global equity benchmark and a currency or hedge benchmark
+appropriate to the objective. Report domestic weights both by capital and by look-through
+exposure if the domestic sleeve is geared.
+MASTERY CHECK
+
+Does an AUD ticker make a world equity ETF currency hedged? No. The prospectus and hedge
+methodology determine currency treatment.
+
+
+Reading / source anchor: Chapter 9 global diversification and Chapter 31 international evidence; Chapter 38 geared
+exposure.
+
+
+
+
+Advanced research laboratory for Chapter 09 - master p. 1,302
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 276</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch09-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch09-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
