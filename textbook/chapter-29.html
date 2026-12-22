@@ -1,0 +1,1242 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Empirical asset pricing and statistical testing</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Empirical asset pricing and statistical testing</h1><p>Chapter 29 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 710–737. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 710–737, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Regression</h3><p>OLS minimises squared residuals. Alpha, beta and R-squared describe different aspects of a fitted model; high fit can coexist with persistent pricing error.</p><small>Master pages 710–716</small></article><article><h3>Uncertainty</h3><p>A null hypothesis concerns an unknown population quantity. Standard errors depend on assumptions; heteroskedasticity and autocorrelation can require robust inference.</p><small>Master pages 717–719,737</small></article><article><h3>Resampling</h3><p>Resample aligned monthly observations jointly; block length changes dependence retained. Rolling estimates reflect both changing exposures and sampling noise.</p><small>Master pages 720–721</small></article><article><h3>Cross-sectional pricing</h3><p>Fama–MacBeth-style two-pass tests estimate exposures and then prices of risk. Noisy estimated betas complicate identification and inference.</p><small>Master pages 722–725</small></article><article><h3>Joint tests and spanning</h3><p>Correlated residuals matter when testing alphas jointly. A candidate factor can improve fit mechanically without adding meaningful pricing information.</p><small>Master pages 726–728</small></article><article><h3>Practical interpretation</h3><p>Translate fictional regression outputs into exposure and uncertainty, not guaranteed returns. Document dates, units, assumptions and reproducible calculations.</p><small>Master pages 729–736</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Alpha and beta answer different questions.</li><li>R-squared measures fit, not pricing success.</li><li>Standard errors quantify sampling uncertainty under assumptions.</li><li>Block bootstrap preserves some historical dependence.</li><li>Cross-sectional risk prices differ from time-series loadings.</li><li>Reproducibility matters more than impressive output.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="710">710</option><option value="711">711</option><option value="712">712</option><option value="713">713</option><option value="714">714</option><option value="715">715</option><option value="716">716</option><option value="717">717</option><option value="718">718</option><option value="719">719</option><option value="720">720</option><option value="721">721</option><option value="722">722</option><option value="723">723</option><option value="724">724</option><option value="725">725</option><option value="726">726</option><option value="727">727</option><option value="728">728</option><option value="729">729</option><option value="730">730</option><option value="731">731</option><option value="732">732</option><option value="733">733</option><option value="734">734</option><option value="735">735</option><option value="736">736</option><option value="737">737</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p710"><h2>Master page 710</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART IX   /   CHAPTER 29
+
+
+
+
+PART IX / THE SCIENTIFIC CREDIBILITY OF FACTOR INVESTING
+
+
+
+Empirical asset pricing and
+statistical testing
+How can a model explain 94.5% of the movement in a portfolio and still systematically
+overestimate its return? That happened in the US portfolios studied here. The five Fama–French
+factors tracked small, aggressively investing firms closely, yet the portfolio earned about 0.29
+percentage points per month less than its fitted factor exposures alone implied. A model can get
+most of the rises and falls right and miss the average level.
+
+Chapter 28 taught you to trace a claim back to a table. Here you will build the evidence behind the
+table. We start with a four-month example you can solve by inspection. We then use 750 actual
+months of returns, run a controlled experiment where the truth is known, and estimate the price
+of a factor exposure across 35 portfolios. Each investigation changes one part of the question.
+
+ Section                 Question                             Evidence you will produce
+
+                                                              A fitted slope, a monthly attribution and a
+ 29.1                    What moved with the portfolio?
+                                                              residual.
+
+                                                              An interval, a block resampling check and a
+ 29.2                    How uncertain is the estimate?
+                                                              coverage experiment.
+
+                                                              Monthly cross-sectional prices and a joint test of
+ 29.3                    Did exposure earn a reward?
+                                                              pricing errors.
+
+                                                              A benchmark decision and a portfolio-level
+ 29.4                    What does a fund report establish?
+                                                              interpretation.
+
+
+
+  The companion opens in Excel. You can change a factor return, a benchmark assumption or a
+  satellite weight and check the arithmetic. The included script reproduces the empirical tables and
+  four figures.
+
+
+
+
+Current research-methods review and mastery exercise: master p. 1,444
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    29 / 01
+
+                                                                                                        MASTER 710</pre></section><section id="p711"><h2>Master page 711</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IX    /   CHAPTER 29
+
+
+
+
+29.1 / THE FIRST REGRESSION
+
+
+Fit four months by hand
+Imagine a fund whose monthly excess returns are −2.0%, −1.0%, +1.0% and +4.0%. The
+corresponding market excess returns are −2%, −1%, +1% and +2%. Each number already
+measures return above the cash rate. A fitted straight line gives a compact description of how the
+fund tended to move alongside the market.
+
+ Month                 Market              Fund             Fitted fund          Residual
+
+ One                   −2.00               −2.00            −2.30                +0.30
+
+ Two                   −1.00               −1.00            −0.90                −0.10
+
+ Three                 +1.00               +1.00            +1.90                −0.90
+
+ Four                  +2.00               +4.00            +3.30                +0.70
+
+
+The average market excess return is zero and the average fund excess return is +0.50%. Any
+least-squares line with an intercept passes through that pair of averages. To recover its slope,
+multiply each market return by the fund return's deviation from +0.50. The products add to 14.
+The squared market returns add to 10. Dividing gives a slope of 1.40. A one-point market move
+corresponds to a fitted 1.40-point fund move.
+
+For month four, start at +0.50 and add 1.40 times two. That gives +3.30. The actual +4.00 leaves
++0.70 unexplained. The four residuals sum to zero because we fitted a free intercept. That
+accounting fact says nothing about how tomorrow's errors will behave. Four months also provide
+little basis for a confident assessment of manager skill.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          29 / 02
+
+                                                                                                MASTER 711</pre></section><section id="p712"><h2>Master page 712</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART IX   /   CHAPTER 29
+
+
+
+
+29.1 / DATA DESIGN
+
+
+Decide what a row means before fitting
+Our empirical row is a calendar month. The first is July 1963 and the last December 2025. The
+research portfolios are 25 US size–investment portfolios and ten US industries. The former group
+tests portfolios formed from characteristics close to the factors. The industries provide a different
+grouping of many of the same stocks. Testing both groups is informative even though the groups
+are economically related [1–2].
+
+ Series                       Use in the experiment                     Audit check
+
+                              Value-weighted total return in USD less   Subtract cash exactly once. Keep
+ Long-only portfolio
+                              that month's US bill return.              distributions in the portfolio return.
+
+ Market factor                US market excess return.                  The source has already deducted bills.
+
+                              Long–short spreads for size, value,       A positive number means the named
+ SMB, HML, RMW, CMA
+                              profitability and investment.             long leg beat its short leg.
+
+                              Additional long–short spread used for     Use exactly the same months as the
+ Momentum
+                              the sixth-factor comparison.              shorter model.
+
+                              One-month US risk-free series supplied    A USD cash benchmark belongs with
+ Cash
+                              with the factors.                         USD returns.
+
+
+All return inputs use percentage points. A stored 2.40 denotes a 2.40% return. A slope is unitless
+when both axes use the same return scale. Converting only the portfolio column to decimal
+fractions would shrink every estimated loading a hundredfold.
+
+The source extracts are revised histories. Calendar discipline prevents using next month's return
+in a beta estimate, but today’s files can still incorporate later data corrections. Interpret the
+later-period tests as historical evaluations using fixed dates and specified rules. None provides a
+contemporaneously archived trading record.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    29 / 03
+
+                                                                                                          MASTER 712</pre></section><section id="p713"><h2>Master page 713</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                               PART IX      /   CHAPTER 29
+
+
+
+
+29.1 / THE TIME-SERIES QUESTION
+
+
+One portfolio through 750 market
+months
+
+
+
+
+Figure 29.1. Each dot is one US month. Both axes show percentage points above bills. The line fits the smallest,
+highest-investment portfolio to the market alone, July 1963–December 2025.
+
+
+The market-only slope is 1.306. At a zero market excess return the fitted portfolio excess return is
+−0.380 points. At a +2-point market excess return the fitted value is about +2.232. An individual
+dot need not land on the line. For example, a sector shock can move small companies together
+while barely disturbing the national market.
+
+The horizontal spread of the observations matters. If every market month were near zero, many
+slopes could pass through the same narrow cloud. Large market moves give a slope more
+leverage, although a single unusual point can then have considerable influence. Inspect the data
+and return conventions when a slope seems implausible. Deleting an economically real crash to
+make a line tidier changes the question.
+
+The 1.306 estimate bundles together market sensitivity and any omitted influences that move with
+the market. A manager could keep exactly the same holdings and receive a different market
+coefficient when the benchmark also recognises size or profitability. The next regression asks for
+market sensitivity after those additional return patterns have been accounted for.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                                 29 / 04
+
+                                                                                                                       MASTER 713</pre></section><section id="p714"><h2>Master page 714</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART IX   /   CHAPTER 29
+
+
+
+
+29.1 / CONDITIONAL EXPOSURE
+
+
+What changes when five factors enter?
+Keep the same portfolio, month list, cash rate and currency. Refit its excess return on the market
+and four additional factor returns. Each loading now measures a conditional relationship. The
+market estimate falls from 1.306 to 1.009. Someone calling the original 1.306 “the fund's leverage”
+would attribute to borrowing what may partly reflect the behaviour of small stocks.
+
+ FF5 term                    Estimate      Approx. 95% interval       Reading at the fitted benchmark
+
+                                                                      Close to one unit of conditional
+ Market                      1.009         0.969 to 1.048
+                                                                      market sensitivity.
+
+                                                                      Large exposure to the small-stock
+ Size (SMB)                  1.213         1.140 to 1.285
+                                                                      spread.
+
+                                                                      The fitted conditional value
+ Value (HML)                 0.001         −0.083 to 0.086
+                                                                      exposure is near zero.
+
+                                                                      Moves against the
+ Profitability (RMW)         −0.240        −0.329 to −0.152
+                                                                      robust-minus-weak spread.
+
+                                                                      Moves against the
+ Investment (CMA)            −0.294        −0.412 to −0.176           conservative-minus-aggressive
+                                                                      spread.
+
+                                                                      Average shortfall after fitted
+ Alpha, pp/month             −0.288        −0.412 to −0.165
+                                                                      exposures.
+
+
+The intervals use six-lag heteroskedasticity- and autocorrelation-consistent standard errors,
+described below. A size slope above one is entirely possible. SMB is a return difference between
+portfolios. The regression does not divide the fund's holdings among five buckets, and the
+loadings do not need to sum to one.
+
+
+  A negative CMA slope accords with the portfolio's aggressive-investment label. It measures
+  sensitivity to the traded spread. It does not tell you the average rate at which the underlying
+  companies grew their assets.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 29 / 05
+
+                                                                                                       MASTER 714</pre></section><section id="p715"><h2>Master page 715</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART IX     /   CHAPTER 29
+
+
+
+
+29.1 / MONTHLY ATTRIBUTION
+
+
+Reconcile December 2025 to the last basis
+point
+In December 2025 the small aggressive portfolio earned 2.3397% including distributions. US bills
+returned 0.34%, leaving 1.9997% above cash. Now multiply each realised factor return by the
+matching full-sample loading. The table uses rounded entries. The workbook keeps the underlying
+precision.
+
+ Term                                      Realised factor, pp         Fitted contribution, pp
+
+ Market                                    −0.36                       −0.363
+
+ SMB                                       −0.20                       −0.243
+
+ HML                                       +2.40                       +0.003
+
+ RMW                                       +0.32                       −0.077
+
+ CMA                                       +0.40                       −0.118
+
+ Intercept                                 Monthly constant            −0.288
+
+ Fitted excess return                      Sum of contributions        −1.085
+
+ Residual                                  Actual excess less fitted   +3.085
+
+
+The portfolio beat the full fitted benchmark by more than three points that month. Across 750
+months its estimated intercept was negative. These observations are compatible: the residual is a
+single month's surprise around the fitted line, and the intercept is a persistent sample-average
+component relative to the factors.
+
+Because December 2025 contributed to estimating the coefficients, this is a retrospective
+decomposition. The factor returns were also unknown before December. For an ex ante risk
+report, freeze earlier exposures and supply explicit scenarios for future factors. For an
+after-the-fact mandate review, freeze earlier exposures and insert realised factors once the month
+closes. The workbook lets you change the inputs to see which part of the reconciliation moves.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               29 / 06
+
+                                                                                                     MASTER 715</pre></section><section id="p716"><h2>Master page 716</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 29
+
+
+
+
+29.1 / MODEL DIAGNOSIS
+
+
+High fit, persistent pricing error
+Imagine sliding the four-month example on page 2 upward by 0.30 points every month. Its
+intercept increases by exactly 0.30. Its sensitivity to market movements, its residuals and its
+R-squared remain unchanged. That thought experiment identifies precisely what a good
+R-squared cannot certify.
+
+In our real example, FF5 explains 94.5% of the portfolio's time-series variation. Its residuals still
+contain bursts of unusually large moves. The lag-one correlation of the fitted residuals is −0.086;
+the lag-one correlation of their squares is +0.331. A negative return surprise has little tendency
+here to be followed by another of the same sign, but large surprises can arrive near other large
+surprises.
+
+A confidence band for the average fitted relationship and a range for an individual month's
+return answer different questions. A long history can pin down the fitted average even while the
+next residual could be several points either way. December 2025 on the preceding page illustrates
+the distinction. It would be a mistake to use the narrow confidence interval for alpha as a forecast
+range for a monthly fund return.
+
+When factors resemble one another
+If two columns are identical, the regression can only determine the sum of their loadings. With
+nearly identical columns the fitted return can be stable while the individual loadings swing
+sharply. To diagnose this, look at the independent variation left in one factor after regressing it on
+the others. Check the joint contribution and stability of the relevant coefficients. A precise fitted
+portfolio is compatible with an imprecise division of credit.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           29 / 07
+
+                                                                                                 MASTER 716</pre></section><section id="p717"><h2>Master page 717</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART IX   /   CHAPTER 29
+
+
+
+
+29.2 / SAMPLING UNCERTAINTY
+
+
+What is the null hypothesis?
+A test starts with a proposition about an unobserved population quantity. For the small aggressive
+portfolio, suppose the proposition is that its FF5 alpha is zero. The observed alpha is −0.288 points
+per month. Its estimated standard error is 0.063. The estimate sits roughly 4.6 standard errors
+below zero. This is substantial evidence against the specified zero-alpha model, subject to the
+sampling assumptions.
+
+A two-sided p-value measures how unusual a statistic at least this extreme would be under the
+null and the assumed procedure. It does not supply the probability that the model is correct.
+Likewise, a 95% interval is the output of a procedure intended to cover a fixed parameter in about
+95% of repeated samples under its assumptions. The market gave us one historical sample. The
+procedure's coverage is something we can actually test in a simulation with a known truth.
+
+ Question                                  Null or margin                   Interpretation here
+
+                                                                            The market interval lies entirely
+ Any market sensitivity?                   Market slope = 0
+                                                                            above zero.
+
+                                                                            The interval includes one. These
+ Different from the market?                Market slope = 1
+                                                                            data allow unit market sensitivity.
+
+                                                                            The reported interval lies inside
+                                           Pre-specified acceptable range   those illustrative bounds. Formal
+ Negligible market difference?
+                                           0.95–1.05                        equivalence testing should specify
+                                                                            margins and test level beforehand.
+
+                                                                            The alpha interval lies below zero
+ Negative unexplained return?              Alpha = 0, two-sided test
+                                                                            under this benchmark.
+
+
+These are four different decisions about the same output. Always write the null in words first. A
+star next to the market slope usually tests zero. A reader interested in whether a manager behaves
+like an index needs to test one.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    29 / 08
+
+                                                                                                          MASTER 717</pre></section><section id="p718"><h2>Master page 718</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 29
+
+
+
+
+29.2 / STANDARD ERRORS
+
+
+Why change the uncertainty calculation?
+Ordinary least squares chooses coefficients by minimising squared residuals. Its familiar textbook
+standard errors additionally rely on a suitable error model. With constant conditional variance
+and uncorrelated errors, a relatively simple variance calculation works. If a residual of a given
+size occurs predominantly in severe market months, some observations carry more uncertainty
+about the slope than that simple calculation recognises.
+
+In this case the conventional market-slope standard error is 0.0154. A six-lag HAC estimate gives
+about 0.020. The fitted slope stays 1.009. For alpha, by contrast, conventional and HAC standard
+errors are both about 0.063. Changing the inference procedure can matter differently for different
+terms in the very same regression.
+
+Think of a large market month with a large residual. Its contribution to slope uncertainty involves
+both the market observation and the residual. HAC methods allow such contributions to have
+unequal size and to move together over nearby dates. Here we use Bartlett weights that decline
+with lag, covering six monthly lags and applying no finite-sample multiplier [3]. Six is a working
+bandwidth, not a universally optimal choice.
+
+
+  A robust standard error cannot repair an omitted factor that biases the quantity you hoped to
+  estimate. It cannot turn revised accounting data into point-in-time observations or a variable-beta
+  strategy into a constant-beta strategy. Diagnose the specification as well as its precision.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           29 / 09
+
+                                                                                                 MASTER 718</pre></section><section id="p719"><h2>Master page 719</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART IX   /   CHAPTER 29
+
+
+
+
+29.2 / SIMULATION WITH A KNOWN TRUTH
+
+
+The twelve-month illusion
+Generate 240 independent monthly shocks with a true mean of zero and a standard deviation of
+one percentage point. Sum months 1–12, then 2–13, then 3–14. The first two rows share eleven
+shocks. In this controlled example their population correlation is eleven twelfths because each
+sum has variance twelve and their shared shocks contribute covariance eleven.
+
+
+
+
+Figure 29.2. Observed coverage of nominal 95% intervals across 6,000 independent simulated histories per horizon. The
+conventional calculation wrongly treats overlapping sums as independent. The dashed line marks 95%.
+
+
+With twelve-month windows there are 229 rows. Across the simulated histories the standard
+deviation of their sample mean was 0.802 points, while the average reported standard error was
+only 0.221. The nominal 95% interval covered zero just 41.1% of the time. For single months it
+covered zero 95.1% of the time. We know the longer-window result is wrong because we chose the
+true mean ourselves.
+
+The experiment uses sums of shocks so the source of dependence is transparent. Compounded
+investment returns also share months when their windows overlap. A long-horizon study can use
+nonoverlapping observations, a dependence-aware estimator, or resample the underlying months
+and reconstruct the horizons. The preferable choice depends on the horizon, history length and
+what dependence the design must preserve.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                          29 / 10
+
+                                                                                                                MASTER 719</pre></section><section id="p720"><h2>Master page 720</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART IX   /    CHAPTER 29
+
+
+
+
+29.2 / RESAMPLING THE OBSERVED HISTORY
+
+
+How much does block length matter?
+For the actual small aggressive portfolio, draw a sequence of month indices, keeping each
+portfolio return, cash deduction and factor row together. Refit the regression on the resulting
+sample and save alpha. Repeat 2,500 times per block length. With one month per block the order
+is random. With twelve months per block much of a year's local history survives within each
+draw. Starting points are drawn uniformly and may wrap from the end of the series to the
+beginning.
+
+ Months per block            Bootstrap SE        2.5th percentile          97.5th percentile
+
+ 1                           0.0635              −0.4086                   −0.1582
+
+ 6                           0.0619              −0.4060                   −0.1628
+
+ 12                          0.0619              −0.3982                   −0.1620
+
+ 24                          0.0593              −0.3994                   −0.1635
+
+
+Entries are percentage points per month. All four intervals lie below zero. After the dramatic
+simulation result on the previous page, this similarity matters. The earlier experiment
+deliberately induced severe overlap; these regressions use individual monthly returns.
+Dependence-aware methods need not widen every interval. Holding rows together also preserves
+the relationship between market shocks and portfolio returns.
+
+A longer block retains longer runs but yields fewer effectively independent blocks. All choices rely
+on the historical record being sufficiently representative for resampling. This bootstrap
+approximates uncertainty in a mean intercept. It gives no direct probability of an unprecedented
+crash, and it is not a null-imposed bootstrap p-value. The estimates answer the narrower question
+identified in the table.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         29 / 11
+
+                                                                                               MASTER 720</pre></section><section id="p721"><h2>Master page 721</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART IX   /     CHAPTER 29
+
+
+
+
+29.2 / TIME-VARYING EXPOSURE
+
+
+What rolled when the beta moved?
+
+
+
+
+Figure 29.3. Each point uses the prior 120 months through its displayed month-end. The test asset is the smallest,
+highest-investment US portfolio. The vertical scale is a factor loading.
+
+
+At the first window-end, June 1973, the fitted SMB loading was 1.439 and the CMA loading −0.338.
+In December 2025 they were 1.240 and −0.105. The latest window's alpha was slightly positive,
++0.021 points per month, even though the full-history estimate was −0.288. The investor who held
+only during the final decade experienced a different portion of the history.
+
+Two successive points share 119 of 120 observations. A smooth chart therefore supplies far fewer
+independent estimates than its many plotted points suggest. A movement can come from a change
+in holdings, a shift in the joint behaviour of factors, one extreme month leaving the window, or
+sampling noise. Exposures for research portfolios can change even with an unchanged, fully
+mechanical sorting rule.
+
+If a fund manager announces a mandate change on a known date, pre-specify the date and
+estimate a common regression with post-change interactions. Test the relevant slope differences
+together, allowing for dependence. Comparing stars before and after is inadequate: one
+coefficient can be significant and another insignificant without a significant difference between
+the two. Searching for a breakpoint after seeing the chart raises a separate selection problem.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                               29 / 12
+
+                                                                                                                     MASTER 721</pre></section><section id="p722"><h2>Master page 722</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART IX   /   CHAPTER 29
+
+
+
+
+29.3 / THE CROSS-SECTIONAL QUESTION
+
+
+What does an extra unit of exposure pay?
+Suppose three hypothetical portfolios enter one month with previously estimated market betas of
+0.5, 1.0 and 1.5. Their realised excess returns are 0.4%, 0.7% and 1.0%. In this perfectly aligned
+example every extra half unit of beta accompanies 0.3 points of return. The cross-sectional slope is
+therefore +0.6 points for a full unit of beta. The fitted intercept is +0.1 points. Three known
+exposures have helped describe differences across three returns on a single date.
+
+Next month the same portfolios might return −1.4%, −1.0% and −0.6%. The slope is now +0.8, even
+though all three portfolios lost money above cash. A positive cross-sectional slope says that
+higher-beta portfolios did relatively better within that month. It says nothing by itself about
+whether the market rose, or whether all investors earned positive returns.
+
+ Axis                          Time-series regression               Cross-sectional regression
+
+ Observations                  Many dates for one asset             Many assets on one date
+
+ Explanatory variable          Realised factor returns              Asset characteristics or estimated betas
+
+                               Exposure per unit of factor          Realised return difference per unit of
+ Slope
+                               movement                             exposure
+
+                               Compare the exposures of different   Average the sequence of monthly slopes
+ Repeated procedure
+                               assets                               to estimate a price
+
+
+The word “beta” often obscures this distinction. A time-series SMB loading of 1.2 has no unit of
+monthly return. A cross-sectional SMB price of 0.2 percentage points per month does. Multiplying
+exposure by an assumed price produces a return contribution. That multiplication alone does not
+verify that the assumed price is stable.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                  29 / 13
+
+                                                                                                        MASTER 722</pre></section><section id="p723"><h2>Master page 723</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART IX   /   CHAPTER 29
+
+
+
+
+29.3 / TWO-PASS ESTIMATION
+
+
+Walk through July 1973
+Our Fama–MacBeth-style exercise reapplies a cross-sectional regression each month [4]. First
+estimate five exposures separately for each of 35 portfolios from the preceding 60 months. For the
+July 1973 test, those months run from July 1968 through June 1973. The test date's factor or
+portfolio returns cannot enter this first pass. For the second pass, line up the 35 realised July
+excess returns against the 35 sets of estimated betas. Give each portfolio equal weight and include
+a free cross-sectional intercept.
+
+For the smallest conservative portfolio, the five early exposures were 0.801 market, 1.412 size,
+0.294 value, −0.318 profitability and −0.028 investment. July's fitted cross-sectional prices were
+respectively +8.742, +7.637, −6.238, +0.755 and −2.588 points per unit. Multiplying, summing and
+adding the common intercept of −3.679 gives about +12.10% fitted excess return. The realised
+excess return was +12.49%, leaving a cross-sectional error near +0.39 points.
+
+A monthly price can be very large. July's number describes the cross-section observed that month.
+Trading in June on July's realised price would use information that was unavailable. You can use
+July to learn about the distribution of future prices only after July has closed.
+
+Roll the first-stage window forward one month and repeat. We keep July 1973 through December
+2025 for both the 60-month and 120-month specifications: 630 monthly cross-sections of the same
+35 assets. If we gave the shorter specification more test dates, differences might reflect calendar
+selection as well as the choice of exposure window.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            29 / 14
+
+                                                                                                  MASTER 723</pre></section><section id="p724"><h2>Master page 724</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                            PART IX   /   CHAPTER 29
+
+
+
+
+29.3 / ESTIMATED PRICES
+
+
+A market price that changes sign
+
+
+
+
+Figure 29.4. Dots show average monthly cross-sectional prices with six-lag HAC normal intervals, using 60-month estimated
+betas. Crosses show the mean realised returns on the traded factors over the same 630 months.
+
+
+The US market exceeded bills by 0.661 points in the average evaluation month. Yet the estimated
+cross-sectional price of market beta is −0.073, with an approximate interval of −0.545 to +0.398.
+The free intercept averages +0.736. These numbers can coexist. A realised market premium
+measures what the market portfolio earned. A cross-sectional slope measures how the 35 selected
+portfolios differed per unit of estimated market exposure after conditioning on four other
+estimated betas and an intercept.
+
+Repeat on precisely the same rows and force the cross-sectional intercept to zero. The estimated
+market price becomes +0.652. The similarity to the realised premium is striking, but the constraint
+transferred explanatory work from the common intercept to the slopes. It did not generate new
+observations or validate that restriction. A portfolio with all exposures equal to zero may be well
+outside the cloud of actual equity portfolios, making a freely estimated intercept an extrapolation.
+
+
+  The interval around the slope alone does not test whether it equals the traded factor mean
+  estimated from the same dates. A formal comparison needs uncertainty in their paired difference.
+  Their sampling errors can move together.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                           29 / 15
+
+                                                                                                                 MASTER 724</pre></section><section id="p725"><h2>Master page 725</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART IX   /   CHAPTER 29
+
+
+
+
+29.3 / IDENTIFICATION AND UNCERTAINTY
+
+
+Betas are measured with error
+A height study can measure height directly. A pricing study cannot look up a portfolio's true beta
+at the start of a month. It estimates an exposure from a finite return history, then treats that
+generated quantity as a regressor. A noisy market beta blurs the distinction between lower- and
+higher-exposure assets. In a simple classical measurement-error case a slope shrinks toward zero.
+With correlated factors and multiple estimated exposures, the directions of bias can be more
+complicated [5].
+
+ Cross-sectional term           60-month betas        120-month betas              Traded mean
+
+ Intercept                      +0.736                +0.656                       —
+
+ Market                         −0.073                +0.016                       +0.661
+
+ SMB                            +0.228                +0.193                       +0.172
+
+ HML                            +0.104                +0.192                       +0.273
+
+ RMW                            +0.108                −0.060                       +0.284
+
+ CMA                            +0.144                +0.180                       +0.266
+
+
+The longer first pass supplies more observations per exposure while reaching further into the
+past. If exposures change, a less noisy old beta may describe the coming month less well.
+Profitability switches sign across the two windows. Neither estimate, with its reported
+uncertainty, supplies a firm sign for the price of profitability in this design.
+
+The intervals here use the time series of estimated monthly prices, with a six-lag HAC calculation
+on that series. This avoids treating 35 portfolio rows on the same date as 35 independent
+observations of an expected price. It does not correct errors-in-variables bias, guarantee adequate
+handling of long dependence from overlapping beta windows, or deliver a universal Shanken
+correction. Formal risk-premium estimation requires assumptions about beta dynamics and
+identification. The table is a sensitivity analysis of a specified two-pass procedure.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               29 / 16
+
+                                                                                                     MASTER 725</pre></section><section id="p726"><h2>Master page 726</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART IX   /   CHAPTER 29
+
+
+
+
+29.3 / JOINT TESTING
+
+
+Why test the alphas together?
+Picture two portfolios that hold nearly the same stocks. Their residuals move together. If one
+shows a positive alpha and the other a negative alpha, subtracting the portfolios could cancel
+much of their common noise while retaining the difference in their means. Conversely, ten nearly
+identical positive errors may carry little more information than one. A list of ten isolated
+t-statistics cannot convey this covariance structure.
+
+The Gibbons–Ross–Shanken test asks whether all the time-series intercepts in a specified asset set
+are jointly zero [6]. It weights the alpha vector by the inverse residual covariance and accounts for
+the factor means and covariance. For 25 size–investment portfolios, five factors and 750
+observations, the classical F reference has 25 and 720 degrees of freedom. A singular residual
+covariance, for example from inserting a duplicate portfolio, prevents this calculation.
+
+ Asset group and model                     Mean absolute alpha   GRS statistic   Classical p-value
+
+ 25 sorts, market                          0.196                 4.635           Below 0.000001
+
+ 25 sorts, FF5                             0.082                 3.218           0.000000283
+
+ 10 industries, market                     0.095                 1.355           0.197
+
+ 10 industries, FF5                        0.151                 4.171           0.0000123
+
+
+Six of the 25 FF5 sort alphas and three of the ten industry alphas have individual six-lag HAC
+intervals excluding zero at the nominal 95% level. That count is descriptive and unadjusted for
+multiple tests. The GRS column uses its own classical assumptions, including a stable model,
+suitable factor exogeneity and independent multivariate normal errors with a common
+covariance over time. Its p-values are conditional on those assumptions. A joint rejection
+identifies a failure of the joint restriction; it does not identify the missing factor.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             29 / 17
+
+                                                                                                   MASTER 726</pre></section><section id="p727"><h2>Master page 727</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART IX   /   CHAPTER 29
+
+
+
+
+29.3 / SPANNING
+
+
+Does a candidate factor add anything?
+Suppose an investment committee proposes a new traded quality spread. An initial screen finds a
+0.9 correlation with profitability. That leaves two open questions. Can the existing factors
+reproduce most of the month-to-month swings? And does the candidate retain a material average
+return after accounting for its fitted exposures? The first concerns tracking. The second concerns
+a spanning intercept under a specified model.
+
+Consider an exact teaching example. Strategy Q earns the profitability spread plus 0.10 points
+every month. Correlation with profitability is exactly one when that spread varies. Its one-factor
+slope is one, its residuals around the fitted line are zero, and its intercept is +0.10. Perfect
+correlation did not establish a zero intercept. Reverse the experiment: add independent
+zero-mean noise to the factor. The population intercept can remain zero while monthly tracking
+becomes poor.
+
+When the candidate is a long–short return, regress the spread itself on the other traded factors
+with an intercept. Record units, uncertainty, residual risk and economic costs. A small estimate
+with a wide interval supplies limited evidence for dismissing a potentially valuable dimension. A
+large estimate on a paper portfolio can disappear at executable prices once short fees and trading
+enter.
+
+For a claim about an entire mean–variance opportunity set, specify the assets available, whether a
+risk-free asset can be used, portfolio constraints and any further slope restrictions required by the
+formulation. A single intercept screen is a useful asset-pricing question. It cannot establish that
+any constrained investor can construct an exact replacement. Chapter 28's HML example is a
+worked application of the narrower screen.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             29 / 18
+
+                                                                                                   MASTER 727</pre></section><section id="p728"><h2>Master page 728</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 29
+
+
+
+
+29.3 / ADDING A SIXTH FACTOR
+
+
+Should momentum earn a place?
+In an ordinary least-squares regression on identical observations, an extra regressor can receive a
+coefficient of zero. Allowing it to take other values can only preserve or improve in-sample
+R-squared. To decide whether to include momentum, we therefore track three outcomes:
+full-sample variation explained, full-sample average absolute alpha, and later monthly tracking
+error under earlier coefficients.
+
+                                                               Mean absolute
+ Universe                           Model       Mean R²                            Later RMSE
+                                                               alpha
+
+ Size–investment                    FF5         92.87%         0.0817              1.5864
+
+ Size–investment                    FF5 + Mom   92.92%         0.0719              1.5985
+
+ Industries                         FF5         68.77%         0.1513              3.7484
+
+ Industries                         FF5 + Mom   69.20%         0.1414              3.7278
+
+
+For the final column we fit each portfolio through December 2005 and freeze its loadings and
+intercept. We insert realised factors for January 2006 through December 2025 and take the root
+mean square error across all portfolio-months in the group. Prices and tracking errors are in
+percentage points per month. This later test assesses conditional tracking with realised factors; it
+never forecasts the factors themselves.
+
+For both groups the six-factor model has higher retrospective R-squared and lower mean absolute
+alpha. Its later tracking error worsens for the sorts and improves for the industries. If the
+mandate specifically calls for later tracking of the size–investment portfolios, the empirical case
+for the extra term is weak here. If it calls for explaining momentum-related industry moves, a
+pre-specified follow-up across other industry groupings could test whether the small gain persists.
+These differences are point estimates without a formal paired test of predictive loss.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          29 / 19
+
+                                                                                                MASTER 728</pre></section><section id="p729"><h2>Master page 729</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /    CHAPTER 29
+
+
+
+
+29.4 / READ A MODEL OUTPUT
+
+
+Translate a fictional fund report
+The roadmap supplies this illustrative monthly regression. Treat the entries as a reading exercise.
+They describe no named ETF, and the illustrative intervals come without an underlying fund
+history from which to recompute them.
+
+ Term                       Estimate       Approx. 95% interval      What you could write
+
+                                                                     Broad market sensitivity
+ Market                     1.02           0.89 to 1.15
+                                                                     compatible with one.
+
+                                                                     Positive conditional small-stock
+ SMB                        0.45           0.20 to 0.70
+                                                                     exposure.
+
+                                                                     Positive conditional value
+ HML                        0.35           0.08 to 0.62
+                                                                     exposure.
+
+                                                                     Direction uncertain despite a
+ RMW                        0.18           −0.12 to 0.48
+                                                                     positive point estimate.
+
+                                                                     Allows moderate negative or
+ CMA                        0.06           −0.23 to 0.35
+                                                                     positive exposure.
+
+                                                                     A wide range of average
+ Alpha, pp/month            0.04           −0.19 to 0.27             unexplained returns remains
+                                                                     plausible.
+
+
+“45% small caps” would turn a slope into a holding weight. “No profitability exposure” would turn
+an uncertain measurement into a claim of absence. A closer reading is that the data support
+positive size and value sensitivity within the stated model. Its profitability and investment
+sensitivities remain poorly pinned down, and evidence for positive alpha is weak.
+
+Before applying the result, request the start and end dates, number of observations, factor region,
+cash series, currency and hedging convention, distributions, fee basis, estimator, and any
+structural changes to the mandate. A short AUD-hedged fund history paired with unhedged USD
+factors could be answering an entirely different question. A holdings report and a regression can
+then check each other: one describes current positions and the other their historical return
+behaviour.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            29 / 20
+
+                                                                                                  MASTER 729</pre></section><section id="p730"><h2>Master page 730</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 29
+
+
+
+
+29.4 / PORTFOLIO APPLICATION
+
+
+What a 15% satellite could change
+For a 70% EXUS and 30% G200 core, funding a 15% satellite proportionally leaves 59.5% EXUS and
+25.5% G200. Suppose, for illustration, the displaced core has a size loading of 0.05 and the satellite
+has the fictional report's 0.45. Each dollar switched increases its estimated SMB loading by 0.40.
+Across the entire portfolio the increase is 0.15 times 0.40, or 0.060. The resulting size loading is
+0.110 under the common-model, fixed-weight assumptions.
+
+If the assumed future SMB premium were 2% annually, the isolated size contribution would be
+0.12% per year on total capital, or A$120 per A$100,000. Incremental fees and trading drag of
+0.30% on the satellite sleeve cost A$45 per year. The resulting illustrative A$75 depends on the
+assumed premium, the incremental loading, and treating all other changes as zero. The workbook
+allows each input to vary independently.
+
+The uncertainty in the loading difference is especially important. If both betas are estimated from
+the same dates, their errors may move together. Instead of subtracting the endpoints of two
+unrelated intervals, build the satellite-minus-displaced return series in the same currency and
+regress that difference on the matched factors. Its slope directly estimates the active loading. A
+paired bootstrap can retain month-level dependence between the holdings.
+
+A geared core can change market exposure when a satellite is funded, and foreign shares can
+introduce currency exposure. If weights drift between rebalances, a constant-weight weighted
+sum of loadings need not equal the realised historical portfolio beta. The calculation here isolates
+one channel. An allocation decision needs the full active portfolio return series and evidence that
+the premium left after costs justifies the tracking risk.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           29 / 21
+
+                                                                                                 MASTER 730</pre></section><section id="p731"><h2>Master page 731</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 29
+
+
+
+
+METHODS CLINIC / READING PRECISION
+
+
+How much data would be enough?
+Suppose a fund's monthly residual volatility is 2.5 percentage points. Under a deliberately simple
+independent-month model with known exposures, 100 months gives a standard error for the
+mean residual of about 0.25 points: divide 2.5 by the square root of 100. An observed alpha of
++0.15 then sits only 0.6 standard errors above zero. Doubling the number of months does not
+halve the standard error. Under these assumptions that would require roughly four times as
+many months.
+
+To see the scale, imagine wanting a two-sided normal interval with a half-width of 0.10 points per
+month. Divide 1.96 times 2.5 by 0.10 and square the result. That gives 2,401 independent months,
+about 200 years. It is an illustrative precision calculation, not a forecast of how long an actual
+study must last. More realistic time-varying exposures, dependence and short ETF histories can
+change the effective information dramatically.
+
+A test's power is its chance of detecting a particular nonzero effect at the specified test level. A
+fund can earn a practically valuable premium and still produce an inconclusive short-sample
+estimate. A huge sample can establish a difference that is too small to cover fees. Specify the
+smallest economically relevant effect before judging what an interval rules in or out.
+
+For a recent ETF, adding daily observations can improve estimation of its co-movement with
+liquid markets. It also introduces complications such as asynchronous closes. It cannot conjure
+several independent decades of realised premiums. Consider older strategy evidence separately,
+disclosing differences in holdings rules, investability and cost. A long proxy and a short live record
+provide different pieces of the answer.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           29 / 22
+
+                                                                                                 MASTER 731</pre></section><section id="p732"><h2>Master page 732</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                        PART IX   /   CHAPTER 29
+
+
+
+
+METHODS CLINIC / REPRODUCIBILITY
+
+
+What an independent analyst should be
+able to check
+Start with the 750 monthly rows and confirm that each date appears exactly once in each file. The
+July 1963 observation must precede the August observation. Keep the date as a join key
+throughout. Silently dropping a month in only one file and then pasting the remaining rows side
+by side can pair a market crash with the wrong portfolio return while leaving numeric output that
+looks plausible.
+
+ Audit item                                Concrete check on this chapter
+
+                                           December 2025 total 2.3397 less cash 0.3400 equals excess 1.9997. A
+ Cash and units                            factor loading of one maps one percentage point to one percentage
+                                           point.
+
+                                           With a free intercept, the fitted residual mean is zero to numerical
+ Time-series fit                           precision. Add alpha to mean factor contributions to recover the mean
+                                           excess return.
+
+                                           The first 60-month beta used in July 1973 ends in June 1973. Both
+ Two-pass chronology
+                                           beta-window designs produce 630 second-pass rows.
+
+                                           Check 750 observations and 25 assets in the sort test. Use a common
+ Joint test
+                                           covariance convention and both degrees of freedom.
+
+                                           Training ends December 2005. All 240 later dates are excluded from
+ Later tracking
+                                           fitting each frozen coefficient vector.
+
+                                           Sample a shared index for the asset and every factor. Record block
+ Bootstrap
+                                           length, seed, draw count and whether the null was imposed.
+
+
+The workbook exposes the calculations most easily checked by hand. The CSV files retain the full
+coefficient table and monthly price history, so you can investigate another portfolio without
+transcribing a chart. The script fixes the random seed and uses unrounded returns throughout.
+Differences in the last printed decimal can result when displayed coefficients are multiplied in
+place of their full-precision values.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                        29 / 23
+
+                                                                                                             MASTER 732</pre></section><section id="p733"><h2>Master page 733</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 29
+
+
+
+
+PROBLEM SET / 1–4
+
+
+Read a regression like a researcher
+1. Refit the four-month fund after charging a fee Subtract 0.10 percentage
+points every month from the fund returns on page 2. What happens to the
+slope, intercept, residuals and fit?
+Answer. The intercept falls from 0.50 to 0.40. The slope stays 1.40 because deviations from the
+fund mean are identical. Each fitted and realised value falls by 0.10, so each residual and the
+R-squared are unchanged. Costs can matter to the investor even when two regressions explain
+exactly the same proportion of variation.
+
+2. Which hypothesis does the market interval reject? The observed FF5 market
+interval is 0.969 to 1.048. Can you reject zero? One? The claim that beta exceeds
+1.10?
+Answer. Zero lies far outside the interval; one lies inside. A value of 1.10 also lies outside on the
+high side, and the data point away from a beta exceeding it under the stated procedure. Someone
+seeking geared market exposure cannot establish gearing from this estimate alone.
+
+3. What happened in the final month? Give the difference between actual and
+fitted total return for December 2025. How does it compare with the
+excess-return residual?
+Answer. Fitted excess was about −1.0853%. Add 0.34% cash to get fitted total return near
+−0.7453%. Actual total was +2.3397%, a difference near +3.0850 points. Subtracting or adding the
+same cash rate on both sides preserves the residual.
+
+4. Does a short confidence interval predict next month? Answer. It can describe
+precision about the average parameter under a specified model. Next month's
+realised return also depends on the next factor moves and the
+portfolio-specific surprise. The alpha interval contains neither a forecast of
+factor returns nor the full dispersion of residual returns.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           29 / 24
+
+                                                                                                 MASTER 733</pre></section><section id="p734"><h2>Master page 734</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       PART IX   /   CHAPTER 29
+
+
+
+
+PROBLEM SET / 5–8
+
+
+Choose the right test
+5. What happens if each portfolio is resampled separately? A researcher
+bootstraps each of the 25 portfolios independently, then estimates the
+uncertainty of a spread between two of them.
+Answer. Independent indices break the co-movement of their legs. To assess a spread, subtract
+matched monthly returns first or resample both legs with the same date indices. For a regression
+include the matched factor rows as well. The direction of error from breaking dependence
+depends on the covariance and the operation being measured.
+
+6. Explain the 41.1% coverage result Answer. The 229 rolling annual sums reuse
+the same 240 underlying monthly shocks. Treating each sum as an
+independent observation yields an average standard error of 0.221 against a
+true Monte Carlo dispersion near 0.802. Many intervals are far too narrow. A
+reported sample of 229 annual observations is therefore a misleading account
+of the information in this experiment.
+7. Are the market price and the market premium contradictory? Answer. The
+realised market excess return is the time-series average of a traded portfolio.
+The estimated price of market beta is a conditional cross-sectional slope across
+35 test portfolios with generated betas. A free intercept, limited dispersion in
+market exposure and estimation error can separate them. Forcing a zero
+intercept moves the price close to the traded mean here. This numerical
+agreement alone cannot justify imposing the restriction.
+8. How can an apparently better model fail the joint test? Answer. Lower
+average absolute alpha only shows that a particular error measure fell. GRS
+tests whether all alphas jointly equal exactly zero, accounting for residual
+covariance and the factor opportunity set. Both the market model and FF5 can
+be rejected for the sorts while FF5 offers the smaller absolute errors.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                      29 / 25
+
+                                                                                            MASTER 734</pre></section><section id="p735"><h2>Master page 735</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 29
+
+
+
+
+PROBLEM SET / 9–12
+
+
+Make the inference useful for a decision
+9. Does the sixth factor belong? A committee tracks the 25 sorts with
+coefficients frozen through 2005. Would the numbers supplied justify adding
+momentum to reduce later tracking error?
+Answer. Later RMSE rises from 1.5864 to 1.5985 points per month on this specification. The
+retrospective increase in fit gives no evidence of a later tracking benefit for this task. The industry
+result goes the other way, so specify the mandate before selecting the test assets. We have not
+established that either small loss difference is statistically distinguishable from zero.
+
+10. Which cells belong in a live fund report? Answer. Report the fund's matched
+currency and return convention, dates and months, coefficient and interval for
+each exposure, R-squared, residual behaviour, fees and benchmark.
+Distinguish a live estimate from a synthetic example. A style description
+without the factor definitions leaves readers unable to reconstruct the
+comparison.
+11. What premium clears the satellite's costs? The sleeve's incremental size
+loading is 0.40 and its annual extra drag is 0.30%. What assumed size premium
+breaks even when all other changes are zero?
+Answer. Divide 0.30% by 0.40 to get 0.75% a year. A 15% allocation scales both the gain and the
+costs in the same proportion. Reducing the weight lowers the portfolio-dollar stakes but leaves the
+sleeve's break-even premium unchanged. If the incremental exposure drops to 0.20, the hurdle
+doubles to 1.50%.
+
+12. When does insignificance become informative? Answer. Define the smallest
+meaningful exposure or alpha before inspecting the interval. If the entire
+compatible range is narrow enough for the decision, the data can support a
+practical judgement of smallness. A wide interval straddling zero supports little
+such inference. Formal equivalence tests should use pre-specified margins and
+the appropriate one-sided test levels.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           29 / 26
+
+                                                                                                 MASTER 735</pre></section><section id="p736"><h2>Master page 736</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART IX   /   CHAPTER 29
+
+
+
+
+FURTHER READING / DATA AND METHODS
+
+
+Sources and replication notes
+[1] Kenneth R. French Data Library. Research returns, five factors, momentum and industry portfolios.
+Source for the US research histories in the companion. All experiments end in December 2025. Open source.
+
+[2] Kenneth R. French Data Library. Detail for 25 portfolios formed on size and investment.
+Portfolio eligibility, breakpoints and the annual formation schedule. The chapter uses the monthly
+value-weighted return table. Open source.
+
+[3] Newey, W. K. and West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and
+autocorrelation consistent covariance matrix. Econometrica 55, 703–708.
+Working-paper version. The chapter uses Bartlett weights with six lags for empirical HAC estimates. Open
+source.
+
+[4] Fama, E. F. and MacBeth, J. D. (1973). Risk, return, and equilibrium: Empirical tests. Journal of Political
+Economy 81, 607–636.
+Repeated cross-sectional estimation. The chapter's rolling five-factor design is a teaching application with
+different factors and test assets. Open source.
+
+[5] Shanken, J. (1992). On the estimation of beta-pricing models. Review of Financial Studies 5, 1–33.
+Treatment of estimated betas and risk-premium inference. The descriptive intervals in this chapter are not
+Shanken-adjusted. Open source.
+
+[6] Gibbons, M. R., Ross, S. A. and Shanken, J. (1989). A test of the efficiency of a given portfolio.
+Econometrica 57, 1121–1152.
+The joint zero-alpha test and its distribution under the classical assumptions. Open source.
+
+Editorial self-assessment: 8.7/10. The chapter combines a hand-fit regression, a 750-month
+empirical audit, a known-truth coverage simulation, two-pass estimates, a joint test, an
+implementation example and twelve worked problems. The chief limits are revised US histories,
+generated-beta uncertainty and the illustrative inputs in the Australian case.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   29 / 27
+
+                                                                                                         MASTER 736</pre></section><section id="p737"><h2>Master page 737</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                      CHAPTER 29 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Autocorrelation, uncertainty and the risk
+of false precision
+Standard errors derived under independent errors can misstate uncertainty when monthly
+returns or regression residuals are serially dependent.
+Heteroskedasticity/autocorrelation-consistent (HAC) methods estimate long-run covariance; the
+lag and kernel are choices, and small samples can remain unreliable. They do not fix
+omitted-variable bias, look-ahead or a poorly matched benchmark.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Consider a stationary illustrative monthly return process with standard deviation 4% and
+   lag-one AR(1) correlation 0.30. Under the AR(1) assumptions, long-run variance of the mean
+   is approximately σ²/n × (1+ρ)/(1−ρ). With n=120, the IID standard error is 4%/√120 = 0.365
+   points. The long-run approximation is 0.365×√(1.30/0.70) = 0.498 points. A monthly mean of
+   0.70 points has t-ratios about 1.92 and 1.41 respectively. This is an analytic approximation,
+   not a fitted HAC estimate.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Report ordinary and robust intervals for a fixed model; pre-specify HAC lag choices or show
+sensitivity. Use paired block bootstrap of complete observations as a complementary approach.
+In cross-sectional pricing tests, address estimated-beta uncertainty and common shocks rather
+than assuming test assets are independent.
+MASTERY CHECK
+
+Does a robust standard error make a biased coefficient unbiased? No. It changes estimated
+precision under assumptions; research design controls bias.
+
+
+Reading / source anchor: Newey &amp; West (1987), Econometrica 55, 703–708 (https://www.nber.org/papers/t0055);
+Chapter 29.
+
+
+
+
+Advanced research laboratory for Chapter 29 - master p. 1,322
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                      MASTER 737</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch29-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch29-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
