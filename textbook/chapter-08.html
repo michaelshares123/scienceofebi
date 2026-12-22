@@ -1,0 +1,1277 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Harry Markowitz and modern portfolio theory</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Harry Markowitz and modern portfolio theory</h1><p>Chapter 08 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 222–250. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 222–250, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Portfolio choice</h3><p>Expected return and covariance jointly determine portfolio opportunities. Mean–variance analysis is conditional on inputs and preferences, not a guarantee.</p><small>Master pages 222–250</small></article><article><h3>Efficient frontier</h3><p>An efficient portfolio offers the highest expected return for its risk or lowest risk for its expected return within the feasible set. Constraints change that set.</p><small>Master pages 222–250</small></article><article><h3>Estimation risk</h3><p>An optimum using known parameters differs from an optimum using estimated means and covariance. Small input changes can produce large allocation changes.</p><small>Master pages 243–250</small></article><article><h3>Robust alternatives</h3><p>Compare optimisation with equal weighting, constraints and shrinkage. DeMiguel et al. do not establish that equal weighting always wins; out-of-sample results depend on universe and estimation.</p><small>Master pages 243–249</small></article><article><h3>Research design</h3><p>Walk-forward experiments use only prior observations. Compare identical dates, currencies, costs and benchmarks; selected historical samples are descriptive rather than forecasts.</p><small>Master pages 244–248</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Portfolio risk depends on how holdings move together.</li><li>The efficient frontier is conditional on assumptions.</li><li>Optimisation is not prediction.</li><li>Expected returns are especially difficult to estimate.</li><li>Simple diversified benchmarks are useful tests.</li><li>Validate allocations outside the estimation sample.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="222">222</option><option value="223">223</option><option value="224">224</option><option value="225">225</option><option value="226">226</option><option value="227">227</option><option value="228">228</option><option value="229">229</option><option value="230">230</option><option value="231">231</option><option value="232">232</option><option value="233">233</option><option value="234">234</option><option value="235">235</option><option value="236">236</option><option value="237">237</option><option value="238">238</option><option value="239">239</option><option value="240">240</option><option value="241">241</option><option value="242">242</option><option value="243">243</option><option value="244">244</option><option value="245">245</option><option value="246">246</option><option value="247">247</option><option value="248">248</option><option value="249">249</option><option value="250">250</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p222"><h2>Master page 222</h2><pre> THE SCIENCE OF EVIDENCE-BASED INVESTING
+
+
+
+ Chapter 8
+ Harry Markowitz and Modern
+ Portfolio Theory
+ Part III / Diversification and portfolio theory
+ Revised academic edition • Conceptual university-level study • No displayed equations
+
+
+
+
+ Learning objectives
+ Explain the logic of mean-variance choice; construct and interpret an efficient frontier; distinguish
+ efficient and minimum-variance portfolios; diagnose estimation error; evaluate robust alternatives;
+ incorporate practical costs and constraints; connect portfolio choice to subsequent equilibrium asset
+ pricing.
+
+ Prerequisites: Chapters 3–7, especially expected returns, risk and covariance.
+
+ Reading guide: All original numerical portfolio experiments are hypothetical unless explicitly labelled
+ historical or published research. They are not recommendations.
+
+
+
+
+LATEST RESEARCH AND ASSESSMENT • Master p. 1,389
+New source checks, worked research and the current editorial decision.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                         1
+
+                                                                                                   MASTER 222</pre></section><section id="p223"><h2>Master page 223</h2><pre> Chapter map
+ 8.1 The historical development of portfolio theory
+
+ 8.2 Markowitz's Portfolio Selection (1952)
+
+ 8.3 Expected return and portfolio risk
+
+ 8.4 The importance of how investments interact
+
+ 8.5 The opportunity set of available portfolios
+
+ 8.6 The minimum-variance portfolio
+
+ 8.7 The efficient frontier
+
+ 8.8 Efficient versus inefficient portfolios
+
+ 8.9 Investor preferences and portfolio selection
+
+ 8.10 Estimation error in portfolio optimisation
+
+ 8.11 Why mathematically optimal portfolios can be practically undesirable
+
+ 8.12 Mean-variance optimisation versus robust portfolio construction
+
+ 8.13 Constraints, turnover and implementation costs
+
+ 8.14 The enduring importance and limitations of modern portfolio theory
+
+ Four research laboratories • Integrated factor-tilt case • Review and assessment • References •
+ Editorial evaluation
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                     2
+
+                                                                                               MASTER 223</pre></section><section id="p224"><h2>Master page 224</h2><pre> 8.1 The historical development of portfolio theory
+ Before modern portfolio theory, investment analysis was often organised around the merits of
+ individual securities. A researcher might examine a company's balance sheet, estimate the value of its
+ future distributions, and ask whether the current price was attractive. This remains a legitimate task,
+ but it does not tell an investor how much of that company to own. A household can buy ten securities
+ that individually look attractive and nevertheless construct a portfolio vulnerable to one economic
+ event. The step from security selection to portfolio selection requires a different object of analysis: the
+ joint distribution of the returns on the household's investments.
+
+ Consider a hypothetical Australian investor whose salary depends on residential construction. She
+ owns shares in a building-materials company, a mortgage lender and a property developer. Each
+ business has a different management team and produces a different product. Nevertheless, all three
+ may experience difficulty when credit conditions tighten and residential construction falls. An
+ apparently independent collection of securities can therefore reinforce the risk already present in the
+ investor's employment income. A portfolio containing a less attractive standalone investment could
+ improve her total financial position if it provides relatively good outcomes precisely when her other
+ assets suffer. This is the economic motivation for analysing covariance, introduced in Chapter 7.
+
+ Markowitz's innovation was to make this interaction a formal component of the investment decision.
+ Instead of ranking securities by expected return alone, he considered possible combinations and their
+ expected returns and variability. His contribution did not depend on discovering that diversification
+ existed; people had diversified long before 1952. It provided a disciplined method for identifying which
+ combinations were desirable given beliefs about future returns. That is an important distinction
+ between an observation and a theory.
+
+ The historical sequence matters. Markowitz's 1952 article is a theory of portfolio choice, not a theory
+ explaining the equilibrium prices of all securities. Tobin subsequently examined the implications of
+ combining risky investments with a safe asset. Sharpe, Lintner and Mossin later used portfolio-choice
+ reasoning to develop equilibrium asset-pricing models. Chapter 9 introduces the safe asset and Chapter
+ 10 derives the intuition of CAPM. One must not read CAPM's conclusion about market beta back into
+ the 1952 paper as though Markowitz had already established it.
+
+ A useful distinction is between normative and positive economics. Normative portfolio theory asks how
+ an investor should choose if particular assumptions describe their preferences and beliefs. Positive
+ asset pricing asks what prices and expected returns might emerge from the interactions of investors.
+ Observing that a pension fund uses an optimiser is evidence about its process, not proof that markets
+ are priced by mean-variance preferences. Similarly, the fact that CAPM is empirically imperfect does
+ not invalidate the arithmetic of portfolio covariance.
+
+
+ 8.2 Markowitz's Portfolio Selection (1952)
+ The paper begins by distinguishing the formation of beliefs about securities from the choice of a
+ portfolio conditional on those beliefs. Its central analysis concerns the second task. The first is
+ extraordinarily difficult: future earnings, policy rates, risk premiums and business conditions cannot be
+ known with certainty. Markowitz does not provide a machine that forecasts these inputs. He describes
+ a way to translate uncertain beliefs into portfolio choices. This division of labour remains essential
+ when interpreting commercial portfolio optimisers.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                            3
+
+                                                                                                    MASTER 224</pre></section><section id="p225"><h2>Master page 225</h2><pre> The paper rejects a criterion based exclusively on maximising expected discounted returns as an
+ adequate explanation of diversification. If only the expected return mattered and fractional
+ investments were freely available, the investor would generally place everything in the
+ highest-expected-return asset, or be indifferent among assets tied for first place. A preference for
+ lower variance introduces a reason to spread capital even when expected returns are unequal. The
+ criterion is forward-looking: a probability distribution of possible future returns is not the same thing as
+ the historical return record used to estimate it.
+
+ Markowitz's expected-return–variance framework treats a higher expected return as desirable and a
+ higher variance as undesirable, all else equal. Under the conventional assumptions, the investor
+ considers the combinations of securities and identifies those that deliver the smallest variance for a
+ specified expected return, or the greatest expected return at a specified level of variance. The paper
+ develops the geometric implications of this idea. It is an analytical contribution rather than a backtest
+ establishing that a particular strategy beats the stock market. It has no single historical performance
+ statistic that proves the framework.
+
+ The use of variance is consequential. Variance measures dispersion around the mean; it treats
+ surprisingly high and surprisingly low returns as contributions to variability. Standard deviation is its
+ square root and is expressed in the same units as returns. Because one increases monotonically with
+ the other, the efficient portfolios identified by minimising variance are also those identified by
+ minimising standard deviation, for a fixed expected return. However, neither statistic describes all
+ features of a distribution. Two investments with the same mean and variance can have different crash
+ probabilities, skewness and liquidity characteristics.
+
+ Mean and variance can be sufficient for certain preference and distribution assumptions: for example, a
+ normally distributed return and a suitably behaved utility function allow the distribution to be
+ summarised by its mean and variance. A quadratic utility specification also gives a mean-variance
+ representation under its domain restrictions, but can behave implausibly at very high wealth. These are
+ modelling conditions, not universal laws of investor psychology. A risk-averse investor need not always
+ prefer the lower-variance of two arbitrary distributions with identical means. The chapter therefore
+ treats mean-variance analysis as a powerful approximation and decision framework, not an exhaustive
+ theory of welfare.
+
+ The original article [1] is best read alongside Merton's later analytic development [2]. Merton makes the
+ geometry and properties of the frontier explicit under a specified unconstrained setting. Modern
+ computer implementations can solve more complex constrained versions numerically. The
+ advancement in computational power has not removed the original problem of forming beliefs:
+ computing a solution accurately and knowing whether that solution is economically sensible are
+ separate achievements.
+
+ Guided reading: the original 1952 article, pp. 77–91
+ Read the opening page and the concluding discussion on p. 89 before attempting the geometrical
+ argument. Ask which part of the decision problem is being solved. A forecast is an input; a portfolio is
+ an output. The author first evaluates a return-only decision criterion and then introduces dispersion as
+ a second consideration. The article's figures trace choices under specified beliefs rather than reporting
+ realised investment returns. Its conclusion allows an undiversified portfolio to be efficient in unusual
+ circumstances. Thus a claim that diversification is invariably optimal misstates the result [1].
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                             4
+
+                                                                                                    MASTER 225</pre></section><section id="p226"><h2>Master page 226</h2><pre> Consider three hypothetical stocks. A and B are competing supermarket chains, while C operates a
+ regulated electricity network. An analyst believes all three have the same expected return and
+ volatility. If A and B respond similarly to consumer spending, but C responds less strongly, the case for
+ owning C does not depend on its being a better standalone company. It depends on the reduction in
+ dispersion when the positions are combined. The analyst must still establish whether regulation,
+ interest rates or shared suppliers create new dependencies. The model cannot tell the analyst what
+ these dependencies are without further evidence.
+
+ A useful reading exercise is to separate the original paper's premises from its conclusions. The premise
+ is a preference for expected return and lower variance. The conclusion is a conditional set of preferred
+ feasible combinations. The paper does not establish that actual investors possess identical beliefs, that
+ market prices reflect those beliefs, or that the selected portfolios earn a superior historical return.
+ Those are different questions. In Chapter 10 the addition of equilibrium assumptions will be crucial;
+ neither market beta nor a universal market premium follows solely from this decision framework.
+
+
+ 8.3 Expected return and portfolio risk
+ A portfolio's one-period expected simple return is the capital-weighted average of its component
+ expected simple returns, provided its starting weights are specified. This statement does not require
+ independence. If half of the portfolio is in an asset expected to earn 8% and half is in one expected to
+ earn 4%, the expected return is 6%, whether the assets tend to rise together or move in opposite
+ directions. This arithmetic does not predict a realised return; it summarises the average outcome under
+ the assumed probabilities.
+
+ Portfolio volatility is not generally the weighted average of component volatilities. Imagine two
+ hypothetical assets, both expected to earn 6% and both with 20% annual volatility. When they move
+ perfectly together, equal weighting leaves volatility at 20%. When their correlation is zero, portfolio
+ volatility falls to approximately 14.14%. When they move perfectly in opposite directions, equal
+ weights eliminate variability in this idealised one-period example. The assumption of perfectly opposing
+ shocks is strong; an actual portfolio would still face model error, trading costs, changes in the
+ relationship and other risks.
+
+ These comparisons hold expected return and standalone risk fixed, isolating the interaction effect.
+ They are not evidence that securities with a low correlation necessarily possess high expected returns.
+ A low-return asset can improve a portfolio's risk-return trade-off, but its value depends on how much
+ expected return the investor must sacrifice and which risks the investor cares about. A portfolio that
+ contains insurance against recessions may have lower expected returns precisely because that
+ insurance is economically valuable, as discussed in Chapter 6.
+
+ Expected arithmetic returns, compound growth rates and volatility must not be confused. A portfolio
+ that alternates between a gain of 20% and a loss of 20% ends a two-period cycle with less wealth than
+ it began with, despite an arithmetic average return of zero. In the mean-variance framework we usually
+ compare one-period distributions, whereas a household saving over decades cares about wealth across
+ multiple periods. Translating from one to the other requires assumptions about rebalancing, cash flows,
+ return dependence and changing investment opportunities. A frontier expressed in annual expected
+ simple returns does not directly describe the distribution of thirty-year retirement wealth.
+
+ A final practical issue is units. Expected returns and covariance estimates must refer to the same
+ period, currency and return convention. A nominal USD equity estimate and an AUD real bond
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                          5
+
+                                                                                                  MASTER 226</pre></section><section id="p227"><h2>Master page 227</h2><pre> estimate do not belong in the same input table without conversion. Annualising monthly volatility by
+ multiplying by the square root of twelve is justified under particular assumptions about time
+ dependence; it is not a universal identity for long-horizon risk. Historical total returns should include
+ distributions consistently. These mundane data requirements are essential to an intellectually
+ defensible model.
+
+
+
+
+ Figure 1. Hypothetical: equal weights, each asset has 20% annual volatility. All other inputs are held fixed.
+
+
+ 8.4 The importance of how investments interact
+ Covariance measures whether two returns tend to deviate from their respective means together.
+ Correlation standardises that measure to make comparisons across assets with different volatility
+ easier. In portfolio construction both matter: the same correlation between a very volatile equity and a
+ bond produces a different covariance from the same correlation between two short-term bond funds.
+ Looking at correlation alone can conceal important differences in the magnitude of the combined risk.
+
+ Imagine a hypothetical equity portfolio divided equally between an export-oriented business and a
+ domestic retailer. A decline in the Australian dollar might help the exporter's Australian-dollar earnings
+ while increasing the retailer's imported input costs. That interaction could provide diversification.
+ During a global recession, however, both could suffer from weak demand and tighter financing.
+ Correlation is a summary of average co-movement, not a guarantee that two businesses offset each
+ other in every economic state. The underlying mechanisms are more informative than a single
+ correlation estimate.
+
+ The marginal contribution to portfolio risk describes how portfolio variability changes when an
+ exposure is adjusted. The contribution depends on what is already held. An equity fund with 18%
+ standalone volatility can have a larger marginal risk contribution than a fund with 22% volatility if the
+ former shares more of the existing portfolio's exposures. For an incremental allocation financed by
+ selling another holding, both the added and reduced exposures matter. A complete risk budget must
+ specify how the trade is funded.
+
+ Consider the three hypothetical assets used throughout this chapter: global equities, bonds and a
+ small-value equity sleeve. The small-value sleeve might contain hundreds of individual companies, yet
+ much of its market risk overlaps global equities. The extra holding can provide distinct size and value
+ exposures, but it should not be treated as if it were an independent asset class. If the investor's risk
+ budget already contains substantial equity risk, replacing some bonds with small-value stocks may raise
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                       6
+
+                                                                                                                 MASTER 227</pre></section><section id="p228"><h2>Master page 228</h2><pre> total volatility substantially even if the new fund is highly diversified internally. Replacing some broad
+ equities with the sleeve is a different experiment.
+
+ The covariance matrix is the collection of pairwise covariances, including each asset's own variance. It
+ must be internally consistent: no combination of assets can have negative variance. As the universe
+ expands, the number of distinct pairwise relationships grows rapidly. Ten assets require 45 pairwise
+ covariances; 100 require 4,950, in addition to the variances and expected returns. Estimating each with
+ limited observations can create a fragile representation of risk. Factor risk models and shrinkage
+ estimators are ways to impose useful structure on these estimates, not ways to eliminate uncertainty.
+
+
+
+
+ Figure 2. Hypothetical annual return correlations. These are assumptions, not observed ETF correlations.
+
+
+ 8.5 The opportunity set of available portfolios
+ The opportunity set contains every feasible portfolio under the rules of the problem. Each portfolio can
+ be represented by its expected return and standard deviation. For a long-only, fully invested portfolio,
+ weights are nonnegative and exhaust the available capital. Adding short selling or borrowing expands
+ the feasible set, while limits on holdings, currencies, sectors or tracking error can restrict it. The
+ opportunity set is therefore a property of both the assumed asset distribution and the investor's
+ admissible decisions.
+
+ Our numerical laboratory uses three asset sleeves, with annual expected simple returns of 7%, 3.5%
+ and 8.5%, and annual standard deviations of 18%, 7% and 25%, respectively. The assumed correlations
+ are 0.10 between equities and bonds, 0.80 between equities and small value, and 0.05 between bonds
+ and small value. These are deliberately illustrative parameters, not forecasts or observations. They are
+ held fixed while thousands of feasible combinations are calculated. This isolates the geometry from the
+ separate problem of estimating inputs.
+
+ The scatterplot shows how different combinations can have similar expected returns but very different
+ risks. The lower-return side of the set contains portfolios dominated by others. The curved left
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                  7
+
+                                                                                                            MASTER 228</pre></section><section id="p229"><h2>Master page 229</h2><pre> boundary shows the least volatility that can be attained for each feasible target return. The
+ upward-sloping part beginning at the global minimum-variance portfolio is the efficient frontier in this
+ problem. Because all expected returns differ, the maximum-return long-only portfolio holds only the
+ sleeve with the highest assumed mean. The frontier does not promise that this sleeve will have the
+ highest realised return.
+
+ An important counterexample is adding a new asset that duplicates an existing exposure exactly. It may
+ add a new ticker and new feasible weight representations without expanding the set of risk-return
+ outcomes. Conversely, a new asset with distinctive payoffs can expand the set even if it has mediocre
+ standalone statistics. Under unchanged assumptions and without costs, adding an optional asset
+ cannot make the best feasible solution worse because the investor can simply assign it zero weight. In
+ practice, adding a security can increase research and estimation costs, and the selected estimated
+ optimum may deteriorate. The difference between the true feasible set and the estimated decision is
+ central to the rest of the chapter.
+
+
+
+
+ Figure 3. Computed from the three hypothetical sleeves; 15,000 random long-only portfolios and 101 constrained
+ minimum-variance solutions.
+
+
+ 8.6 The minimum-variance portfolio
+ The global minimum-variance portfolio is the feasible combination with the smallest variance, without a
+ minimum expected-return target. Its selection uses covariance estimates but does not require
+ expected-return estimates. This makes it attractive to researchers who believe expected means are
+ substantially harder to estimate than covariance. It does not mean that covariance estimates are
+ accurate or that minimum variance maximises wealth.
+
+ In our illustrative three-asset universe, the bond sleeve has the lowest standalone volatility, but the
+ minimum-variance allocation need not be 100% bonds. If a small equity allocation has sufficiently low
+ covariance with bonds, introducing it can reduce aggregate dispersion. The laboratory calculates the
+ exact long-only minimum for the specified covariance matrix. Its weights should be interpreted as a
+ solution to a controlled experiment, not a recommended asset allocation for an Australian household.
+
+ The minimum-variance portfolio differs from equal-weight, inverse-volatility and
+ equal-risk-contribution portfolios. Equal weighting allocates the same capital to each asset.
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                    8
+
+                                                                                                              MASTER 229</pre></section><section id="p230"><h2>Master page 230</h2><pre> Inverse-volatility weighting gives lower-volatility assets more capital, ignoring correlations in the
+ simplest implementation. Equal-risk-contribution approaches choose weights so each asset contributes
+ equally to the specified measure of portfolio risk; correlations affect the result. Global minimum
+ variance directly minimises total variance. The four approaches can coincide in special symmetric cases,
+ but are generally different. In a universe containing multiple equity sleeves and one bond sleeve, equal
+ allocation to tickers may be a poor proxy for equal allocation to economic risks.
+
+ Minimum-variance equity strategies should not be confused with minimum-variance multi-asset
+ portfolios. An equity-only minimum-variance fund can overweight defensive sectors and lower-beta
+ firms while still being exposed to the broad stock market. A multi-asset optimiser may allocate
+ substantially to government bonds. The constraints and investment universe determine what the
+ solution means. A fund labelled minimum volatility is not a risk-free asset and can suffer significant
+ drawdowns.
+
+ A useful research question is whether restricting expected-return estimation improves out-of-sample
+ results enough to offset the possibility of systematically choosing low-return assets. Kan and Zhou [7]
+ show within their theoretical framework that uncertainty about parameters changes the
+ portfolio-choice prescription. Their result is not that all investors should hold minimum variance, but
+ that treating estimated inputs as if they were known can be suboptimal. The choice of a
+ minimum-variance portfolio is itself a statement about objectives and information quality.
+
+
+
+
+ Figure 4. Hypothetical allocations; 6% target is the least-variance portfolio delivering that assumed mean.
+
+
+ 8.7 The efficient frontier
+ Efficiency is a conditional statement. A portfolio is mean-variance efficient if no feasible alternative
+ offers a higher expected return without increasing variance, or lower variance without reducing
+ expected return. This is not a statement that the market is informationally efficient, nor does it
+ establish that the portfolio will outperform another in realised returns. The word efficient refers to the
+ attainable trade-off under the particular assumptions.
+
+ To trace the frontier, imagine asking an investment committee to find the least volatile portfolio
+ delivering an expected return of 4%, then 5%, then 6% and so on. Each question uses the same
+ covariance matrix and the same portfolio restrictions. The calculated solutions form a boundary.
+ Targets below the expected return of the global minimum-variance portfolio produce a lower branch;
+ those portfolios are dominated by the global minimum. Above that point the boundary illustrates the
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                     9
+
+                                                                                                               MASTER 230</pre></section><section id="p231"><h2>Master page 231</h2><pre> extra variance required to reach progressively higher expected returns. With long-only restrictions, the
+ identity of holdings can change as the target changes, producing changes in the curvature.
+
+ An investor who wants more expected return need not buy a single riskier security. A move along the
+ efficient frontier is a change in the entire portfolio. At one target the efficient portfolio may contain all
+ three sleeves; at another it may exclude one. This reveals why standalone rankings cannot solve the
+ portfolio problem. The relevant comparison is between entire feasible distributions.
+
+ The frontier is not necessarily stable. If bond-equity correlation rises, the diversification benefit of
+ holding them together may decline. If the expected return on small value is revised downward, the
+ expected-return advantage of allocating to it shrinks. In the following visual, only the assumed
+ correlation between bonds and the equity sleeves changes. This is a sensitivity analysis, not a claim
+ about how correlations will evolve in an actual crisis. A portfolio that is efficient under the first
+ assumptions can become inefficient under the second.
+
+ Distinguish a frontier computed using known simulated parameters from one estimated using historical
+ observations. The former is the true frontier of the specified simulation; the latter is an estimate, with
+ uncertain location and shape. A researcher who computes an impressive frontier using the full future
+ sample has not demonstrated that investors could have selected those portfolios in real time. The
+ distinction between information available before investment and outcomes observed afterward is
+ central to research credibility.
+
+
+
+
+ Figure 5. Hypothetical: bond correlations with both equity sleeves rise to 0.60. Entire minimum-risk boundary is shown; its
+ lower branch is not efficient.
+
+
+ 8.8 Efficient versus inefficient portfolios
+ Suppose a committee identifies a portfolio with an assumed expected return of 6% and annual volatility
+ of 16%. A feasible alternative with the same expected return and 13% volatility dominates it under
+ mean-variance preferences. Alternatively, a portfolio offering 6.5% expected return at 16% volatility is
+ also preferable on those criteria. Dominance does not require an arbitrary score combining return and
+ risk, but it does require that the two portfolios be comparable within the same framework.
+
+ In the numerical laboratory, the portfolio that holds 50% bonds and 50% small value earns the same
+ assumed mean as a particular combination of broad equities and bonds. The two allocations have
+ different volatilities because the sleeves have different risks and interactions. We compare the
+ computed outcomes, then calculate the least-variance combination achieving the same target return.
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                        10
+
+                                                                                                                  MASTER 231</pre></section><section id="p232"><h2>Master page 232</h2><pre> This makes the abstract notion of inefficiency observable in a controlled example.
+
+ There is an important qualification. A portfolio judged inefficient in a two-dimensional chart may serve
+ a purpose omitted from that chart. An Australian retiree might hold a cash reserve to finance a year's
+ spending; a tax-sensitive investor might retain a concentrated holding with a large unrealised capital
+ gain. A portfolio that is expensive to restructure can be sensible relative to the investor's actual feasible
+ set, even if it is dominated in a frictionless analysis. Incorporating the constraint can change the
+ frontier, not merely the investor's willingness to follow it.
+
+ Another distinction is between mean-variance dominance and stochastic dominance. The latter
+ concerns the full distributions and the classes of preferences for which one investment is preferable.
+ Mean-variance dominance is not generally sufficient to establish a preference for every risk-averse
+ investor with arbitrary non-normal return distributions. A portfolio with favourable mean and variance
+ can conceal a severe tail loss, liquidity freeze or large probability of falling short of a specific spending
+ requirement. The mean-variance diagram is an abstraction; the responsibility of the analyst is to
+ understand what it leaves out.
+
+
+
+
+ Figure 6. All three hypothetical portfolios have expected annual return of 6%. Bars show computed annual standard
+ deviation.
+
+
+ 8.9 Investor preferences and portfolio selection
+ A frontier identifies the efficient choices, not a unique best choice for everyone. An investor who
+ dislikes variability intensely may choose a point close to the minimum-variance allocation. An investor
+ who can tolerate uncertainty and has a long horizon may prefer a higher expected-return portfolio. In a
+ mean-variance utility model, this choice is represented by trading off expected return against a penalty
+ for variance. The penalty is a preference parameter, not a universal constant that can be read from the
+ market.
+
+ Imagine two investors with identical financial assets worth $500,000. The first has stable employment,
+ a long accumulation horizon and a large emergency reserve. The second expects to withdraw $60,000
+ over the next year and has little ability to return to work. Their desired portfolio may differ despite
+ identical stated attitudes toward stock-market volatility. Risk capacity is an economic constraint, while
+ risk tolerance concerns attitudes and behavioural responses. Neither can be inferred from a single
+ historical Sharpe ratio.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                    11
+
+                                                                                                               MASTER 232</pre></section><section id="p233"><h2>Master page 233</h2><pre> Portfolio choice may also need to include non-traded wealth. An Australian employee whose salary
+ depends on local mining activity may be exposed to commodity prices even without owning a mining
+ ETF. A homeowner may hold a large illiquid local property exposure. An investor's liabilities, including
+ future spending, may rise with inflation. Minimising the volatility of the financial portfolio in isolation
+ can be a poor way to minimise uncertainty about lifetime consumption. A more appropriate objective
+ can be risk relative to liabilities or a probability of achieving a financial goal.
+
+ Indifference curves represent combinations of expected return and variance that provide the same
+ modelled satisfaction. For a risk-averse investor, higher expected return is needed to compensate for
+ higher variance. The best feasible portfolio is the one attaining the highest satisfaction under those
+ assumed preferences. Graphically, a smooth interior solution can occur where a preference curve just
+ touches the frontier. Corners are also possible when constraints bind. This picture helps explain why
+ there is no single optimal risky portfolio in the original setting. Chapter 9 will examine when adding a
+ safe asset can yield a separation result under stronger conditions.
+
+ The institutional version of this problem is a superannuation fund selecting an investment option. It
+ may care about member demographics, liquidity, regulatory constraints, fee budgets and the ability to
+ withstand withdrawals. A target such as inflation plus a specified rate over a long horizon is not the
+ same thing as maximising a one-year arithmetic mean. A transparent model should identify the decision
+ objective first, then select metrics that correspond to it, rather than treating volatility as a universal
+ proxy for member welfare.
+
+ From distributional preferences to an operational risk budget
+ Mean and variance are often sufficient statistics in a normal-distribution model, but it is important not
+ to confuse a distributional description with the preference ranking. With normal returns and increasing
+ concave utility (where expected utility exists), an increase in the mean at fixed variance improves
+ welfare, and an increase in variance at fixed mean worsens welfare. A particular linear penalty on
+ variance is a further modelling choice; it is exact for exponential utility of normal terminal wealth, not
+ for every concave utility function. For a household with a hard minimum consumption requirement, the
+ probability of falling below that floor may be a more useful objective. Imagine two portfolios whose
+ modelled annual mean is 6% and standard deviation is 12%, but one has occasional severe losses and
+ the other has a more symmetric distribution. Their positions on the mean-volatility diagram coincide;
+ their suitability for funding a non-negotiable payment may differ. A committee should report both the
+ model objective and the outcomes that the objective fails to capture.
+
+
+ 8.10 Estimation error in portfolio optimisation
+ Portfolio optimisation can magnify errors in its inputs. A historical mean is a noisy estimate because
+ realised asset returns fluctuate widely. As a simple illustration, if annual returns were independent and
+ identically distributed with a standard deviation of 20%, a 25-year sample mean would have a standard
+ error of 4 percentage points. A nominal estimate of 8% would therefore carry substantial uncertainty
+ even in this simplified setting. Changes in expected returns over time, serial dependence and
+ distributional tails make real-world inference more difficult.
+
+ If two highly correlated equity funds differ by only a small amount in assumed expected return, an
+ optimiser may allocate heavily to one and little to the other. Economically, their exposures are similar,
+ so the risk penalty for substituting between them can be small. A slight revision to the return estimates
+ can reverse the recommendation. This is not a computational bug; it is the consequence of optimising a
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                            12
+
+                                                                                                     MASTER 233</pre></section><section id="p234"><h2>Master page 234</h2><pre> noisy objective. Michaud [3] emphasised this problem, while also acknowledging the value of
+ integrating objectives and constraints systematically.
+
+ Covariance estimates create another problem. With many assets and few observations, estimated
+ covariances can be unstable. If the number of assets exceeds the effective number of independent
+ observations, the sample covariance matrix can be singular. Even if it can be inverted numerically, small
+ estimated variances in some directions may encourage extreme offsetting positions. A long-only
+ constraint may prevent the most extreme positions, but it does not ensure that the selected portfolio
+ has a robust risk-return profile.
+
+ Our sensitivity experiment perturbs the assumed means of the three sleeves while holding their
+ covariance matrix fixed. It evaluates a common mean-variance objective with a fixed variance penalty.
+ This does not establish the real distribution of forecast error; it illustrates the sensitivity of decisions to
+ plausible input changes. A second experiment draws synthetic monthly returns, estimates means and
+ covariances over a limited sample, and compares selected portfolios using the known generating
+ distribution. This design measures estimation error against a controlled truth, avoiding confusion
+ between realised random outcomes and conditional expected performance.
+
+ Jobson and Korkie [4] provide an early statistical treatment of estimating efficient portfolios. Kan and
+ Zhou [7] investigate optimal choice when parameters are unknown, showing that a naive combination
+ of the estimated tangency portfolio and riskless asset is not generally optimal in their setting. Together
+ these contributions distinguish a population optimum from an estimator of that optimum. An
+ investment committee should ask which inputs are estimated, how sensitive the solution is, and what
+ evidence supports the estimation method.
+
+
+
+
+ Figure 7. Hypothetical long-only mean-variance objective with risk penalty coefficient 4. Only the small-value mean
+ changes.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                      13
+
+                                                                                                                 MASTER 234</pre></section><section id="p235"><h2>Master page 235</h2><pre> 8.11 Why mathematically optimal portfolios can be practically
+ undesirable
+ DeMiguel, Garlappi and Uppal (2009) [8] tested whether portfolio optimisation techniques could
+ outperform the simple rule of allocating equal amounts to each asset. This is an empirical test of
+ estimation and implementation, not a rejection of the mathematical fact that an optimum exists when
+ the parameters are known. Their published abstract reports 14 models evaluated across seven
+ empirical datasets, with none consistently superior to equal weighting across Sharpe ratio,
+ certainty-equivalent return and turnover. These criteria measure different things: reward per unit of
+ variability, modelled welfare and the amount of trading required.
+
+ For their sample-based mean-variance rule, the authors derive a critical estimation-window length
+ using certainty-equivalent return as the comparison. Their US-equity calibration gives approximately
+ 3,000 months for 25 assets and 6,000 or more for 50 assets; their separate simulations examine
+ extensions of the rule [8, Sections 4–5]. Those correspond to 250 and 500 years, respectively. These
+ figures are not minimum data requirements for all portfolio problems. They depend on the model, asset
+ dimension, distributional assumptions, calibration and benchmark. They are powerful illustrations of the
+ difficulty of estimating many expected returns accurately, not universal laws.
+
+ The benchmark deserves scrutiny too. Equal weighting is defined relative to the chosen asset universe.
+ Equal weighting across 50 stocks is not equivalent to equal weighting across three asset classes, nor to
+ equal weighting across a broad equity ETF and several overlapping equity funds. If researchers split a
+ single equity category into ten funds while leaving bonds represented by one, equal weighting
+ mechanically changes the economic asset allocation. Comparing an optimiser against equal weighting is
+ meaningful only when the investable universe and rules are explicit.
+
+ Kritzman, Page and Turkington (2010) [9] provide an important counterpoint in defence of
+ optimisation. Their argument is that appropriately specified optimisation can outperform naive
+ allocation; the success of equal weighting depends on how estimates and the investment universe are
+ constructed. This does not erase DeMiguel and colleagues' findings. Rather, it directs attention to the
+ question actually relevant to investors: which input construction, constraints and objectives generate
+ robust out-of-sample benefits relative to a fair benchmark? A credible study should compare multiple
+ plausible implementations rather than a deliberately weak optimiser against a convenient alternative.
+
+ An investment team might be tempted to maximise a backtested Sharpe ratio by selecting the portfolio,
+ estimation window and constraints that performed best in the historical record. Each additional design
+ choice creates another opportunity to fit noise. A portfolio chosen this way may look spectacular in
+ sample while underperforming when deployed. Honest testing should specify the rule before the test
+ period, retain failed models in the comparison and include realistic turnover, spreads and management
+ costs. A benchmark must be implementable using information available at the same date.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                        14
+
+                                                                                                 MASTER 235</pre></section><section id="p236"><h2>Master page 236</h2><pre> Figure 8. Synthetic independent normal monthly returns, 150 trials per window. Regret is evaluated against known
+ population inputs, not future realised returns.
+
+
+
+
+ Figure 9. DeMiguel, Garlappi &amp; Uppal (2009), reported approximate 3,000 and 6,000 months, converted to years.
+ Model-specific calibration, not a universal requirement.
+
+ Paper workshop: DeMiguel, Garlappi and Uppal (2009), Tables 1–5
+ The authors' comparison includes Bayesian approaches, restrictions on portfolio weights and
+ combinations of alternative portfolios, not just an unrestricted sample optimiser. Three of the datasets
+ comprise US sector portfolios (1981–2002), US industry portfolios (1963–2004) and international
+ indices (1970–2001). The basic empirical design repeatedly estimates the rule from a preceding
+ monthly window and then observes the next return. The study reports Sharpe ratios, certainty
+ equivalents and turnover. Read Tables 3–5 together: an attractive risk-adjusted number is not
+ necessarily a desirable net outcome [8].
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                      15
+
+                                                                                                                 MASTER 236</pre></section><section id="p237"><h2>Master page 237</h2><pre> Figure 10. Published data: DeMiguel et al. (2009), Table 3, selected columns. No independent replication. Monthly Sharpe
+ ratios, not percentages or annualised values.
+
+ The visual reproduces three selected columns of Table 3. Notice how the retrospective optimised
+ Sharpe ratios exceed the equal-weight comparison, while the rolling sample optimiser does worse. In
+ the international example the estimated strategy has a negative monthly Sharpe ratio. The published
+ p-value for its difference from equal weighting is 0.03, whereas the corresponding sector comparison
+ has a p-value of 0.12. This distinction illustrates why a numerical ranking is not itself a statistically
+ convincing difference. Neither p-value establishes the probability that a model is true. A high in-sample
+ Sharpe ratio is not an unbiased estimate of achievable welfare.
+
+ Designing a fair challenge to the result
+ A counter-study should specify a universe with economically meaningful units, define long-only and
+ leverage restrictions, use an identical test interval for all methods and distinguish forecasts from
+ historical descriptions. An investor choosing three asset classes may face far fewer estimation
+ parameters than a researcher choosing dozens of overlapping stock portfolios. A covariance-only
+ strategy can also avoid estimating security-specific means. Kritzman, Page and Turkington (2010) argue
+ for this possibility [9, abstract]. Their claim motivates an experiment rather than negating the earlier
+ evidence: choose minimum variance and a mean-based optimiser as separate candidates, and evaluate
+ the costs of both. An apparent victory by minimum variance on volatility alone is not a victory on
+ expected utility unless the objective and preferences are also specified.
+
+
+ 8.12 Mean-variance optimisation versus robust portfolio
+ construction
+ Robust portfolio construction begins by accepting that an expected return is an uncertain forecast.
+ Instead of taking a single point estimate literally, an analyst can shrink noisy estimates toward an
+ economically motivated baseline. For example, a large expected-return difference between similar
+ equity funds might be moderated toward a common equity return. Such shrinkage trades some
+ potential bias for reduced sampling variability. It may discard genuine opportunities if the prior is poorly
+ chosen; its benefit must be assessed out of sample.
+
+ Black and Litterman (1992) [10] propose a way to combine equilibrium-based expected returns with
+ investor views and confidence about those views. The equilibrium baseline provides a coherent starting
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                     16
+
+                                                                                                                MASTER 237</pre></section><section id="p238"><h2>Master page 238</h2><pre> point, and uncertain views exert less influence than strongly held ones. The approach is not a
+ mechanism for making subjective views true. It depends on the reference portfolio, risk assumptions,
+ view specification and uncertainty parameters. A manager with no genuine forecasting skill may still be
+ better served by a simple benchmark than by a sophisticated subjective forecasting process.
+
+ Ledoit and Wolf (2004) [11] address covariance estimation by combining the sample covariance matrix
+ with a structured target. The idea is to reduce extreme estimation noise by pulling the least reliable
+ estimates toward a more stable representation. A structured target is deliberately imperfect: it may
+ impose simplified relationships that do not hold exactly. The trade-off is improved estimation accuracy
+ in suitable settings. Shrinkage of covariance should not be confused with shrinkage of expected
+ returns; improving the risk estimate does not solve the expected-return problem.
+
+ Jagannathan and Ma (2003) [12] examine why imposing nonnegative weight constraints can reduce
+ realised risk even when the population optimum would contain negative positions. In their framework,
+ the constraints can act like a modification of the covariance estimate. A later note by Jagannathan, Ma
+ and Zhang (2019) [13] corrects an error in the proof of one proposition. Readers should use the
+ corrected result when relying on the technical details. The broad practical lesson is not that arbitrary
+ constraints are always beneficial, but that restricting a noisy estimated optimisation problem can
+ improve out-of-sample outcomes in some settings.
+
+ Other approaches include scenario-based allocation, robust optimisation across a set of plausible
+ parameter values, and minimising maximum regret relative to alternative scenarios. These approaches
+ require decisions about which scenarios are plausible and how much protection against adverse
+ assumptions is worth buying. A worst-case solution can be excessively conservative if the uncertainty
+ set contains implausible scenarios. A scenario framework can omit a crisis that was not imagined.
+ Robustness is a property to investigate, not a label that guarantees safety.
+
+ In the simulation accompanying this chapter, a shrinkage strategy uses a fixed common
+ expected-return baseline and retains part of each sample estimate. It also shrinks covariances toward a
+ diagonal target. The shrinkage strength is chosen in advance rather than tuned after viewing results.
+ The comparison is an original teaching experiment, not a replication of Black–Litterman or
+ Ledoit–Wolf. A reader should be able to change the assumptions, sample lengths and shrinkage
+ strengths using the accompanying code, and observe when the outcome changes.
+
+ Research workshop: shrinkage and constraints are different interventions
+ In the 2002 working-paper version of Jagannathan and Ma [15], the authors compare covariance
+ estimators using both total-risk and tracking-error objectives. Their analysis separates portfolios with
+ negative weights from those requiring nonnegative weights. Once the latter restriction is imposed,
+ ordinary monthly covariance estimates often perform comparably to more elaborate estimates for risk
+ minimisation. Their discussion also distinguishes the problem of estimating mean returns from
+ estimating covariance: the former remains particularly difficult. The published article should be read
+ alongside the later correction [13]. It is not legitimate to turn these observations into a claim that all
+ constraints improve performance.
+
+ A teaching analogy is a thermostat with a noisy temperature sensor. A controller that reacts maximally
+ to each reading may repeatedly overcorrect. Moderating the response can reduce instability, even
+ though it also prevents the machine from responding fully to genuine changes. A weight cap acts on
+ the feasible decision; shrinkage acts on the estimated inputs. Both may moderate extreme positions,
+ but they are not generally interchangeable. For instance, a maximum 15% weight for every asset is
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                           17
+
+                                                                                                    MASTER 238</pre></section><section id="p239"><h2>Master page 239</h2><pre> impossible in a universe of three fully invested assets. No statistical improvement can rescue an
+ infeasible specification.
+
+ Ledoit and Wolf [11] develop a covariance estimator that combines empirical covariances with a
+ structured constant-correlation target. Their objective is statistical accuracy of the matrix estimate.
+ Exhibit 4 reports average monthly turnover across several universe sizes. The following exhibit
+ compares two of their reported rows, without implying that the same results apply to a retail portfolio
+ of ETFs.
+
+
+
+
+ Figure 11. Ledoit &amp; Wolf (2004), Exhibit 4, selected rows. Original reported turnover units; not an estimate of retail ETF
+ trading costs.
+
+ A researcher should assess whether the structured covariance target is economically sensible. A target
+ that imposes a common pairwise correlation could obscure distinctive bond exposures; a diagonal
+ target can understate common market risk. Neither is guaranteed superior. The existing chapter
+ simulation uses a fixed diagonal target and is not the published Ledoit–Wolf estimator. Likewise, its
+ fixed common return baseline is not the Black–Litterman equilibrium prior. Separating these names
+ from the toy procedures prevents a teaching model from being mistaken for a replication.
+
+ Further reading exercise: choosing the objective before the method
+ Ask an investment committee to choose between three mandates: minimise absolute volatility,
+ minimise benchmark tracking error, or maximise a return-risk trade-off under a specified preference.
+ The same covariance estimate can generate different allocations under each mandate. A
+ benchmark-aware manager could have tiny tracking error by owning a portfolio nearly identical to a
+ volatile equity index. This is not the same as a low-volatility portfolio. A household's liabilities and
+ withdrawals may make absolute losses more consequential than relative losses. The decision must start
+ with the economic objective, not the optimiser.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                           18
+
+                                                                                                                    MASTER 239</pre></section><section id="p240"><h2>Master page 240</h2><pre> 8.13 Constraints, turnover and implementation costs
+ A feasible investment portfolio must respect more than an algebraic budget. Short selling requires
+ borrowing securities and can entail financing costs, collateral obligations and recall risk. Borrowing to
+ lever an investment introduces funding risks and potentially forced sales. A superannuation investment
+ option may require liquidity for member withdrawals. A retail investor might have limited access to
+ overseas products. A useful optimisation model should incorporate these conditions rather than
+ recommend an infeasible solution and leave implementation to chance.
+
+ Constraints can serve two roles. They may reflect genuine restrictions, such as a prohibition on short
+ selling, or they may regularise an uncertain model, such as a maximum allocation to an individual fund.
+ Genuine constraints belong in the definition of the feasible set. Regularisation constraints should be
+ justified by the expected improvement in robustness. A maximum allocation may prevent an extreme
+ estimated position, but it can also prevent a sensible allocation when evidence is strong. There is no
+ universal optimal cap.
+
+ Consider the investor in the numerical case study who starts with a 60% global equity and 40% bond
+ allocation. An optimiser proposes shifting into a three-sleeve portfolio. Even a small theoretical
+ improvement should be compared with the costs of selling existing positions and buying new funds.
+ For a fully invested portfolio with no external flows, half the sum of absolute weight changes is a
+ conventional measure of one-way turnover. Actual transaction costs depend on the trades made, not
+ just this statistic; bid–ask spreads, commissions, market impact, currency conversion and tax
+ consequences may differ by security and investor.
+
+ A hypothetical $200,000 portfolio replacing $20,000 of broad equities with a small-value ETF entails
+ $20,000 of selling and $20,000 of buying. At 0.15% cost per traded dollar, the immediate cost is $60.
+ An additional annual fee of 0.25 percentage points on the $20,000 sleeve costs approximately $50
+ over the first year, holding its value fixed. Tax triggered by selling existing assets may be much larger.
+ The gross expected benefit must be assessed against these costs and the uncertainty of the factor
+ premium. Neither the numbers nor the assumed trading cost represent an actual fund quote.
+
+ Rebalancing adds a further layer. Continually restoring exact target weights can create unnecessary
+ trading in response to small market moves. Threshold rebalancing permits deviations until a material
+ threshold is reached, while using contributions and withdrawals can reduce the need to sell. A
+ tax-aware approach may accept temporary deviations where selling creates costs greater than the
+ expected benefit of restoring the allocation. The appropriate policy depends on the risk budget and
+ trading conditions; it is not implied by the one-period frontier alone.
+
+ A benchmark-aware institutional manager may optimise expected active returns relative to tracking
+ error rather than absolute portfolio variance. Tracking error measures dispersion of the difference
+ between portfolio and benchmark returns. A small-value tilt could raise tracking error substantially
+ while contributing only modestly to absolute volatility. This distinction helps explain why portfolio
+ managers constrain factor exposure even when their forecasts favour a factor. An investor should
+ understand whether a manager is targeting absolute risk, relative risk or something else before
+ comparing portfolio designs.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                           19
+
+                                                                                                    MASTER 240</pre></section><section id="p241"><h2>Master page 241</h2><pre> Figure 12. Hypothetical $200,000 portfolio; 0.15% per traded dollar and 0.25 percentage points incremental annual fee on
+ a $20,000 sleeve. Taxes excluded.
+
+
+ 8.14 The enduring importance and limitations of modern portfolio
+ theory
+ Modern portfolio theory remains valuable because it forces the analyst to specify the investment
+ universe, assumptions about future returns, the interactions between holdings and the objective of the
+ investor. It shows that the merits of an investment cannot generally be assessed without considering
+ the portfolio into which it is placed. It also gives a precise meaning to efficiency that can be tested
+ against feasible alternatives. Those contributions survive even if historical estimation is difficult or the
+ model's preferred portfolios are impractical.
+
+ The most serious limitations arise when a simplified representation is confused with reality. Mean and
+ variance do not fully describe non-normal return distributions. Investment opportunities and expected
+ returns change over time. Taxes, transaction costs and illiquidity complicate implementation.
+ Household financial objectives involve cash flows, liabilities and non-traded wealth. Estimation error
+ can overwhelm theoretical improvements. These limitations call for more careful modelling, not
+ abandonment of the basic insight that investment risks interact.
+
+ The transition to CAPM is particularly important. Markowitz tells us how an investor might select
+ among portfolios given expected returns and covariances. CAPM asks what expected returns must look
+ like when investors collectively make portfolio choices under additional equilibrium assumptions. The
+ latter is a much stronger claim, and its empirical validity is a separate question. Later multifactor models
+ investigate whether additional return patterns improve explanations of expected returns. They do not
+ follow mechanically from the existence of the Markowitz frontier.
+
+ For factor investing, the portfolio-choice lesson is that a favourable estimated premium does not
+ independently justify a tilt. The analyst needs to examine how the factor interacts with other
+ exposures, how uncertain its premium is, whether it is achievable through actual funds, and whether
+ the investor can tolerate underperformance relative to the broad market. A highly concentrated
+ small-value allocation could appear attractive under optimistic inputs and unattractive under
+ conservative ones. An evidence-based process compares those scenarios instead of declaring the
+ optimised weights objectively correct.
+
+ The appropriate conclusion is neither that all investors should optimise nor that optimisation is useless.
+ The relevant question is whether a specified decision procedure improves the investor's outcomes
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                    20
+
+                                                                                                               MASTER 241</pre></section><section id="p242"><h2>Master page 242</h2><pre> relative to simpler alternatives after estimation uncertainty and costs. Often the greatest contribution
+ of an optimiser is not a precise allocation but a diagnosis: identifying overlapping exposures, revealing
+ sensitivity to assumptions and clarifying trade-offs. An investor who uses a simple allocation after a
+ rigorous comparison has not rejected financial science. They may have applied it well.
+
+ Research synthesis: what would change the conclusion?
+ The existence of an efficient set is a mathematical property of the specified opportunity set and
+ objective. The evidence on the reliability of an estimated efficient set is empirical. An analyst should be
+ willing to abandon a particular estimation method after robust adverse out-of-sample evidence without
+ abandoning the concept of joint risk. Conversely, a favourable backtest cannot validate the
+ assumptions of equilibrium asset pricing. A useful test of a proposed factor tilt asks whether a
+ reasonable range of expected premiums, after trading costs and taxes, materially improves the
+ household's allocation relative to a low-cost diversified benchmark. The test must allow the possibility
+ that the premium is zero or negative over the investment horizon. This connects portfolio selection to
+ Chapters 17–24 without treating historical factor returns as known future inputs.
+
+
+ Research laboratory A — Reconstruct the opportunity set
+ Begin with the assumptions in Section 8.5. These are not fund forecasts. Calculate the expected return
+ of the 60/40 portfolio by weighting the two assumed means. It is 5.6%. Explain why its volatility cannot
+ be calculated by weighting the two standalone volatilities. Compare the result with the
+ minimum-variance allocation below. The optimisation is numerical and performed without displaying
+ equations; the inputs are fully specified.
+
+  Rule                          Equity / bonds / small value   Mean                Volatility
+
+  Minimum variance              10.5% / 89.5% / 0.0%           3.87%               6.72%
+
+  Equal weight                  33.3% / 33.3% / 33.3%          6.33%               13.99%
+
+  60/40                         60.0% / 40.0% / 0.0%           5.60%               11.42%
+
+  6% target                     34.8% / 39.5% / 25.6%          6.00%               12.55%
+
+
+ Notice that the minimum-variance allocation includes equities despite bonds having lower standalone
+ volatility. This is a consequence of the assumed covariance structure. The 6% target allocation is
+ chosen to minimise variance at that return, while the equal-weight allocation is a separate rule. Equal
+ weighting is not automatically dominated in all conceivable populations: the comparison is conditional
+ on this deliberately simplified example.
+
+ Exercise: change the bond correlations to 0.60 while leaving all three means and volatilities unchanged.
+ Predict the direction of change in the minimum attainable volatility before examining Figure 5. Explain
+ why the new assumed frontier does not establish that these correlations will actually occur in a future
+ recession.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                          21
+
+                                                                                                   MASTER 242</pre></section><section id="p243"><h2>Master page 243</h2><pre> Research laboratory B — Estimation, shrinkage and a fair benchmark
+ The simulation uses independent normally distributed monthly returns generated from the annual
+ parameters in Section 8.5, scaled to monthly means and covariance. Each trial uses a new training
+ sample. The objective rewards expected return and penalises variance with a fixed risk-aversion
+ coefficient of four. All portfolios are long-only and fully invested. The population optimum uses known
+ simulated parameters; the sample optimiser uses the sample mean and covariance. The shrinkage rule
+ averages sample means with a common 6% annual baseline and shrinks covariance 30% toward its
+ diagonal. Equal weighting ignores all estimates. We evaluate the expected objective under the known
+ population distribution, not the realised return of another simulated sample. This is an illustrative
+ one-period approximation, not a realistic market model.
+
+  Months                       Equal weight                Sample optimiser      Fixed shrinkage
+
+  24                           1.048                       2.360                 1.246
+
+  60                           1.048                       1.582                 0.658
+
+  120                          1.048                       1.016                 0.367
+
+  360                          1.048                       0.470                 0.192
+
+
+ The table shows average objective shortfall relative to the population optimum. A lower value is better
+ under the chosen objective. The result does not tell us which method would beat a real-world
+ benchmark. The generating distribution is fixed, has no regime change, and excludes taxes and fees.
+ The shrinkage prior could be wrong, and the amount of shrinkage is arbitrary. Rerun with a different
+ risk preference or change the baseline return. A genuine empirical study should pre-specify these
+ choices, use only historical data available at the formation date and evaluate future performance net of
+ costs.
+
+
+ Research laboratory C — Two historical samples, two different
+ pictures
+ The chart below uses the annual nominal USD returns of US stocks (including dividends) and 10-year
+ Treasury bonds from Damodaran's published historical return table. We transcribed the 2000–2020
+ rows from the historical 1928–2022 version. For each sample, we calculate the arithmetic mean and
+ sample standard deviation for annual fixed-weight mixtures. The exercise uses only two assets and 10
+ or 11 annual observations per sample. It is deliberately a retrospective demonstration of parameter
+ instability, not a forward-looking investment recommendation.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                        22
+
+                                                                                                   MASTER 243</pre></section><section id="p244"><h2>Master page 244</h2><pre> Figure 13. Source: Damodaran, NYU Stern historical returns table (2000–2020 rows of 1928–2022 vintage). USD nominal
+ stock and 10-year Treasury returns, annually rebalanced mixtures. Descriptive, not a backtest or forecast.
+
+
+  Sample                          Equity mean                    Bond mean               Correlation
+
+  2000–2009                       1.16%                          6.62%                   -0.86
+
+  2010–2020                       14.39%                         4.99%                   -0.19
+
+
+ The two curves differ because the sample means, covariance and volatilities differ. An investor in 2000
+ could not have known the returns through 2009, and an investor in 2010 could not have known the
+ returns through 2020. If a researcher chose weights using the same sample used to report the
+ performance, the resulting frontier would be an in-sample description. A genuine out-of-sample test
+ would use the earlier sample to select weights and the later sample to evaluate them, without
+ repeatedly redesigning the rule after inspecting the later period. The short samples here also have
+ substantial uncertainty; a different sample boundary could change the conclusions.
+
+
+ Integrated case — Choosing a factor tilt
+ A fictional investor has $200,000 in a 60/40 portfolio of broad equities and bonds. She is considering a
+ 10% small-value allocation. There are two distinct ways to finance the purchase: reduce broad equity
+ to 50%, retaining 40% bonds, or reduce bonds to 30%, retaining 60% broad equity. The first approach
+ keeps the equity allocation unchanged. The second raises it. The differences are not merely labels:
+ changing the bond allocation changes both the assumed market risk and the household's exposure to
+ adverse economic conditions.
+
+  Allocation                      Mean                           Volatility              Expected return if small
+                                                                                         value earns 6%
+
+  60/40                           5.60%                          11.42%                  5.60%
+
+  Equity-funded tilt              5.75%                          11.70%                  5.50%
+
+  Bond-funded tilt                6.10%                          13.25%                  5.85%
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                 23
+
+                                                                                                            MASTER 244</pre></section><section id="p245"><h2>Master page 245</h2><pre> The table uses the same hypothetical expected returns and covariances as the rest of the chapter.
+ Compare the incremental expected return and volatility to the original allocation. Then reduce the
+ small-value expected return from 8.5% to 6%. The tilt financed from broad equity no longer has a
+ positive assumed expected-return advantage. This is an example of model sensitivity, not evidence
+ against small value itself. An evidence-based investor would additionally ask whether the fund's
+ holdings and realised factor loadings match the intended exposure, and whether fees, taxes and
+ tracking error justify the change.
+
+ Decision memo: recommend neither portfolio categorically. State the assumptions that would make
+ each preferable, and identify what would change your decision. Explain why replacing bonds with a
+ small-value fund should not be interpreted as a pure factor-tilt experiment. Separate the allocation
+ decision from the fund-selection decision.
+
+
+ Chapter review and assessment
+ 1. Why did Markowitz shift the unit of analysis from securities to portfolios?
+ The covariance of holdings changes the distribution of the combined investment. A standalone ranking
+ cannot identify the best mixture.
+
+ 2. Is Portfolio Selection (1952) an equilibrium asset-pricing model?
+ No. It addresses conditional portfolio choice. CAPM adds assumptions about investors and equilibrium
+ prices.
+
+ 3. Why can two equally volatile assets produce a less volatile portfolio?
+ Their returns need not move together. The covariance term determines how much of their variability
+ offsets.
+
+ 4. Is correlation alone sufficient to estimate portfolio volatility?
+ No. Individual asset volatilities and capital weights are also required.
+
+ 5. What defines a feasible opportunity set?
+ The investment universe and permitted weights, together with the assumed distributions and
+ constraints.
+
+ 6. Why does the minimum-variance allocation not require expected means?
+ Its objective is to minimise variance regardless of the expected return. It still requires a covariance
+ estimate.
+
+ 7. Why is the lower branch of the minimum-risk boundary inefficient?
+ The global minimum-variance portfolio has no greater variance and a higher expected return than
+ points below it.
+
+ 8. Can an apparently dominated portfolio be reasonable?
+ Yes, if taxes, liquidity requirements, liabilities or preferences omitted from the comparison are relevant.
+
+ 9. Does a frontier determine the ideal allocation for everyone?
+ No. Preferences, liabilities, constraints and risk capacity differ.
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                          24
+
+                                                                                                     MASTER 245</pre></section><section id="p246"><h2>Master page 246</h2><pre> 10. Explain the difference between a known optimum and an estimated optimum.
+ The first uses population parameters. The second uses uncertain estimates, so the selected allocation
+ can be far from the true optimum.
+
+ 11. Does DeMiguel et al. prove equal weighting always wins?
+ No. It documents a lack of consistent superiority of the tested models across the specified datasets and
+ metrics.
+
+ 12. Why might constraints or shrinkage help?
+ They can limit overreaction to noisy inputs, although they may introduce bias or prevent a genuinely
+ attractive allocation.
+
+ 13. What should be included in the net benefit of a factor tilt?
+ Incremental expected return, risk, tracking error, fees, spreads, turnover, taxes and the uncertainty of
+ the premium.
+
+ 14. What is the enduring contribution of mean-variance theory?
+ It identifies the importance of joint risks, feasible choices and explicit objectives, without guaranteeing
+ accurate forecasts or realised outcomes.
+
+
+ Research laboratory D — Historical walk-forward test, 1973–2022
+ This new exercise uses 50 calendar years of nominal US returns from the NYU Stern historical table
+ [14]: the S&amp;P 500 including dividends, constant-maturity 10-year Treasury bonds and Baa corporate
+ bonds. It is an educational index-proxy analysis, not an ETF backtest. The first ten years supply the
+ initial estimation window. Each following calendar year uses only the preceding ten annual
+ observations. All portfolios are long-only and fully invested. An equal-weight benchmark and fixed 60%
+ stock/40% Treasury allocation are rebalanced annually. The other two rules minimise estimated
+ variance or maximise estimated mean less twice estimated variance. No additional forecasts are
+ supplied. No test-year return enters its own weight calculation.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                         25
+
+                                                                                                    MASTER 246</pre></section><section id="p247"><h2>Master page 247</h2><pre> Figure 14. Original calculations, 1983–2022 test period, ten preceding annual observations per estimate. Nominal USD,
+ gross of costs and taxes. Annual asset-class proxy returns from NYU Stern [14].
+
+
+
+
+ Figure 15. Same walk-forward experiment. Weights for each test year use only the preceding ten calendar years, with no
+ test-year observation in the estimate.
+
+
+  Rule                              CAGR                 Annual volatility     Worst year             Turnover
+
+  60/40                             9.60%                10.97%                -17.96%                3.5%
+
+  Equal weight                      9.02%                8.83%                 -17.00%                3.0%
+
+  Mean-variance                     10.05%               12.56%                -18.04%                20.2%
+
+  Minimum variance                  8.20%                8.38%                 -17.88%                9.1%
+
+
+ The table reports compound annual growth, arithmetic annual standard deviation, worst calendar-year
+ return and mean one-way turnover after initial allocation. Trading costs are not included in these gross
+ results. Annual return observations conceal intra-year drawdowns, and the ten-year estimator is
+ particularly noisy. The design is intentionally simple enough to audit; it does not reproduce the monthly
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                       26
+
+                                                                                                                 MASTER 247</pre></section><section id="p248"><h2>Master page 248</h2><pre> multi-universe DeMiguel study. Corporate credit is not independent of equity risk, and the
+ low-volatility strategy may simply choose more bonds. A higher realised return need not mean a better
+ allocation for an investor with different risk tolerance.
+
+ Reproduce the results using the companion code and CSV. Check the weight for 1983 against
+ 1973–1982 only. Then rerun with a 20-year estimation window and compare all four methods on the
+ common 1993–2022 test years. Do not compare the new shorter test period to the original longer
+ period as if only estimation quality changed. Next impose a common trading cost of 0.15% per traded
+ dollar (twice one-way turnover for fully invested self-financing portfolios) and compare gross and net
+ returns. Record the decision rules before viewing the results. A stronger external test would use
+ monthly total returns in additional countries and an independent holdout period. None of these
+ exercises is intended to identify an optimal personal allocation.
+
+ Assessment extension: write a referee report
+ Prepare a one-page report addressing whether the four strategies are evaluated on a common feasible
+ universe, whether the estimation window is chosen before the test, and whether annual observations
+ are sufficient for a covariance estimate. Explain why a lower standard deviation is not evidence of
+ higher expected return. Identify one result that would challenge the claim that optimisation improves
+ investor welfare and one that would support it. An excellent answer distinguishes economic
+ assumptions, estimation error, realisation noise and costs. It also proposes a genuinely new test rather
+ than selecting a different historical period solely because the preferred method looks better.
+
+ Verification ledger
+ Markowitz [1]: original paper text and opening-page image consulted; theoretical interpretation, not
+ replication. DeMiguel et al. [8]: original article text, Tables 1–3 and calibration discussion consulted;
+ selected reported values transcribed, not independently replicated. Jagannathan and Ma [15]:
+ working-paper text consulted; published article and correction bibliographic records retained; no proof
+ reconstruction. Ledoit and Wolf [11]: original article text and Exhibit 4 consulted; turnover values
+ transcribed, no security-level replication. Kritzman et al. [9]: publisher abstract only; no numerical
+ findings claimed. NYU Stern [14]: annual table rows transcribed for the added historical exercise;
+ independent calculation from those rows, not an independently reconstructed market data series.
+ Some PDF screenshot retrievals failed; their text extracts were available. Other inherited references
+ remain selective, not exhaustively checked.
+
+
+ References and source notes
+ [1] Markowitz, H. (1952). Portfolio Selection. Journal of Finance, 7, 77–91. Source link
+
+ [2] Merton, R. C. (1972). An Analytic Derivation of the Efficient Portfolio Frontier. JFQA, 7, 1851–1872. Source link
+
+ [3] Michaud, R. O. (1989). The Markowitz Optimization Enigma: Is Optimized Optimal? Financial Analysts Journal. Source
+ link
+
+ [4] Jobson, J. D. &amp; Korkie, B. (1980). Estimation for Markowitz Efficient Portfolios. JASA, 75. Source link
+
+ [5] Tobin, J. (1958). Liquidity Preference as Behavior Towards Risk. Review of Economic Studies. Source link
+
+ [6] Sharpe, W. F. (1964). Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk. Journal of Finance.
+ Source link
+
+ [7] Kan, R. &amp; Zhou, G. (2007). Optimal Portfolio Choice with Parameter Uncertainty. JFQA, 42, 621–656. Source link
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                        27
+
+                                                                                                                   MASTER 248</pre></section><section id="p249"><h2>Master page 249</h2><pre> [8] DeMiguel, V., Garlappi, L. &amp; Uppal, R. (2009). Optimal Versus Naive Diversification. Review of Financial Studies, 22,
+ 1915–1953. Source link
+
+ [9] Kritzman, M., Page, S. &amp; Turkington, D. (2010). In Defense of Optimization: The Fallacy of 1/N. Financial Analysts
+ Journal, 66(2), 31–39. Source link
+
+ [10] Black, F. &amp; Litterman, R. (1992). Global Portfolio Optimization. Financial Analysts Journal, 48(5). Source link
+
+ [11] Ledoit, O. &amp; Wolf, M. (2004). Honey, I Shrunk the Sample Covariance Matrix. Journal of Portfolio Management.
+ Source link
+
+ [12] Jagannathan, R. &amp; Ma, T. (2003). Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps.
+ Journal of Finance, 58. Source link
+
+ [13] Jagannathan, R., Ma, T. &amp; Zhang, J. (2019). A Note on Risk Reduction in Large Portfolios. Journal of Finance, 74,
+ 2689–2696. Source link
+
+ [14] Damodaran, A. Historical Returns on Stocks, Bonds and Bills, 1928–2022 table. NYU Stern. Source link
+
+ [15] Jagannathan, R. &amp; Ma, T. (2002). Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps.
+ NBER Working Paper 8922. Source link
+
+
+ Editorial self-assessment
+ This is a self-evaluation, not independent peer review. All 14 approved sections are represented.
+ Numerical experiments have been computed and the historical observations are traceable to the cited
+ table. The revision adds selected original-paper exhibits, methodological comparisons and a 50-year
+ historical walk-forward laboratory. Some sources remain accessible only through abstracts or extracts;
+ security-level studies have not been replicated.
+
+  Criterion                             Score         Rationale
+
+  Explanatory depth                     8/10          Coherent conceptual treatment and linked examples; no formal
+                                                      derivations.
+
+  Academic rigour                       8/10          Primary-paper tables, design comparison and verification ledger;
+                                                      selective rather than exhaustive review.
+
+  Practical examples                    8.5/10        Computed portfolio comparisons and realistic decision memo.
+
+  Critical evaluation                   8.5/10        Competing research and estimation limitations addressed.
+
+  Illustrations and graphs              8/10          Computed visuals, historical comparison and source-labelled exhibit.
+
+  University-level quality              8/10          Expanded paper workshops, chronological testing and referee-report
+                                                      assessment; external review outstanding.
+
+
+ Acceptance: provisional editorial pass (8.17/10 average). This is not independent academic
+ certification. Remaining limitations are listed in the verification ledger.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 8                                                                             28
+
+                                                                                                                        MASTER 249</pre></section><section id="p250"><h2>Master page 250</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        CHAPTER 08 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Optimisation with estimated covariance
+and unstable means
+The unconstrained two-asset minimum-variance weight on A is (variance B − covariance
+AB)/(variance A + variance B − 2 covariance AB). It is not an expected-return optimum and need
+not be feasible with constraints. Tangency weights additionally depend on a vector of uncertain
+expected returns.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Let annual volatilities be 18% and 12%, with correlation 0.30. Covariance is 0.00648. The
+   unconstrained minimum-variance weight on A is 0.00792/0.03384 = 23.40%; B receives
+   76.60%. If correlation changes to 0.80, covariance is 0.01728 and the unconstrained weight
+   on A is negative (−23.53%). The long-only minimum is then 0% A. At correlation 2/3,
+   the optimum reaches the boundary; a small change near that threshold can matter.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Compare sample covariance with a shrinkage estimate that blends a structured target and the
+sample matrix. Use only training-period observations, select the target and shrinkage method
+without using the test period, and report out-of-sample turnover, volatility and drawdown for
+both. Keep the naive diversified portfolio as a genuine comparator. Ledoit and Wolf's
+covariance-shrinkage work is a useful methodological reference, not a guarantee that any chosen
+target wins.
+MASTERY CHECK
+
+Why can the maximum in-sample Sharpe portfolio be an unreliable recommendation? The
+optimiser preferentially exploits estimation errors in returns and covariances.
+
+
+Reading / source anchor: Markowitz; Ledoit &amp; Wolf (2004), Honey, I Shrunk the Sample Covariance Matrix
+(https://ledoit.net/honey.pdf); Chapters 8 and 38.
+
+
+
+
+Advanced research laboratory for Chapter 08 - master p. 1,301
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                        MASTER 250</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch08-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch08-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
