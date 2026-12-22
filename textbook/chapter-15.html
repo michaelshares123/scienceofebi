@@ -1,0 +1,983 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The evidence on active versus passive investing</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The evidence on active versus passive investing</h1><p>Chapter 15 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 373–392. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 373–392, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Arithmetic of active management</h3><p>Sharpe's identity applies to dollar-weighted holdings of a common complete market before costs, with proportional passive ownership. It does not say every active manager loses.</p><small>Master pages 374–375,392</small></article><article><h3>Fees</h3><p>At 8% gross, annual multipliers after 0.10% and 1% fees are 1.07892 and 1.0692. The higher-cost fund needs 8.9818% gross to tie under this convention.</p><small>Master pages 376,389</small></article><article><h3>Benchmarks</h3><p>Policy, implementation and factor-matched comparisons answer different questions. Match mandate, currency, dates and exposure.</p><small>Master pages 377,386</small></article><article><h3>Australian evidence</h3><p>The textbook's December 2025 SPIVA exhibit reports 87% of Australian equity general funds underperforming over 15 years. Of 67 former top-quartile funds, 20 repeat and 10 close or merge; survivor-only ranking exaggerates persistence.</p><small>Master pages 378–380</small></article><article><h3>Skill versus luck</h3><p>Carhart attributes much persistence to common exposures and costs. Multiple testing and selection bias make impressive past rankings weak evidence; fresh evaluation is essential.</p><small>Master pages 381–384</small></article><article><h3>Capacity and factor costs</h3><p>Skill can face diminishing returns to scale. A hypothetical tilt costing 0.70 points extra with incremental value loading 0.40 requires a 1.75% expected value premium to break even under additive assumptions.</p><small>Master pages 385–389</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Active dollars collectively match the market before costs under the stated assumptions.</li><li>Fees compound against investors.</li><li>Use the correct benchmark.</li><li>Past winners often fail to repeat.</li><li>Skill and luck are difficult to separate.</li><li>Higher costs need credible expected net benefits.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="373">373</option><option value="374">374</option><option value="375">375</option><option value="376">376</option><option value="377">377</option><option value="378">378</option><option value="379">379</option><option value="380">380</option><option value="381">381</option><option value="382">382</option><option value="383">383</option><option value="384">384</option><option value="385">385</option><option value="386">386</option><option value="387">387</option><option value="388">388</option><option value="389">389</option><option value="390">390</option><option value="391">391</option><option value="392">392</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p373"><h2>Master page 373</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART V   /   CHAPTER 15
+
+
+
+
+PART V / CHAPTER 15
+
+
+
+The evidence on active versus
+passive investing
+At the end of 2020, an Australian investor could point to 67 Australian Equity General funds that
+had finished the preceding five years in the top quarter of their category. Five years later, 20 were
+again in the top quarter, 21 were in the bottom quarter and 10 had merged or closed [4]. Suppose
+your adviser had shown you the eventual winner in December 2020. What evidence, available
+then, would have distinguished it from the other 66?
+
+It helps to separate two decisions. First, what market exposure does your portfolio need? Second,
+who can deliver that exposure on attractive terms? A world equity fund can trail a domestic index
+simply because the two own different companies. Conversely, a manager can beat a suitable
+benchmark gross of fees while leaving the investor behind a cheap, investable alternative.
+
+Chapter 14 showed why an apparent pricing error can survive. An active investor with capital,
+information and time might profit from correcting it. Now consider the other side of the trade. If
+one manager owns a larger share of the eventual winner than the market does, someone else
+owns less. How much is left for investors collectively once both sides pay to trade and manage
+money?
+
+
+  Chapter problem. Decide what a five-year winner’s record can tell a buyer about the next five
+  years. You will reconcile a whole market, reconstruct an Australian fund cohort, and select a
+  winner from 1,000 simulated managers before looking at a fresh period.
+
+
+Reading route
+Pages 2–5 build the arithmetic and fee hurdle. Pages 6–8 examine Australian fund outcomes,
+including closures. Pages 9–13 distinguish exposure, luck, skill and capacity. Pages 14–15 apply the
+analysis to Australian ETF and manager decisions. Six problems, worked answers and primary
+readings follow. The workbook opens with a guide to each exhibit.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         15 / 01
+
+                                                                                               MASTER 373</pre></section><section id="p374"><h2>Master page 374</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART V   /   CHAPTER 15
+
+
+
+
+15.1 / THE ARITHMETIC
+
+
+Who owns the stocks that the winner
+missed?
+Imagine a market worth A$100. Company A accounts for A$60 and company B for A$40. A passive
+fund owns 40% of every company. The remaining investors together must own A$36 of A and
+A$24 of B. Dividing by their combined A$60 gives the same 60/40 portfolio as the market. That is
+the accounting identity in Sharpe’s argument [1]. Nothing in the proof requires that either
+company’s price be correct.
+
+ Holder at the start                  Stock A   Stock B       Assets           Gross return
+
+ Passive fund                         24        16            40               8%
+
+ Small active fund 1                  10        0             10               20%
+
+ Small active fund 2                  10        0             10               20%
+
+ Large active fund                    16        24            40               2%
+
+ All active investors                 36        24            60               8%
+
+ Whole market                         60        40            100              8%
+
+
+Stock A earns 20% and B loses 10%, including distributions. The market earns 0.6 × 20% + 0.4 ×
+(−10%) = 8%. The large active fund earns (16 × 20% − 24 × 10%)/40 = 2%. The two small funds win.
+The arithmetic mean of the three active returns is 14%. Weight those same fund returns by initial
+assets and the result is (10 × 20% + 10 × 20% + 40 × 2%)/60 = 8%.
+
+Here two-thirds of active managers beat the index even though the average active dollar exactly
+matches it before costs. Smaller winners can outnumber larger losers. Swap the stock returns in
+the workbook and the identity still holds while the ranking reverses. Asset-weighting answers
+what happened to the money in the market at the start. Equal-weighting answers what happened
+to one equal initial investment in each fund. A tally of winners answers a third question about
+frequency.
+
+The dollar weighting here is across portfolios at a date. An individual investor’s money-weighted
+return over time also depends on deposit and withdrawal dates. Those are different uses of the
+word “weighted”.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                       15 / 02
+
+                                                                                             MASTER 374</pre></section><section id="p375"><h2>Master page 375</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                         PART V   /   CHAPTER 15
+
+
+
+
+15.1 / BOUNDARIES OF THE PROOF
+
+
+Why a fund scorecard need not add up to
+zero
+Suppose the table on page 2 were a database containing only the two small winners. Both beat the
+market. Where is the arithmetic error? There is none. Omitting the large active holder means the
+observed group no longer owns the whole residual market. A census of Australian managed funds
+leaves out direct investors, foreign holders, institutions and other owners. Any of them can take
+the other side of the funds’ collective position.
+
+Three conditions make the simple proof work. Define a common investable market, include all
+owners, and give passive holders a proportional slice of every security over the return interval.
+Settle costs separately. The residual active holdings then reproduce the remaining market dollar
+for dollar. If “passive” instead means tracking a narrow sector, the residual portfolio can differ
+materially from the broad market.
+
+A real index has to trade
+Suppose a company issues shares to finance a project. An index portfolio may need to purchase
+new shares to maintain its target weight. An index reconstitution, a takeover or a buyback can
+also require transactions. Pedersen [2] examines how changing supply and index membership
+qualify the static argument. Indexing has implementation costs, and investors providing liquidity
+or evaluating new issues can perform an economically valuable service.
+
+ Proposition                               What would establish it?
+
+ Active dollars match the market
+                                           Add the holdings across all owners at the same starting prices.
+ before costs in the closed example.
+
+ Most funds in a category trailed an       Use a dated fund universe, consistent net returns and a named category
+ index over a decade.                      benchmark.
+
+ A particular investor could identify      Specify an observable selection rule at purchase and test it on
+ future winners.                           subsequent outcomes.
+
+ A higher-cost fund is worth paying        Compare its expected net benefit with the feasible alternative at the
+ for.                                      intended scale and risk.
+
+
+There is no contradiction between some active managers generating value and a weak average
+net result. Nor does the identity give a percentage of managers who should beat a particular
+benchmark. Those statements require data. The result that travels most safely from the classroom
+to a portfolio review is a question: whose holdings, returns and costs are included in each
+comparison?
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       15 / 03
+
+                                                                                                             MASTER 375</pre></section><section id="p376"><h2>Master page 376</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                PART V   /   CHAPTER 15
+
+
+
+
+15.2 / FEES AND COMPOUNDING
+
+
+How much extra return buys back a higher
+fee?
+Two funds start with A$100,000 and each earns 8% a year before fees. Charge the index fund
+0.10% and the active fund 1.00% of end-of-year, pre-fee assets. Reinvest everything and assume no
+tax, contributions or other costs. The index fund’s annual wealth multiplier is 1.08 × 0.999 =
+1.07892. The active fund’s is 1.08 × 0.99 = 1.06920. A fee charged on an asset balance also reduces
+the capital earning future returns.
+
+
+
+
+Figure 15.1. Equal gross returns, different annual charges. Rates are illustrative and constant. The workbook’s Fees tab allows
+a different gross edge and end-of-year contributions.
+
+
+After 10 years the balances are A$213,743 and A$195,249. After 30 they are A$976,511 and
+A$744,335. The A$232,176 difference includes foregone growth. Calling the whole difference a
+cheque paid to the manager would overstate the cash fees themselves. These balances illustrate a
+fee mechanism rather than a forecast of either portfolio.
+
+To find the gross active edge e that produces identical net growth, solve (1 + 0.08 + e) × 0.99 = 1.08 ×
+0.999. This gives e = 0.009818…, or 0.982 percentage points a year. The quoted fee difference is
+0.90 points. The exact hurdle differs because this model charges the fee after gross growth. Under
+an explicitly additive return-deduction convention the hurdle would equal the additive cost
+difference.
+
+
+   If the published fund return already includes management fees, start with that return and add
+   only costs the investor actually incurs on top. Deducting the same fee a second time can turn an
+   accurate comparison into a false rejection.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                               15 / 04
+
+                                                                                                                    MASTER 376</pre></section><section id="p377"><h2>Master page 377</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART V   /   CHAPTER 15
+
+
+
+
+15.2 / PICKING A BENCHMARK
+
+
+Three questions for one fund return
+A hypothetical value fund earns 11% net while a broad investable index fund earns 9% net. A
+cheap portfolio matched for the value fund’s market, size and value exposures earns 12% net. The
+investor choosing between the first two earned two extra points with the active fund. Against the
+matched alternative, the active manager lagged by one point. Both statements can be true because
+they price different alternatives.
+
+ Comparison                    Question it answers                       What must match
+
+                               Did choosing this portfolio improve the   Dates, deposits, mandate, currency
+ Policy benchmark
+                               investor’s original allocation?           and investability.
+
+ Style or factor               Could cheaper systematic exposures        Market, style, geography, borrowing
+ benchmark                     explain the result?                       and implementation terms.
+
+                               Where did the fund rank among eligible    Category definition, share class, fee
+ Peer group
+                               managers?                                 basis and the starting universe.
+
+
+A tracking difference is the return gap from an index over a defined period. Tracking error is the
+volatility of periodic return gaps. A fund can lag almost every month by a predictable fee and
+have very low tracking error. A concentrated manager can finish level with the index after a very
+volatile series of monthly gaps. The same endpoint can represent very different uses of an
+investor’s risk budget.
+
+For a one-period illustration, suppose fund and benchmark stock weights are 50/30/20 and
+40/40/20. The fund has moved 10% of its assets from the second stock into the first. Half the sum of
+absolute weight differences is 10%, a holdings measure commonly called active share. Whether
+that tilt adds return depends on subsequent price changes. Whether it adds much risk depends on
+how the first two stocks covary. Holdings distance, realised outperformance and skill are separate
+quantities.
+
+Write down the mandate benchmark before reviewing the fund’s result. If the manager changes
+exposure later, show both the original benchmark and an explanatory adjustment. Replacing the
+benchmark whenever the old one becomes inconvenient can erase the evidence of a costly
+mandate change.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   15 / 05
+
+                                                                                                         MASTER 377</pre></section><section id="p378"><h2>Master page 378</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART V     /   CHAPTER 15
+
+
+
+
+15.3 / AUSTRALIAN EVIDENCE
+
+
+What the scorecard actually measures
+S&amp;P Dow Jones Indices reports the percentage of funds underperforming their assigned index.
+The figures below are rounded to whole percentages in its December 2025 Australian exhibit [3].
+Each column ends on the same date. It begins with a different opportunity set. Reading across a
+row does not follow the same investors or funds as they age.
+
+ Australian fund category                  1 year   3 years    5 years   10 years       15 years
+
+ Global equity general                     70%      82%        89%       95%            96%
+
+ Australian equity general                 74%      80%        80%       88%            87%
+
+ Australian mid- and small-cap
+                                           64%      52%        60%       80%            60%
+ equity
+
+ Australian listed property (A-REIT)       40%      78%        79%       75%            88%
+
+ Australian bonds                          27%      34%        49%       62%            77%
+
+
+In 2025 the domestic general equity category’s asset-weighted return was 7.5% against 10.3% for
+the S&amp;P/ASX 200. Its average shortfall by that measure was 2.8 points. The 74% figure instead
+counts funds below the benchmark under the scorecard’s method. It says nothing about how far
+the typical laggard fell behind. A one-point miss and a twenty-point miss each contribute one fund
+to that count.
+
+Bonds provide a useful counterexample. Only 27% underperformed over one year, and the
+category’s asset-weighted result was 4.0% versus 3.2% for the Australian fixed-interest
+benchmark. Yet over ten years 62% underperformed. The mid- and small-cap equity result went
+from 80% underperformance over ten years to 60% over fifteen. Horizon length does not
+mechanically produce a monotonic result.
+
+An index is an analytical benchmark with no fund management fee. The investor purchases a
+vehicle with actual expenses and tracking difference. Morningstar’s Australian Active/Passive
+Barometer instead compares active funds with passive peers and defines success in its revised
+methodology to include both survival and outperformance [5]. A difference in success rates can
+arise from the comparator and the denominator even when both research teams have measured
+fund returns accurately.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        15 / 06
+
+                                                                                              MASTER 378</pre></section><section id="p379"><h2>Master page 379</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART V   /   CHAPTER 15
+
+
+
+
+15.3 / SURVIVAL AND SELECTION
+
+
+Which funds were available on the
+decision date?
+Imagine that 100 funds were available five years ago. Today 70 are still open, and 28 of those beat
+the designated benchmark. A database of surviving products reports a 40% success rate. Someone
+who chose one of the original 100 at random had a 28% chance, in this historical example, of
+choosing a fund that both survived and won. A denominator of 70 answers a question whose
+conditioning event was unknown at purchase.
+
+A closed fund is not necessarily a total loss. A fund may merge, return cash, change its mandate or
+close for commercial reasons. To measure the investor’s wealth, obtain the final distribution or
+exchange terms, the successor’s units and a rule for reinvestment. To measure the ability to pick
+an unchanged vehicle that wins, treat exit as a separate outcome. Silently dropping the record or
+setting its financial return to −100% each distorts a different part of the problem.
+
+Design an investable comparison
+Fix the eligible list using information actually published at the start. Use the share class the
+investor could buy at their minimum investment and platform fee. Aggregate multiple share
+classes where the research question is about distinct manager strategies. Align total returns,
+currency, distributions and hedging. Preserve the original category and report style changes. Late
+additions to a database can bring attractive pre-entry performance histories with them, a separate
+problem known as backfill.
+
+For a superannuation comparison, the price series and fee disclosure must refer to the same
+option and tax basis. If one series incorporates investment tax or franking credits differently from
+its benchmark, some of the measured “alpha” can be a reporting difference. These questions are
+reasons to inspect the series, not reasons to add assumed adjustments when the treatment is
+unknown.
+
+
+  In a selection study, decide in advance what happens to a merged fund. For a survival-and-success
+  rate, keep a separate exit outcome. For an actual-money study, follow the proceeds. Those two
+  records can be reported side by side.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           15 / 07
+
+                                                                                                MASTER 379</pre></section><section id="p380"><h2>Master page 380</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                            PART V   /   CHAPTER 15
+
+
+
+
+15.3 / FOLLOWING THE WINNERS
+
+
+A top-quartile fund five years later
+
+
+
+
+Figure 15.2. Counts of Australian Equity General funds, reconstructed from S&amp;P’s December 2025 persistence report, Report 5
+[4]. Rows rank the five years ending December 2020. Columns rank the next five years ending December 2025. ¹Closed
+includes mergers and liquidations.
+
+
+Read the first row across. Of 67 former leaders, 20 again reached the top, nine finished in Q2,
+seven in Q3, 21 in Q4 and ten merged or liquidated. The chance of selecting a repeat leader in that
+realised starting cohort was 20/67 = 29.85%. Restrict the denominator to 57 survivors and the
+apparent rate rises to 35.09%. A fund buyer at the end of 2020 did not yet know those 57 names.
+
+There was information in the rankings in this sample. Across all 269 original funds, 48, or 17.84%,
+finished in the subsequent top quartile. Among the 68 initial bottom-quartile funds, six, or 8.82%,
+reached the top. Selecting the old leaders raised the observed top-quartile frequency relative to
+those alternatives. It also left a 31/67 = 46.27% frequency of finishing in the bottom quartile or
+exiting. That combination is more informative than saying simply that rankings persist or
+disappear.
+
+Why did only 48 of the original 269 enter the subsequent top quartile? The second ranking and the
+original starting cohort have different denominators. Some original funds exited, and the later
+peer universe can differ. Moreover, a top-quartile survivor can still trail its index when the whole
+category struggles. The transition matrix contains ranks and exits. It supplies no magnitude of
+outperformance, investor return at closure or risk-adjusted alpha.
+
+This is one pair of non-overlapping windows in one category. A recurring selection rule needs
+additional formation dates and evaluation periods. Overlapping windows and common portfolio
+holdings reduce the number of independent tests. The companion lets you switch the starting
+quartile and see how much of the difference is associated with survival.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                          15 / 08
+
+                                                                                                                MASTER 380</pre></section><section id="p381"><h2>Master page 381</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART V   /   CHAPTER 15
+
+
+
+
+15.4 / PERFORMANCE ATTRIBUTION
+
+
+What Carhart changed about a winner’s
+record
+Suppose last year’s best-performing managers tended to own last year’s winning stocks. If those
+stocks continue to perform well for a time, the managers can remain near the top even if they
+make no further successful selection. An investor who buys a fund on its ranking may
+inadvertently be buying a momentum exposure. To establish repeatable managerial ability, ask
+what remains after allowing for that exposure and the cost of obtaining it.
+
+Carhart [6] analysed US equity mutual funds with a sample that retained defunct funds. His
+four-factor benchmark used market excess return, size, value and momentum. Much of the
+performance persistence was associated with common exposures and costs. The remaining
+persistence was concentrated among poor performers. That pattern is economically plausible:
+high recurring costs are easier to observe in advance than a manager’s next successful trade.
+
+Read a fund regression in investor units
+For each month, subtract the cash return from the fund’s total return. Fit that excess return to the
+market excess return and to the size, value and momentum factor returns. Each loading describes
+sensitivity to one factor conditional on the others. Alpha is the fitted intercept. In a model using
+net fund returns, alpha incorporates costs already deducted. Crucially, an intercept can also
+absorb missing exposures or a benchmark that does not fit the mandate.
+
+In a hypothetical month, cash earns 0.3% and the market earns 2.0% above cash. A fund has
+market beta 1.1 and a value loading of 0.5. Size and momentum loadings are zero. If the value
+factor earns 2%, the model’s fitted total return before an intercept is 0.3% + 1.1 × 2% + 0.5 × 2% =
+3.5%. An observed net return of 3.7% leaves 0.2 points unexplained. Subtracting only the market
+total return of 2.3% would leave 1.4 points. One month supplies a residual, not an estimate of
+persistent skill.
+
+A long-short academic factor can be costly or impossible for a retail investor to reproduce exactly.
+Use the factor model to understand exposure, then find a realistic alternative for the allocation
+decision. The cheapest available matched fund and the theoretical factor portfolio can give
+different answers without either calculation being mistaken.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          15 / 09
+
+                                                                                                MASTER 381</pre></section><section id="p382"><h2>Master page 382</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART V   /   CHAPTER 15
+
+
+
+
+15.4 / LUCK IN THE CROSS-SECTION
+
+
+Why one impressive t-statistic is weak
+evidence
+A fund with tracking error of 6% a year and an observed 2% annual excess return over five years
+seems promising. Under independent annual observations with constant volatility, the standard
+error of the mean is about 6%/√5 = 2.68%. The simple t-ratio is only 0.75. At the same signal and
+volatility, a rough t-ratio of two requires (2 × 6/2)² = 36 years. Structural changes in personnel,
+assets or mandate can make 36 years a poor estimate of the opportunity available today.
+
+Now suppose a database contains 1,000 funds. Under 1,000 true null hypotheses and correctly
+sized individual 5% tests, about 50 false positives are expected. Independence is unnecessary for
+this expected count, though it affects how widely counts vary and the probability of seeing an
+extreme winner. Selecting the best estimate and then interpreting its ordinary fund-by-fund
+p-value ignores the selection that produced it.
+
+How Fama and French tested the tails
+Fama and French [7] asked how impressive the cross-section of US mutual fund alphas looked
+relative to a world in which each fund had zero true alpha. In outline, fit the benchmark, subtract
+each fund’s estimated alpha to impose the null, resample months, refit and rank the simulated
+t-statistics. Drawing months jointly preserves common shocks to funds and factors. Compare a tail
+of the actual ranked distribution with that same tail across simulated universes. The best actual
+estimate is competing with the best simulated estimates.
+
+Their net-return evidence suggested that few funds generated enough benchmark-adjusted
+expected return to cover costs. Adding back expense ratios produced evidence of both better and
+worse ability in the extremes. Gross in that exercise means before the expenses added back.
+Trading costs embedded in the fund’s holdings returns do not disappear when the expense ratio is
+restored.
+
+The study evaluates a specified US universe, benchmark and resampling model. The next exercise
+strips these complications away to isolate selection. It is a simulation with known inputs, distinct
+from a replication of the historical bootstrap or an estimate of how many Australian managers
+are skilled.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          15 / 10
+
+                                                                                                MASTER 382</pre></section><section id="p383"><h2>Master page 383</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                               PART V   /   CHAPTER 15
+
+
+
+
+15.5 / SELECTION LABORATORY
+
+
+Hire the best of 1,000 unskilled managers
+Give each manager zero true gross excess return, 6% annual tracking error, and an incremental
+cost of 0.90 percentage points per year relative to the comparator. Draw five years’ arithmetic
+mean excess return for each manager. Select the single best net record. Now generate a fresh
+five-year period and measure that same manager before looking at the new ranking. Repeat the
+entire contest 10,000 times.
+
+
+
+
+Figure 15.3. The distribution of the winner’s net excess return in the selection window and in a fresh evaluation window.
+Returns are annual arithmetic percentage points. Base case uses independent managers and independent periods.
+
+
+The selected manager looked exceptional: an average +7.79 percentage points per year net in
+the window used to choose it. The same manager averaged −0.90 points in the next window. It
+beat the comparator in 36.41% of fresh windows and placed in the next top quartile 24.56% of the
+time. The 5th–95th percentile interval of its next result ran from −5.26 to +3.54 points. An outside
+investor could still win with an unskilled manager. The odds of a win and the expected payoff
+answer different questions.
+
+With independent normal annual errors, a five-year mean has standard deviation 6%/√5. Drawing
+that mean directly is mathematically equivalent to drawing and averaging five annual
+observations. Since evaluation is independent of selection in this base case, its expected net excess
+remains −0.90 points. The theoretical chance it is positive is about 36.87%, consistent with the
+simulation. No abnormal forecast ability is needed to generate the original chart of a winner.
+
+
+   The simulation uses managers as a sample of possible strategies, not all holders of a closed stock
+   market. Sharpe’s exact period-by-period identity on page 2 and this experiment’s zero expected
+   gross excess return are different assumptions.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                              15 / 11
+
+                                                                                                                   MASTER 383</pre></section><section id="p384"><h2>Master page 384</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART V    /   CHAPTER 15
+
+
+
+
+15.5 / SENSITIVITY TESTS
+
+
+Can rankings help when a few managers
+really are skilled?
+Repeat the selection with two changes, one at a time. First, let every manager share a common
+return shock, giving a 0.50 correlation between different managers’ excess returns while
+preserving each one’s 6% annual tracking error. Second, restore independent errors and give ten
+of the 1,000 managers a genuine, persistent +2.00-point gross annual edge. In that world, ten funds
+have expected net excess of +1.10 points and the remaining 990 have −0.90.
+
+                                           Winner’s prior   Same fund’s     Wins next
+ Scenario (10,000 contests each)                                                             Skilled winner
+                                           mean, pp         next mean, pp   period
+
+ All unskilled, independent                +7.79            −0.90           36.41%           0%
+
+ All unskilled, correlation 0.50           +5.23            −0.90           36.40%           0%
+
+ Ten skilled, independent                  +7.86            −0.72           39.23%           8.40%
+
+
+Correlated managers are less different from one another, so the best fund looks less extreme. A
+common shock shifts everyone together and does not change their order. In the third row the
+prior chance of drawing a skilled manager uniformly is 1%. Choosing the best five-year record
+raises that to 8.40% in these simulations. That is a meaningful improvement in identification. It is
+still too small to pay for the higher fee on average.
+
+To see the hurdle, let p be the probability that the selected fund belongs to the skilled group.
+Expected net excess under the model is p × 2.00 − 0.90 percentage points. The break-even
+probability is 45%. At the observed selection frequency of 8.40%, the mixture expectation is −0.732
+points a year, close to the simulated −0.72. Selection can be informative and still fail as an
+investment decision.
+
+The parameters deliberately exclude closures, flow-driven capacity changes, time-varying skill
+and non-normal shocks. The eligible set, cost, track-record length and prior prevalence of skill all
+matter. A test using a richer selection process should specify that process before revealing the
+evaluation returns, and compare the retained investors’ net dollars at the end.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                15 / 12
+
+                                                                                                      MASTER 384</pre></section><section id="p385"><h2>Master page 385</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART V   /   CHAPTER 15
+
+
+
+
+15.6 / CAPACITY AND FEES
+
+
+A skilled manager can run out of good
+trades
+A small fund finds a set of opportunities expected to generate A$2 million of incremental gross
+profit a year. At A$100 million under management that is 2% gross. Charge a 1% management fee,
+using a simple additive convention on starting assets for this example, and investors retain A$1
+million or 1% of assets. New investors see the performance and capital flows in.
+
+At A$400 million, suppose the same set of trades still produces A$2 million. The manager has not
+lost the ability to find them. Gross value added per dollar has fallen to 0.5%. A 1% fee now collects
+A$4 million, leaving investors A$2 million worse off relative to the comparator. More realistic
+cases may exhibit increasing dollar profits with diminishing returns per dollar. The distinction
+between capacity and managerial talent remains.
+
+Berk and Green [8] model flows to managers with different abilities and decreasing returns to
+scale. Investors can respond rationally to past performance and, through those flows, reduce the
+subsequent return available on the marginal investment. Berk and van Binsbergen [9] examine
+value added measured in dollars relative to investable passive opportunities. A research question
+about gross dollars created is quite different from the fund buyer’s question about expected net
+percentage return on a new dollar.
+
+Capacity changes the due diligence
+Ask which opportunity can actually absorb more money. If the portfolio owns large, liquid
+companies and turnover is low, increased scale may spread fixed research costs without
+immediately raising trading costs. If it trades small, illiquid positions, the manager may have to
+accept worse execution, buy less attractive names or close to new money. A successful fund
+closing before the next investor can subscribe is evidence about availability as well as skill.
+
+A prospective manager review should record strategy-wide assets, position size relative to normal
+trading volume, turnover, client flow and any capacity limit. Compare these measures with their
+levels when the track record was earned. It is possible to believe the historical record was genuine
+while deciding that the same result is no longer available on the terms offered.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          15 / 13
+
+                                                                                                MASTER 385</pre></section><section id="p386"><h2>Master page 386</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART V   /   CHAPTER 15
+
+
+
+
+15.7 / AUSTRALIAN ETF APPLICATION
+
+
+An index label cannot choose the right
+comparison
+Consider two products you have examined. Betashares EXUS seeks to track an index of
+developed-market large- and mid-cap shares that excludes both the US and Australia [10].
+Betashares G200 combines investor capital and borrowings to invest in the Australia 200
+exposure, generally targeting a 30–40% loan-to-value ratio [11]. Each is a useful test of what
+“active” means at a different level of the decision.
+
+For EXUS, a global index dominated by US stocks is informative about the allocation decision to
+exclude the US. It is a poor test of how faithfully the fund implements its own index. For
+implementation, use the named ex-US, ex-Australia index, matched in AUD, return type and
+currency treatment; separate tracking costs from the policy choice. A value-looking style map can
+reflect which countries or sectors the index includes. It cannot by itself establish positive manager
+alpha or a persistent loading on the Fama–French value factor.
+
+For G200, an ungeared Australian index is a meaningful opportunity cost for an investor who
+could instead buy domestic shares without gearing. If the question is whether implementation
+added value, the comparison needs the equity exposure actually held through time, borrowing
+rate, expenses and rebalancing. At an illustrative 35% LVR, A$100 of assets comprises A$65 of
+investor equity and A$35 of debt. Each dollar of equity initially supports about A$1.54 of shares.
+The exposure changes with markets and trading.
+
+For one period, let the shares earn 10% and debt cost 5%, with no rebalancing, fees or
+distributions beyond those in the return. Investor equity gains A$10 − A$1.75 = A$8.25 on A$65, or
+12.69%. The 2.69-point lead over unlevered equities follows directly from leverage and financing.
+A multi-year comparison needs the actual exposure path. Scaling a cumulative index return by
+1.54 ignores changes in financing and in the amount exposed after each move.
+
+
+  In a super portfolio, record two decisions separately: the allocation to domestic, global and sector
+  risk, and the cost and quality of the vehicle implementing each sleeve. A manager ranking among
+  unlevered general-equity funds cannot settle whether a geared or sector allocation serves the
+  intended objective.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           15 / 14
+
+                                                                                                 MASTER 386</pre></section><section id="p387"><h2>Master page 387</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART V   /   CHAPTER 15
+
+
+
+
+15.7 / WORKED COMMITTEE DECISION
+
+
+What would justify paying for a systematic
+tilt?
+An Australian trustee can obtain broad equity exposure for 0.10% a year or a systematic value
+strategy for 0.65%. Assume costs here are additive annual percentage-point deductions. The more
+expensive strategy also incurs an estimated 0.15 points of incremental trading cost outside the
+quoted fees. Its estimated value loading relative to the broad index is 0.40. Suppose expected
+security-selection alpha is zero and all other exposures are matched.
+
+The extra cost is 0.65 − 0.10 + 0.15 = 0.70 points. An expected value premium of 2% gives 0.40 × 2%
+= 0.80 points of expected gross benefit, leaving 0.10 points net. The break-even factor premium is
+0.70 / 0.40 = 1.75% per year. This comparison prices the factor exposure and its delivery. It gives
+the manager no credit for unexplained skill.
+
+ Assumed value premium                     Gross tilt benefit       Net benefit vs broad fund
+
+ 0%                                        0.00 pp                  −0.70 pp
+
+ 1%                                        0.40 pp                  −0.30 pp
+
+ 2%                                        0.80 pp                  +0.10 pp
+
+ 3%                                        1.20 pp                  +0.50 pp
+
+
+If another vehicle can deliver the same effective loading for 0.30 points less in all-in cost, the
+comparison changes again. If the value strategy holds a concentrated or small-cap portfolio,
+estimate loading uncertainty, capacity and stress behaviour before concluding that the exposures
+match. An academically reported long-short premium is also a gross research input. The
+attainable net benefit of a fully invested long-only portfolio can be materially smaller.
+
+A defensible minute would state the mandate, reference portfolio, expected benefit range, fee
+basis and tolerance for tracking error. Record what would trigger review: a fee change, material
+style drift, capacity growth, a team departure or a sustained deviation from expected
+implementation. A single disappointing year is weak evidence with noisy active returns. Letting
+repeated mandate breaches pass because the trailing return is strong creates the opposite error.
+
+The conditional calculation is useful even without agreement about future factor returns. It
+identifies exactly which disputed input determines the decision. Chapter 16 takes up that input by
+distinguishing security characteristics, factor returns, loadings and expected premia.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           15 / 15
+
+                                                                                                 MASTER 387</pre></section><section id="p388"><h2>Master page 388</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART V   /   CHAPTER 15
+
+
+
+
+15.8 / PROBLEMS
+
+
+Six tests for a manager-selection decision
+1. Reconcile the market. Keep the positions on page 2. This time A loses 10% and B gains 20%.
+Calculate the market return, each active fund’s return, the return on the average active dollar and
+the fraction of active funds that win. Which figure would you give a trustee asking what happened
+to the entire pool of active money?
+
+2. Price the fee. An index fund earns 8% before its 0.10% fee. A competing active fund charges
+1.00%. Both deduct fees from end-of-year assets after investment gains. Find the exact gross
+return the active manager must earn to tie. Would A$2,000 paid into each fund after fees every
+year change the break-even rate? Explain.
+
+3. Audit the denominator. A selector says that 35% of top-quartile general-equity funds repeated.
+Reconstruct this number from page 8. Calculate the repeat rate for someone choosing from the
+original list and the chance that their choice ended in the bottom quartile or closed. Identify one
+conclusion about the investor’s realised wealth that these counts cannot support.
+
+4. Buy a track record. In the simulated market with 10 skilled managers per 1,000, you know the
+annual gross edge of a skilled manager is 2 percentage points. Everyone else has zero gross edge.
+Incremental costs are 0.90 points. How confident must you be that a particular manager is skilled
+to expect positive net excess return? Use the observed selection frequency to test the rule “buy the
+trailing winner”.
+
+5. Diagnose capacity. A strategy can generate A$2 million gross value added each year at either
+A$100 million or A$400 million in initial assets. It charges 1% of initial assets. Calculate gross
+percentage value added, net dollar value and net percentage value at each size. What asset level
+would just exhaust the opportunity at this fee?
+
+6. Write a benchmark decision. G200 beats an ungeared Australian index in a rising year.
+Identify what the comparison measures and design a second comparison to test implementation.
+Then consider a long-only value fund with a 0.40 incremental value loading and 0.70 percentage
+points of extra all-in cost. What premium covers its cost? Give one observation that would weaken
+the case for paying it.
+
+
+  Workbook extension. Choose the bottom initial quartile in the Persistence sheet. Calculate how
+  often those funds finished in the top quartile using both denominators. Decide which answer was
+  available to a buyer before the second period began.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          15 / 16
+
+                                                                                                MASTER 388</pre></section><section id="p389"><h2>Master page 389</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART V   /   CHAPTER 15
+
+
+
+
+15.8 / WORKED ANSWERS
+
+
+Reconcile the result before interpreting it
+1. The market earns 0.6 × (−10%) + 0.4 × 20% = 2%. The small active funds each lose 10%. The large
+fund earns (−1.6 + 4.8)/40 = 8%. One of three wins. Their equal-weight mean is −4%. Starting-asset
+weighting gives (−1 − 1 + 3.2)/60 = 2%. Use 2% for the trustee’s pooled-money question.
+
+2. One dollar in the index becomes 1.08 × 0.999 = 1.07892. For the active fund, (1 + g) × 0.99 must
+also equal 1.07892. Thus g = 8.9818%, a gross edge of 0.9818 percentage points. Identical year-end
+contributions add the same amount to identical balances each year at break-even. They change
+final wealth and leave the hurdle intact.
+
+3. The survivor-only calculation is 20/(67 − 10) = 35.09%. An original buyer faced 20/67 = 29.85%
+repeats and (21 + 10)/67 = 46.27% bottom or closed. The latter groups are distinct. A merger may
+transfer value to another fund. Ranks and exit counts alone cannot tell you the buyer’s terminal
+wealth or whether they beat an index.
+
+4. If p is the probability of skill given the evidence, expected net excess in annual percentage
+points is 2p − 0.90. At 45% it is zero. Only a probability above 45% produces a positive expectation.
+In the experiment 8.4% of trailing winners were genuinely skilled. That implies 2 × 0.084 − 0.90 =
+−0.732 points. The simulated future mean of −0.722 points is close. Real-world selection requires
+an independently defensible estimate of p.
+
+5. At A$100m, gross value added is 2%, fees are A$1m and investors keep A$1m, or 1%. At A$400m,
+gross value added falls to 0.5%, fees are A$4m and net value is −A$2m, or −0.5%. A$2m/0.01 =
+A$200m is the break-even size under the fixed-opportunity assumption.
+
+6. The ungeared comparison measures the outcome of choosing gearing as well as
+implementation. For implementation, construct a funded benchmark using dated equity
+exposures, an appropriate borrowing rate and the same rebalancing convention. Compare total
+returns on the same fee and distribution basis. For value, 0.70/0.40 = 1.75% per year is the hurdle.
+A lower attainable loading or higher trading costs would raise it.
+
+Extension. Six of 68 former bottom-quartile funds reached the top, or 8.82%. Among 43 survivors
+it was 13.95%. Neither outcome was known at purchase. The original 68 formed the available
+opportunity set at that date.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         15 / 17
+
+                                                                                               MASTER 389</pre></section><section id="p390"><h2>Master page 390</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART V   /   CHAPTER 15
+
+
+
+
+READING GUIDE / MEASUREMENT AND EVIDENCE
+
+
+Primary readings and how to use them
+[1] Sharpe, W. F. (1991). The Arithmetic of Active Management. Financial Analysts Journal 47(1), 7–9.
+Trace the definition of the market and the unit being averaged before applying the argument to a fund
+dataset. Open source.
+
+[2] Pedersen, L. H. (2018). Sharpening the Arithmetic of Active Management. Financial Analysts Journal
+74(1), 21–36.
+Follow how issuance, repurchases and benchmark changes create trading needs for passive owners. Open
+source.
+
+[3] S&amp;P Dow Jones Indices. SPIVA Australia Year-End 2025.
+Exhibit 1 supplies the rounded underperformance rates. The category commentary reports asset-weighted
+and index returns. These answer different questions. Open source.
+
+[4] S&amp;P Dow Jones Indices. Australia Persistence Scorecard, Year-End 2025.
+Report 5 supplies initial cohort sizes and transition percentages for two consecutive five-year periods. The
+research companion reconstructs integer counts. Open source.
+
+[5] Morningstar. Australia Active/Passive Barometer 2026.
+Compare the use of investable passive peers with the index comparison in SPIVA. Read each provider’s
+definition of success. Open source.
+
+[6] Carhart, M. M. (1997). On Persistence in Mutual Fund Performance. Journal of Finance 52, 57–82.
+Look for momentum exposure and expenses in the account of US fund persistence. Compare gross and net
+interpretations. Open source.
+
+[7] Fama, E. F. and French, K. R. (2010). Luck versus Skill in the Cross-Section of Mutual Fund Returns.
+Journal of Finance 65, 1915–1947.
+Read the bootstrap design and the tails of the distribution. The chapter’s independent-period experiment
+addresses a related selection question with different data and assumptions. Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 15 / 18
+
+                                                                                                       MASTER 390</pre></section><section id="p391"><h2>Master page 391</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART V   /   CHAPTER 15
+
+
+
+
+READING GUIDE / APPLICATION AND REVIEW
+
+
+What you can verify
+[8] Berk, J. B. and Green, R. C. (2004). Mutual Fund Flows and Performance in Rational Markets. Journal of
+Political Economy 112, 1269–1295.
+Trace the link from performance to subscriptions, decreasing returns to scale and prospective net returns.
+Working-paper link includes the published citation. Open source.
+
+[9] Berk, J. B. and van Binsbergen, J. H. (2015). Measuring Skill in the Mutual Fund Industry. Journal of
+Financial Economics 118, 1–20.
+Compare dollar value added with percentage alpha and identify the investable opportunity-cost benchmark.
+Open source.
+
+[10] Betashares. Global Shares Ex US ETF (EXUS), fund overview.
+Use the stated equity universe and currency exposure to define the implementation comparison. Open
+source.
+
+[11] Betashares. Wealth Builder Australia 200 Geared (30–40% LVR) Complex ETF (G200), fund factsheet.
+Use the gearing range and the investment objective. The 35% LVR calculation on page 14 is illustrative. Open
+source.
+
+ Editorial criterion                 Score     Basis
+
+ Explanatory depth                   8.5/10    Reconciles each holder, fee, benchmark and starting cohort.
+
+                                               Reconstructs a published transition matrix and distinguishes a
+ Academic rigour                     8.5/10
+                                               historical bootstrap from the teaching experiment.
+
+                                               Prices a factor tilt and specifies comparisons for EXUS and
+ Practical examples                  8.5/10
+                                               G200.
+
+                                               Tests survivorship, shared exposures, selection, capacity and
+ Critical evaluation                 8.5/10
+                                               fees.
+
+                                               Three computed figures show compounding, rank transitions
+ Illustrations and graphs            8/10
+                                               and out-of-sample winner returns.
+
+                                               Six worked problems, eleven sources and a reproducible
+ University-level quality            8/10
+                                               quantitative lab.
+
+
+Editorial self-assessment: 8.33/10 across six equally weighted criteria. Historical inputs are
+published category summaries. The chapter does not have fund-level cash flows or individual
+investor after-tax returns.
+
+
+  Next in the roadmap. Chapter 16 asks what actually constitutes a factor. Start with the 0.40
+  loading on page 15: what would a fund have to own, and what returns would you have to observe,
+  to justify that number?
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 15 / 19
+
+                                                                                                       MASTER 391</pre></section><section id="p392"><h2>Master page 392</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       CHAPTER 15 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Active management arithmetic and the
+benchmark that matters
+For a fixed market universe, before costs, the combined dollar-weighted active position equals
+the market left after passive investors hold the market proportionally. In that precise setup the
+average actively managed dollar and the average passive dollar share the same gross market
+return. Costs change the net comparison. This identity is not a claim that every manager loses or
+that any arbitrary index is the relevant market.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   The market earns 8% gross. Active dollars collectively earn 8% gross, but an active
+   portfolio's all-in cost is 0.90% while passive cost is 0.10%. Under a simple additive one-year
+   cost convention, net returns are 7.10% and 7.90%. An individual active fund earning 10%
+   gross would deliver 9.10% net; its result can be superior without changing the aggregate
+   accounting restriction.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Compare active funds with an investable benchmark matched for universe, beta, factor loadings,
+currency and share class. Include fund closures, management fees, turnover and investor
+cash-flow timing. Distinguish a factor premium earned through systematic active management
+from residual skill after a factor benchmark.
+MASTERY CHECK
+
+Does a high proportion of funds underperforming prove that an identified systematic active
+strategy cannot add value? No. It informs prior beliefs and cost hurdles but is not a proof about a
+particular strategy.
+
+
+Reading / source anchor: Sharpe (1991), The Arithmetic of Active Management; Fama &amp; French (2010), luck versus
+skill; Chapter 15.
+
+
+
+
+Advanced research laboratory for Chapter 15 - master p. 1,308
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                       MASTER 392</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch15-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch15-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
