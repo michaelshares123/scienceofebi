@@ -1,0 +1,1345 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The science of diversification</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The science of diversification</h1><p>Chapter 07 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 189–221. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 189–221, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Joint outcomes</h3><p>Markowitz places the joint return distribution at the centre of portfolio choice. Assets that respond differently to shocks can reduce aggregate risk.</p><small>Master pages 191–194</small></article><article><h3>Correlation and breadth</h3><p>Correlation measures standardised linear co-movement; covariance retains return units. Equal-weight assets with imperfect correlation can reduce volatility, but common risk remains as holdings increase.</p><small>Master pages 192–196</small></article><article><h3>Concentration</h3><p>Number of securities is not enough: weights, industries, countries and shared economic exposures matter. A portfolio of many similar firms may remain concentrated.</p><small>Master pages 197–204</small></article><article><h3>Crises and international exposure</h3><p>Correlations can change in stress. International diversification cannot guarantee protection from a global crash; currency, country and sector risks remain.</p><small>Master pages 205–210</small></article><article><h3>Practical comparisons</h3><p>Compare portfolios on matching return definitions and dates, and distinguish hypothetical experiments from historical evidence. Concentration requires a defensible reason, not merely conviction.</p><small>Master pages 211–218</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Diversification is about different risks, not just more holdings.</li><li>Correlation affects portfolio volatility.</li><li>Common shocks cannot be diversified away completely.</li><li>Country and industry concentration can hide inside large funds.</li><li>Crisis correlations can differ from normal conditions.</li><li>Diversification does not guarantee positive returns.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="189">189</option><option value="190">190</option><option value="191">191</option><option value="192">192</option><option value="193">193</option><option value="194">194</option><option value="195">195</option><option value="196">196</option><option value="197">197</option><option value="198">198</option><option value="199">199</option><option value="200">200</option><option value="201">201</option><option value="202">202</option><option value="203">203</option><option value="204">204</option><option value="205">205</option><option value="206">206</option><option value="207">207</option><option value="208">208</option><option value="209">209</option><option value="210">210</option><option value="211">211</option><option value="212">212</option><option value="213">213</option><option value="214">214</option><option value="215">215</option><option value="216">216</option><option value="217">217</option><option value="218">218</option><option value="219">219</option><option value="220">220</option><option value="221">221</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p189"><h2>Master page 189</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING
+
+
+
+The science of
+diversification
+Chapter 07 / Diversification and modern portfolio theory
+
+
+
+Learning objectives
+Explain the economic logic of diversification; interpret covariance and correlation; distinguish breadth
+from exposure concentration; evaluate industry, country and asset-class diversification; critically analyse
+crisis dependence and international evidence; apply the principles to household portfolios and systematic
+factor investing.
+
+Prerequisites
+Chapters 1–6: financial economics, valuation, investment returns, financial risk and expected returns. All
+concepts are explained in prose, graphics and worked numerical illustrations, without algebraic equations
+or formal derivations.
+
+How to use this chapter
+Read each of the fourteen approved sections in order. Numerical exhibits identify their source or
+hypothetical assumptions. The four laboratories, integrated portfolio case and assessment questions
+develop research and application skills. Numbered references link to the underlying publications and
+official data documentation.
+
+
+Academic teaching edition · 2 December 2026
+
+
+
+
+LATEST RESEARCH AND ASSESSMENT • Master p. 1,388
+New source checks, worked research and the current editorial decision.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                         1
+
+                                                                                                   MASTER 189</pre></section><section id="p190"><h2>Master page 190</h2><pre>Contents
+7.1 The economic intuition behind diversification                                      3
+
+7.2 Correlation and covariance explained visually                                      4
+
+7.3 Why holding multiple investments can reduce risk                                   6
+
+7.4 Why the number of holdings alone is insufficient                                   8
+
+7.5 Diversifying across industries                                                   10
+
+7.6 Diversifying across countries                                                    11
+
+7.7 Diversifying across asset classes                                                12
+
+7.8 Diversifying across underlying sources of risk                                   14
+
+7.9 Concentration versus conviction                                                  15
+
+7.10 Correlations during financial crises                                            17
+
+7.11 The limitations of international diversification                                19
+
+7.12 Global versus domestic investment portfolios                                    20
+
+7.13 Why diversification cannot eliminate every form of risk                         22
+
+7.14 Practical experiments comparing concentrated and diversified portfolios         24
+
+Integrated case study: two households, one investment market                         27
+
+Assessment and worked answers                                                        28
+
+Synthesis and bridge to Chapter 8                                                    30
+
+Evidence and verification notes                                                      30
+
+Editorial quality assessment                                                         30
+
+Academic and authoritative references                                                31
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                   2
+
+                                                                               MASTER 190</pre></section><section id="p191"><h2>Master page 191</h2><pre>7.1 The economic intuition behind diversification
+A portfolio is a collection of contingent claims
+Imagine two equally valuable businesses: a company selling irrigation equipment and a company selling
+flood repair services. A dry year helps one, a wet year helps the other. An investor owning both does not
+need to forecast the weather correctly to benefit from productive activity. This example is not a claim that
+actual businesses have perfectly opposing payoffs; it illustrates why the economic events that produce
+losses matter more than the number of securities on a statement. The mechanism works whenever losses
+in one investment are not perfectly synchronised with losses in the others.
+
+A household already engages in diversification when it maintains different sources of income, insurance
+and liquid savings. An investment portfolio extends this principle to ownership claims. The relevant risks
+include business-specific events such as a failed product, as well as shared shocks such as inflation,
+recession and a change in the price investors demand for bearing risk. The distinction introduced in
+Chapter 5 between idiosyncratic and systematic risk will now become operational: we can reduce the
+former by spreading capital across different exposures, but the latter may remain even when the portfolio
+contains thousands of securities.
+
+A controlled experiment with equal expected returns
+Consider two one-year investments, each costing $100. In a dry year A delivers $130 and B delivers $90;
+in a wet year A delivers $90 and B delivers $130. Suppose each state has a probability of one-half. Each
+has an expected payoff of $110. A $100 investment split equally between them produces $110 in either
+state. The expected payoff has not increased; the distribution of possible wealth has changed. A
+risk-averse investor who cares about the certainty of future purchasing power may prefer the
+combination. This is the first-principles case for diversification, without requiring a prediction that either
+business will be the winner.
+
+
+
+
+Figure 7.1 · Hypothetical teaching illustration. Equal probabilities; no costs. The combined payoff is constant only in the two
+specified states.
+
+Perfect offsetting is deliberately unrealistic. If both businesses also depend on a common credit market,
+both might lose money in a financial crisis. A third state in which each delivers $60 destroys the guarantee
+of $110; an allocation spread across the two still addresses weather risk but not the credit shock. A
+well-designed portfolio therefore begins with a description of possible sources of loss, not a target holding
+count.
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                              3
+
+                                                                                                                          MASTER 191</pre></section><section id="p192"><h2>Master page 192</h2><pre>Markowitz's conceptual breakthrough
+In Portfolio Selection (1952) [1], Harry Markowitz placed the joint distribution of asset returns at the
+centre of portfolio choice. A return-maximising rule without an effective risk constraint can produce
+concentrated allocations; the contribution of mean–variance reasoning was to evaluate expected returns
+alongside portfolio variance. Diversification becomes attractive because securities need not move
+together. It is the relationship between positions, as well as their own risk, that determines the total
+portfolio's variability. Chapter 8 will examine the efficient frontier and the limitations of that framework.
+
+This framework is not a universal claim that the investor should minimise volatility at any cost. A
+zero-volatility nominal claim can be unsuitable for a long-term real spending objective; a volatile claim may
+provide a valuable hedge against a particular liability. Nor does diversification create free expected return.
+A high expected-return asset mixed with a lower expected-return one will generally reduce the expected
+return relative to the first asset alone. The benefit is a potentially more attractive combination of return
+and risk, judged against a specified objective and opportunity set.
+
+Link to factor investing
+The choice between a concentrated basket of cheap shares and a broadly diversified value tilt is not the
+choice between value and no value. Both may target low prices relative to fundamentals, but the
+concentrated basket retains a larger amount of firm-specific risk. A systematic fund can spread the
+exposure across companies to reduce dependence on any one analyst's forecast. It may nevertheless
+retain systematic value risk, including prolonged relative underperformance. This distinction is
+fundamental to Fama–French: a factor portfolio is constructed to summarise common return variation,
+not to eliminate all risk.
+
+
+7.2 Correlation and covariance explained visually
+Co-movement is different from individual volatility
+Correlation describes the strength and direction of a linear association between two return series, after
+accounting for their scale. Perfect positive correlation means the observations line up on an increasing
+straight line; perfect negative correlation means they line up on a decreasing line. Zero correlation means
+there is no linear association, not that the variables are independent. A curved or tail-dependent
+relationship can remain important even when a single correlation estimate is near zero.
+
+Covariance records the direction and scale of joint deviations from each investment's average return. If
+both investments frequently have unusually high or unusually low returns at the same time, covariance
+tends to be positive. The magnitude depends on how volatile the two series are and on the units in which
+returns are recorded. Correlation standardises covariance, so two pairs of assets may have the same
+correlation but very different contributions to portfolio risk. A 50% volatile equity paired with another
+50% volatile asset is a different economic proposition from two 5% volatile bonds even if both pairs have
+identical correlations.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                            4
+
+                                                                                                     MASTER 192</pre></section><section id="p193"><h2>Master page 193</h2><pre>Figure 7.2 · Hypothetical teaching illustration. 160 simulated paired observations; standard normal components, fixed seed 17.
+Target correlations are population assumptions, not the sample estimates.
+
+
+Reading the scatterplot
+Each point represents the returns on two assets over the same hypothetical period. In the positive panel,
+asset B tends to do well when A does well. In the negative panel, gains in one tend to accompany losses in
+the other. The near-zero panel contains combinations without an obvious straight-line pattern. These are
+simulated observations, not evidence that stocks, bonds or particular funds possess those relationships. A
+real researcher must match the observation dates, currency, total-return conventions and frequency
+before computing correlation. Using USD returns for one fund and AUD returns for another can
+manufacture an apparent relationship that an Australian investor does not experience.
+
+From the scatterplot to an actual allocation
+Suppose two equally weighted assets each have an expected annual return of 7% and annual volatility of
+20%. If their correlation is +1, the portfolio volatility is 20%. At +0.5 it is approximately 17.32%; at zero it
+is 14.14%; at -0.5 it is 10%; and at -1 it is zero under these fixed assumptions. These are population
+calculations for a hypothetical joint distribution, not forecasts. The negative-perfect case also requires
+stable equal volatilities and fixed weights at the measurement horizon. A static buy-and-hold allocation
+can drift away from the hedge over time.
+
+
+
+
+Figure 7.3 · Hypothetical teaching illustration. Two equal-weight assets, each with 20% volatility; fixed population correlations.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                                 5
+
+                                                                                                                          MASTER 193</pre></section><section id="p194"><h2>Master page 194</h2><pre> Correlation                    Portfolio volatility                   Interpretation
+
+ +1.00                          20.00%                                 No volatility reduction from equal
+                                                                       weighting
+
+ +0.50                          17.32%                                 Partial offsetting of deviations
+
+ 0.00                           14.14%                                 No linear co-movement
+
+ -0.50                          10.00%                                 Stronger offsetting
+
+ -1.00                          0.00%                                  Exact offset in this idealised model
+
+
+
+The danger of treating estimated correlations as constants
+A correlation is a property of a specified distribution or an estimate from a specified sample. Monthly and
+daily estimates need not agree. Infrequently traded securities may appear weakly correlated because their
+last recorded prices are stale. Time-zone differences can also reduce same-day measured correlations
+even when markets respond to the same news. Conditional correlations may change during recessions,
+liquidity shocks and inflation surprises. Estimation error is especially consequential in an optimisation
+procedure that treats a historical covariance matrix as known. The appropriate response is to test
+alternative windows, inspect the scatterplot, examine underlying exposures and consider stress scenarios.
+The historical correlation is evidence, not a promise.
+
+
+7.3 Why holding multiple investments can reduce risk
+Pooling firm-specific outcomes
+Suppose 100 independent businesses each have an equal chance of a 20% gain or a 20% loss over a year.
+Owning one produces either outcome. An equally weighted portfolio will tend to be closer to zero
+because many independent successes and failures offset. Its expected return is still zero. If instead all 100
+businesses respond identically to a shared shock, the whole portfolio moves as one. The difference is
+independence, not the legal existence of 100 corporations.
+
+In a more plausible teaching model each company has annual volatility of 30%, and every pair has a
+correlation of 0.25. The common component generates a floor of 15% portfolio volatility in the limit of
+infinitely many equally weighted companies. Ten holdings produce approximately 17.10%; 40 produce
+15.55%; 100 produce 15.22%. The first additions have the greatest marginal effect; subsequent additions
+continue to reduce the independent component but cannot remove the shared shock. The assumption
+that every pair has the same covariance is a simplification used to isolate the mechanism.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                              6
+
+                                                                                                          MASTER 194</pre></section><section id="p195"><h2>Master page 195</h2><pre>Figure 7.4 · Hypothetical teaching illustration. Each asset has 30% annual volatility and every pair has correlation 0.25. Analytic
+population calculations.
+
+
+Evidence on the number of holdings
+Evans and Archer (1968) [2] were early contributors to the empirical study of risk reduction as portfolio
+size increases. Statman (1987) [3] challenged the idea that ten holdings exhaust useful diversification.
+Under his chosen economic criterion and assumptions he reported thresholds of at least 30 randomly
+selected shares for a borrowing investor and 40 for a lending investor. Those counts reflect his definition
+of sufficient diversification, not timeless minimums for all investors. In particular the costs of trading and
+acquiring broad portfolios have changed with pooled funds, and tail-risk or wealth-creation objectives can
+imply a different standard from a mean–variance criterion.
+
+Campbell, Lettau, Malkiel and Xu (2001) [4] decomposed US equity volatility into market, industry and
+firm-level components over 1962–1997. Their evidence indicated an increase in firm-specific volatility
+relative to market volatility. The consequence for random stock selection was that a given level of
+residual-risk reduction required more securities. The research illustrates that required breadth depends on
+the volatility structure of the market at the time. It does not establish that the trend continued
+indefinitely, or that a portfolio with a particular count is sufficient today.
+
+Reading a published diversification experiment
+Figure 6 of Campbell and colleagues [4, pp. 25–26] uses random groups of equally weighted securities and
+compares their annualised standard deviations with an equally weighted index. The authors report that
+approximately 20 stocks brought the difference down to five percentage points in each of the earlier
+subperiods (1963–1973 and 1974–1985), whereas close to 50 were required in 1986–1997. This is the
+difference between two standard deviations, not the standard deviation of active returns or an estimate
+of tracking error. The distinction is essential when translating the paper into a portfolio decision.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                                  7
+
+                                                                                                                           MASTER 195</pre></section><section id="p196"><h2>Master page 196</h2><pre>Figure 7.5 · Published empirical findings. Campbell et al. (2001), discussion of Figure 6, pp. 25–26 [4]. Approximate number of
+equal-weight randomly selected shares to reach a 5 percentage-point excess standard deviation versus the equal-weight index.
+Not a universal threshold.
+
+Their later reassessment, published in 2023 [17], documents a reversal of the rising firm-specific volatility
+trend after the turn-of-the-century spike and pronounced increases in all three volatility components
+during subsequent major crises. This matters for interpreting the original result: the amount of residual
+risk that a fixed number of holdings leaves behind can change in either direction. A reader should not
+extrapolate the earlier secular increase into the present. An investigation today could reproduce the
+random-grouping experiment using recent investable stocks, include market-cap weighting as an
+alternative, and compare multiple drawdown and risk measures rather than only the difference in standard
+deviation.
+
+A practical interpretation of diminishing returns
+If an investor can buy thousands of holdings through a low-cost pooled fund, a small further reduction in
+diversifiable risk may be worth acquiring even if the steepest part of the risk-reduction curve has already
+passed. Conversely, for a small direct-share portfolio facing brokerage, tax and administration costs, the
+incremental benefit may be offset by costs. The relevant comparison is net investor welfare. Diminishing
+marginal gains are not a reason to stop at an arbitrary number of holdings, nor is an extremely broad
+portfolio automatically efficient if its costs or exposure mismatch are severe.
+
+
+7.4 Why the number of holdings alone is insufficient
+Weight concentration and economic concentration
+Consider two portfolios that each hold 20 stocks. One holds 5% in each; the other holds 81% in one stock
+and 1% in each of the remaining 19. A complete loss in the largest holding removes 5% from the first
+portfolio but 81% from the second, before considering spillovers. Counting companies would fail to detect
+the difference. A concentration statistic called the effective number of holdings converts the squared
+portfolio weights into the number of equal-weight positions with the same weight concentration. In this
+example the equal-weight portfolio has an effective count of 20, while the concentrated one has only
+about 1.52. This measure does not account for correlation; it describes capital allocation concentration
+only.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                              8
+
+                                                                                                                        MASTER 196</pre></section><section id="p197"><h2>Master page 197</h2><pre>Figure 7.6 · Hypothetical teaching illustration. Same number of issuers, radically different capital concentration.
+
+
+Two layers of ETF overlap
+An investor holds 60% in Fund A and 40% in Fund B. A contains 10% in company X and B contains 25% in
+X. The household's combined exposure to X is 16% of the investment portfolio. Adding a third ETF may
+not help if it buys the same securities. The calculation should be performed through to underlying holdings
+and adjusted for any derivatives and fund-of-funds structures. Two indices with different names can
+represent highly similar subsets of the same market. Conversely, two funds with substantial overlap in
+names may have meaningfully different weights and risk exposures.
+
+  Underlying exposure                             Fund A                       Fund B                       Combined portfolio
+
+  Company X                                       10%                          25%                          16%
+
+  Company Y                                       5%                           10%                          7%
+
+  All other securities                            85%                          65%                          77%
+
+
+
+Evidence from actual households
+Goetzmann and Kumar (2008) [5] examined US retail brokerage portfolios and documented substantial
+underdiversification, with differences across investor characteristics. Their evidence is particularly
+relevant to the practical gap between knowing that diversification is beneficial and maintaining it.
+Brokerage data provide insight into observed security choices but may omit accounts and assets held
+elsewhere. Observed associations with income, age or sophistication should not be mistaken for proof
+that one of those variables causes poor portfolio construction.
+
+Calvet, Campbell and Sodini (2007) [6] used Swedish household financial data to examine the welfare
+consequences of underdiversification and nonparticipation in risky markets. The availability of broader
+household holdings provides a different perspective from a single brokerage account. Their welfare
+estimates depend on a benchmark and modelling assumptions about risk preferences and investment
+opportunities. A household may rationally choose an allocation that looks suboptimal under an assumed
+model if it faces unobserved liabilities or constraints. Nonetheless, the studies expose a real research
+problem: measuring diversification requires information about the whole financial portfolio.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                             9
+
+                                                                                                                         MASTER 197</pre></section><section id="p198"><h2>Master page 198</h2><pre>7.5 Diversifying across industries
+The economic drivers beneath sector labels
+An industry is a group of businesses exposed to similar product markets, technologies, regulations and
+inputs. Banks depend on borrowers' capacity to repay, net interest margins and funding conditions.
+Resource producers depend on commodity prices, production costs, exchange rates and global demand.
+Retailers depend on household spending and logistics. Pharmaceutical firms face development, patent and
+regulatory uncertainty. Investing across industries can spread the impact of industry-specific shocks. But
+all may lose value in a sufficiently severe recession or discount-rate shock.
+
+A portfolio with ten banks has ten legal issuers but retains considerable exposure to housing, credit and
+financial regulation. A bank, software company and iron ore producer may appear more economically
+distinct; the benefit depends on their size, prices and joint responses. Industry classification is a starting
+point for due diligence, not an exhaustive model of risks. A technology supplier can serve banks, and a
+miner may rely on financial markets to fund expansion. These linkages make purely categorical
+diversification incomplete.
+
+An Australian historical application
+Mathews (2019) [7] reconstructed long-run Australian equity market history using company-level records.
+The RBA research highlights changes in the importance of banking and resources and in their relative
+performance across economic episodes. This evidence cautions against treating the industry composition
+of a domestic index as fixed through time. An Australian equity portfolio may be broad within its listed
+market while still being less diverse across global industries than a worldwide portfolio. The historical
+research is not a current sector-weight factsheet, and a current fund comparison would need
+contemporary holdings and a consistent sector classification.
+
+
+
+
+Figure 7.7 · Hypothetical teaching illustration. Invented sector weights; not actual ASX or global index weights.
+
+The exhibit is a deliberately hypothetical market with 50% allocated to banks, 30% to resources and 20%
+elsewhere. A global alternative has 20%, 10% and 70% respectively. Under a scenario where banks
+decline 25%, resources decline 30% and other industries gain 5%, the domestic allocation loses 20.5%,
+while the global alternative loses 4.5%. The assumed shocks are identical across the two portfolios and
+ignore currency effects. The illustration isolates industry weights, not the actual relative risk of Australia
+versus the world.
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                       10
+
+                                                                                                                    MASTER 198</pre></section><section id="p199"><h2>Master page 199</h2><pre>Sector neutrality and factor exposures
+Value funds often acquire different sector weights from their parent market because valuation metrics
+differ systematically across industries. One manager might deliberately allow those differences; another
+might compare each company with its own industry peers. Sector-neutral value can help isolate
+within-industry valuation effects, but it also removes potentially meaningful between-industry
+expected-return differences. A factor portfolio that is less concentrated in sectors is not necessarily
+superior: it may have weaker exposure to the intended signal, higher trading costs or a different expected
+return. Later factor chapters will examine these competing implementation choices explicitly.
+
+
+7.6 Diversifying across countries
+Country risk and the global opportunity set
+Countries differ in institutions, political risks, macroeconomic policy, currency, demographics, industrial
+composition and valuation. A household owning only domestic equities is especially exposed to the
+economic and regulatory environment in which it may also earn wages and own property. International
+ownership can reduce that dependence and give access to businesses absent from the home market. The
+benefit is not guaranteed by country count alone, because global trade and financial integration make
+many national markets responsive to common shocks.
+
+French and Poterba (1991) [8] documented strong domestic portfolio preferences and used a simple
+equilibrium model to infer the return beliefs that would rationalise them. Their analysis does not prove
+investors literally held those beliefs. Instead it illustrates how extreme domestic allocations can be difficult
+to explain using a frictionless common-beliefs model. Tax, information, consumption hedging, restrictions
+and familiarity may all matter. Home bias is a positive description of portfolio weights relative to a
+benchmark; deciding whether it is excessive requires a normative model of the investor's circumstances.
+
+International wealth creation
+Bessembinder (2018) [9] and Bessembinder, Chen, Choi and Wei (2023) [10] show that aggregate equity
+wealth creation was historically concentrated in a small subset of firms. In the US sample spanning
+1926–2016, roughly 4% of listed companies accounted for aggregate net wealth creation beyond
+Treasury bills. The international study covered more than 64,000 stocks over 1990–2020 and found that
+2.4% of firms accounted for the aggregate net creation of USD 75.7 trillion. These are dollar
+wealth-creation measures, influenced by the size and timing of invested capital, not merely rankings of
+percentage returns. The two percentages are not directly comparable measures of a trend because their
+universes and dates differ.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                          11
+
+                                                                                                       MASTER 199</pre></section><section id="p200"><h2>Master page 200</h2><pre>Figure 7.8 · Published empirical findings. Bessembinder (2018) [9]; Bessembinder et al. (2023) [10]. Different universes and
+periods; not a trend comparison. Approximate US percentage.
+
+The evidence supports a case for avoiding arbitrary exclusions of potential winners, particularly when the
+investor has no reliable selection advantage. It does not establish that a global cap-weighted portfolio will
+outperform every factor tilt. A tilted portfolio can own a wide range of companies while deviating from
+market weights. The relevant question is whether expected net premiums justify the additional active risk
+and exclusion of some securities. Chapter 4 discussed skewness; this chapter translates that evidence into
+portfolio design.
+
+Currency is part of the return distribution
+For an Australian investor, foreign share returns are translated into AUD. An investment that gains 10% in
+USD while the USD weakens 10% against AUD produces a 1% AUD loss, before costs. An unhedged
+investment exposes the investor to both the asset and currency movements; a currency-hedged fund
+attempts to reduce currency fluctuations through financial contracts. Hedging introduces costs, carry and
+imperfect matching. It does not remove overseas equity or political risk. The decision should depend on
+the investor's liability currency, time horizon and overall allocation rather than a prediction of next
+month's exchange rate.
+
+
+7.7 Diversifying across asset classes
+Why another equity fund is not necessarily another asset class
+Equities represent residual claims on businesses, bonds represent contractual claims, and cash represents
+highly liquid nominal claims. Their payoff priorities and reactions to interest rates and economic conditions
+differ. A well-diversified equity fund can still suffer a broad equity-market drawdown. Adding another
+equity strategy may alter the distribution of equity risks, but it cannot perform the same role as a carefully
+chosen high-quality short-duration reserve for an imminent spending commitment.
+
+Government bonds can provide a hedge against some deflationary recessions because interest rates may
+fall when equities decline. But if inflation unexpectedly rises and nominal yields increase, both stocks and
+long nominal bonds can lose value. Campbell, Sunderam and Viceira [11] studied changing US stock–bond
+covariance using a term-structure model linked to inflation, real rates and risk aversion. The central insight
+is regime dependence; the past covariance of government bonds and equities is not immutable. Their
+modelling assumptions are not the only possible explanation of joint return behaviour.
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                            12
+
+                                                                                                                         MASTER 200</pre></section><section id="p201"><h2>Master page 201</h2><pre>Published historical contrast: 2008 versus 2022
+Damodaran's US historical-return table [12] reports an S&amp;P 500 total return of -36.55% and a ten-year
+Treasury bond return of +20.10% in 2008. In 2022, those observations were -18.04% and -17.83%,
+respectively. A portfolio starting each year at 60% equity and 40% bonds would have returned -13.89% in
+2008 and approximately -17.96% in 2022, before fees, taxes and trading costs. These are calculated
+single-year returns from rounded published series, not the results of an actual ETF backtest. The dataset
+reports a bill-return proxy separately; these are USD nominal observations, not AUD outcomes.
+
+
+
+
+Figure 7.9 · Historical data and original calculations. Damodaran [12], annual returns table dated January 2024. Mix calculated with
+starting weights; no costs. Selected years, not representative sample.
+
+
+  Year                                           US equities                 Treasury bonds              Starting 60/40 mix
+
+  2008                                           -36.55%                     +20.10%                     -13.89%
+
+  2022                                           -18.04%                     -17.83%                     -17.96%
+
+
+This comparison demonstrates both the benefit and the limitation of cross-asset diversification. The bond
+allocation substantially buffered the first year's equity loss but did little to cushion the second. Selecting
+two crisis years is pedagogically useful and statistically inadequate for estimating a long-term correlation.
+The observation should motivate a longer sample analysis, not a claim that bonds have stopped
+diversifying equities permanently.
+
+The role of other claims
+Corporate bonds combine interest-rate and credit exposure and may be more equity-like in recessions
+than high-quality sovereign bonds. Listed property is equity ownership of real-estate businesses, often
+with leverage and duration exposure. Private assets may report smoother appraised valuations than public
+markets while remaining economically risky. Commodities can respond to supply shocks differently from
+stocks and bonds but have different cash-flow properties and implementation costs. A fund's category
+therefore does not tell us its risk contribution. The investor should examine how the underlying claims
+behave, how reliably valuations are observed, and whether the asset can be sold when spending needs
+arise.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                             13
+
+                                                                                                                         MASTER 201</pre></section><section id="p202"><h2>Master page 202</h2><pre>7.8 Diversifying across underlying sources of risk
+Risk factors rather than product labels
+The market factor represents broad equity-market excess returns; size, value, profitability and investment
+factors are constructed return spreads intended to capture other patterns in average returns and common
+movements. Momentum is a separate extension. A portfolio can hold thousands of stocks and still be
+concentrated in common equity or factor exposures. Conversely, diversifying a set of economically
+distinct exposures can improve the distribution of portfolio outcomes even where underlying company
+names overlap.
+
+Imagine a hypothetical portfolio combining a broad-market fund with small-value and profitability
+strategies. The broad market supplies extensive ownership of productive capital. The small-value
+component increases exposure to smaller and cheaper firms; the profitability component increases
+exposure to more profitable companies. These characteristics may overlap, and the factor loadings cannot
+be inferred exactly from the fund names. The factor return series may be positively or negatively
+correlated across samples. An additional factor is not automatically an additional independent risk source.
+
+
+
+
+Figure 7.10 · Hypothetical teaching illustration. Illustrative correlations implied by a single common shock and independent
+residuals; labels do not represent estimated academic factors or funds.
+
+The heatmap shows an invented positive-semidefinite correlation matrix for four return streams. It is
+generated from a common shock and independent shocks to ensure mathematical consistency. The
+relatively low correlation between two factor spreads should not be read as evidence about actual
+Fama–French series. The exercise illustrates how a portfolio can hold assets with shared market
+exposures while diversifying some active return components. Real research must estimate the covariance
+matrix from consistently constructed data and test stability across periods.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                            14
+
+                                                                                                                         MASTER 202</pre></section><section id="p203"><h2>Master page 203</h2><pre>Risk contribution versus capital contribution
+Suppose a household allocates 90% of capital to a relatively stable bond portfolio with 5% volatility and
+10% to an equity strategy with 40% volatility. If the return streams are uncorrelated, the two weighted
+volatility scales are 4.5 and 4 percentage points. In this case the equity component contributes about
+44.1% of portfolio variance, despite receiving only 10% of capital. In correlated portfolios, risk
+contributions depend on covariance with the entire portfolio. A hedge can have a negative contribution to
+total variance; a large allocation need not dominate risk. This is the rationale for looking through fund
+weights to common exposures.
+
+Implementation caution
+Academic long–short factors are not directly equivalent to long-only ETFs. A positive value loading does
+not mean the investor owns a pure value factor, and a small-value fund typically retains substantial market
+beta. The same exposure can be obtained with different combinations of securities and trading policies.
+Empirical factor attribution is useful, but estimated loadings are uncertain and model-dependent. A
+portfolio design that appears diversified under FF5 might be less diversified under a model with liquidity,
+momentum or macroeconomic shocks. Robustness requires examining multiple models and adverse
+states, not declaring one fitted regression to be complete.
+
+
+7.9 Concentration versus conviction
+A strong investment thesis is not a risk-control mechanism
+Concentration may be the result of deliberate research, a successful investment that grew in weight,
+restrictions on the investor, or simple familiarity. Conviction refers to confidence in a judgement. Neither
+establishes that an investor possesses information that is not already reflected in price. A brilliant analyst
+can identify a promising company yet underestimate the probability of a competitor entering the market, a
+regulatory decision or an adverse change in funding conditions. The more capital the analyst commits, the
+larger the consequence of an error. A well-founded investment thesis is therefore distinct from the
+decision about position size.
+
+Suppose a household with $200,000 of invested assets believes a particular company has a 70% chance
+of gaining 50% and a 30% chance of losing 60% over the next year. Under these subjective probabilities
+the expected return is 17%, but placing half the household's wealth in that company exposes it to a
+potential $60,000 loss from that position alone. A 5% position would expose it to a $6,000 loss under the
+same adverse scenario. The rest of the portfolio has its own uncertain returns. Even if the expected return
+estimate were correct, there is no implication that allocating half the portfolio is optimal. The household
+must value the distribution of total wealth, not just the analyst's expected gain.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                        15
+
+                                                                                                     MASTER 203</pre></section><section id="p204"><h2>Master page 204</h2><pre>Figure 7.11 · Hypothetical teaching illustration. Starting wealth $200,000; other positions excluded from calculation.
+
+
+Distinguishing intentional active risk from accidental active risk
+A market-cap-weighted fund already concentrates more money in larger listed firms. A deliberate factor
+tilt changes those weights in pursuit of a different expected-return distribution. A concentrated stock
+picker takes firm-specific bets on a smaller subset of securities. These approaches are not equivalent, even
+though all can be described as allocations that are unequal across companies. In a diversified factor
+portfolio, the active exposure should arise predominantly from the targeted characteristic or common
+return pattern rather than a prediction about one or two businesses. The test is empirical: compare the
+active return's variance with measured factor exposures and inspect the residual. A low residual under one
+model does not prove absence of other systematic risk.
+
+There is also a governance dimension. An investor who owns a business, or holds restricted employer
+shares, may be unable to diversify freely. Tax and liquidity can justify gradual diversification rather than
+immediate sale. Another investor may have genuine specialised expertise but face large uncertainty about
+the expected value of that expertise. The academically defensible starting point is not that concentration
+is always irrational; it is that uncompensated concentration requires a justification tied to the investor's
+information, constraints and objectives. The expected return advantage of a concentrated bet must be
+evaluated against the additional risk and opportunity cost.
+
+The selection problem exposed by long-run equity returns
+The wealth-creation studies discussed in section 7.6 [9, 10] make the opportunity cost of missing
+exceptional companies visible. But selecting the largest wealth creators after the sample has ended is a
+hindsight exercise. It does not tell an investor which stocks to buy in advance. A manager who holds a
+broad market portfolio owns many companies that will disappoint, and also retains participation in
+companies that become unexpectedly successful. This is an important form of insurance against
+forecasting error. A factor investor may accept less exposure to some high-valuation winners in exchange
+for a credible expected premium elsewhere. That trade-off should be explicit rather than disguised as a
+claim that the factor fund will necessarily outperform.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                            16
+
+                                                                                                                         MASTER 204</pre></section><section id="p205"><h2>Master page 205</h2><pre>7.10 Correlations during financial crises
+Why diversification can appear to fail
+In normal economic conditions two companies may respond mostly to distinct events. During a systemic
+shock, a change in financing conditions, earnings expectations and investors' demand for liquidity may
+dominate both return series. The common component of returns increases relative to independent
+components. In such a situation the measured correlation can rise even if there is no new direct causal
+connection between the companies. More importantly, their joint losses can become economically
+consequential. Diversification remains useful if the combined loss is smaller than the relevant
+concentrated alternative, but it is not equivalent to a guarantee against loss.
+
+
+
+
+Figure 7.12 · Hypothetical teaching illustration. Common variance 0.25 or 4, independent residual variance 1 for each asset;
+unchanged unit sensitivities.
+
+The teaching simulation above uses two assets with identical sensitivities to a common shock and
+independent residual shocks. When the common shock becomes more volatile, the theoretical correlation
+increases from 0.20 to 0.80. Nothing about the underlying sensitivity coefficients has changed. This
+demonstrates why a rise in correlation does not necessarily identify contagion: a more variable shared
+cause can be sufficient. It is important to distinguish changing dependence from changing conditional
+variance and from the mechanical effects of selecting extreme observations.
+
+Longin and Solnik: extremes rather than simple averages
+Longin and Solnik (2001) [13] studied international equity return dependence using methods designed to
+examine extreme joint outcomes. The research question was whether correlation behaves differently in
+severe market conditions, rather than whether average correlation was merely high. Their reported
+evidence indicated stronger association in falling markets but not the same pattern in rising markets. The
+distinction matters because investors particularly value diversification during losses. A full evaluation
+would inspect their tail thresholds, marginal distribution assumptions and sample conventions.
+Extreme-event estimates also rely on relatively few observations. The direction of the reported result is
+informative; it cannot be treated as a precise universal probability of simultaneous losses.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                           17
+
+                                                                                                                        MASTER 205</pre></section><section id="p206"><h2>Master page 206</h2><pre>A rival explanation: conditioning and contagion
+Longin and Solnik provide a striking controlled example on page 650: with a true correlation of 0.50 in a
+jointly normal distribution, separating observations according to whether the absolute return in one
+market falls above or below its median produces conditional correlations of about 0.62 and 0.21. This
+difference is generated despite the unchanged underlying parameter. The example makes the null
+hypothesis indispensable: a research design must compare the conditional statistic with what would occur
+even if the proposed structural change did not exist.
+
+
+
+
+Figure 7.13 · Published theoretical illustration. Longin &amp; Solnik (2001), p. 650 [13]. Published controlled bivariate-normal
+illustration; not observed historical market correlations.
+
+Forbes and Rigobon (2002) [18] investigate a related but different identification problem. Their volatility
+adjustment led them to find little evidence of an increase in unconditional cross-market correlation during
+the particular 1987, 1994 and 1997 crises they studied. Under their operational definition, high existing
+dependence should not automatically be interpreted as additional contagion. This result and Longin and
+Solnik's evidence of downside asymmetry are not logically incompatible: an adjustment for a crisis-related
+variance shift and a test of the joint distribution's negative tail answer different questions. Neither paper
+establishes that every future crisis will have the same dependence structure. A researcher must state
+whether the subject is unconditional dependence, conditional tail dependence, or a causal transmission
+channel.
+
+Global integration and the opportunity set
+Goetzmann, Li and Rouwenhorst (2005) [14] examined long-term international market correlations and
+showed that diversification opportunities evolved with financial integration and the set of accessible
+markets. A rise in average correlations is only one part of the story. Access to additional markets can
+expand investment opportunities even if existing markets move together more closely. The historical
+comparison is conditional on the countries for which data were available, the periods considered and the
+ability of investors to access those markets. A historical index series does not necessarily imply that a
+foreign investor could have traded the same portfolio in real time.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                              18
+
+                                                                                                                           MASTER 206</pre></section><section id="p207"><h2>Master page 207</h2><pre>Distinguishing a crisis stress test from a statistical estimate
+A stress test deliberately imposes severe plausible outcomes. A statistical tail-dependence measure seeks
+to estimate properties of a distribution. The former can illuminate vulnerabilities even without a
+defensible probability of the event. The latter requires a suitable model and sufficient observations. A
+household might stress a portfolio against a 40% domestic equity loss, 35% foreign equity loss and 15%
+bond loss, along with job loss. The point is to test whether it can pay its obligations without a forced sale,
+not to claim that these losses will occur together with a particular frequency. Both exercises matter, but
+they answer different questions.
+
+
+7.11 The limitations of international diversification
+International ownership does not remove global equity risk
+A broad portfolio spanning multiple countries remains exposed to global demand, international banking,
+technological disruption, political conflict and changes in discount rates. Multinational firms derive
+earnings from multiple markets. A domestic listing is therefore an imperfect proxy for the geography of
+business activity. A US-listed company can earn a substantial portion of its revenue abroad, while an
+Australian-listed miner can be highly exposed to global commodity markets. A global equity index expands
+the opportunity set, but it does not represent a portfolio of independent national economies.
+
+A second limitation concerns investability. Capital controls, foreign-ownership restrictions, sanctions,
+taxes, exchange closures and differences in settlement infrastructure can affect access to markets. Even
+an index that is broad in principle may omit frontier countries, very small firms or securities that do not
+meet liquidity rules. A researcher should distinguish the underlying listed opportunity set from the subset
+available to a particular investor at a particular cost. An investor cannot capture a premium from an
+inaccessible security simply because it appears in a historical academic dataset.
+
+Long-horizon diversification is not identical to short-horizon diversification
+Viceira and Wang [15] distinguish relatively persistent changes in expected future cash flows from
+changes in discount rates that may be more transitory. They investigate why international stock and bond
+correlations rose from the late 1990s and attribute much of the secular rise in their empirical model to
+correlated discount-rate news. The long-horizon implication is subtle: higher short-horizon return
+correlation need not imply an equally large deterioration in the benefits of diversification over long
+horizons, particularly if cash-flow shocks remain less internationally correlated. This is a model-based
+decomposition, not a directly observed separation of news. Researchers must specify the
+return-predictability process and use estimated parameters; uncertainty about persistence can materially
+change the conclusion.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                        19
+
+                                                                                                     MASTER 207</pre></section><section id="p208"><h2>Master page 208</h2><pre>Figure 7.14 · Hypothetical teaching illustration. Invented wealth paths; equal initial loss and differing subsequent outcomes. Not a
+calibrated cash-flow model.
+
+In the illustration, two countries have a temporary common price shock and different subsequent
+cash-flow paths. Their initial losses are identical. Later, one recovers more strongly than the other. The
+model is not a forecast that international diversification improves with time; it shows why the timing and
+persistence of shocks matter. An investor who must sell during the initial loss receives little benefit from
+the later divergence. A long-horizon investor with continuing liquidity may be able to retain the positions.
+Horizon and liability funding are part of the diversification question.
+
+A critical comparison of apparently conflicting research
+Longin and Solnik study the behaviour of dependence in extreme markets; Goetzmann and colleagues
+study historical changes in correlation and market access; Viceira and Wang examine the consequences of
+different shock types over long horizons. These findings are not mutually exclusive. International equity
+markets may be highly correlated during a short crisis and still offer meaningful diversification across
+long-term cash-flow outcomes. Conversely, a model that assigns limited persistence to correlated price
+shocks may understate the problem if those shocks signal a lasting change in the economic environment.
+The right interpretation depends on the horizon, return measure, state of the world and economic
+objective.
+
+
+7.12 Global versus domestic investment portfolios
+An Australian household is not merely an equity portfolio
+Suppose an Australian household earns most of its wages in Australia, owns an Australian home and has
+compulsory retirement savings. Its financial balance sheet and human capital already depend heavily on
+domestic employment, mortgage rates and local policy. An additional Australian equity allocation can
+increase some of those common exposures. It might also provide useful alignment with AUD spending or
+favourable tax treatment. Neither consideration automatically determines the ideal home allocation. A
+defensible analysis needs to account for existing assets, liabilities, tax circumstances, investment horizon
+and the accessibility of foreign investments.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                              20
+
+                                                                                                                          MASTER 208</pre></section><section id="p209"><h2>Master page 209</h2><pre>A controlled comparison of equity allocations
+Consider three hypothetical portfolios. A owns domestic equities only; B owns 25% domestic and 75%
+international equities; C owns 50% domestic and 50% international. Assume all returns are AUD total
+returns, including currency effects. During a domestic-specific stress, domestic equities lose 35% and
+international equities lose 10%. Portfolio A loses 35%, B loses 16.25%, and C loses 22.5%. In a
+foreign-specific stress where domestic equities gain 5% and foreign equities lose 30%, A gains 5%, B loses
+21.25%, and C loses 12.5%. In a global crisis where both lose 35%, all three lose 35%. These calculations
+do not assign probabilities or estimate the expected return of any allocation.
+
+
+
+
+Figure 7.15 · Hypothetical teaching illustration. Scenario returns specified in section 7.12. No assigned probabilities or costs.
+
+
+  Scenario (hypothetical AUD total                Domestic only                25% domestic                 50% domestic
+  returns)
+
+  Local stress                                    -35.00%                      -16.25%                      -22.50%
+
+  Foreign stress                                  +5.00%                       -21.25%                      -12.50%
+
+  Global crisis                                   -35.00%                      -35.00%                      -35.00%
+
+
+The result illustrates the trade-off: reducing domestic exposure may reduce domestic-specific losses, but
+it increases exposure to foreign shocks. A global market-weighted allocation is a reasonable neutral
+benchmark for a discussion of equity ownership; it is not necessarily the individually optimal allocation.
+Chapter 9 will examine the theoretical market portfolio, including why the global listed equity portfolio is
+only one part of it.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                                21
+
+                                                                                                                            MASTER 209</pre></section><section id="p210"><h2>Master page 210</h2><pre>Implementing the analysis with ETFs
+An ASX-listed Australian broad-market equity fund and an ASX-listed international equity fund can
+provide complementary geographical exposures. However, exchange of listing is not the same as
+geographical exposure. The analysis must inspect the underlying index or active mandate: whether
+international includes emerging markets, Australia, small caps and currency hedging. An international
+developed-markets-only strategy can omit important exposures. Combining a worldwide fund with an
+Australian fund generally increases the Australian weight relative to the worldwide fund's baseline if that
+worldwide fund already contains Australia. If the international fund excludes Australia, the two holdings
+form complementary universes, subject to further gaps. Compare holdings on the same date, aggregate
+the weights, and assess the resulting country, industry, currency and factor exposures. Current
+product-specific due diligence is deferred to Chapter 37; the examples here are intentionally not live fund
+classifications.
+
+
+7.13 Why diversification cannot eliminate every form of
+risk
+The residual risk is the point, not a defect
+A portfolio spanning all listed equities still bears the common risk of owning equities. Adding bonds and
+cash can change that exposure, but inflation, changes in real interest rates and unexpected spending can
+affect the household's welfare in ways that cannot be fully hedged. Insurance is often incomplete or
+expensive. Some economic events affect both assets and the income required to finance future
+consumption. A diversified portfolio may therefore suffer a severe loss while still representing a more
+robust allocation than the concentrated alternative.
+
+A simple risk budget under three states
+A household holds $500,000, of which 70% is equity, 20% is high-quality bonds and 10% is cash. In a
+hypothetical equity recession equities lose 35%, bonds gain 8% and cash earns 2%; the portfolio loses
+22.7%, ending at $386,500. In an inflation shock equities lose 15%, bonds lose 12% and cash earns 4%;
+the portfolio loses 12.5%, ending at $437,500. In a benign state equities gain 12%, bonds gain 4% and
+cash earns 3%; the portfolio gains 9.5%, ending at $547,500. These are one-period outcomes with no
+flows. Inflation affects purchasing power separately; nominal loss figures do not describe real welfare.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                       22
+
+                                                                                                  MASTER 210</pre></section><section id="p211"><h2>Master page 211</h2><pre>Figure 7.16 · Hypothetical teaching illustration. Cash returns assumed 2%, 4%, 3%; equity and bond outcomes as shown. No flows
+or costs.
+
+If the household also loses its employment income during the recession, it may need to liquidate assets. A
+$30,000 withdrawal from a depressed portfolio can be more consequential than the same withdrawal in a
+prosperous state. The economic value of cash and other hedges depends partly on their availability in
+these circumstances. It is not captured completely by a single-period volatility estimate. Household risk is
+a joint distribution of asset values, income and spending needs.
+
+Diversification, leverage and hidden exposures
+A strategy with small reported volatility may be highly leveraged or exposed to abrupt funding pressure.
+Two leveraged strategies with different asset names can both be forced to sell when collateral
+requirements tighten. Derivative contracts can introduce counterparty, basis and rollover risks. Private
+investments may show deceptively stable marks until a transaction reveals a loss. The look-through
+principle applies not only to stocks within funds but to borrowing, liquidity and contract exposures.
+Portfolio resilience requires a stress test of financing and operational arrangements as well as asset
+returns.
+
+A decision rule rather than an absolute promise
+The correct question is not whether a diversified allocation can lose money. It is whether the remaining
+risks are acceptable given the investor's objectives and whether a feasible alternative would improve the
+distribution of outcomes after costs. Reducing equity exposure to finance a near-term liability may be
+more effective than adding another equity factor. Conversely, a long-horizon investor with sufficient
+financial capacity may choose to bear broad equity risk because it is expected to be compensated. This is
+the bridge to modern portfolio theory and CAPM: the distinction between risk that can be diversified
+cheaply and common risks investors must collectively bear.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                       23
+
+                                                                                                                    MASTER 211</pre></section><section id="p212"><h2>Master page 212</h2><pre>7.14 Practical experiments comparing concentrated and
+diversified portfolios
+Laboratory A: controlling the correlation structure
+The first laboratory returns to the equal-weight 30% volatility example from section 7.3. The task is to
+compare portfolios of 1, 5, 10, 20, 40, 100 and 500 securities across three pairwise correlation
+assumptions: zero, 0.25 and 0.60. Each security is assumed to have the same volatility and expected
+return. No fees, taxes or implementation frictions are included. The curves are calculated analytically from
+the assumed joint distribution; they are not historical stock-market estimates.
+
+
+
+
+Figure 7.17 · Hypothetical teaching illustration. Same 30% individual volatility, equal weights; three fixed correlation structures.
+Population calculations.
+
+
+  Holdings                                        Correlation 0                Correlation 0.25             Correlation 0.60
+
+  1                                               30.00%                       30.00%                       30.00%
+
+  5                                               13.42%                       18.97%                       24.74%
+
+  10                                              9.49%                        17.10%                       24.00%
+
+  40                                              4.74%                        15.55%                       23.43%
+
+  100                                             3.00%                        15.22%                       23.32%
+
+  500                                             1.34%                        15.04%                       23.25%
+
+
+Question: Which change produces the larger reduction in volatility in this model: increasing from 10 to
+100 holdings when correlation is 0.60, or reducing pairwise correlation from 0.60 to 0.25 while retaining
+10 holdings?
+
+Answer: Increasing breadth reduces volatility from 24.00% to 23.32%, or 0.68 percentage points.
+Reducing the common correlation while keeping 10 holdings reduces it to 17.10%, or 6.90 points. This
+comparison shows that the economic dependence structure can be more important than breadth alone. In
+reality, reducing correlation may change expected returns, fees, exposures and liquidity. The controlled
+model holds these other variables constant to isolate the statistical mechanism.
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                                   24
+
+                                                                                                                            MASTER 212</pre></section><section id="p213"><h2>Master page 213</h2><pre>Laboratory B: historical stock–bond returns
+Use the published annual US equity and ten-year Treasury bond return observations in the accompanying
+CSV, covering 2007–2011 and 2021–2023 [12]. Compare starting weights of 100% stocks, 60%
+stocks/40% bonds and 100% bonds in each calendar year. Interpret each row as a one-year allocation
+re-established at the beginning of that year. Do not compound the eight observations into a continuous
+investment history: the years 2012–2020 are missing. The two windows were selected because they
+include different crisis experiences, so the sample is not random.
+
+
+
+
+Figure 7.18 · Historical data and original calculations. Damodaran [12], selected annual observations, January 2024 table.
+Non-contiguous sample; gaps 2012–2020. Mix is calculated, not fund performance.
+
+Question: Would a negative correlation computed from the first five selected years establish that bonds
+will hedge equity losses in every future recession? Would the joint losses of 2022 establish the opposite?
+
+Answer: Neither. The first estimate is based on very few observations and includes a particular
+interest-rate and inflation regime. The second is one realised joint outcome. A better study would acquire
+a long, consistent monthly or annual total-return history, inspect the time variation of dependence,
+compare real versus nominal returns and estimate uncertainty. It would also consider the household's
+currency and the duration and credit profile of the bond fund actually available to it. The exercise
+demonstrates why a descriptive historical pattern must not be mistaken for a universal asset-class
+property.
+
+Laboratory C: the opportunity cost of missing exceptional stocks
+Create a hypothetical universe of 100 stocks. Assume that five are exceptional wealth creators, but their
+identities are unknown at the purchase date. Select 10 stocks uniformly at random without replacement.
+Under this sampling model the probability of holding at least one of the five is approximately 41.6%;
+selecting 20 raises it to approximately 68.1%, selecting 50 to approximately 97.2%. Owning all 100
+guarantees holding all five under the stated model. These are combinatorial probabilities, not estimated
+probabilities of investment success; there is no assertion that precisely five stocks will drive wealth
+creation in the future.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                            25
+
+                                                                                                                         MASTER 213</pre></section><section id="p214"><h2>Master page 214</h2><pre>Figure 7.19 · Hypothetical teaching illustration. Five designated winners in a 100-stock universe; uniform sampling without
+replacement. Not a forecast of stock performance.
+
+Question: Does holding at least one winner guarantee beating a market-weighted portfolio?
+
+Answer: No. The outcome depends on the weights, the winners' returns, the losses on the other holdings,
+transaction costs and the benchmark. The count-based experiment isolates inclusion risk, not total
+performance. An investor can hold a winner at a negligible weight. A factor fund may also own many
+future winners while underweighting them relative to the market. The historical Bessembinder evidence
+[9, 10] motivates the exercise but is not the source of its hypothetical probabilities.
+
+Laboratory D: testing a portfolio construction rule
+DeMiguel, Garlappi and Uppal (2009) [16] compared a simple equal-allocation benchmark with estimated
+portfolio optimisation rules using multiple empirical datasets. Their out-of-sample comparisons
+highlighted the difficulty of overcoming input estimation error. A student should distinguish the result
+from the claim that equal weighting is the optimal way to invest in every stock universe. An equal-weight
+portfolio may create size exposure and substantial rebalancing costs relative to cap weighting. Across
+seven datasets and fourteen competing rules, the authors report that no rule reliably surpassed their
+simple benchmark across the evaluation measures. Their calibration exercise indicated estimation
+windows of roughly 3,000 months for 25 assets and 6,000 months for 50 assets under the stated
+US-equity parameter assumptions. This result is not a recommendation to obtain 500 years of data; it
+illustrates how demanding estimating expected returns can be in an unconstrained problem. An investor
+can impose economically motivated constraints or use regularised estimates, and the effectiveness of
+those changes must be assessed separately. The study's comparisons concern specified asset sets, models
+and evaluation periods. They establish a reason to test sophisticated models against simple baselines, not
+a universal prescription.
+
+Design an out-of-sample experiment using a set of broad asset-class total-return indices. In the training
+window, estimate expected returns and covariance; construct a constrained diversified allocation using
+only available information. At each subsequent date, compare its net realised return and risk with
+equal-weight and predetermined policy-weight benchmarks. Include realistic trading costs, hold the asset
+universe fixed or document entry and exit rules, and keep the evaluation window separate from model
+tuning. Record both the mean and the worst realised outcomes. If the optimised portfolio does poorly,
+investigate whether the model, costs or estimation error explain the result. If it does well, test whether the
+improvement survives other periods and reasonable specifications before drawing a general conclusion.
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                           26
+
+                                                                                                                        MASTER 214</pre></section><section id="p215"><h2>Master page 215</h2><pre>Integrated case study: two households, one investment
+market
+Scenario and balance sheets
+Household River owns $300,000 in listed investments and earns income from the domestic construction
+sector. Its portfolio is 80% domestic bank and resources shares, 20% international equities. Household
+Coast also owns $300,000 in listed investments but has a lower near-term liquidity need. Its portfolio is
+20% domestic broad equities, 60% foreign broad equities and 20% short-duration high-quality bonds. All
+numbers are fictional and are intended to isolate differences in exposure. River's concentrated domestic
+sleeve is assumed to behave differently from Coast's broad domestic sleeve in the local recession
+scenario.
+
+  Scenario                             River: domestic concentrated / foreign          Coast: domestic broad / foreign / bonds
+
+  Local credit stress                  -45% / -10%                                     -30% / -10% / +3%
+
+  Global recession                     -35% / -35%                                     -35% / -35% / +5%
+
+  Inflation shock                      -15% / -18%                                     -15% / -18% / -5%
+
+  Strong global expansion              +18% / +15%                                     +15% / +15% / +3%
+
+
+
+
+Figure 7.20 · Hypothetical teaching illustration. Hypothetical household portfolios; initial wealth $300,000, no cash flows or costs.
+No probabilities assigned.
+
+The local credit scenario leaves River with $186,000 and Coast with $265,800. The global recession
+leaves River with $195,000 and Coast with $219,000. The inflation shock leaves River with $253,200 and
+Coast with $255,600. The expansion leaves River with $352,200 and Coast with $337,800. There is no
+assigned probability for these scenarios; we cannot calculate an expected return or declare one allocation
+universally optimal. The example instead makes the economic dependence of each household visible.
+River's employment risk could coincide with the domestic credit shock, increasing the consequence of the
+portfolio loss. Coast's bond allocation sacrifices upside in the expansion but improves liquidity and
+reduces losses in the selected recession scenarios.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                              27
+
+                                                                                                                          MASTER 215</pre></section><section id="p216"><h2>Master page 216</h2><pre>Analysis and decision questions
+An evidence-based reviewer would ask River to identify the rationale for its concentrated domestic
+allocation, quantify the household's liability and employment exposure, and compare feasible
+diversification alternatives after costs and taxes. Coast should review the duration and credit quality of its
+bonds, the countries and currency exposures of its international funds, and the risk that apparent
+diversification is weakened by shared global shocks. The two households should assess how a
+market-weighted equity portfolio, an integrated factor portfolio and a balanced multi-asset allocation
+differ in their total risk. They should not choose by comparing the most attractive historical return alone.
+
+
+Assessment and worked answers
+1. Does diversification necessarily increase expected return?
+Answer: No. Holding several assets can change the distribution of possible returns without increasing its
+average. When assets have different expected returns, the expected portfolio return reflects their
+weights. The benefit is a potentially preferable combination of expected return and risk, not a guaranteed
+increase in both.
+
+2. What is the difference between correlation and covariance?
+Answer: Correlation standardises the direction and degree of linear co-movement. Covariance retains the
+scale of return variability and thus helps determine portfolio risk. Two pairs with the same correlation but
+different individual volatilities can have different covariances.
+
+3. Why does adding stocks eventually produce diminishing risk reductions?
+Answer: Independent shocks become smaller in aggregate as more securities are added, while common
+shocks remain. The marginal reduction in residual risk becomes smaller as breadth grows. The exact curve
+depends on weights, volatilities and dependence, not a fixed universal number of stocks.
+
+4. Why is an effective number of holdings not a complete risk measure?
+Answer: It measures weight concentration, not economic dependence. Twenty equal-weight banks may
+have a higher effective holding count than a portfolio with fewer but more economically distinct positions.
+Inspect holdings and common factor sensitivities in addition to weight concentration.
+
+5. How does industry diversification interact with value investing?
+Answer: Valuation ratios vary across industries, so a value screen can generate sector deviations.
+Comparing within sectors may reduce those deviations but can remove part of the intended valuation
+signal. The choice should be evaluated against expected net premiums and portfolio objectives.
+
+6. Explain why foreign stock ownership is not the same as foreign revenue exposure.
+Answer: A company's domicile identifies a legal and market classification, not its entire economic activity.
+Multinational revenue, input costs and financing may link the company to many economies. Country
+weights and revenue geography supply related but different evidence about risk.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                        28
+
+                                                                                                     MASTER 216</pre></section><section id="p217"><h2>Master page 217</h2><pre>7. Why might government bonds fail to protect equities in an inflation shock?
+Answer: Unexpected inflation and rising nominal yields can lower bond prices and simultaneously increase
+equity discount rates or damage profitability. Bond duration matters, and historical stock–bond
+dependence can change with the economic regime. Cash and inflation-linked securities have different
+risks.
+
+8. Is a pure academic HML return interchangeable with the return on a long-only
+value ETF?
+Answer: No. HML is a defined long–short return spread. A long-only ETF normally retains market
+exposure and may use different value metrics, geographic universes and constraints. The ETF's realised
+exposure should be estimated with appropriately matched data and interpreted with uncertainty.
+
+9. What is the cost of conviction in an individual stock?
+Answer: A large position magnifies the consequences of model or information errors. Expected return
+alone does not determine an appropriate weight. The investor must consider downside scenarios,
+aggregate exposures, alternative opportunities and the reliability of the underlying thesis.
+
+10. Why does a rise in crisis correlation not prove contagion?
+Answer: Common shock volatility can increase relative to independent shocks, raising measured
+correlation even if sensitivities are unchanged. Selection of extreme observations and measurement
+conventions can also affect estimates. Contagion is a causal claim requiring additional evidence.
+
+11. Why might short-horizon global correlation be a poor guide to long-horizon
+welfare?
+Answer: Some common price shocks may be transitory while long-term cash-flow shocks differ across
+countries. The benefits of holding through these fluctuations depend on shock persistence, liabilities,
+trading constraints and the investor's ability to avoid forced sales.
+
+12. What is home bias, and when could it be justified?
+Answer: Home bias is a higher domestic allocation than a specified global benchmark. Taxes,
+local-currency liabilities, constraints and other household exposures may justify deviations. Familiarity
+alone does not establish the allocation is beneficial, and local income and housing can amplify domestic
+concentration.
+
+13. What risks remain in a broadly diversified equity portfolio?
+Answer: Broad equity market risk, inflation and macroeconomic shocks, changes in discount rates,
+liquidity stress and risks not captured by the selected model remain. Diversification reduces dependence
+on individual firms but cannot guarantee preservation of wealth or purchasing power.
+
+14. Design a test that compares concentration and diversification fairly.
+Answer: Define the universe, benchmark, horizon and return conventions before evaluating results. Use
+comparable weights and transaction-cost assumptions, avoid look-ahead and survivorship bias, and
+evaluate both return and risk distributions across multiple windows. Distinguish a controlled simulation
+from a historical backtest and do not use hindsight-selected winners to infer achievable returns.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                        29
+
+                                                                                                   MASTER 217</pre></section><section id="p218"><h2>Master page 218</h2><pre>Synthesis and bridge to Chapter 8
+Diversification changes the distribution of investment outcomes by spreading exposures across assets
+that do not respond identically to all economic events. Its effectiveness depends on weights, dependence,
+economic exposures, investor circumstances and costs. The evidence on wealth creation, household
+underdiversification and international dependence provides compelling reasons to investigate broad
+portfolio ownership, while the crisis and asset-class evidence warns against treating diversification as a
+universal hedge. Chapter 8 will develop Markowitz's formal conceptual framework for selecting among
+portfolios with different combinations of expected return and risk, and will examine why estimation error
+can undermine apparently optimal allocations.
+
+
+Evidence and verification notes
+Markowitz (1952), Campbell et al. (2001), and Longin and Solnik (2001) were consulted in accessible
+original-paper text; the discussion of Campbell et al. Figure 6 and Longin and Solnik p. 650 informs the
+two published research exhibits. The historical annual returns were transcribed from Damodaran’s
+January 2024 table and independently combined using specified starting weights. The later Campbell et al.
+update, Statman, DeMiguel et al., Forbes and Rigobon, and the other cited studies were checked primarily
+through publisher abstracts, accessible excerpts and bibliographic records. No security-level replication or
+new international return regression is claimed. The companion CSV is a selected non-contiguous sample,
+not an independently assembled investable benchmark.
+
+
+Editorial quality assessment
+Explanatory depth — 8/10
+All fourteen approved sections develop economic mechanisms, statistical intuition and investment
+implications; Chapter 8 will develop formal portfolio selection more fully.
+
+Academic rigour — 8/10 (provisional)
+Eighteen linked sources, original-paper excerpts, published results, and comparisons of competing
+crisis-dependence methodologies. The 2023 reassessment explicitly qualifies older findings. Several
+papers remain abstract-level reviews and security-level results are not independently replicated.
+
+Practical examples — 8.5/10
+Numerically specified allocations, fund overlap, domestic and international scenarios, position sizing, risk
+contribution, and four research laboratories. Actual fund holdings are deferred to later chapters.
+
+Critical evaluation — 8.5/10
+Distinguishes correlation from causality, investment universe from opportunity set, concentration from
+conviction, and conditional historical dependence from future guarantees.
+
+Illustrations and graphs — 8/10
+Twenty labelled exhibits, including historical return observations, published empirical findings and a
+published controlled illustration. Most graphs are hypothetical and no full international time-series
+analysis is presented.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                        30
+
+                                                                                                     MASTER 218</pre></section><section id="p219"><h2>Master page 219</h2><pre>University-level educational quality — 8/10
+Undergraduate conceptual analysis with advanced research interpretation, worked problems and
+assessment. Formal mathematical training is excluded; external academic review and learner testing
+remain outstanding.
+
+Acceptance status — provisional editorial pass
+Unweighted mean 8.17/10. These are subjective editorial ratings rather than independent certification.
+The empirical review and graphical evidence could be strengthened with a larger dataset and complete
+full-text audits.
+
+
+Academic and authoritative references
+[1] Markowitz, H. (1952). Portfolio Selection. Journal of Finance, 7(1), 77–91.
+Source / publication link
+
+[2] Evans, J. L., &amp; Archer, S. H. (1968). Diversification and the Reduction of Dispersion: An Empirical Analysis. Journal
+of Finance, 23(5), 761–767.
+Source / publication link
+
+[3] Statman, M. (1987). How Many Stocks Make a Diversified Portfolio? Journal of Financial and Quantitative
+Analysis, 22(3), 353–363.
+Source / publication link
+
+[4] Campbell, J. Y., Lettau, M., Malkiel, B. G., &amp; Xu, Y. (2001). Have Individual Stocks Become More Volatile? Journal
+of Finance, 56(1), 1–43.
+Source / publication link
+
+[5] Goetzmann, W. N., &amp; Kumar, A. (2008). Equity Portfolio Diversification. Review of Finance, 12(3), 433–463.
+Source / publication link
+
+[6] Calvet, L. E., Campbell, J. Y., &amp; Sodini, P. (2007). Down or Out: Assessing the Welfare Costs of Household
+Investment Mistakes. Journal of Political Economy, 115(5), 707–747.
+Source / publication link
+
+[7] Mathews, T. (2019). A History of Australian Equities. RBA Research Discussion Paper 2019-04.
+Source / publication link
+
+[8] French, K. R., &amp; Poterba, J. M. (1991). Investor Diversification and International Equity Markets. American
+Economic Review, 81(2), 222–226.
+Source / publication link
+
+[9] Bessembinder, H. (2018). Do Stocks Outperform Treasury Bills? Journal of Financial Economics, 129(3), 440–457.
+Source / publication link
+
+[10] Bessembinder, H., Chen, T.-F., Choi, G., &amp; Wei, K. C. J. (2023). Long-Term Shareholder Returns: Evidence from
+64,000 Global Stocks. Financial Analysts Journal, 79(3), 33–63.
+Source / publication link
+
+[11] Campbell, J. Y., Sunderam, A., &amp; Viceira, L. M. (2009 working paper). Inflation Bets or Deflation Hedges? The
+Changing Risks of Nominal Bonds.
+Source / publication link
+
+[12] Damodaran, A. (January 2024 table). Historical Returns on Stocks, Bonds and Bills. NYU Stern. Selected annual
+nominal USD returns; data page heading and final year differ.
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                   31
+
+                                                                                                               MASTER 219</pre></section><section id="p220"><h2>Master page 220</h2><pre>Source / publication link
+
+[13] Longin, F., &amp; Solnik, B. (2001). Extreme Correlation of International Equity Markets. Journal of Finance, 56(2),
+649–676.
+Source / publication link
+
+[14] Goetzmann, W. N., Li, L., &amp; Rouwenhorst, K. G. (2005). Long-Term Global Market Correlations. Journal of
+Business, 78(1), 1–38.
+Source / publication link
+
+[15] Viceira, L. M., &amp; Wang, Z. (2018 working paper). Global Portfolio Diversification for Long-Horizon Investors.
+Source / publication link
+
+[16] DeMiguel, V., Garlappi, L., &amp; Uppal, R. (2009). Optimal Versus Naive Diversification: How Inefficient Is the 1/N
+Portfolio Strategy? Review of Financial Studies, 22(5), 1915–1953.
+Source / publication link
+
+[17] Campbell, J. Y., Lettau, M., Malkiel, B. G., &amp; Xu, Y. (2023). Idiosyncratic Equity Risk Two Decades Later.
+Source / publication link
+
+[18] Forbes, K. J., &amp; Rigobon, R. (2002). No Contagion, Only Interdependence: Measuring Stock Market
+Comovements. Journal of Finance, 57(5), 2223–2261.
+Source / publication link
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / CHAPTER 07                                                                     32
+
+                                                                                                                  MASTER 220</pre></section><section id="p221"><h2>Master page 221</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         CHAPTER 07 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+When diversification disappears at the
+wrong moment
+The benefit of combining risky assets depends on their covariance as well as their individual
+volatilities. Correlation estimated in calm markets need not survive financing stress or a common
+inflation shock. The stress question is not simply whether two funds hold different names.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   A portfolio holds 60% of an asset with 20% annual volatility and 40% of an asset with 10%
+   volatility. With correlation −0.20, variance = 0.6²×0.20² + 0.4²×0.10² +
+   2×0.6×0.4×(−0.20)×0.20×0.10 = 0.01408; volatility is 11.87%. At correlation +0.80,
+   volatility rises to 15.39%. The capital weights and the two individual volatilities are
+   unchanged. A different covariance regime is enough to materially change risk.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Estimate full-period and downside-state correlations, then compare with a prespecified stress
+covariance matrix that is positive semidefinite. Use paired block resampling, not separately
+shuffled assets, and report uncertainty. Examine country, sector, currency and leverage
+exposures before describing the portfolio as diversified.
+MASTERY CHECK
+
+Can adding a second fund increase concentration? Yes, if the new fund adds to exposures
+already dominant in the first fund or displaces the only meaningful diversifier.
+
+
+Reading / source anchor: Markowitz (1952), Chapter 7 covariance; Chapters 8, 9 and 38 for estimation and portfolio
+design.
+
+
+
+
+Advanced research laboratory for Chapter 07 - master p. 1,300
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 221</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch07-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch07-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
