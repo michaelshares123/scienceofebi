@@ -862,4 +862,138 @@ Reading / source anchor: Fama &amp; French (1993); French Data Library 3-factor 
 Advanced research laboratory for Chapter 17 - master p. 1,310
 
 
-TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 428</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch17-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch17-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 428</pre></section></div><section id="restored-lab"><h2>Advanced research laboratory — master page 1310</h2><p>Reported historical results from recovered data; underlying archive not independently obtained or replicated. Chart redrawn from published values, not an extracted original figure.</p><p><strong>Equation:</strong> Adjusted R² = 1 − (1 − R²)(n − 1)/(n − k − 1)</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><caption>Original numerical exhibit</caption><thead><tr><th scope="col" style="padding:8px;border:1px solid #94a3b8">Model</th><th scope="col" style="padding:8px;border:1px solid #94a3b8">Monthly alpha (pp)</th><th scope="col" style="padding:8px;border:1px solid #94a3b8">R²</th><th scope="col" style="padding:8px;border:1px solid #94a3b8">Adjusted R²</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #94a3b8">CAPM</td><td style="padding:8px;border:1px solid #94a3b8">0.323</td><td style="padding:8px;border:1px solid #94a3b8">0.694</td><td style="padding:8px;border:1px solid #94a3b8">0.693</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8">Nested FF3</td><td style="padding:8px;border:1px solid #94a3b8">0.053</td><td style="padding:8px;border:1px solid #94a3b8">0.989</td><td style="padding:8px;border:1px solid #94a3b8">0.989</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8">FF5</td><td style="padding:8px;border:1px solid #94a3b8">0.026</td><td style="padding:8px;border:1px solid #94a3b8">0.989</td><td style="padding:8px;border:1px solid #94a3b8">0.989</td></tr></tbody></table></div><figure><svg viewBox="0 0 400 230" role="img" aria-label="Adjusted R² percent" style="width:100%;max-width:600px"><line x1="35" x2="375" y1="170" y2="170" stroke="currentColor" opacity=".5"/><rect x="46" y="68.41352471444455" width="38" height="101.58647528555545" fill="#0d9488"/><text x="65" y="60.41352471444455" text-anchor="middle" font-size="11" fill="currentColor">69.31</text><text x="65" y="192" text-anchor="middle" font-size="11" fill="currentColor">1</text><rect x="181" y="25.058627312240986" width="38" height="144.941372687759" fill="#0d9488"/><text x="200" y="17.058627312240986" text-anchor="middle" font-size="11" fill="currentColor">98.89</text><text x="200" y="192" text-anchor="middle" font-size="11" fill="currentColor">2</text><rect x="316" y="25" width="38" height="145" fill="#0d9488"/><text x="335" y="17" text-anchor="middle" font-size="11" fill="currentColor">98.93</text><text x="335" y="192" text-anchor="middle" font-size="11" fill="currentColor">3</text></svg><ol><li>CAPM</li><li>Nested FF3</li><li>FF5</li></ol><figcaption>Adjusted R² expressed as percentages from original graph labels; table values rounded.</figcaption></figure><p>Regression not independently reproduced: raw inputs unavailable in this pass.</p><details><summary>Original laboratory text</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  CHAPTER 17 / ADVANCED RESEARCH LAB
+
+
+
+
+Nested factor models: compare the same test
+asset
+Measure what changes when additional exposures are included.
+METHOD AND INPUTS
+
+Use the 750-month small/high-book-to-market research portfolio as the test asset; subtract the
+matched RF. Estimate intercept plus factors on identical dates using QR least squares. Nested FF3
+uses FF5 SMB, not the separately published FF3 SMB. HAC(3) uncertainty uses Bartlett weights
+and finite-sample scaling.
+
+ Model                             Alpha / month (pp)               R²                          Adjusted R²
+
+ CAPM                              +0.323                           0.694                       0.693
+
+ Nested FF3                        +0.053                           0.989                       0.989
+
+ FF5                               +0.026                           0.989                       0.989
+
+Adjusted R² (%)
+
+                                                                 98.89                               98.93
+
+
+                        69.31
+
+
+
+
+     0
+                         CAPM                                  Nested FF3                               FF5
+
+
+INTERPRETATION AND CRITICAL LIMITS
+
+An increase in in-sample fit is expected when predictors are added. Test assets constructed from
+factor portfolios share constituents with regressors, so fit is not independent evidence that an
+investable fund can capture the premium. Check different test assets, dates and factor definitions.
+MASTERY CHALLENGE AND WORKED ANSWER
+
+Why do we label the three-factor model nested?
+To keep the market, size and value series identical across models. This isolates extra regressors
+without claiming the standard FF3 size series was independently downloaded.
+
+Evidence basis: Recovered Chapter 39 us_bm.csv (reported September 2026 vintage), July 1963–December 2025, monthly
+USD percentage points. Original archive bytes not independently obtained.
+Reading anchor: Fama &amp; French (2015), JFE 116, 1–22, doi:10.1016/j.jfineco.2014.10.010; official construction:
+https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5_factors_2x3.html
+Return to original chapter: master p. 411 | Prior technical note: p. 428.
+
+
+
+
+ LATEST FACTOR FOUNDATIONS REVIEW • Master p. 1,421
+
+
+
+
+ACADEMIC EVIDENCE &amp; MASTERY EDITION / DECEMBER 2026                                                              MASTER 1,310</pre></details><details><summary>Original supplementary research — master page 1421</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                     CHAPTER 17 / MODEL TEST
+
+
+
+
+Chapter 17 — when does adding factors help?
+Published and constructed evidence
+The four corner alpha pairs agree with the previously visually reconciled Table 9a of Fama and
+French (1993) in the Chapter 11 review. Mean absolute alpha is 0.2525 pp for the market model and
+0.1775 pp for FF3; the reduction is 29.70%. This is not the 25-portfolio comparison. The original
+synthetic holdout RMSEs independently reproduce to 1.9941 and 1.2568 pp/month. See master p.
+417 and the corrected Chapter 11 figure.
+
+
+
+
+ True SMB beta        True HML beta    Market RMSE      FF3 RMSE           FF3 lower RMSE
+
+ 0.00                 +0.00            1.212            1.222              26.5%
+
+ 0.60                 +0.45            2.038            1.222              100.0%
+
+ 0.60                 -0.45            1.820            1.222              100.0%
+
+
+Reproducibility protocol
+For each of 200 seeds 17000–17199 draw 240×4 independent standard normals (NumPy PCG64
+default_rng). M = 0.50 + 4z1; S = 0.20 + 0.8z1 + 2z2; H = 0.30 − 0.6z1 + 0.4z2 + 2z3. Excess
+return = 1.05M + sS + hH + 1.20z4. Fit on months 1–120 using an intercept, freeze coefficients and
+evaluate 121–240 using realised factor values. RMSE includes intercept. All returns in monthly pp.
+Compare common seeds across scenarios.
+
+Fama and French (1993), Table 9a
+
+
+
+
+FACTOR FOUNDATIONS REVIEWED EDITION / DECEMBER 2026                                   MASTER 1,421</pre></details><details><summary>Original supplementary research — master page 1422</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                CHAPTER 17 / CRITICAL EVALUATION
+
+
+
+
+Attribution, forecast and pricing are separate tests
+What the alternative worlds show
+Adding factors can reduce out-of-sample attribution error when they genuinely enter the return
+process. When the market-only model is true, estimating extra slopes adds sampling noise. The sign
+of a loading is distinct from whether a variable improves fit. All scenarios deliberately supply
+realised holdout factor returns. They are not advance forecasts of future fund returns, and no
+scenario measures the empirical probability that FF3 is correct.
+
+A pricing test is a different exercise
+Compare alpha magnitudes and uncertainty on a common window of test assets. A lower mean
+absolute alpha does not imply every alpha shrank or that a joint pricing restriction passes. The
+Gibbons–Ross–Shanken test uses the residual covariance, factor moments, sample size and model
+dimensions under its assumptions. Comparing individual t-statistics is not a replacement for that
+joint test. When FF3 and FF5 use different SMB definitions, be explicit about non-nested
+specifications; a conventional nested F-test is then inappropriate.
+
+Mastery problem and worked answer
+A market-only model estimates beta 1.10 and alpha 0.20 pp. A common-sample FF3 model
+estimates beta 1.00, SMB 0.50, HML 0.40 and alpha −0.10 pp. If realised market, SMB and HML are
+2, −1 and 3 pp, the two fitted excess returns are 2.40 and 2.60 pp. A fund realises 2.50 pp: errors
++0.10 and −0.10 pp. One observation cannot identify the better model, nor does the sign of either
+residual establish manager skill. A prospective prediction requires factor forecasts available at the
+decision date.
+
+Fama and French (1993), model and test design
+Fama and French (2015), model comparison
+
+
+
+
+FACTOR FOUNDATIONS REVIEWED EDITION / DECEMBER 2026                                       MASTER 1,422</pre></details><p><a href="references.html">Original academic source register</a> · <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5_factors_2x3.html">Official FF5 construction (source-listed)</a> · <a href="https://doi.org/10.1016/j.jfineco.2014.10.010">Fama and French (2015), source-listed DOI</a></p></section></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch17-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch17-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
