@@ -1253,4 +1253,118 @@ versus profitability in Chapters 22–23.
 Advanced research laboratory for Chapter 03 - master p. 1,296
 
 
-TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                           MASTER 77</pre></section></div><aside id="toolkit"><h2>Accounting without the headache</h2><p>Supplementary educational examples, not part of the original source text. All inputs hypothetical unless identified as Harbour Tools teaching accounts.</p><details><summary>Present value — What is future money worth today?</summary><p><strong>$110 ÷ 1.10 = $100</strong></p><p>At a 10% discount rate, $110 next year is equivalent to $100 today.</p></details><details><summary>Cost of equity (CAPM illustration) — What return do shareholders require under this model?</summary><p><strong>4% + 1.2 × 5% = 10%</strong></p><p>Risk-free rate plus beta times expected market premium. This is an estimate, not a promise.</p></details><details><summary>After-tax cost of debt — What does borrowing cost after an assumed usable tax deduction?</summary><p><strong>6% × (1 − 30%) = 4.2%</strong></p><p>Assumes interest is fully deductible and the tax benefit can be used; not Australian tax advice.</p></details><details><summary>WACC — What is the blended required return on business financing?</summary><p><strong>60% × 10% + 40% × 4.2% = 7.68%</strong></p><p>Use market-value financing weights. This illustrative enterprise discount rate assumes comparable risk and stable financing.</p></details><details><summary>Gross and net margins — How much of sales remains after specified costs?</summary><p><strong>$40m ÷ $100m = 40%; $10m ÷ $100m = 10%</strong></p><p>Gross profit and net profit measure different stages of costs.</p></details><details><summary>ROE — How much accounting profit per dollar of equity?</summary><p><strong>$10m ÷ $57m = 17.54%</strong></p><p>Uses closing equity; average equity is another convention. Leverage can inflate the ratio.</p></details><details><summary>ROIC — How much after-tax operating profit per dollar of invested capital?</summary><p><strong>$12m ÷ $100m = 12%</strong></p><p>Hypothetical operating capital; use consistent definitions and timing.</p></details><details><summary>Free cash flow — How much operating cash remains after investment?</summary><p><strong>$12m operating cash flow − $9m capex = $3m</strong></p><p>Simple cash-flow proxy from Harbour, not necessarily unlevered enterprise free cash flow.</p></details><details><summary>P/E and earnings yield — How much is paid for trailing earnings?</summary><p><strong>$80m ÷ $10m = 8×; $10m ÷ $80m = 12.5%</strong></p><p>Earnings yield is not expected total return.</p></details><details><summary>Enterprise value — What is the simplified market value of the operating business?</summary><p><strong>$80m equity + $38m debt − $13m excess cash = $105m</strong></p><p>Harbour example assumes book debt approximates market debt and all cash is excess.</p></details><details><summary>NPV — Does a project exceed its opportunity cost?</summary><p><strong>$110 ÷ 1.08 − $100 = $1.85</strong></p><p>Positive under these hypothetical cash flows and rate; uncertainty can change the result.</p></details><details><summary>Reinvestment and growth — How much profit must be reinvested to sustain growth?</summary><p><strong>4% ÷ 12% = 33.33%</strong></p><p>Stable-growth illustration using incremental ROIC, not necessarily historical ROIC.</p></details><h3>Try WACC</h3><p>Enter percentages; debt weight is the remainder.</p><label>Equity weight % <input id="we" type="number" min="0" max="100" value="60"></label><label>Cost of equity % <input id="ce" type="number" min="0" max="100" value="10"></label><label>Pre-tax debt cost % <input id="cd" type="number" min="0" max="100" value="6"></label><label>Usable tax rate % <input id="tx" type="number" min="0" max="100" value="30"></label><button id="calc-wacc">Calculate</button><p id="wacc-result" role="status">7.68%</p></aside></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch03-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch03-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script><script>document.getElementById('calc-wacc').onclick=()=>{const a=['we','ce','cd','tx'].map(id=>document.getElementById(id).valueAsNumber);const out=document.getElementById('wacc-result');if(a.some(v=>!Number.isFinite(v)||v<0||v>100)){out.textContent='Enter four percentages from 0 to 100.';return}const [w,e,d,t]=a;out.textContent=(w/100*e+(1-w/100)*d*(1-t/100)).toFixed(2)+'% illustrative WACC'}</script></body></html>
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                           MASTER 77</pre></section></div><aside id="toolkit"><h2>Accounting without the headache</h2><p>Supplementary educational examples, not part of the original source text. All inputs hypothetical unless identified as Harbour Tools teaching accounts.</p><details><summary>Present value — What is future money worth today?</summary><p><strong>$110 ÷ 1.10 = $100</strong></p><p>At a 10% discount rate, $110 next year is equivalent to $100 today.</p></details><details><summary>Cost of equity (CAPM illustration) — What return do shareholders require under this model?</summary><p><strong>4% + 1.2 × 5% = 10%</strong></p><p>Risk-free rate plus beta times expected market premium. This is an estimate, not a promise.</p></details><details><summary>After-tax cost of debt — What does borrowing cost after an assumed usable tax deduction?</summary><p><strong>6% × (1 − 30%) = 4.2%</strong></p><p>Assumes interest is fully deductible and the tax benefit can be used; not Australian tax advice.</p></details><details><summary>WACC — What is the blended required return on business financing?</summary><p><strong>60% × 10% + 40% × 4.2% = 7.68%</strong></p><p>Use market-value financing weights. This illustrative enterprise discount rate assumes comparable risk and stable financing.</p></details><details><summary>Gross and net margins — How much of sales remains after specified costs?</summary><p><strong>$40m ÷ $100m = 40%; $10m ÷ $100m = 10%</strong></p><p>Gross profit and net profit measure different stages of costs.</p></details><details><summary>ROE — How much accounting profit per dollar of equity?</summary><p><strong>$10m ÷ $57m = 17.54%</strong></p><p>Uses closing equity; average equity is another convention. Leverage can inflate the ratio.</p></details><details><summary>ROIC — How much after-tax operating profit per dollar of invested capital?</summary><p><strong>$12m ÷ $100m = 12%</strong></p><p>Hypothetical operating capital; use consistent definitions and timing.</p></details><details><summary>Free cash flow — How much operating cash remains after investment?</summary><p><strong>$12m operating cash flow − $9m capex = $3m</strong></p><p>Simple cash-flow proxy from Harbour, not necessarily unlevered enterprise free cash flow.</p></details><details><summary>P/E and earnings yield — How much is paid for trailing earnings?</summary><p><strong>$80m ÷ $10m = 8×; $10m ÷ $80m = 12.5%</strong></p><p>Earnings yield is not expected total return.</p></details><details><summary>Enterprise value — What is the simplified market value of the operating business?</summary><p><strong>$80m equity + $38m debt − $13m excess cash = $105m</strong></p><p>Harbour example assumes book debt approximates market debt and all cash is excess.</p></details><details><summary>NPV — Does a project exceed its opportunity cost?</summary><p><strong>$110 ÷ 1.08 − $100 = $1.85</strong></p><p>Positive under these hypothetical cash flows and rate; uncertainty can change the result.</p></details><details><summary>Reinvestment and growth — How much profit must be reinvested to sustain growth?</summary><p><strong>4% ÷ 12% = 33.33%</strong></p><p>Stable-growth illustration using incremental ROIC, not necessarily historical ROIC.</p></details><h3>Try WACC</h3><p>Enter percentages; debt weight is the remainder.</p><label>Equity weight % <input id="we" type="number" min="0" max="100" value="60"></label><label>Cost of equity % <input id="ce" type="number" min="0" max="100" value="10"></label><label>Pre-tax debt cost % <input id="cd" type="number" min="0" max="100" value="6"></label><label>Usable tax rate % <input id="tx" type="number" min="0" max="100" value="30"></label><button id="calc-wacc">Calculate</button><p id="wacc-result" role="status">7.68%</p></aside><section id="restored-lab"><h2>Advanced research laboratory — master page 1296</h2><p>Hypothetical inputs from the original textbook. Chart redrawn from the published table, not an extracted original image.</p><p><strong>Equation:</strong> EV = [NOPAT − NOPAT × g / ROIC] / (WACC − g)</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><caption>Original numerical exhibit</caption><thead><tr><th style="padding:8px;border:1px solid #94a3b8">Incremental ROIC (%)</th><th style="padding:8px;border:1px solid #94a3b8">Reinvestment ($)</th><th style="padding:8px;border:1px solid #94a3b8">FCFF ($)</th><th style="padding:8px;border:1px solid #94a3b8">Enterprise value ($)</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">6</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">6</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">6</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">100</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">9</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">4</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">8</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">133.33</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">12</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">3</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">9</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">150</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">18</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">2</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">10</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">166.67</td></tr></tbody></table></div><figure><svg viewBox="0 0 400 220" role="img" aria-label="Enterprise value ($) by Incremental ROIC (%)" style="width:100%;max-width:600px"><line x1="40" x2="370" y1="175" y2="175" stroke="currentColor" opacity=".5"/><polyline points="65,85.00179996400071 155,55.005399892002146 245,40.00269994600107 335,25" fill="none" stroke="#0d9488" stroke-width="2"/><circle cx="65" cy="85.00179996400071" r="4" fill="#0d9488"/><text x="65" y="76.00179996400071" text-anchor="middle" font-size="11" fill="currentColor">100</text><text x="65" y="198" text-anchor="middle" font-size="11" fill="currentColor">6</text><circle cx="155" cy="55.005399892002146" r="4" fill="#0d9488"/><text x="155" y="46.005399892002146" text-anchor="middle" font-size="11" fill="currentColor">133.33</text><text x="155" y="198" text-anchor="middle" font-size="11" fill="currentColor">9</text><circle cx="245" cy="40.00269994600107" r="4" fill="#0d9488"/><text x="245" y="31.002699946001073" text-anchor="middle" font-size="11" fill="currentColor">150</text><text x="245" y="198" text-anchor="middle" font-size="11" fill="currentColor">12</text><circle cx="335" cy="25" r="4" fill="#0d9488"/><text x="335" y="16" text-anchor="middle" font-size="11" fill="currentColor">166.67</text><text x="335" y="198" text-anchor="middle" font-size="11" fill="currentColor">18</text><text x="200" y="216" text-anchor="middle" font-size="11" fill="currentColor">Incremental ROIC (%)</text></svg><figcaption>Enterprise value ($); original hypothetical inputs.</figcaption></figure><details><summary>Original laboratory text</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    CHAPTER 03 / ADVANCED RESEARCH LAB
+
+
+
+
+Growth, return on incremental capital and
+enterprise value
+Audit whether growth creates value when reinvestment consumes cash.
+METHOD AND INPUTS
+
+Set next-year NOPAT to $12, WACC to 9%, and perpetual growth to 3%. Under a stable incremental
+ROIC assumption, reinvestment = NOPAT × g/ROIC; FCFF = NOPAT − reinvestment. Enterprise
+value = FCFF/(WACC−g).
+
+ Incremental ROIC                   Reinvestment                    FCFF                           Enterprise value
+
+ 6.00%                              $6.00                           $6.00                          $100.00
+
+ 9.00%                              $4.00                           $8.00                          $133.33
+
+ 12.00%                             $3.00                           $9.00                          $150.00
+
+ 18.00%                             $2.00                           $10.00                         $166.67
+
+Enterprise value ($)
+
+                                                                                                             166.67
+                                                                              150.00
+                                                  133.33
+
+                   100.00
+
+
+
+
+     0
+                   6.00%                          9.00%                       12.00%                         18.00%
+
+
+INTERPRETATION AND CRITICAL LIMITS
+
+When ROIC equals WACC, a consistent stable-growth model leaves value equal to NOPAT/WACC.
+Growth at a lower ROIC destroys value relative to the no-growth benchmark; growth above the
+hurdle creates value. A perpetual assumption is sensitive to the denominator and must not be
+extrapolated mechanically.
+MASTERY CHALLENGE AND WORKED ANSWER
+
+At 9% incremental ROIC, what is the no-growth value and the value with 3% growth?
+Both are $133.33 under the stated model and fixed next-year NOPAT. Growth adds no economic
+profit when the marginal return equals the hurdle.
+
+Evidence basis: Hypothetical inputs; calculations generated for this edition. Not historical performance.
+Reading anchor: Chapter 3; valuation identity and reinvestment economics; compare Chapter 18.
+Return to original chapter: master p. 52 | Prior technical note: p. 77.
+
+
+
+
+ACADEMIC EVIDENCE &amp; MASTERY EDITION / DECEMBER 2026                                                                   MASTER 1,296</pre></details><details><summary>Original supplementary evidence — master page 1385</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       CHAPTER 03 / VALUATION RECONCILIATION
+
+
+
+
+03 | Two valuations, one economic claim
+Bridge the enterprise and equity approaches
+Use a hypothetical stable enterprise with next-year FCFF of $12, perpetual nominal growth of 3%,
+WACC of 8%, and a constant market-value debt share of 25%. The after-tax cost of debt is 4%.
+Assume debt grows at the same rate as the enterprise, all cash-flow and tax assumptions are
+consistent, and there are no non-operating assets. Damodaran’s valuation guidance requires
+matching enterprise cash flows to enterprise discount rates and equity cash flows to the cost of
+equity.
+
+ Quantity                                   Derivation                                         Value
+
+ Enterprise value                           12 / (0.08 − 0.03)                                 $240.00
+
+ Debt and equity                            25% / 75% of enterprise                            $60.00 / $180.00
+
+ Required equity return                     (0.08 − 0.25 × 0.04) / 0.75                        9.3333%
+
+ After-tax interest                         60 × 0.04                                          $2.40
+
+ Net debt issuance                          60 × 0.03                                          $1.80
+
+ Next-year FCFE                             12 − 2.40 + 1.80                                   $11.40
+
+ Equity value, DCF                          11.40 / (0.093333… − 0.03)                         $180.00
+
+
+Why the reconciliation matters
+The two methods produce the same equity value because leverage, financing flows, cash-flow
+definitions and discount rates are consistent. Leaving out new debt issuance would understate
+equity cash flow. Mixing FCFE with WACC would overstate the equity value in this example. This is a
+controlled model identity, not a fair-value estimate for an actual company.
+
+Accounting and factor boundaries
+AASB 138 paragraphs 54 and 57 distinguish expensed research from development eligible for
+recognition when all criteria are met. AASB’s conceptual framework separates asset recognition
+from market valuation. The French Data Library’s operating-profitability denominator includes
+minority interest and uses prior fiscal-year accounts. Do not substitute EBIT divided by assets, or
+current-period accounting data unavailable on formation day. Retain the distinction between an
+accounting ratio and an estimated expected-return premium.
+
+Damodaran, Approaches to Valuation
+AASB 138, paragraphs 54–57
+AASB Conceptual Framework, December 2021 compilation
+French Data Library, variable definitions
+Editorial assessment: 9.5 in all six areas (mean 9.50). Reconciled original case, 65 earlier numerical checks, source
+definitions and this two-method DCF close the central conceptual and application gap. Security-level factor studies are
+not fully replicated.
+
+
+
+
+FOUNDATIONS-REVIEWED EDITION / DECEMBER 2026                                                              MASTER 1,385</pre></details><p><a href="references.html">Original academic source register</a></p></section></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch03-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch03-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script><script>document.getElementById('calc-wacc').onclick=()=>{const a=['we','ce','cd','tx'].map(id=>document.getElementById(id).valueAsNumber);const out=document.getElementById('wacc-result');if(a.some(v=>!Number.isFinite(v)||v<0||v>100)){out.textContent='Enter four percentages from 0 to 100.';return}const [w,e,d,t]=a;out.textContent=(w/100*e+(1-w/100)*d*(1-t/100)).toFixed(2)+'% illustrative WACC'}</script></body></html>
