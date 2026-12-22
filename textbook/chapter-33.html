@@ -1,0 +1,1509 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Factor underperformance and investor behaviour</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Factor underperformance and investor behaviour</h1><p>Chapter 33 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 827–859. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 827–859, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Relative versus absolute</h3><p>A portfolio can gain money yet trail its benchmark. Percentage-point active return differs from percentage change in relative wealth.</p><small>Master pages 828–832</small></article><article><h3>Historical patience</h3><p>Relative peaks and absolute peaks can occur years apart. Rolling decades and dated episodes illustrate prolonged underperformance, not independent future probabilities.</p><small>Master pages 833–839</small></article><article><h3>Switching rules</h3><p>Specify timing before testing. Compare a switching rule with a static portfolio of similar average exposure to distinguish timing from simply holding less.</p><small>Master pages 840–842</small></article><article><h3>Sizing and uncertainty</h3><p>A fixed sleeve weight scales monthly active returns and tracking error under the stated rebalancing rule. Paired block bootstrap illustrates possible historical paths.</p><small>Master pages 843–847</small></article><article><h3>Cash flows</h3><p>Money-weighted experience depends on deposit and withdrawal timing. Sequence risk differs from relative drawdown.</p><small>Master pages 848–850,859</small></article><article><h3>Review discipline</h3><p>Distinguish adverse outcomes from broken mandates, changing fees or lost exposures. Record evidence that would justify a change before observing disappointing returns.</p><small>Master pages 851–858</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>You can make money while underperforming.</li><li>Relative and absolute drawdowns differ.</li><li>Factor underperformance can last years.</li><li>Timing rules need fair benchmarks.</li><li>Sleeve size changes tracking risk.</li><li>Review the process, not just recent returns.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="827">827</option><option value="828">828</option><option value="829">829</option><option value="830">830</option><option value="831">831</option><option value="832">832</option><option value="833">833</option><option value="834">834</option><option value="835">835</option><option value="836">836</option><option value="837">837</option><option value="838">838</option><option value="839">839</option><option value="840">840</option><option value="841">841</option><option value="842">842</option><option value="843">843</option><option value="844">844</option><option value="845">845</option><option value="846">846</option><option value="847">847</option><option value="848">848</option><option value="849">849</option><option value="850">850</option><option value="851">851</option><option value="852">852</option><option value="853">853</option><option value="854">854</option><option value="855">855</option><option value="856">856</option><option value="857">857</option><option value="858">858</option><option value="859">859</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p827"><h2>Master page 827</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART X   /   CHAPTER 33
+
+
+
+
+PART X / EXPECTED RETURNS, UNCERTAINTY AND INVESTMENT OUTCOMES
+
+
+
+Factor underperformance and
+investor behaviour
+Imagine opening two statements in December 2025. Your portfolio has reached its
+highest month-end balance. Yet an investment report says it is still recovering from a
+setback that began in April 2010. Both statements are correct. Your balance measures
+the dollars you own. The report measures how many units of a benchmark those dollars
+would buy.
+
+In this chapter, the portfolio holds 80% of its capital in the US market and 20% in a US
+small-value research portfolio. Across 750 months it compounded at 11.71% per year
+against 10.80% for the market. Along the way its relative wealth spent 188 months below
+an earlier high, and that episode was still open at the sample end. A positive long-run
+result can ask an uncomfortable amount of the investor who must hold it.
+
+ Question                   Measure                              Decision it helps answer
+
+ Can I meet my              Funded wealth and absolute           Whether the household can afford the
+ spending needs?            drawdown                             exposure.
+
+ Has the tilt added         Wealth relative to the displaced     Whether the additional risk paid off
+ value?                     portfolio                            over the relevant holding period.
+
+ Is the strategy            Exposures, implementation costs      Whether the investment thesis or its
+ doing its job?             and holdings                         delivery changed.
+
+ What would I do            A funded stress case and a written   Whether the original allocation is
+ after a bad decade?        review rule                          realistic.
+
+
+The workbook lets you change the tilt weight and market return in the roadmap's
+decade exercise. The companion supplies the observed monthly paths, including every
+drawdown's peak, trough and recovery status.
+
+
+
+
+Current implementation review and mastery exercise: master p. 1,452
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              33 / 01
+
+                                                                                                    MASTER 827</pre></section><section id="p828"><h2>Master page 828</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART X   /   CHAPTER 33
+
+
+
+
+33.1 / WHAT DOES LOSING MEAN?
+
+
+Four ways a statement can read
+Suppose the market earns 10% and your tilted portfolio earns 8%. On A$100 you gain
+A$8. The alternative would have gained A$10. The shortfall is two percentage points of
+starting capital. At the end of the year you have about 98.18% of the benchmark wealth,
+because 108 divided by 110 equals 0.9818. The same period supports three different
+descriptions: a positive absolute return, a two-point active return shortfall and a 1.82%
+relative wealth loss.
+
+ Account outcome                  Beats the benchmark               Trails the benchmark
+
+                                                                    You have more dollars but fewer
+                                  You have more dollars and more
+ Account gains                                                      benchmark units. A growth-led rally
+                                  benchmark units.
+                                                                    can feel this way for value investors.
+
+                                  A smaller loss than the           Both measures deteriorate. A
+                                  benchmark can preserve relative   household with near-term
+ Account falls or is flat
+                                  wealth while leaving a spending   withdrawals feels two pressures at
+                                  problem.                          once.
+
+
+Over the 750-month research history, the tilted portfolio gained and beat the market in
+285 months. It gained while matching or trailing in 190, was flat or fell while beating the
+market in 128, and was flat or fell while matching or trailing in 147. The 190 months in
+the upper-right category explain why checking a benchmark can sour a perfectly good
+balance statement. The 128 months in the lower-left explain why a favourable manager
+report can provide cold comfort to someone paying bills.
+
+A household can choose both a market benchmark and a spending objective. Record the
+two separately. A manager can meet a mandate while the household falls short of its
+goal; the funding plan then deserves scrutiny, even if the manager delivered exactly
+what was promised.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              33 / 02
+
+                                                                                                    MASTER 828</pre></section><section id="p829"><h2>Master page 829</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART X   /   CHAPTER 33
+
+
+
+
+33.1 / BENCHMARK DESIGN
+
+
+Whose opportunity cost are you
+measuring?
+A factor tilt is funded by something. If the plan redirects 20% of a market portfolio into
+small value, the first question is how that combined portfolio did against the original
+market holding. Comparing it with a winning technology index after a boom introduces
+an entirely different counterfactual. That comparison can identify an opportunity you
+now wish you had owned. It cannot establish whether the small-value sleeve delivered
+the exposure it was hired to supply.
+
+ Comparison                  Suitable question                        Necessary inputs
+
+                             What did the tilt add to the portfolio   Original weights, returns, rebalancing
+ Funding benchmark
+                             I would otherwise have held?             rule and costs.
+
+                                                                      Matched geography, currency,
+                             Did the vehicle implement the
+ Mandate benchmark                                                    size/value definition, fees and
+                             intended small-value strategy?
+                                                                      distributions.
+
+                             Can the household meet its real          Cash flows, timing, inflation, tax
+ Household objective
+                             spending or savings goal?                assumptions and liquidity.
+
+                                                                      A plausible ex ante reason to have
+ Peer or alternative         What did a different opportunity set
+                                                                      chosen that alternative and
+ fund                        deliver?
+                                                                      comparable risk.
+
+
+Imagine a global value fund during an Australian bank rally. Its return can lag an
+Australian index because of geography and currency before any value effect enters the
+calculation. Chapter 31 demonstrated the sensitivity of factor estimates to the market
+used for comparison. Apply that lesson before attributing a disappointing year to the
+factor thesis.
+
+Write down what would have been bought instead at the time of purchase. If the
+alternative changes because the household's needs genuinely change, date the new
+benchmark prospectively. Keeping the original comparison alongside the new one
+preserves the ability to evaluate both decisions honestly.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   33 / 03
+
+                                                                                                        MASTER 829</pre></section><section id="p830"><h2>Master page 830</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART X   /   CHAPTER 33
+
+
+
+
+RESEARCH DESIGN / THE INVESTMENT BEING FOLLOWED
+
+
+Build a portfolio that a wealth calculation
+can hold
+The market series is the US market excess return plus the matching one-month bill
+return. The satellite is the value-weighted, small-stock, high-book-to-market cell from
+Kenneth French's six size–value portfolios. That cell holds long positions. It can be
+compounded as a research total-return series. HML, by contrast, subtracts growth-leg
+returns from value-leg returns across small and big stocks. It describes a spread with a
+different funding structure [1–2].
+
+ Choice                            Convention in the historical laboratory
+
+                                   July 1963 through December 2025, 750 monthly observations. US
+ Dates and units                   nominal total returns, distributions included. Initial June 1963 wealth
+                                   equals one.
+
+                                   Start each month with 80% in the market and 20% in small value.
+ Main portfolio
+                                   Compound the resulting monthly portfolio returns.
+
+                                   Hold the same market series over the same dates. Both accounts start
+ Benchmark                         with equal capital and receive no external cash flows in the main
+                                   experiment.
+
+                                   Main path uses gross research returns. The switching experiment
+ Costs and taxes                   separately charges a stated incremental cost. Live fund fees, tax, FX and
+                                   market impact are outside the historical comparison.
+
+                                   Peaks and troughs are month-end observations. Daily extremes can be
+ Resolution
+                                   more severe. Ongoing episodes remain open in the record.
+
+
+The research portfolio follows the source's June formation rules. The small/high cell uses
+the source's size and book-to-market classifications, and its constituents change over
+time. Adding a 20% position to the market increases exposure to some stocks the market
+already owns. Capital weight and active factor loading therefore have different
+meanings.
+
+The main monthly rebalancing convention makes each month's active return exactly
+20% of the difference between the sleeve and market returns. The roadmap's separate
+ten-year stress exercise uses annual rebalancing. The contribution-only case later lets
+weights drift. Those design choices answer different household questions.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                  33 / 04
+
+                                                                                                        MASTER 830</pre></section><section id="p831"><h2>Master page 831</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART X   /   CHAPTER 33
+
+
+
+
+MEASUREMENT / THREE LINES OF ARITHMETIC
+
+
+From returns to relative wealth
+Take March 2020 as an actual single-month example. The market returned −13.23%; the
+small-value sleeve returned −27.8606%. The 80/20 portfolio returned 0.8 times −13.23%
+plus 0.2 times −27.8606%, or −16.1561%. Its active return was −2.9261 percentage points.
+Starting each account from $100 produces about $83.84 versus $86.77.
+
+The portfolio retained about 96.63% of the benchmark wealth over that month. Divide
+83.8439 by 86.77 to get the relative gross return. Its decline of about 3.37% exceeds the
+2.93-point active shortfall because the denominator is now smaller than the starting
+balance. When the benchmark rises substantially, the relative change from a given point
+gap is correspondingly smaller.
+
+For the full path, compound each funded portfolio separately, then divide the tilted
+wealth by benchmark wealth. Equivalently, multiply the monthly relative gross returns.
+If relative wealth was 1.80 at a previous peak and falls to 1.62, its relative drawdown is
+1.62 divided by 1.80 minus one, or −10%. The tilted portfolio can still be 62% ahead of
+the benchmark measured from inception at that trough.
+
+A recovery is harder than a reversal of sign
+From a 10% relative drawdown, relative wealth must rise by 11.11% to regain its peak. A
+single month of outperformance merely moves it in that direction. A loss of 20% needs a
+25% recovery. Recovery time runs from the previous high to the first month-end at or
+above it. Depth, time to trough and time to regain the high describe different parts of an
+investor's experience.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                 33 / 05
+
+                                                                                       MASTER 831</pre></section><section id="p832"><h2>Master page 832</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART X   /   CHAPTER 33
+
+
+
+
+33.1 / FUNDED AND RELATIVE HISTORIES
+
+
+Two drawdowns can peak years apart
+
+
+
+
+Figure 33.1. Each line uses its own month-end high-water mark. The absolute line follows the funded 80/20 portfolio. The
+relative line follows that portfolio divided by market wealth.
+
+
+                                      Annualised
+                                                                                             Deepest absolute
+ Portfolio                            compound                 Annualised return SD
+                                                                                             drawdown
+                                      return
+
+ US market                            10.80%                   15.40%                        −50.31%
+
+ 80/20 portfolio                      11.71%                   15.80%                        −51.80%
+
+ Small-value sleeve                   14.84%                   19.95%                        −61.10%
+
+
+The worst funded drawdown of the 80/20 portfolio started at its May 2007 high, reached
+its trough in February 2009, and recovered by April 2011. The peak-to-recovery span
+was 47 months. Its longest completed absolute underwater episode lasted 51 months,
+from August 2000 to November 2004, with a shallower 36.36% decline. Even when
+measuring funded wealth alone, the deepest loss and longest wait are separate events.
+
+The 80/20 portfolio's tracking error was 2.23% per year, calculated as the sample
+standard deviation of monthly portfolio-minus-market returns times the square root of
+twelve. This is volatility of a one-month comparison expressed on an annual scale. It has
+no built-in horizon over which a relative deficit must recover. A low tracking error can
+coexist with a relative drawdown accumulated over many years.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            33 / 06
+
+                                                                                                                  MASTER 832</pre></section><section id="p833"><h2>Master page 833</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                  PART X    /   CHAPTER 33
+
+
+
+
+33.1 / THE LONGEST WAIT
+
+
+The investor who joined at the relative
+high
+
+
+
+
+Figure 33.2. Relative wealth, with both accounts starting at 100 in June 1963. The thin line retains the highest relative wealth
+observed to date. The final high-water mark was set in April 2010.
+
+
+Across the whole record, one dollar in the 80/20 portfolio grew to about $1,010.72
+compared with $607.52 in the market, giving a final wealth ratio of 1.664. Now change
+the investor's start date. At the April 2010 high that ratio was 1.826. By September 2020 it
+had fallen to 1.594, a relative drawdown of 12.72%. At December 2025 it remained 8.89%
+below the earlier high.
+
+Two savers can therefore report apparently opposite outcomes on the same strategy.
+The investor who bought in 1963 still finished far ahead. An investor who began at the
+April 2010 month-end and made no subsequent deposits finished December 2025 with
+about 91.11 cents per dollar of benchmark wealth. Both earned the same monthly
+strategy returns during their overlapping years.
+
+The episode was open after 188 elapsed months, or 15 years and 8 months. The last
+observation is a censoring date: the data tell us the wait lasted at least that long.
+Reporting a recovery in December 2025 would mistake the end of the file for the end of
+the shortfall. The portfolio did reach a new absolute month-end high then, which would
+be visible to an investor who checked only their own balance.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                                 33 / 07
+
+                                                                                                                       MASTER 833</pre></section><section id="p834"><h2>Master page 834</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART X   /   CHAPTER 33
+
+
+
+
+33.1 / HOLDING-PERIOD EVIDENCE
+
+
+How often did a decade finish behind?
+
+
+
+
+Figure 33.3. Relative change for every complete 120-month holding period. Each point compares end wealth with the
+benchmark for an investor who began that window with equal capital.
+
+
+Among 631 overlapping ten-year windows, 21.7% finished behind the market. The worst
+ran from May 2010 through April 2020 and ended 11.33% behind. The median window
+ended 10.88% ahead. Across 511 overlapping twenty-year windows, 6.3% finished
+behind and the worst ended 8.48% behind. The longer historical horizon reduced the
+observed fraction of disappointing endpoints while still allowing a substantial shortfall.
+
+Two neighbouring ten-year windows share 119 months. They are very nearly the same
+experiment. Starting in July 1963 and keeping only complete, non-overlapping decades
+gives just six observations, one of which lagged. For twenty-year windows there are
+three such observations and one lagged. Those percentages can shift considerably if the
+starting month changes. The rolling distribution describes possible historical entry
+dates, with some regimes represented repeatedly. It cannot supply 631 independent
+estimates of a future probability.
+
+A ten-year horizon also leaves an important question unanswered. A strategy may finish
+ahead after spending years behind. A household forced to sell at year six, or discouraged
+enough to abandon the plan then, never receives the endpoint drawn on the chart. Both
+the path and the final result belong in a preinvestment stress exercise.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            33 / 08
+
+                                                                                                               MASTER 834</pre></section><section id="p835"><h2>Master page 835</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART X   /   CHAPTER 33
+
+
+
+
+33.2 / HISTORICAL REGIMES
+
+
+Six dated episodes, one portfolio
+definition
+                                                                  Small-value      80/20 relative
+ Inclusive months                    Market total   80/20 total
+                                                                  total            change
+
+ Jan 1995–Dec 1999                   +239.0%        +218.6%       +143.8%          −6.0%
+
+ Jan 2000–Dec 2002                   −38.1%         −26.6%        +39.5%           +18.5%
+
+ Nov 2007–Feb 2009                   −50.3%         −51.5%        −56.6%           −2.5%
+
+ Jan 2010–Dec 2019                   +258.1%        +243.8%       +182.8%          −4.0%
+
+ Feb 2020–Mar 2020                   −20.2%         −23.2%        −35.0%           −3.8%
+
+ Apr 2020–Dec 2021                   +92.6%         +103.3%       +148.6%          +5.6%
+
+
+Each total compounds the corresponding monthly funded returns within the stated
+dates. The last column divides the portfolio's ending wealth by the market's ending
+wealth from an equal start, then subtracts one. For example, a 20.4-point cumulative
+return difference in the technology-boom row is only about a 6% relative deficit because
+the market more than tripled the original capital.
+
+The windows are descriptive case studies selected for economic contrast. A manager
+deciding on 31 December 1999 could not see the reversal row. An investor in March 2020
+could not know the next row would be a rebound. Keeping the endpoints visible makes
+the hindsight in these labels explicit.
+
+The variation within a broad style is substantial. During 2000–2002, big value lost about
+8.2% while small value gained about 39.5%. Both held high-book-to-market stocks.
+During the financial-crisis window both lost heavily. Calling a strategy “value” gives an
+incomplete description of its size distribution, sector exposures and ability to withstand
+funding stress.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                       33 / 09
+
+                                                                                             MASTER 835</pre></section><section id="p836"><h2>Master page 836</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                  PART X   /   CHAPTER 33
+
+
+
+
+33.2 / TECHNOLOGY BOOM AND REVERSAL
+
+
+The cost of changing the benchmark
+midstream
+At the start of 1995 put $100 in the 80/20 portfolio and another $100 in the market. Five
+years later the accounts held roughly $319 and $339. The investor had more than tripled
+their money in the tilted account. The benchmark statement still showed that the same
+initial $100 could have earned about $20 more. Big-growth stocks in the source grid rose
+about 285.3% over those five years, making a growth-heavy comparison especially
+uncomfortable.
+
+Someone comparing the tilt with big growth in December 1999 might be tempted to
+rewrite its objective as “keep pace with the fastest-growing companies”. Yet buying
+small value precisely changes the companies owned. A fair review would first compare
+actual exposure with the declared mandate. Were small-value holdings present? Did the
+targeted research segment itself lag? Were fees or unanticipated trading costs unusually
+high? The market and six style cells answer only the segment-return part of that
+investigation.
+
+In the following three years, the 80/20 account fell about 26.6% against a market decline
+of 38.1%. Relative wealth rose roughly 18.5%. A holder who spent out of the portfolio
+during those years would still care deeply about the absolute decline. A manager who
+was evaluated only on relative performance might describe the episode as successful.
+Their different descriptions follow from the different economic claims on the capital.
+
+Valuation compression in expensive stocks, changes in expected cash flows and sector
+composition are candidate explanations for such a reversal. Isolating their roles would
+require dated valuation, earnings and industry data for the actual holdings. The
+measured return contrast is evidence of what occurred. It supplies no invariant rule for
+how value must behave in the next technology cycle.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                33 / 10
+
+                                                                                      MASTER 836</pre></section><section id="p837"><h2>Master page 837</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                  PART X   /   CHAPTER 33
+
+
+
+
+33.2 / FINANCIAL AND PANDEMIC SHOCKS
+
+
+A factor sleeve can deepen an equity loss
+From November 2007 through February 2009 the market lost about half its value. Small
+value lost 56.6% and big value about 60.3%. Even an investor who expected a positive
+long-run value premium had little protection against the broad equity collapse in this
+window. A sleeve chosen for a possible excess return can increase vulnerability to a
+household cash call during a crisis.
+
+In February–March 2020 the market fell 20.2%, and the 80/20 portfolio fell 23.2%. For
+someone starting with $100 at the end of January, that left approximately $76.80 in the
+tilt and $79.80 in the market. A $10 withdrawal then uses up a larger fraction of
+remaining assets in the tilted account. Future market participation is available only on
+the capital left after the withdrawal.
+
+The next window, April 2020–December 2021, produced a strong absolute and relative
+recovery for small value. Combining a fall and rebound requires multiplication. Using
+the rounded 80/20 figures, 0.768 times 2.033 gives about 1.56 relative to the original
+dollar before withdrawals. Adding −23.2 and +103.3 would dramatically overstate the
+gain.
+
+Financing conditions, balance-sheet fragility and industry-specific news offer plausible
+mechanisms for different returns during both shocks. To investigate them, identify
+sector contributions at beginning-of-period weights, measure within-sector stock
+selection, and check contemporaneously observable funding or earnings surprises. The
+six return cells alone cannot separate these channels. Maintaining that distinction
+prevents a vivid narrative from becoming an untested forecast.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                33 / 11
+
+                                                                                      MASTER 837</pre></section><section id="p838"><h2>Master page 838</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART X   /   CHAPTER 33
+
+
+
+
+33.2 / THE GROWTH-LED DECADE
+
+
+Was the portfolio still exposed to value?
+Estimate the small-value sleeve's active return against the market on the five US factor
+returns from July 1963 through December 2009. Include an intercept and freeze all
+coefficients. For January 2010–December 2019 multiply those early slopes by the realised
+factor returns. This asks how an exposure estimate available at the start of the decade
+would have described its later active performance.
+
+ Component                                 Early fitted loading   Contribution to decade sum, pp
+
+ Market excess                             +0.011                 +1.46
+
+ SMB                                       +0.872                 −3.10
+
+ HML                                       +0.529                 −12.43
+
+ RMW                                       +0.051                 +0.69
+
+ CMA                                       +0.081                 +0.16
+
+ Monthly intercept                         +0.030 pp              +3.55
+
+ Unexplained remainder                     —                      −6.35
+
+
+These are sums of monthly arithmetic active returns at the sleeve level, separate from
+compounded portfolio wealth. The sizeable negative HML contribution is consistent
+with a value-exposed sleeve suffering when the US value spread struggled. The negative
+remainder is large enough to investigate. It could reflect changing exposures,
+stock-specific developments, model error or other factors. The regression cannot
+establish which cause prevailed.
+
+For a real fund one could compare current holdings with the mandate, examine rolling
+exposures with uncertainty, reconcile fees, and test whether any shift coincided with a
+disclosed methodology change. The research sleeve shares constituents with the factors,
+and this reconstruction uses revised data. It illustrates a diagnostic sequence. It supplies
+no evidence of misconduct or drift by a named manager.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              33 / 12
+
+                                                                                                    MASTER 838</pre></section><section id="p839"><h2>Master page 839</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                     PART X   /   CHAPTER 33
+
+
+
+
+33.3 / INVESTOR BEHAVIOUR
+
+
+How often do you see a disappointment?
+In 1964–2025 an investor opening a statement every month would have seen the 80/20
+portfolio gain money yet trail the market 188 times. An investor opening it each
+December would have seen that combination 18 times. Both investors owned exactly the
+same portfolio. A comparison arrives as a new piece of emotional evidence every time
+one opens a statement, even when those observations belong to the same long episode.
+
+                                                                            Gained or flat
+ Review interval         Statements        Absolute loss   Trailed market
+                                                                            and trailed
+
+ Monthly                 744               272             333              188
+
+ Quarterly               248               77              117              69
+
+ Annually                62                13              24               18
+
+
+Benartzi and Thaler [3] combine sensitivity to losses with frequent evaluation to explain
+how a volatile investment can look unattractive to a long-horizon saver. Here the
+reference point can move. Someone who would have been pleased with a positive year
+may feel a loss after seeing a friend's stronger result. Regret makes a different purchase
+seem obvious in hindsight. Neither feeling tells us whether the original evidence
+changed.
+
+There are good reasons to check balances frequently, including cash needs, unexpected
+transactions and errors. Separate permission to inspect from permission to trade. A
+useful review records the account return, benchmark return and funding position on
+the same dated line. Over this sample quarterly comparisons actually lagged more often
+as a fraction of statements than monthly comparisons did. Less frequent review reduces
+the number of prompts to react. Its effect on the fraction of disappointing reports
+depends on the path.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                   33 / 13
+
+                                                                                         MASTER 839</pre></section><section id="p840"><h2>Master page 840</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART X   /   CHAPTER 33
+
+
+
+
+33.3 / A DECISION MADE IN REAL TIME
+
+
+Put a switching rule on the record
+A disappointed investor might say, “I would have stepped aside when the tilt stopped
+working and come back when it recovered.” To test that claim we need to give the
+investor a clock. At each December month-end, take the trailing 36 complete months of
+small-value and market returns. Compound each. If the sleeve finished at least level
+with the market, hold 20% for the following calendar year. Otherwise hold the market
+alone. Each selected portfolio resets to its chosen weight monthly.
+
+The earliest full evaluation year used here is 1967. On each change of target deduct
+0.20% of the capital reallocated, once, at the beginning of the year. A move from 20% to
+zero therefore costs 0.04% of portfolio wealth. The comparison assumes an existing 20%
+target at the first decision, and runs through December 2025. The experiment charges no
+other costs to any portfolio.
+
+                                                            What the investor committed
+ Policy over 59 years                      CAGR
+                                                            to
+
+ Market only                               10.96%           No small-value overweight.
+
+ Static 20% sleeve                         11.82%           Hold through reversals.
+
+                                                            Permit past returns to set next
+ Trailing screen, gross                    11.42%
+                                                            year's weight.
+
+                                                            Same rule, with 15 target
+ Trailing screen, after switching cost     11.41%
+                                                            changes.
+
+
+A loss-avoidance rule needs a re-entry rule. An investor who sells at the end of a bad
+year and hears about the recovery six months later cannot retrospectively buy at
+January's price. The decision ledger includes the signal known at each prior December
+so you can inspect both sides of every switch.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                 33 / 14
+
+                                                                                       MASTER 840</pre></section><section id="p841"><h2>Master page 841</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART X   /   CHAPTER 33
+
+
+
+
+33.3 / THE INVESTOR'S DECISION LEDGER
+
+
+What would you actually have held in
+2000?
+Stand at the end of December 1998. With three full years of returns available, the sleeve
+had lost 15.08% of its wealth relative to the market over that lookback. Under the written
+screen the next year's target was zero. Cover the two right-hand columns below and
+decide, from the first two columns alone, which portfolio the screen would hold each
+year.
+
+                  Prior 36 months,         Chosen                       Next year, static
+ Year                                               Next year, market
+                  sleeve relative          weight                       80/20
+
+ 1999             −15.08%                  0%       +25.23%             +21.96%
+
+ 2000             −28.56%                  0%       −11.56%             −5.10%
+
+ 2001             −5.62%                   0%       −11.19%             −4.93%
+
+ 2002             +69.54%                  20%      −21.12%             −18.65%
+
+
+The first decision looked good by December 1999. Holding the market had gained more
+that year. The screen then sat out two years in which a tilt would have softened the fall.
+By the time the signal turned positive for 2002, both portfolios were about to lose money
+again. The screen inferred an attractive relative opportunity from a positive trailing
+ratio. It contained no mechanism for avoiding a broad equity decline.
+
+Repeat the exercise using the decision ledger for 2020–2023. In 2020 the zero-weight
+decision helped; in 2021 and 2022 the same decision hurt. On re-entry in 2023 the tilt
+trailed again. When assessing a review rule, preserve the entries that would have
+embarrassed its designer as carefully as the ones that would have vindicated it.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                 33 / 15
+
+                                                                                       MASTER 841</pre></section><section id="p842"><h2>Master page 842</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                      PART X   /   CHAPTER 33
+
+
+
+
+33.3 / INTERPRETING A BACKTEST
+
+
+Did timing add value, or did the rule just
+own less?
+The screen held 20% in 38 calendar years and zero in 21. Its average target was 12.88%.
+A fair second comparison is a portfolio that maintained that smaller weight every month
+over the same 59 years. It compounded at 11.52%, against 11.42% for the gross switching
+rule. Part of the difference from the static 20% policy simply reflected owning less small
+value in a sample where the sleeve performed well.
+
+                                                   Average next-year return of static 80/20
+ What the screen decided                   Years
+                                                   minus market
+
+ Retain the sleeve                         38      +0.78 percentage points
+
+ Remove the sleeve                         21      +0.99 percentage points
+
+
+The static portfolio would, on average, have gained slightly more against the market in
+the years the screen excluded. These are arithmetic averages of annual
+portfolio-minus-market returns, whereas the preceding CAGR figures compound wealth.
+The constant 12.88% comparator also uses the realised average weight, which became
+known only at the end. It helps explain the backtest without pretending an investor
+forecast that weight.
+
+Goyal and Wahal [4] studied institutional manager hiring and firing. Strong prior excess
+performance featured in hiring decisions, without corresponding positive excess returns
+after hiring in their sample. Barber and Odean [5] documented poorer net performance
+among the most active individual stock traders in their sample. Neither paper tested this
+small-value rule. Both motivate an accounting question applicable here: what decisions,
+exposures and costs did the investor actually incur while trying to improve returns?
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                    33 / 16
+
+                                                                                          MASTER 842</pre></section><section id="p843"><h2>Master page 843</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART X   /   CHAPTER 33
+
+
+
+
+33.4 / A DECADE OF PERSISTENT DISAPPOINTMENT
+
+
+What does a three-point sleeve lag cost?
+Assume the market earns 8% every year and a targeted sleeve earns 5%. Each year
+rebalance to 80% market and 20% sleeve. The mix earns 7.40%. The first year's loss
+against the market is 0.60 percentage points, or A$600 on A$100,000. The benchmark
+now has A$108,000, so the portfolio's relative wealth loss is 600 divided by 108,000, or
+0.56%.
+
+ Year                 Market balance           80/20 balance                Dollar shortfall
+
+ 1                    A$108,000                A$107,400                    A$600
+
+ 5                    A$146,933                A$142,896                    A$4,036
+
+ 10                   A$215,892                A$204,194                    A$11,699
+
+
+After ten years the tilted account is 5.42% behind. Each annual gap affects both that
+year's return and the capital available to earn future returns. Multiplying 0.60 points by
+ten gives neither the dollar shortfall nor the percentage of benchmark wealth forgone. If
+the two investments earn exactly the same returns from year eleven, the 5.42% relative
+deficit persists. To catch up, the tilt must outperform from that smaller capital base.
+
+
+  Describe the same result to two investors. The account more than doubled. It also fell short of the
+  alternative by nearly A$11,700. Ask which statement would have mattered most when they signed
+  the original mandate. The workbook lets you change all three assumptions before looking at the
+  answer.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           33 / 17
+
+                                                                                                 MASTER 843</pre></section><section id="p844"><h2>Master page 844</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                    PART X   /   CHAPTER 33
+
+
+
+
+33.4 / RISK BUDGETING
+
+
+Choose a weight you can explain during a
+bad year
+With monthly rebalancing, the portfolio's monthly active return equals its sleeve weight
+times the sleeve's active return. Tracking error therefore scales directly with a fixed
+weight. Relative drawdown involves a product of changing monthly wealth ratios.
+Scaling weight changes that product, so the worst historical drawdown need not scale
+exactly in proportion.
+
+                                                      Deepest relative
+ Sleeve weight                Annual tracking error                      End wealth ratio
+                                                      drawdown
+
+ 5%                           0.56%                   −3.30%             1.139
+
+ 10%                          1.11%                   −6.53%             1.295
+
+ 15%                          1.67%                   −9.67%             1.469
+
+ 20%                          2.23%                   −12.72%            1.664
+
+ 30%                          3.34%                   −18.61%            2.121
+
+
+Try working backwards. Suppose a household can tolerate a three-percentage-point
+shortfall for the whole portfolio in a one-year stress case. It assumes the sleeve can lag
+the displaced portfolio by 20 points. If weights are set at the start and held through that
+year, 3 divided by 20 gives a 15% sleeve. A 30-point lag would instead imply a 10%
+weight for the same budget. A household can readily choose stricter assumptions than
+the worst outcome it happens to remember.
+
+A risk budget describes a loss the investor agrees to contemplate. The market can exceed
+it. A household that would sell after a two-point shortfall has learned something about
+allocation before investing a dollar. Choosing a smaller permanent target and repeatedly
+suspending a larger target are different policies with different exposures and trading
+costs.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                  33 / 18
+
+                                                                                        MASTER 844</pre></section><section id="p845"><h2>Master page 845</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                     PART X   /   CHAPTER 33
+
+
+
+
+33.4 / STRESS-TESTING THE PATH
+
+
+A ten-year result can hide a difficult
+middle
+Construct 10,000 hypothetical decades for each specification by resampling the observed
+market and small-value returns together. For a 12-month block, choose a random
+historical month and take that month plus the next eleven, wrapping from the final
+observation to the first if necessary. Draw fresh blocks until you have 120 months.
+Rebalance monthly and track the relative high from the first dollar. The study records
+both the ending ratio and the deepest earlier shortfall from a relative high.
+
+ Block length at                              Ever at least 10% below   Median deepest
+                            Finished behind
+ 20% sleeve                                   a relative peak           drawdown
+
+ 1 month                    12.1%             3.4%                      −4.7%
+
+ 12 months                  17.6%             11.2%                     −5.7%
+
+ 36 months                  20.0%             14.8%                     −6.1%
+
+
+An investor who abandons a tilt after a 10% relative drawdown cares about the third
+column. An investor with a fixed liquidation date also cares about the second. A
+portfolio can breach its pain threshold midway and finish ahead. It can also finish
+slightly behind without ever approaching a 10% drawdown.
+
+Longer blocks preserve more observed sequences within a block, while reducing the
+number of independent starts per decade. They change how often difficult episodes
+cluster in this particular reconstruction. Even 36-month blocks can splice the end of one
+economic regime onto the beginning of an unrelated one. These frequencies are
+conditional on a specific return record, sampling method and gross portfolio. They
+cannot establish a future probability for an Australian fund.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                   33 / 19
+
+                                                                                         MASTER 845</pre></section><section id="p846"><h2>Master page 846</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART X   /   CHAPTER 33
+
+
+
+
+33.4 / SENSITIVITY TO CONVICTION
+
+
+Size changes the depth more than the
+sign
+ Weight,
+                        Finished the decade   Ever at least 10% below a   Fifth percentile of
+ 12-month
+                        behind                relative peak               deepest drawdown
+ blocks
+
+ 10%                    17.0%                 0.2%                        −6.1%
+
+ 20%                    17.6%                 11.2%                       −12.1%
+
+ 30%                    16.9%                 34.8%                       −17.4%
+
+
+These simulations drew fresh paths for each weight. Small differences in the share
+finishing behind are sensitive to simulation noise. The economically larger difference is
+the depth of the path. Increasing the weight from 10% to 30% greatly increased the
+frequency of breaches of the same household threshold. At 30%, the worst five per cent
+of simulated maximum drawdowns reached roughly 17.4% or deeper.
+
+The bootstrap keeps the realised average small-value advantage embedded in the
+historical sample. Chapter 32 distinguished an estimate of a premium from the premium
+investors will actually receive. If the future average is smaller, the experiment can
+understate how long an investor might trail. If a persistent structural break occurs,
+reordering previously observed returns will never create its full consequences.
+
+A practical stress test can therefore use both exercises: the resampled decades to see
+how losses clustered in past data, and the fixed 5%-versus-8% decade to ask what
+happens under a deliberately disappointing return assumption. It is possible to choose a
+sustainable position size without claiming to know the probability of either future.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          33 / 20
+
+                                                                                                MASTER 846</pre></section><section id="p847"><h2>Master page 847</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART X   /   CHAPTER 33
+
+
+
+
+33.5 / AUSTRALIAN PORTFOLIO APPLICATION
+
+
+Which holdings fund the satellite?
+Consider a proposed core with 70% EXUS and 30% G200. If a 15% satellite is funded pro
+rata, each original allocation retains 85% of its former capital weight. The result is 59.5%
+EXUS, 25.5% G200 and 15% satellite. The displaced investment is the 70/30 core.
+Comparing the satellite only with one index would change the question.
+
+ Capital allocation                        Starting A$100,000   One-year stress assumption
+
+ EXUS plus G200 core                       A$85,000             Combined core return +8%
+
+ Factor satellite                          A$15,000             Sleeve return +5%
+
+ Entire portfolio                          A$100,000            Weighted return +7.55%
+
+
+The one-year shortfall versus the all-core alternative is 0.45 points, or A$450. At constant
+returns with annual rebalancing, after ten years the mix is worth A$207,064 against
+A$215,892 for the core. That is A$8,829 forgone, or 4.09% of final benchmark wealth. No
+return in this illustration is an estimate for either named fund.
+
+For an actual comparison, build the core from contemporaneous Australian-dollar total
+returns for the two funds with the chosen rebalancing schedule. Match distributions and
+fees consistently and disclose how gearing and currency affect the opportunity cost. The
+capital weight in a geared holding does not convey its underlying market exposure. A US
+small-value drawdown is an example of the kind of patience a tilt can require. It cannot
+supply a drawdown limit for this different portfolio.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           33 / 21
+
+                                                                                                 MASTER 847</pre></section><section id="p848"><h2>Master page 848</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                      PART X   /   CHAPTER 33
+
+
+
+
+33.5 / CONTRIBUTION-ONLY INVESTING
+
+
+Change the next deposit, keep every
+existing unit
+Start January 2010 with $100,000. Put in $500 at the beginning of each month through
+December 2025, giving $96,000 of new deposits. Compare three gross US-dollar accounts.
+The market account puts everything in the market. Both others start with $80,000 in the
+market and $20,000 in small value. They let the balances drift. One sends 20% of every
+deposit to the sleeve. The other uses the same prior-36-month signal as the annual
+screen to direct either 20% or zero of each ensuing year's deposits to it.
+
+ Deposit policy                            December 2025 balance   Final small-value weight
+
+ Market only                               $1,162,180              0.0%
+
+ Steady 80/20 deposits                     $1,084,795              14.3%
+
+ Redirect new deposits                     $1,092,216              12.2%
+
+
+Redirecting deposits finished about $7,422 ahead of steady contributions in this window.
+Both trailed the all-market alternative. Earlier the rule that sold the entire sleeve lagged
+a static tilt over the longer 1967–2025 period. Here the date range, portfolio weights and
+trading rule all differ. This example isolates a constraint that many savers actually use: a
+change of mind can affect a $500 deposit immediately, while having little influence over
+an accumulated six-figure balance.
+
+Check the companion's deposit ledger for any month. Add the contribution to each
+opening component, apply its own return, then sum the two balances. Using the 80/20
+constant-weight time series would implicitly sell and buy existing assets every month.
+That would answer a different question from the one this saver asked.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                    33 / 22
+
+                                                                                          MASTER 848</pre></section><section id="p849"><h2>Master page 849</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       PART X   /   CHAPTER 33
+
+
+
+
+33.5 / READING A PERSONAL RETURN
+
+
+Did the investor earn the portfolio's
+published return?
+The three accounts in the deposit experiment received identical amounts on identical
+dates. That makes final balances directly comparable. If two friends contribute different
+amounts at different dates, comparing their balances tells us much less. Two return
+measures help separate the strategy's path from the experience of the dollars invested.
+
+                                           Annual time-weighted
+ January 2010–December 2025                                       Annual money-weighted return
+                                           return
+
+ Market account                            14.07%                 14.14%
+
+ Steady deposits                           13.56%                 13.59%
+
+ Redirect deposits                         13.61%                 13.65%
+
+
+For the time-weighted figure, divide each month-end wealth by the previous closing
+wealth plus that month's opening deposit. Multiply those 192 ratios, then take the
+sixteenth root to annualise. This removes the direct impact of the amount deposited
+while retaining the exposure the account actually held. For the money-weighted return,
+ask what constant interest rate on the initial capital and the dated deposits would have
+produced the observed terminal balance.
+
+In the steady-deposit account, a difference of about 0.03 percentage points per year
+separates the two metrics. These deposits followed a preset calendar. The difference
+alone therefore cannot establish that the investor chased performance. Conversely, an
+investor who added most of their capital immediately before a bad run could experience
+a large personal shortfall even if the fund later reported a respectable compound result
+from inception.
+
+A practical statement should identify the cash-flow convention alongside each rate. For
+this particular question, “How many dollars did redirecting contributions add?”, the
+clearest measure remains the $7,422 difference in terminal balances on equal dated
+deposits.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                     33 / 23
+
+                                                                                           MASTER 849</pre></section><section id="p850"><h2>Master page 850</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART X   /   CHAPTER 33
+
+
+
+
+33.5 / CAPACITY TO WAIT
+
+
+What changes when the household starts
+withdrawing?
+Consider two retirees who each start with A$100 and take A$10 out at each year-end.
+One experiences +20% followed by −20%, the other −20% followed by +20%. Both assets
+have the same two-year time-weighted return. The order matters once units must be
+sold to finance spending.
+
+                                           After year one and   After year two and   Without
+ Return order
+                                           withdrawal           withdrawal           withdrawals
+
+ +20%, then −20%                           A$110                A$78                 A$96
+
+ −20%, then +20%                           A$70                 A$74                 A$96
+
+
+Now consider two explanations for reducing a tilt. “My benchmark beat me for two
+years” reports a relative outcome. “My planned first withdrawal moved forward five
+years, and I now have to sell equities to fund it” describes a change in financial capacity.
+The second claim can be examined by writing down the payment dates, amount,
+available liquid balance and consequences of a market fall. It remains relevant even if
+next year's factor return is spectacular.
+
+For an accumulator, the relevant question might be whether contributions can continue
+through unemployment and a falling market. For a retiree, it may be how much of a
+near-term spending schedule can be funded without forced asset sales. Two investors
+can share the same beliefs about an expected premium and rationally select different
+weights. The research portfolio's 51.8% historical funded loss is a different stress from
+its 12.7% relative loss. Only the former directly describes the fall in portfolio dollars
+from their high.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             33 / 24
+
+                                                                                                   MASTER 850</pre></section><section id="p851"><h2>Master page 851</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART X   /   CHAPTER 33
+
+
+
+
+33.6 / WHAT WOULD CHANGE YOUR MIND?
+
+
+Distinguish an adverse outcome from a
+broken process
+Suppose a fund has trailed the market for five years. Before seeing the holdings, write
+down rival explanations and the observations that would separate them. This prevents a
+familiar name or a vivid narrative from becoming its own evidence.
+
+ Hypothesis                     Evidence to obtain                      Finding that changes the decision
+
+                                                                        Same direction and broadly
+                                Matched factor and mandate
+                                                                        consistent magnitude with stable
+ Intended style struggled       returns, frozen-exposure attribution,
+                                                                        exposures favour continued
+                                holdings at each review date.
+                                                                        monitoring.
+
+                                                                        A persistent fall in target exposure
+                                Prospectus revisions, holdings ranks
+ Mandate or exposure                                                    supported by a documented
+                                and sector weights, rolling loadings
+ drifted                                                                methodology change warrants
+                                with uncertainty.
+                                                                        re-evaluation.
+
+                                Matched gross-to-net reconciliation,    A repeatable net shortfall larger
+ Implementation
+                                fee schedule, turnover, trading costs   than the prospective benefit can
+ became costly
+                                and cash drag.                          justify replacing the vehicle.
+
+                                Assets under management,                Evidence that trades cannot be
+ Investability                  ownership concentration, liquidity,     completed at assumed cost
+ deteriorated                   participation rates and rebalance       challenges the implementable
+                                turnover.                               premium.
+
+                                                                        An independently verifiable
+                                Income, liabilities, planned
+ Household needs                                                        funding gap can justify resizing
+                                withdrawals, reserve and time
+ changed                                                                even with intact manager
+                                horizon.
+                                                                        exposures.
+
+
+A residual from a factor regression is a clue. A persistent negative residual plus a revised
+mandate, changed holdings and a plausible cost reconciliation is a stronger case.
+Multiple explanations can hold: the factor may have struggled while the vehicle also
+implemented it poorly. State the proposed action separately for the investment thesis,
+the particular vehicle and the household's weight.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               33 / 25
+
+                                                                                                     MASTER 851</pre></section><section id="p852"><h2>Master page 852</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART X   /   CHAPTER 33
+
+
+
+
+33.6 / A WORKED INVESTMENT COMMITTEE MINUTE
+
+
+A fee increase and an uncomfortable
+shortfall
+A hypothetical fund raises its annual fee from 0.25% to 0.50%. Its mandate, holdings
+profile and estimated exposures appear stable. The committee originally assumed a
+gross excess return of 1.00% per year over a low-cost displaced investment and
+implementation costs of 0.30% per year, excluding the new fund's fee. For easy
+arithmetic assume zero displaced-fund fee. All three inputs belong to the committee's
+scenario.
+
+ Expectation                               Old fee                      New fee
+
+ Net sleeve advantage                      1.00 − 0.30 − 0.25 = 0.45%   1.00 − 0.30 − 0.50 = 0.20%
+
+ At a 20% sleeve                           +0.09 pp per year            +0.04 pp per year
+
+ Break-even gross advantage                0.55%                        0.80%
+
+
+The fee increase is an observable deterioration worth five basis points a year at the
+portfolio level. The expected gross advantage is uncertain. At a 0.60% gross assumption
+the new vehicle is expected to lag after costs, even though the same arithmetic was
+marginally positive at the old price. A rational committee can keep its belief in the factor
+and still reconsider the vehicle.
+
+A dated minute might read: “The five-year lag triggered this review. The cost increase is
+verified. Obtain a like-for-like alternative, including trading and transfer costs. Retain
+the existing holdings while those figures are collected. Reassess if the comparable net
+advantage is too small to cover the transition.” The conclusion can be tested later even if
+the next few months deliver a surprisingly good return.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               33 / 26
+
+                                                                                                     MASTER 852</pre></section><section id="p853"><h2>Master page 853</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART X   /   CHAPTER 33
+
+
+
+
+33.6 / WRITE THE RULE BEFORE THE LOSS
+
+
+A one-page commitment record
+Fill out the Decision record sheet in the companion before looking at the latest relative
+chart. Record a date, benchmark, weight, funding source and one sentence describing
+why a premium might accrue to an investor after costs. “I expect it to outperform” gives
+a future reviewer little to examine. A better thesis names the exposure the fund must
+actually hold and the costs it must overcome.
+
+ Record                           Example language to adapt
+
+                                  A 15% capital weight would cost 3 points of total return if the sleeve
+ Trade-off accepted               lagged the core by 20 points for one year. I have checked what that costs
+                                  in dollars.
+
+                                  Review statements for operational errors as they arrive. Reassess the
+ Review schedule                  thesis and funding capacity annually and when a material mandate, fee or
+                                  household change occurs.
+
+                                  A relative shortfall of 10% from the portfolio's prior relative high prompts
+ Underperformance
+                                  attribution and a holdings review. Record whether the threshold refers to
+ trigger
+                                  the sleeve or the whole portfolio.
+
+                                  Record dated holdings, matched-benchmark returns, verified costs and
+ Decision evidence                cash-flow needs. Document at least one alternative explanation and one
+                                  observation against the preferred explanation.
+
+                                  Name the proposed action, the amount affected, its costs, the review
+ Action and follow-up             owner, and the next review date. Preserve the original benchmark and
+                                  decision.
+
+
+A threshold can be worthwhile even when no trade follows. It creates an obligation to
+investigate. A decision to remain invested is easier to evaluate if the review records
+precisely what would have caused a reduction or replacement. Conversely, a written
+policy should allow changed circumstances to matter. Patience can coexist with
+updating a mistaken belief.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                  33 / 27
+
+                                                                                                        MASTER 853</pre></section><section id="p854"><h2>Master page 854</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                     PART X   /   CHAPTER 33
+
+
+
+
+APPLIED PROBLEMS / TEST YOURSELF
+
+
+Measurement and interpretation
+Attempt these six questions before checking the answers. Percentages of wealth and
+differences between percentage returns are distinct units throughout.
+
+1. On A$100,000 the market gains 12% and a tilted portfolio gains 9%. Find the dollar
+shortfall, arithmetic active return and percentage of ending benchmark wealth forgone.
+
+2. A portfolio's wealth ratio reaches 1.60, falls to 1.36 and then rises to 1.50. Compute its
+maximum drawdown over the interval, its current drawdown and the gain in relative
+wealth required from 1.50 to recover.
+
+3. A report labels the April 2010 relative peak “recovered December 2025” because the
+absolute account balance closed at a high. Explain the error and report the appropriate
+status and elapsed time.
+
+4. A study finds underperformance in 21.7% of 631 rolling ten-year windows. An analyst
+claims to have observed 631 independent decades. Describe the overlap, and state one
+way to illustrate its practical importance.
+
+5. A sleeve lags by 18 percentage points. The starting weight is 15%, and the displaced
+investment loses 10%. Assume a single period. Find the portfolio return, arithmetic
+active return and change in benchmark-relative wealth.
+
+6. Which observation more directly supports investigating mandate drift: a bad five-year
+return with stable holdings characteristics, or a mandate revision accompanied by a
+persistent fall in value exposure? What additional information would you collect?
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                   33 / 28
+
+                                                                                         MASTER 854</pre></section><section id="p855"><h2>Master page 855</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART X   /   CHAPTER 33
+
+
+
+
+APPLIED PROBLEMS / TEST YOURSELF
+
+
+Decisions, cash flows and evidence
+7. The core earns 8% and the sleeve earns 5% for ten years, rebalanced annually to
+80/20. A colleague predicts a 6.00% relative shortfall at the end. Calculate the correct
+result and explain the denominator.
+
+8. An investor can tolerate a 2-point portfolio lag in a stress year where the sleeve lags
+by 25 points. Calculate a corresponding opening sleeve weight. Apply it to a portfolio
+funded pro rata from a 70/30 core.
+
+9. A 20% sleeve has an 11.2% simulated chance of breaching a 10% relative drawdown
+and a 17.6% chance of finishing the decade behind. Can you subtract the two to find the
+probability of recovering from a breach? Explain what information you need.
+
+10. An investor compares a switching rule with a permanent 20% tilt, although the rule
+averages 12.88%. Identify two useful comparisons and one limitation of using the
+realised average weight.
+
+11. An account begins the month with A$80,000 in the market and A$20,000 in a sleeve.
+Deposit A$500 entirely in the market. The market then returns +2% and the sleeve −4%.
+Compute the two end balances and the new sleeve weight.
+
+12. An investor sees a five-year lag, a fee increase of 0.25 percentage points at the sleeve
+level and a new need for near-term spending. Write a decision note that assigns each
+observation to the correct question and names evidence required before trading.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                 33 / 29
+
+                                                                                       MASTER 855</pre></section><section id="p856"><h2>Master page 856</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                      PART X   /   CHAPTER 33
+
+
+
+
+WORKED ANSWERS / PROBLEMS 1–6
+
+
+Audit the units and the clock
+1. Benchmark wealth is A$112,000 and portfolio wealth is A$109,000. The gap is A$3,000.
+The arithmetic active return is −3 percentage points. Relative wealth changed by 109,000
+/ 112,000 − 1 = −2.68%.
+
+2. The trough was 1.36 / 1.60 − 1 = −15.00%. The current drawdown is 1.50 / 1.60 − 1 =
+−6.25%. Recovery requires 1.60 / 1.50 − 1 = +6.67% from here. Applying 6.25% to the
+reduced base would still leave a shortfall.
+
+3. An absolute high concerns the portfolio's own dollars. Its relative high concerns how
+many benchmark units its wealth can buy. At December 2025 the 80/20 portfolio was
+8.89% below its April 2010 relative high. The episode was open after 188 months. Neither
+its eventual trough nor its recovery date could be certified at that observation date.
+
+4. Adjacent windows share 119 of 120 returns. Show six complete non-overlapping
+decades from the original start, of which one lagged, and repeat with shifted starting
+months. The small number of distinct decades limits precision however many rolling
+windows appear on the chart.
+
+5. Active return equals 0.15 × −18 = −2.70 points. The portfolio return is −12.70%.
+Relative wealth changes by 0.873 / 0.900 − 1 = −3.00%. The benchmark lost capital, so the
+active loss is a larger share of the ending benchmark balance.
+
+6. A revision plus falling exposure links an observable change in process to the
+suspected drift. Check the language and effective date, holdings before and after, size
+and sector changes, the exposure estimate's sampling uncertainty, and results against a
+matched mandate benchmark.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                    33 / 30
+
+                                                                                          MASTER 856</pre></section><section id="p857"><h2>Master page 857</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                     PART X   /   CHAPTER 33
+
+
+
+
+WORKED ANSWERS / PROBLEMS 7–12
+
+
+Connect the calculation to a decision
+7. The annual portfolio gross return is 1.074 against 1.08. After ten years, (1.074 / 1.08)
+raised to the tenth power equals 0.94581. The shortfall is 5.42% of final benchmark
+wealth. A$100,000 produces about A$204,194 versus A$215,892.
+
+8. Two divided by 25 gives 8%. The former core retains 92% of capital. New weights are
+64.4% in the first holding, 27.6% in the second and 8.0% in the sleeve. Larger stress
+losses or forced sales could defeat the original budget.
+
+9. No. One event records a peak-to-trough breach at any time and the other records an
+ending below inception-relative parity. Either can occur without the other. Count paths
+that both breached and later regained the relevant previous high. Divide by breached
+paths to estimate a conditional within-decade recovery frequency.
+
+10. Compare the switch with the original static 20% policy to evaluate the investor's
+decision, then with a constant exposure near 12.88% to see how much difference
+remains after allowing for average exposure. That average was known only afterwards.
+Evaluate switching costs and predefine comparison weights in a prospective test.
+
+11. Market wealth is 80,500 × 1.02 = A$82,110. Sleeve wealth is 20,000 × 0.96 = A$19,200.
+Total wealth is A$101,310 and the sleeve weight is 18.95%. Directing a deposit elsewhere
+left the existing units invested.
+
+12. “The lag prompts attribution against the funding and mandate benchmarks. The
+verified fee rise lowers expected portfolio return by 0.05 points at 20% weight. Obtain
+comparable net costs. The new spending requirement changes capacity. Map payment
+dates and available liquid assets before choosing whether to resize the allocation or
+replace the vehicle.”
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                   33 / 31
+
+                                                                                         MASTER 857</pre></section><section id="p858"><h2>Master page 858</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART X   /   CHAPTER 33
+
+
+
+
+SOURCES AND REPLICATION / END OF CHAPTER 33
+
+
+Read the evidence and rerun the
+laboratory
+[1] Kenneth R. French Data Library. Six portfolios formed on size and book-to-market.
+Construction and breakpoints for the US research portfolios. The small/high value-weighted cell
+supplies the funded sleeve. Open source.
+
+[2] Kenneth R. French Data Library. US research returns and five factors.
+Source of the market excess return, risk-free return and five-factor series. The companion retains
+the exact monthly inputs used here. Open source.
+
+[3] Shlomo Benartzi and Richard H. Thaler. Myopic Loss Aversion and the Equity Premium Puzzle
+(1995).
+Working-paper version of the subsequent Quarterly Journal of Economics article. Explores how loss
+aversion and evaluation frequency interact. Open source.
+
+[4] Amit Goyal and Sunil Wahal. The Selection and Termination of Investment Management Firms
+by Plan Sponsors (2008).
+Journal of Finance study of institutional decisions, their preceding returns and subsequent excess
+performance. Open source.
+
+[5] Brad M. Barber and Terrance Odean. Trading Is Hazardous to Your Wealth (2000).
+Study of households trading common stocks at a discount brokerage. Its population and strategy
+differ from the factor-tilt simulation. Open source.
+
+Companion navigation
+Open chapter_33_lab.xlsx for the ten-year stress, historical path, funding weights and
+decision record. The results folder contains dated episodes, attribution, switching
+decisions, contribution ledgers and bootstrap statistics. Read README.md for data units,
+compounding rules and instructions to run reproduce.py against the included monthly
+file.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        33 / 32
+
+                                                                                              MASTER 858</pre></section><section id="p859"><h2>Master page 859</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       CHAPTER 33 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Sequence risk and relative
+underperformance are not the same
+Relative drawdown is the fall in the ratio of strategy wealth to benchmark wealth; absolute
+drawdown concerns the strategy's own peak. A long-only factor tilt can suffer one without the
+other. Withdrawals add a separate sequence-risk channel; the same unordered set of returns can
+produce different terminal spending outcomes.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Start with A$100 and withdraw A$10 at each year-end. Sequence A earns +20% then −20%:
+   balances after withdrawals are 110 and 78. Sequence B earns −20% then +20%: balances
+   are 70 and 74. Both assets compound to 96 without withdrawals, but the investor with early
+   losses ends A$4 poorer. Reversing order changes wealth because more units must be sold
+   after a loss. Taxes and fees are excluded.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Model paired strategy and benchmark returns jointly; report absolute and relative drawdowns,
+rolling relative wealth and the distribution of funding shortfalls under identical withdrawal rules.
+Test adverse early sequences, changes in contribution capacity and an explicit abandonment
+rule. Do not use a past worst drawdown as a maximum possible future loss.
+MASTERY CHECK
+
+Can a tilt with positive expected active return be unsuitable for a household unable to tolerate
+long relative underperformance? Yes. The relevant implementation constraint includes both
+financial capacity and behavioural commitment.
+
+
+Reading / source anchor: Chapter 33 investor behaviour and drawdown; Chapters 4, 5 and 38.
+
+
+
+
+Advanced research laboratory for Chapter 33 - master p. 1,326
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                     MASTER 859</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch33-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch33-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
