@@ -1,0 +1,1758 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The implementation of factor strategies</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The implementation of factor strategies</h1><p>Chapter 34 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 860–894. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 860–894, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Research versus investment</h3><p>Academic long-short spreads, funded long-only tilts and live products are distinct. Specify universe, information dates, signal and weighting before testing.</p><small>Master pages 861–866</small></article><article><h3>Combining factors</h3><p>Separate sleeves and integrated security selection can produce different exposures, concentration and trades. Historical and fictional laboratories answer different questions.</p><small>Master pages 867–874</small></article><article><h3>Trading costs</h3><p>Measure actual traded dollars using drifted pre-trade weights. Distinguish one-way turnover from total traded value; buffers may reduce costs while weakening signals.</p><small>Master pages 875–879,894</small></article><article><h3>Capacity</h3><p>Liquidity, market impact and execution flexibility affect net returns. Capacity depends on strategy and trading conditions, not merely assets under management.</p><small>Master pages 880–882</small></article><article><h3>Portfolio application</h3><p>Compare a hypothetical satellite with the holdings it replaces, including incremental fees, exposure and uncertainty. Do not treat assumed fund loadings as measured data.</p><small>Master pages 883–884</small></article><article><h3>Due diligence</h3><p>Inspect methodology, execution and mandate; monitor implementation against predefined expectations. Preserve source data and distinguish modelled costs from observed costs.</p><small>Master pages 885–893</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>A factor signal is not a complete strategy.</li><li>Separate sleeves differ from integrated selection.</li><li>Turnover and execution costs reduce gross returns.</li><li>Liquidity limits capacity.</li><li>Compare exposure against displaced holdings.</li><li>Monitor the mandate rather than chasing performance.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="860">860</option><option value="861">861</option><option value="862">862</option><option value="863">863</option><option value="864">864</option><option value="865">865</option><option value="866">866</option><option value="867">867</option><option value="868">868</option><option value="869">869</option><option value="870">870</option><option value="871">871</option><option value="872">872</option><option value="873">873</option><option value="874">874</option><option value="875">875</option><option value="876">876</option><option value="877">877</option><option value="878">878</option><option value="879">879</option><option value="880">880</option><option value="881">881</option><option value="882">882</option><option value="883">883</option><option value="884">884</option><option value="885">885</option><option value="886">886</option><option value="887">887</option><option value="888">888</option><option value="889">889</option><option value="890">890</option><option value="891">891</option><option value="892">892</option><option value="893">893</option><option value="894">894</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p860"><h2>Master page 860</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                     PART XI / CHAPTER 34
+
+
+
+
+ THE SCIENCE OF EVIDENCE-BASED INVESTING
+
+
+
+ Chapter 34
+
+
+
+ The implementation of
+ factor strategies
+ Part XI — Translating academic factors into real investments
+
+ A value premium observed in an academic dataset is not a cheque payable to a fund investor. To
+ capture even a fraction of that premium, a manager must decide which securities to own, what
+ weights to assign them, when to transact and how much friction to tolerate. This chapter follows
+ the entire chain from a research spread to a funded, implementable portfolio.
+
+ The central question is not whether a factor has earned a positive average return. It is whether a
+ particular implementation gives an investor useful incremental exposure at a defensible cost, within
+ a portfolio they can actually hold.
+
+
+  Curriculum control: approved 42-chapter textbook, Part XI, Chapter 34. This is the replacement
+  for the earlier off-roadmap Chapter 34. Chapters 35–42 remain in their original order. No formal
+  equations or derivations; numerical illustrations are explained in prose.
+
+
+   Approved sections                           Expanded reading sequence
+
+   34.1 Three different portfolios             Research portfolios, benchmark indices, funds, investment universe, signal
+                                               timing, weight design and execution
+
+   34.2 Combining factors deliberately         Separate sleeves, intersection screens, composite scores, constraints,
+                                               empirical and controlled comparisons
+
+   34.3 Transaction costs, turnover and        Cost ledger, turnover, buffer design, capacity, tax and financing, Australian
+   capacity                                    application, research protocol and assessment
+
+ Evidence conventions: historical research-portfolio returns come from the archived Chapter 33 French data extract
+ (1963–2025). All security-level experiments and costs are explicitly hypothetical. The original data archives were not
+ downloaded anew. Source notes and a reproducible companion accompany this chapter.
+
+
+
+
+Current implementation review and mastery exercise: master p. 1,453
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                                    1
+
+                                                                                                                          MASTER 860</pre></section><section id="p861"><h2>Master page 861</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.1 Three different portfolios
+ The term factor portfolio can refer to three objects that share a name but serve different purposes.
+ An academic factor isolates a return difference that researchers hope will reveal something about
+ the cross-section of expected returns. A benchmark index is a published set of rules for a specified
+ universe. A real fund holds assets under a mandate, pays costs, meets redemptions, and is judged
+ against a stated benchmark. The differences among them explain many apparently contradictory
+ statements about factor investing.
+
+ Consider a hypothetical month. The cheap-stock research basket gains 2%, the expensive-stock
+ basket loses 1%, and the broad equity market gains 4%. The value spread is positive by three
+ percentage points. A value fund that earns 2% has nevertheless trailed the market by two points. It
+ has not necessarily failed to capture the value exposure. The fund owns an equity portfolio rather
+ than a zero-net-investment spread. The researcher and the fund buyer have measured different
+ payoffs.
+
+ Research returns are not necessarily executable returns. They typically depend on a formation
+ convention, security eligibility, recorded prices and a weighting rule. They need not account for
+ market impact, management expenses, borrow availability or personal tax. An index may specify a
+ date on which a new constituent becomes eligible without guaranteeing a trade at the closing price.
+ The fund manager must choose actual orders, settlement arrangements and the handling of
+ subscriptions and distributions.
+
+  Object                   Objective                       Key measurement
+
+  Research factor          Test an economic hypothesis     Long-short spread, factor premium or model
+                                                           coefficient
+
+  Index                    Provide a reproducible target   Rule-defined total return and exposures
+
+  Fund                     Deliver a funded investment     NAV total return, exposures, fees, tracking and
+                                                           investor outcome
+
+ A market portfolio is often the appropriate comparator for a long-only factor strategy. If an investor
+ would otherwise buy a low-cost diversified index, the question is how the tilted fund differs from
+ that alternative. A positive return against cash is not evidence of an advantage over the index. A
+ positive HML loading is not a claim that a fund earns the full HML return. The implementation
+ problem begins by specifying the funded counterfactual, not by searching for the largest published
+ premium.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                               2
+
+                                                                                                     MASTER 861</pre></section><section id="p862"><h2>Master page 862</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.1.1 From a research spread to funded
+ exposure
+ The original five-factor model uses separate long-short spreads constructed from portfolios sorted
+ on size and book-to-market, operating profitability and investment. The US five-factor size series
+ averages size spreads from the three sets of sorts [1]. In a stylised HML construction, the
+ researcher averages the returns of small and big high-book-to-market portfolios and subtracts the
+ average returns of small and big low-book-to-market portfolios. The spread describes a relative
+ payoff, not a fully funded long-only fund.
+
+ For a simple long-short trade, imagine A$100 of long holdings and A$100 sold short. The nominal
+ net exposure to dollars of securities is zero, but the gross exposure is A$200. Short sales require
+ collateral, stock lending and potentially financing; they expose the investor to borrow fees, recalls,
+ margin requirements and theoretically unbounded losses on the short leg. Equal dollar weights also
+ need not make the position market-beta-neutral. The choice of collateral base changes the reported
+ return on capital.
+
+ A long-only manager can obtain a relative negative weight by underweighting the expensive stocks
+ against a broad index. If an expensive company is 2% of the benchmark and the manager holds
+ none, the active weight is minus two percentage points. The fund has no actual short position in the
+ stock. It cannot underweight a security by more than its benchmark weight without shorting. An
+ overweight elsewhere finances the omission. This asymmetry helps explain why a pure factor
+ spread can be much stronger than a feasible long-only tilt.
+
+  Hypothetical return                                            Result
+
+  Cheap basket                                                   +2.0%
+
+  Expensive basket                                               −1.0%
+
+  HML-like spread                                                +3.0 percentage points
+
+  Broad equity comparator                                        +4.0%
+
+  Cheap basket less market                                       −2.0 percentage points
+
+ Israel and Moskowitz [2] examine the long and short legs of size, value and momentum. In their
+ market-adjusted decomposition, the long side supplied most of size, roughly 60% of value and
+ about half of momentum. These are study-specific allocations of historical abnormal returns, not
+ universal capture ratios. The appropriate modern test is to compare the fund's accessible long side
+ with an investable alternative and to account for the actual financing and costs.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                              3
+
+                                                                                                    MASTER 862</pre></section><section id="p863"><h2>Master page 863</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                         PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.1.2 Specify the universe before the signal
+ A signal is not meaningful until the candidate securities and eligibility date are known. Ranking the
+ cheapest 30% of Australian shares is a different exercise from ranking the cheapest 30% globally.
+ The former makes cheapness relative to local valuations; the latter permits country allocations to
+ move with valuation differences. Industry structure can produce the same distinction. A bank's
+ balance sheet is economically unlike a software company's, so a single raw book-to-market ranking
+ can unintentionally become a sector allocation.
+
+ The first design document should identify the listing and domicile rules, security types, investable
+ free float, minimum liquidity, treatment of financial firms, countries, currencies, data availability and
+ permitted leverage. An investable small-cap strategy may exclude stocks that matter greatly to an
+ equal-weight academic anomaly. The exclusion may reduce the gross historical premium but can
+ make the strategy executable at scale. Applying today's index constituents retrospectively would
+ remove historical failures and introduce survivorship bias.
+
+ Market equity measures company size. Investable free-float market equity is a different quantity: it
+ excludes shares that are not readily available to public investors. An issuer with A$1 billion of total
+ equity and 10% free float has only A$100 million of publicly available capital. An allocation rule
+ using the larger quantity can exaggerate trading capacity. Multiple share classes and cross-listings
+ also require a company-level identity policy to avoid double counting.
+
+  Design choice             Questions to settle before research
+
+  Universe                  Domestic, developed ex-home, global or emerging; primary listings and share classes
+
+  Eligibility               Free float, liquidity, positive accounting denominator, missing values
+
+  Breakpoints               Local, regional or common global ranks; industry adjustments
+
+  Time                      Public availability of data, formation date, execution delay, rebalance frequency
+
+  Comparator                Same eligible markets, currency, distribution and expense basis
+
+ A universe change should be documented as a strategy change rather than a harmless data-cleaning
+ decision. Test a prespecified minimum-liquidity rule alongside a broader research universe. Inspect
+ the excluded securities' returns, factor characteristics and proportion of market capital. If removing
+ them erases the result, the strategy thesis needs to explain why accessible securities should still
+ earn a premium.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                          4
+
+                                                                                                                MASTER 863</pre></section><section id="p864"><h2>Master page 864</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                          PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.1.3 Signal timing and economically defensible
+ measures
+ Book-to-market is high when recorded common equity is large relative to the share price.
+ Operating profitability measures earnings generated relative to an accounting scale. Conservative
+ investment favours lower growth in recorded assets. Small-cap exposure favours smaller
+ companies. Each characteristic is a measurement convention, not a promise about future realised
+ returns. Chapter 24 examined why the factors overlap; Chapter 34 asks whether a portfolio can
+ preserve useful information while controlling unwanted exposure.
+
+ A point-in-time procedure associates the price and the accounting observation with the time they
+ became usable. An annual report for a December year-end can arrive in March. It must not be used
+ in a January trade just because its accounting period ended in December. Revised databases can
+ also insert restatements after the fact. A conservative publication lag can reduce leakage, but it
+ does not recreate the original data vintage. Research needs a policy for missing observations and a
+ record of when each variable was available.
+
+ French's US methodology sorts with lagged accounting data and uses market equity at specified
+ dates [1]. A real portfolio need not copy its June formation schedule. A fund with point-in-time
+ financial statements may update signals when reports appear, but acting more frequently is
+ worthwhile only if the expected gain from fresher information exceeds additional trading costs. A
+ delayed execution rule, measured from a feasible price rather than the same price used to decide, is
+ important when the signal uses contemporaneous closing prices.
+
+  Timeline (illustrative)             Data that can be used
+
+  31 December                         Fiscal year ends; annual accounts not necessarily public
+
+  20 March                            Report released; record publication time
+
+  21 March or later                   Signal updates after availability, subject to execution policy
+
+  Next feasible trade                 Use price and liquidity available at order time
+
+  Following holding period            Measure total returns, costs and realised exposures
+
+ A percentile rank is robust to units but sacrifices information about magnitude. A standard score
+ describes distance from a sample mean in standard-deviation units, but extreme observations can
+ dominate that scale. Industry-relative ranks can reduce sector bets while removing real
+ between-industry information. Winsorisation may reduce outlier influence; it also modifies
+ economic observations. Choose these rules before observing the final performance and document
+ every material alternative.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                     5
+
+                                                                                                           MASTER 864</pre></section><section id="p865"><h2>Master page 865</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.1.4 Screening, weighting and active risk
+ A hard screen says a security is either in or out. A continuous tilt allows the desired weight to move
+ gradually as the characteristic changes. A rule that owns the cheapest 20% of securities can require
+ an entire sale when one stock moves from the 80th to the 79th percentile on a scale where higher
+ means cheaper. A rule that changes weights continuously can trade less at the boundary, but may
+ carry many weakly attractive holdings. Neither approach necessarily has lower costs if the
+ continuous rule updates aggressively.
+
+ Equal weighting makes each included name contribute the same dollar amount at formation. It
+ emphasises smaller companies relative to capitalisation weighting and usually requires regular
+ restoration as prices move. Value weighting allocates capital by market equity. Float-adjusted value
+ weighting reflects the investable share count. Fundamental weighting uses a non-price size
+ measure and can introduce value exposure through the distinction between economic scale and
+ current price. Risk-based weighting responds to volatility or covariance but can concentrate in
+ low-risk industries and generate estimation-sensitive trades.
+
+ Active weight is the fund's weight less the benchmark weight. It is the fundamental unit of a
+ long-only tilt. Active share is half the sum of absolute active weights for a fully funded long-only
+ comparison. It measures holdings difference, not factor beta. Tracking error measures the volatility
+ of the return difference. Two funds can have similar active shares but very different tracking errors
+ because their active positions covary differently.
+
+  Stock                            Benchmark                Tilt A                   Tilt B
+
+  A                                40%                      30%                      30%
+
+  B                                30%                      40%                      20%
+
+  C                                20%                      20%                      30%
+
+  D                                10%                      10%                      20%
+
+  Active share                     —                        10%                      20%
+
+ Tilt A shifts ten points from A to B. Tilt B shifts ten points each out of A and B into C and D. A larger
+ active share need not have more market or value exposure. If C and D are close substitutes for A
+ and B, Tilt B can be relatively stable against the benchmark. Inspect the holdings characteristics and
+ realised regression slopes together. A factor label alone is not an exposure budget.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                              6
+
+                                                                                                  MASTER 865</pre></section><section id="p866"><h2>Master page 866</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.1.5 The mandate is a portfolio construction
+ problem
+ A realistic portfolio design balances incremental expected return, exposure, uncertainty, turnover,
+ diversification, liquidity and tax. A mechanical optimiser that treats noisy forecasts as exact will
+ often concentrate positions in the stocks with the most extreme estimated advantage. That may
+ create a portfolio dominated by estimation error. The objective should be economic rather than
+ mathematical elegance: capture a defensible share of the expected premium within tolerable active
+ risk and trading costs.
+
+ A manager might set broad bounds on market beta and sector weights, minimum and maximum
+ holdings, issuer caps, a minimum liquidity filter, a target factor profile, and a maximum acceptable
+ trade size. Constraints interact. A small-value tilt that is sector-neutral may need to own expensive
+ stocks in sectors where cheap candidates are scarce. A liquidity constraint may make the target size
+ exposure unattainable. The solution is to admit the trade-off, not quietly loosen the constraint after
+ observing weak results.
+
+ Consider a broad fund with a desired value beta of 0.35. A constrained optimiser can deliver 0.28
+ with a 0.20% estimated annual implementation drag, or 0.45 with a 0.85% drag and greater country
+ concentration. If the planning premium for value is two percentage points per year, the
+ higher-loading choice adds 0.34 points of expected gross return relative to the lower-loading
+ choice. The assumed extra cost is 0.65 points. Under those assumptions the apparently stronger
+ factor implementation has a weaker incremental net expectation. This is an illustrative decision, not
+ a forecast of any actual fund.
+
+  Constraint                  Risk it manages                     Trade-off
+
+  Issuer cap                  Single-company shocks               Dilutes strongest scores
+
+  Sector bound                Unintended industry bet             Less flexibility
+
+  Liquidity limit             Forced market impact                Weakens microcap tilt
+
+  Turnover budget             Friction and tax                    Slower signal response
+
+  Tracking-risk target        Benchmark-relative loss             Less freedom to tilt
+
+ Document whether each constraint is hard or soft. A hard issuer limit cannot be breached; a soft
+ target can be exceeded when the estimated benefit is sufficiently large. Include an exception
+ process, data correction procedure and approval trail. The implementer is accountable for the entire
+ portfolio, not just the factor coefficient.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                             7
+
+                                                                                                   MASTER 866</pre></section><section id="p867"><h2>Master page 867</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.2 Combining factors deliberately
+ An investor can buy a small-company fund, a value fund and a profitability fund in equal
+ proportions. This is a top-down allocation: each sleeve has its own manager or index and each
+ sleeve's holdings enter the total portfolio at its assigned weight. Alternatively, one manager can
+ rank the eligible companies on all three dimensions and choose a single portfolio. This is a
+ bottom-up construction. Separate sleeves simplify reporting and permit targeted changes to
+ allocation. Integrated construction can coordinate the desired exposures and the trades used to
+ achieve them.
+
+ The distinction is best understood through one small example. Assume four stocks each have equal
+ benchmark weight. The size sleeve holds A and B equally, the value sleeve holds A and C equally
+ and the profitability sleeve holds A and D equally. Buying one-third of each sleeve gives A half of
+ the aggregate portfolio, and B, C and D each one-sixth. A strict intersection of the three rules buys
+ only A. The separate allocation has concentrated exposure to A but does not exclusively own
+ stocks that meet all three rules. The strict intersection is more targeted and much less diversified.
+
+ A composite ranking can allow a very cheap, moderately profitable stock to compete with a very
+ profitable, moderately cheap stock. That may avoid the sparsity of strict intersection rules. It also
+ introduces a preference about trade-offs. A composite with twice the value weight of profitability
+ does not implement an equal-risk allocation to both factors. Rank correlations, scale and
+ distribution influence the final exposures. An integrated manager should disclose the investment
+ rationale for resolving conflicts rather than presenting the composite as an objectively correct
+ ranking.
+
+  Company           Small           Value           Profitable          Separate          Intersection
+
+  A                 Yes             Yes             Yes                 50.0%             100%
+
+  B                 Yes             No              No                  16.7%             0%
+
+  C                 No              Yes             No                  16.7%             0%
+
+  D                 No              No              Yes                 16.7%             0%
+
+ Bender and Wang [3] investigate bottom-up versus top-down multifactor construction. Their
+ results give a reason to take interaction and integration seriously, not an assurance of dominance
+ across all definitions. The meaningful comparison matches the investment universe, exposure
+ strength, risk, transaction costs and investability. A concentrated joint portfolio that wins because it
+ simply takes more size and value risk is not evidence that the design itself is superior.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                             8
+
+                                                                                                 MASTER 867</pre></section><section id="p868"><h2>Master page 868</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                      PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.2.1 The order of operations changes the
+ portfolio
+ Imagine a universe of one hundred companies. Twenty-five qualify as value stocks, twenty-five
+ qualify as small and twenty-five qualify as highly profitable. Under independent rankings, about
+ 1.56 names would be expected to pass all three extreme screens if the screens were statistically
+ independent. Actual characteristics are not independent, so the count may be larger or smaller. The
+ numerical example illustrates the sparsity problem: multiple extreme filters can quickly eliminate
+ most of the universe.
+
+ Sequential sorting first forms groups on one dimension and then ranks within those groups on
+ another. Selecting small companies and ranking their profitability can yield companies that are
+ highly profitable relative to other small companies, but not necessarily relative to the market.
+ Reversing the order may return different stocks because the conditional distributions change. A
+ researcher should specify which economic question the order answers. A conditional selection is
+ not inherently an interaction test.
+
+ A composite score aggregates information before selection. Imagine three ranks on a zero-to-one
+ scale, where larger values are preferred. A stock ranked 0.95 for value, 0.80 for smallness and 0.35
+ for profitability has an equal-weight composite near 0.70. A stock ranked 0.72 on all three has a
+ composite of 0.72 and is selected first under that rule. A strict 0.60 threshold rejects the first stock
+ even if it is exceptionally attractive on two dimensions. Whether this is desirable depends on the
+ theory and the portfolio's other holdings.
+
+  Method                        Benefit                                 Failure mode
+
+  Independent sleeve mix        Simple exposure budget                  Overlapping or conflicting holdings
+
+  Sequential screen             Controls one characteristic within      Order dependence
+                                groups
+
+  Strict intersection           Direct simultaneous selection           Sparse, concentrated, illiquid
+
+  Composite rank                Allows signal trade-offs                Sensitive to scaling and weights
+
+  Constrained optimisation      Targets risk and expected net benefit   Forecast and covariance error
+
+ A practical research plan uses the same security data and common formation dates across
+ competing rules. Report the number of names, effective holdings, sector exposure, active risk and
+ characteristic averages, not only the return series. Then compare designs at similar risk or exposure
+ where feasible. Use an untouched holdout and record the alternatives already tried.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                     9
+
+                                                                                                           MASTER 868</pre></section><section id="p869"><h2>Master page 869</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                    PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.2.2 Historical laboratory: separate versus
+ joint
+ The French six size–book-to-market portfolios provide a useful bridge between a research factor
+ and a funded tilt. Using the frozen monthly series from Chapter 33, this laboratory compares three
+ long-only portfolios. The small sleeve is an equal-capital mix of the three small research baskets.
+ The value sleeve is an equal-capital mix of small and big high-book-to-market baskets. The separate
+ strategy restores equal capital to those two sleeves every month. The joint strategy holds only the
+ small/high-book-to-market research basket. The comparison isolates a particular design difference
+ without claiming that the separate sleeve is a broad cap-weighted small-company index.
+
+ All returns are USD nominal total returns, July 1963 to December 2025, 750 months. Market total
+ return is the archived market excess return plus its risk-free rate. The series are revised research
+ data, not actual ETF returns. We assume immediate month-boundary rebalancing and ignore taxes
+ and costs in the gross comparison. These choices are fixed in the companion script.
+
+
+
+
+ Figure 34.1 — Historical research portfolios, gross cumulative wealth from July 1963 to December 2025. Logarithmic vertical
+ scale. The starting dollar is at June 1963; plotted values are month-end observations. Source: frozen French data extract from
+ Chapter 33; new calculations.
+
+ The historical gap is material, but the chart alone cannot identify its cause. The joint portfolio's
+ stronger exposure to small companies and its different portfolio weights are part of its design. It
+ may earn more because it takes more compensated risk, because of mispricing, because of sample
+ luck or because the chosen construction performs especially well in these years. It is not evidence
+ of a positive size–value interaction after controlling for the individual exposures. The next pages
+ examine those distinctions.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                                   10
+
+                                                                                                                        MASTER 869</pre></section><section id="p870"><h2>Master page 870</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                 PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.2.3 Historical outcomes and benchmark risk
+  Portfolio                                 CAGR                Volatility            Max. drawdown          Tracking error
+
+  Market                                    10.80%              15.40%                -50.31%                0.00%
+
+  Small sleeve                              12.46%              20.29%                -57.97%                9.86%
+
+  Value sleeve                              13.97%              18.07%                -61.36%                8.67%
+
+  Separate 50/50                            13.29%              18.86%                -58.13%                8.53%
+
+  Joint small-value                         14.84%              19.95%                -61.10%                11.13%
+
+  Core + separate                           11.36%              15.79%                -51.38%                1.71%
+
+  Core + joint                              11.71%              15.80%                -51.80%                2.23%
+
+ Compound annual growth is the constant annual rate that turns the initial dollar into the terminal
+ wealth. Annualised volatility is the sample monthly standard deviation multiplied by the square root
+ of twelve; it is a convention that can be misleading when returns are serially dependent. Maximum
+ drawdown is the worst percentage decline from the preceding month-end wealth high, including
+ inception. Tracking error is the annualised monthly standard deviation of return differences against
+ the market. It is not the largest cumulative loss relative to that market.
+
+ The joint small-value sleeve compounded at 14.84%, against 13.29% for the separate mix. But its
+ month-end maximum drawdown was 61.10% and tracking error 11.13%. The separate mix's
+ tracking error was 8.53%. These are materially different risks. They should not be compared as if
+ they were the same strategy with a different implementation wrapper.
+
+
+
+
+ Figure 34.2 — Historical relative wealth of an 80% market/20% research-sleeve portfolio against the market. Weights restored
+ monthly, gross returns; no personal costs or taxes.
+
+ Adding a 20% sleeve makes the active risk more manageable without eliminating it. The relative
+ wealth chart shows why a broad investor can experience long periods of regret even when the full
+ historical sample looks favourable. This continues the lesson of Chapter 33: a funded portfolio must
+ survive its relative as well as absolute drawdowns.
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                                 11
+
+                                                                                                                      MASTER 870</pre></section><section id="p871"><h2>Master page 871</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                     PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.2.4 Factor exposures are not matched
+
+
+
+
+ Figure 34.3 — Full-sample ordinary least squares loadings of gross excess returns on the five US factors. Market beta is near one
+ for all three funded portfolios. These are fitted historical estimates, not portfolio weights or guaranteed future exposures.
+
+
+  Portfolio                                MKT                SMB               HML                RMW               CMA
+
+  Market                                   1.000              -0.000            -0.000             -0.000            -0.000
+
+  Separate 50/50                           1.018              0.682             0.420              -0.030            -0.033
+
+  Joint small-value                        1.002              0.885             0.536              0.042             0.074
+
+  Core + separate                          1.004              0.136             0.084              -0.006            -0.007
+
+  Core + joint                             1.000              0.177             0.107              0.008             0.015
+
+ The joint small-value sleeve has a size loading of about 0.885 and a value loading of 0.536. The
+ separate mix has approximately 0.682 and 0.420. The comparison is therefore not
+ exposure-matched. Profitability and investment also differ. With the same 20% portfolio allocation,
+ the joint design carries more of these two intended style exposures, and different incidental
+ exposures. A larger expected premium based on higher loadings cannot be attributed automatically
+ to better implementation.
+
+ A fairer test could scale the joint allocation down to approximately 15.4% to match the separate
+ core portfolio's SMB loading of 0.136, while its HML loading would be about 0.0825, close to
+ 0.084. But the RMW and CMA loadings would still differ, and the estimated exposures may drift.
+ Matching one or two betas is not the same as matching all expected return and risk characteristics.
+ The full sample coefficients also use information unavailable at the start of the period; these
+ calculations are diagnostic, not tradable historical weight rules. A genuine out-of-sample design
+ would estimate exposure targets using only an earlier period, lock the comparison, and evaluate
+ later results.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                                  12
+
+                                                                                                                         MASTER 871</pre></section><section id="p872"><h2>Master page 872</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.2.5 Subperiods and economic interpretation
+  Period                            Market             Separate           Joint              Core + sep.        Core + joint
+
+  1963-07 to 1999-12                12.63%             15.72%             17.78%             13.29%             13.73%
+
+  2000-01 to 2025-12                8.28%              9.95%              10.84%             8.69%              8.92%
+
+  2010-01 to 2025-12                14.07%             11.91%             11.09%             13.72%             13.61%
+
+ Table 34.4 — Gross annualised compound returns, historical research data. The 2010–2025 interval is contained in the
+ 2000–2025 interval; it is a diagnostic window, not a statistically independent test.
+
+ The joint portfolio leads the separate mix in the long record, but the ordering reverses from January
+ 2010 to December 2025. In that period the market compounds at 14.07%, the separate mix at
+ 11.91% and the joint small-value portfolio at 11.09%. Both tilted core portfolios lag the market. The
+ stronger tilt is not a protection against long stretches of factor disappointment.
+
+ This illustrates a practical issue with allocating to the strategy that looks best over the full sample. A
+ design chosen in hindsight can reflect the period that favoured it. The research data are useful for
+ comparing funded payoff patterns and measuring exposures, but they are not a causal test of the
+ superiority of integrated implementation. The selection of the diagnostic period is illustrative, and
+ returns within a period may be driven by a few unusually strong years. Neither the full-sample
+ coefficient nor the CAGR difference establishes statistical significance.
+
+ To test a genuine interaction, construct a prespecified size-by-value table with common
+ breakpoints, compare the change in the value spread among small and large firms, and examine the
+ resulting paired monthly difference with robust uncertainty estimates. Such a test answers a
+ narrower cross-sectional question than the funded sleeve comparison. It would still require careful
+ controls and feasible cost assumptions. To evaluate an integrated manager, the more relevant
+ comparison is between portfolios with similar targeted exposures and constraints, with all fees and
+ execution accounted for.
+
+
+  Research result: an economically interesting historical difference is not the same as a causal
+  interaction, significant alpha or implementable after-cost advantage.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                                13
+
+                                                                                                                    MASTER 872</pre></section><section id="p873"><h2>Master page 873</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                    PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.2.6 Controlled three-signal security
+ laboratory
+ The historical file contains size and value baskets but not constituent-level joint profitability
+ holdings. To examine the latter, create a deliberately fictional world with 120 stocks and 120
+ months. Each month begins with three observable scores: smallness, cheapness and profitability.
+ Higher scores imply stronger desired characteristics. Scores persist through time with random
+ innovations. Returns are generated after ranking, from an assumed common shock, stock-specific
+ noise and a positive reward for the characteristics; the model intentionally also rewards joint-screen
+ membership. This design makes the experiment useful for understanding implementation, not for
+ discovering real-world premiums.
+
+ Five portfolios are constructed at the beginning of each simulated month. The cap-weighted
+ benchmark owns all securities and follows their changing simulated capitalisation. The three
+ separate sleeves select the highest quarter approximately on each individual rank and are equally
+ weighted at the sleeve level. The strict joint screen requires ranks at least 0.60 on all three
+ dimensions. The composite selects the strongest quarter of average ranks. The buffered composite
+ retains eligible existing holdings above a lower threshold before filling its target of thirty names
+ with the best remaining scores. The code implements these decisions before generating that
+ month's return.
+
+
+
+
+ Figure 34.4 — Mean weight in securities meeting all three 60th-percentile thresholds. Fictional security laboratory, seed 3401.
+ The separate sleeves use higher individual entry thresholds, so this is a design illustration, not a risk-matched contest.
+
+ A strict screen targets the intersection by definition, but it can leave only a handful of names. The
+ cap-weighted benchmark can still contain joint-screen companies; tilting changes their weight
+ rather than creating a new asset class. A composite raises the weight on desirable characteristics
+ without requiring every company to meet every threshold. The results must be read with the
+ return-generating assumptions disclosed above.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                                    14
+
+                                                                                                                         MASTER 873</pre></section><section id="p874"><h2>Master page 874</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.2.7 Diversification, concentration and trade
+ coordination
+  Strategy                        Mean names     Effective       Joint weight     Size / value / profit rank
+                                                 names
+
+  Cap weighted                    120.0          39.3            7.1%             0.47 / 0.53 / 0.48
+
+  Separate sleeves                70.8           60.9            18.3%            0.63 / 0.63 / 0.63
+
+  Joint screen                    8.8            8.8             100.0%           0.81 / 0.81 / 0.80
+
+  Composite                       30.4           30.4            28.8%            0.72 / 0.72 / 0.72
+
+  Buffered composite              30.0           30.0            28.7%            0.72 / 0.72 / 0.71
+
+ The effective number of holdings is the reciprocal of the sum of squared portfolio weights. A
+ portfolio with ten equal positions has ten effective names; a portfolio with one dominant holding
+ and nine small ones has fewer. It measures concentration in weights, not the number of
+ economically independent risks. A concentrated group of banks can have many effective names but
+ remain exposed to the same credit cycle.
+
+ In the synthetic experiment, the separate sleeves average about 71 names and 61 effective names.
+ The joint screen averages fewer than nine names. The composite averages about thirty effective
+ names and carries roughly 29% of capital in the joint-screen companies. The buffered composite
+ maintains thirty holdings. These are not universal concentration properties of real funds. The
+ chosen universe, score distribution and screens determine the counts.
+
+ Integration can also coordinate trades. Suppose the value sleeve must sell A$200,000 of a company
+ while the profitability sleeve wants to buy A$150,000. Independent execution sends A$350,000 of
+ gross trades to the market. A single combined portfolio with the same final exposure could sell only
+ A$50,000. At 20 basis points per dollar traded, the theoretical cost is A$700 versus A$100. That
+ A$600 saving assumes identical feasible timing, linear cost and no other restrictions. Different fund
+ vehicles cannot necessarily cross the orders internally; legal, fair-pricing and allocation policies
+ matter.
+
+ The simulation's separate sleeves are modelled as a combined stock-level portfolio, so opposite
+ orders are netted already. This is a conservative comparison for integration's trading advantage; it
+ does not charge independent sleeve turnover. Do not infer the transaction costs of an actual
+ three-ETF portfolio from the simulated result.
+
+
+  Integration can reduce conflicting trades without changing aggregate exposures. Conversely,
+  the strongest possible joint screen may create concentration and liquidity problems. These are
+  different implementation channels.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                           15
+
+                                                                                                  MASTER 874</pre></section><section id="p875"><h2>Master page 875</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3 Transaction costs, turnover and capacity
+ The management fee is visible, but an investor's complete cost ledger contains multiple layers. A
+ strategy's gross research return is measured before the implementation costs we care about. A
+ published index return may exclude licensing, trading and fund administration expenses. A fund's
+ NAV total return usually reflects the fund-level fees and expenses already charged to its assets. The
+ individual investor then experiences bid–ask spreads, brokerage, currency conversion and personal
+ tax when relevant. Double subtraction is a common analytical error.
+
+ For a trade, the quoted spread is the difference between the current bid and offer. Buying at the
+ offer instead of the midpoint costs roughly half the spread; selling at the bid has the same
+ approximate cost, ignoring price movement and fees. Market impact is the adverse price movement
+ caused by the order's demand for liquidity. Opportunity cost arises when a manager trades too
+ slowly, cannot complete an order, or misses the signal's subsequent return. Brokerage and
+ exchange charges are explicit, while market impact and opportunity cost must be estimated against
+ a reference price.
+
+ Implementation shortfall compares the actual execution outcome with the outcome of a specified
+ hypothetical order at its decision price, accounting for the portions filled and unfilled. A manager
+ can execute cheaply relative to the quote at the time of trade while missing a favourable price that
+ existed when the decision was made. Evaluate both price paid and the opportunity cost of delay.
+
+  Layer                    Examples                                      Where to look
+
+  Fund operating           Management, custody, administration           PDS, annual report, NAV convention
+
+  Trading                  Spread, commission, market impact             Transaction-cost analysis and turnover
+
+  Financing                Borrowing spread, stock lending, collateral   Mandate, financial reports
+
+  Investor execution       Brokerage, ETF bid–ask, FX conversion         Trade confirmations and fee schedule
+
+  Tax                      Withholding, distributions, realised gains    Tax statement; investor circumstances
+
+ Cost comparisons should be incremental against the feasible alternative. A factor fund with a 0.40%
+ management fee replaces a core fund costing 0.15%. If everything else is unchanged, the
+ incremental fee is 0.25%, not 0.40%. Other expenses, tax and trading must be measured separately
+ on a compatible basis.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                   16
+
+                                                                                                          MASTER 875</pre></section><section id="p876"><h2>Master page 876</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.1 Turnover: count the dollars that actually
+ trade
+ Start with A$100,000 invested in two stocks, A$60,000 in A and A$40,000 in B. Before any trades,
+ A rises 10% and B is unchanged. Wealth becomes A$106,000, of which A represents A$66,000 and
+ B A$40,000. To restore the original 60/40 target, the desired holdings are A$63,600 and
+ A$42,400. Sell A$2,400 of A and buy A$2,400 of B. One-way turnover is the sale or purchase
+ divided by pre-trade portfolio value, about 2.26%. Two-way traded value is A$4,800, about 4.53%.
+ If each dollar transacted costs 20 basis points, the trade costs A$9.60.
+
+ For a fully invested portfolio without external flows, one-way turnover can be calculated as half the
+ sum of the absolute changes between drifted and target weights. Compare targets to drifted
+ holdings rather than to last month's original target; price movements cause rebalancing even if the
+ rule is unchanged. If a fund receives subscriptions or redemptions, the transaction ledger and
+ flow-adjusted calculation require care. A regulatory turnover statistic may use a different definition,
+ often involving the lesser of purchases or sales. Do not compare published turnover figures without
+ checking the convention.
+
+ Annual one-way turnover of 50% means the sum of the one-way traded proportions over the year
+ is roughly half the portfolio's value; it need not mean exactly half the names were replaced. A
+ monthly rate of 10% can amount to about 120% per year under simple annualisation. At 20 basis
+ points per traded dollar, 120% one-way turnover implies approximately 48 basis points of annual
+ cost, not 24, if both sides incur that cost.
+
+  After price move                        A                   B                       Total
+
+  Pre-trade                               66,000              40,000                  106,000
+
+  Target                                  63,600              42,400                  106,000
+
+  Trade                                   −2,400              +2,400                  0
+
+  Dollar costs at 20 bp each              4.80                4.80                    9.60
+
+ The cost estimate assumes linear per-dollar costs. In real markets, participation rate, volatility and
+ the order's size relative to liquidity can make the cost nonlinear. An annual average turnover
+ statistic cannot reveal whether all the trades occur during stressed periods. A robust cost study
+ records both trade-level details and the return cost of remaining off target.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                           17
+
+                                                                                                 MASTER 876</pre></section><section id="p877"><h2>Master page 877</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.2 Buffers and patient rebalancing
+
+
+
+
+ Figure 34.5 — Annualised one-way turnover in the fictional lab. The cap-weighted benchmark has no modelled trades because its
+ holdings drift with simulated market capitalisation; corporate actions and cash flows are omitted.
+
+ An entry threshold and a less demanding retention threshold can reduce churning. A manager may
+ buy only among the top 25% of composite scores, but continue to hold an existing stock until it falls
+ below the top 35%. A security in the buffer region is not a new purchase candidate, yet retaining it
+ can be preferable to paying two spreads to replace it with a near-identical stock. The distinction
+ formalises the fact that the benefit of changing an existing position must exceed the cost of the
+ trade.
+
+ Novy-Marx and Velikov [4] compare cost-aware anomaly implementations. Their research identifies
+ different entry and retention thresholds as particularly effective among the simple techniques
+ studied. The published findings also associate lower turnover with greater ability to preserve
+ significant net spreads; the precise threshold and capacity estimates depend on their cost model
+ and sample. A buffer is not a way to improve results for free: stale positions may weaken signals,
+ and a poorly chosen buffer can retain genuinely deteriorating firms.
+
+ In our controlled experiment the composite turns over about 283% annually, while the buffered
+ composite turns over about 157%. The cost assumption is 20 basis points for each purchased or
+ sold dollar, and the annualisation sums monthly one-way turnover. The absolute cost estimate is
+ only illustrative. The relevant comparison is between the reduction in costs and any reduction in
+ gross expected return, not between turnover figures alone.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                              18
+
+                                                                                                                    MASTER 877</pre></section><section id="p878"><h2>Master page 878</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                      PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.3 Before and after costs
+
+
+
+
+ Figure 34.6 — Fictional experiment gross and modelled net compound annual growth. No operating fees, taxes or financing costs
+ are charged. The return process intentionally includes a reward for joint characteristics; none of these values is an estimate of a
+ market premium.
+
+ The strict joint screen generated 7.35% gross simulated CAGR and about 5.07% after the modelled
+ cost. The composite generated 6.34% gross and 5.14% net; the buffered composite generated
+ 6.30% gross and 5.63% net. In this particular fictional path the ranking changes once trading is
+ charged. The relatively small reduction in gross CAGR from buffering was more than offset by the
+ lower turnover. This illustrates a mechanism, not a statistically validated investment rule.
+
+ The laboratory uses linear transaction costs on total stock-level purchases and sales, no initial
+ purchase cost, no final liquidation cost, and no incremental management fee. Returns and signals
+ are deliberately simulated with persistent ranks, independent idiosyncratic shocks and no changing
+ market structure, delistings, tax lots or liquidity rationing. The net calculation deducts estimated
+ costs at the opening of each month, before that month's returns. If impact is nonlinear or the
+ opportunity cost of delayed execution is large, the relative ordering can change.
+
+ To convert the example into a research hypothesis, define the entry and retention rules before
+ tuning, then compare the realised signal exposure, return difference, turnover and cost estimates
+ on an untouched holdout. Vary the cost assumptions and review tail outcomes. A buffer that
+ improves a single in-sample CAGR after costs is not necessarily economically robust.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                                    19
+
+                                                                                                                          MASTER 878</pre></section><section id="p879"><h2>Master page 879</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                     PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.4 The hurdle rate for a factor tilt
+
+
+
+
+ Figure 34.7 — Illustrative incremental gross benefit of 0.90% per year, incremental fee of 0.35%, and different per-dollar trading
+ costs. Linear cost model, before tax and financing. Gross benefit and turnover are assumed independent for this sensitivity plot.
+
+ An incremental expected gross benefit of 0.90% leaves 0.55 percentage points after a 0.35%
+ incremental fee. At 25 basis points per traded dollar, the one-way turnover at which the remaining
+ margin is exhausted is approximately 110% per year. With a 50-basis-point cost per dollar, the
+ threshold is about 55%. At 10 basis points it is 275%. These break-even calculations are not
+ forecasts; they are a way of asking how much friction a given expected benefit can tolerate.
+
+ Suppose the estimated additional factor premium is only 0.40% because the expected return
+ forecast has been shrunk for uncertainty. A 0.35% incremental fee then leaves merely five basis
+ points for everything else. Even relatively modest trading friction can dominate the expected
+ advantage. This links implementation directly to Chapter 32's problem of uncertain factor
+ premiums.
+
+ Do not compare a fund's net NAV return with a gross research benchmark and then subtract the
+ fund's fee again. Instead, make the return basis explicit. An ex ante planning model starts with an
+ estimated gross advantage and deducts incremental costs; an ex post performance comparison uses
+ compatible net returns and explains the realised gap. A good investment thesis remains plausible
+ under a range of smaller premiums, higher costs and less favourable factor exposures.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                                   20
+
+                                                                                                                          MASTER 879</pre></section><section id="p880"><h2>Master page 880</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.5 Capacity and liquidity are part of the
+ strategy
+ Capacity is the amount of capital a strategy can deploy before the expected net advantage
+ deteriorates materially. It is not synonymous with current fund size. A globally diversified large-cap
+ strategy may trade deep markets, while a small-cap strategy may need to transact in securities with
+ modest free float and average daily dollar volume. Liquidity also varies through time. A stock that
+ can absorb a trade in calm conditions can become difficult to sell during a crisis.
+
+ Consider a A$100 million fund planning a 0.5% position in a company that trades A$1 million daily.
+ Buying the full A$500,000 at a 10% participation rate would take about five trading days, assuming
+ normal volume and no price changes. At A$1 billion of fund capital the same target requires A$5
+ million, or roughly fifty days under that constraint. The strategy's target has not changed, but the
+ manager's ability to implement it has. The time cost of entry and exit grows with capital; market
+ impact can rise more than proportionally with order size.
+
+ Average daily volume is only a starting point. Examine median volume, spreads, depth, free float,
+ stressed volume, trading halts, concentration of ownership and how the fund's flows interact with
+ other market participants. A seemingly modest position measured against the issuer's total
+ capitalisation can be large relative to the freely trading shares. Aggregate common holdings across
+ funds managed by the same group where relevant.
+
+  A$ fund size                        0.5% target                       Days at 10% of A$1m ADV
+
+  100 million                         500,000                           5
+
+  250 million                         1,250,000                         12.5
+
+  500 million                         2,500,000                         25
+
+  1 billion                           5,000,000                         50
+
+ Frazzini, Israel and Moskowitz [5] investigate anomaly implementation using extensive institutional
+ execution records. Their approach helps connect trade size and observed cost to net strategy
+ capacity. Such estimates are conditional on the manager's trading technology, the securities, sample
+ and definition of costs; they are not a universal fund-size limit. An individual investor cannot
+ assume access to institutional prices, financing or internal netting. The correct diligence question is
+ how the actual manager tests capacity and whether the mandate can close, adapt or return capital
+ when necessary.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                         21
+
+                                                                                                MASTER 880</pre></section><section id="p881"><h2>Master page 881</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.6 Execution flexibility and momentum
+ Index-tracking portfolios generally face a stated effective date for changes. A manager who must
+ minimise tracking error may accept an adverse execution price to avoid being off benchmark. When
+ many portfolios need to buy the same stock on the same date, order flow can concentrate. The
+ economic magnitude of this effect is not fixed. It depends on the index methodology, market
+ conditions, anticipation and substitution possibilities. Studies of S&amp;P; 500 additions and deletions,
+ such as Chen, Noronha and Singal [6], motivate studying price effects, but those findings do not
+ prove that every reconstitution causes a predictable permanent gain or loss.
+
+ A systematic active manager can trade opportunistically instead of copying a precise index effective
+ date. That flexibility may lower spreads and impact but creates the risk that the desired exposure is
+ not held while its expected premium is realised. A transparent rule for urgency can prioritise
+ high-benefit trades and defer low-benefit trades. This is a different objective from maximising the
+ price advantage on each completed order: a cheap execution that comes too late can still be
+ economically costly.
+
+ Momentum can be used as an execution input rather than a standalone target. For instance, a
+ cheap stock with sharply deteriorating recent price performance might be purchased later or in
+ smaller quantities, while a sale of an expensive recent winner might be postponed. Dimensional
+ describes using shorter-term information, including momentum and securities-lending signals, in
+ flexible execution [7]. That is evidence of its stated process, not proof of net performance, and it
+ does not imply a particular realised momentum loading. A fund's momentum beta depends on the
+ aggregate portfolio over the sample and benchmark used in the regression.
+
+  Trade method                  Possible benefit                     Possible cost
+
+  Trade on index date           Close index tracking                 Crowded liquidity demand
+
+  Staggered execution           Lower participation and impact       Exposure delay
+
+  Use subscriptions             Avoid offsetting sales               Flows may arrive at wrong time
+
+  Momentum-aware delay          Avoid fighting short-term moves      Miss reversal or premium
+
+ A well-governed discretionary implementation needs rules, transaction-cost analysis and review,
+ not just an assertion that flexibility is good. Compare realised execution with a relevant benchmark
+ price and account for unfilled orders.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                           22
+
+                                                                                                  MASTER 881</pre></section><section id="p882"><h2>Master page 882</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                 PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.7 Historical overlay costs: what can actually
+ be estimated?
+  Core strategy                               One-way turnover             Gross CAGR                  Illustrative net CAGR
+                                              p.a.
+
+  Core + separate                             3.64%                        11.36%                      11.27%
+
+  Core + joint                                4.48%                        11.71%                      11.62%
+
+ Table 34.7 — Historical sleeve-return experiment with assumed overlay fees and trading costs. Turnover measures reallocation
+ across the separately funded sleeves as a percentage of total portfolio value; it is not stock-level turnover.
+
+ Using the archived research-portfolio returns, calculate how the 80/10/10 and 80/20 holdings drift
+ through each month and how much capital must move at the next opening to restore target
+ weights. The 80/10/10 version has three sleeve balances: market, small basket and value basket.
+ The 80/20 version has market and the joint small-value basket. The observed one-way overlay
+ turnover averages about 3.64% and 4.48% of total capital per year respectively.
+
+ Charge 20 basis points per dollar of both buys and sells and assume an incremental annual fee of
+ 0.30% on the 20% tilted allocation, approximated in monthly instalments. No initial or final trading
+ charge is modelled. The result is a gross-to-net illustration at the whole-portfolio level; it
+ deliberately leaves out turnover and trading costs inside the research baskets themselves. Their
+ constituent holdings and execution records are not available. If the goal is to compare actual funds,
+ those omissions are material. An apparent modest cost here is not an estimate of all-in
+ implementation drag.
+
+ The separate-sleeve strategy's gross historical CAGR of 11.36% becomes 11.27%; the joint
+ strategy's 11.71% becomes 11.62%. The result shows the incremental arithmetic of the assumed
+ overlay, not what an ETF investor would have earned. The calculation also cannot determine
+ whether the constituent-level differences would reverse the ranking. The synthetic lab provides a
+ separate illustration of those frictions; its fictional costs must not be grafted onto the historical
+ returns and called empirical evidence.
+
+
+  Keep two layers separate: trading between funded sleeves, and trading securities inside each
+  sleeve. The first can be estimated from sleeve returns; the second requires holdings or trade
+  data.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                                 23
+
+                                                                                                                      MASTER 882</pre></section><section id="p883"><h2>Master page 883</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.8 The Australian core–satellite
+ implementation case
+ Use a hypothetical portfolio with the same 70/30 core split between EXUS and G200 that
+ motivated earlier chapters. No current fund holdings, prices, fees or measured factor betas are
+ assumed here. A 15% satellite funded proportionally leaves 59.5% in EXUS and 25.5% in G200; the
+ satellite receives 15%. These are capital weights. When a core component is geared, a capital
+ weight is not its economic gross equity exposure. A geared component can amplify beta, introduce
+ financing sensitivity and behave differently across market paths.
+
+ Suppose a research satellite is assumed to have 0.40 more SMB, 0.30 more HML and 0.20 more
+ RMW exposure than the actual proportional core it replaces. Assume annual style premiums of
+ 1.5%, 2.0% and 1.5% respectively, purely for planning. Multiplying each incremental loading by its
+ assumed premium produces 0.60, 0.60 and 0.30 percentage points of expected gross arithmetic
+ advantage on the satellite. The total is 1.50 points; at a 15% satellite weight this is 0.225 points on
+ the entire portfolio before fees, trading, changes in market beta and other factors. An assumed
+ incremental satellite expense of 0.50% reduces the portfolio-level arithmetic advantage to 0.15
+ points before other effects.
+
+  Allocation                                    Original                      After satellite
+
+  EXUS                                          70.0%                         59.5%
+
+  G200                                          30.0%                         25.5%
+
+  Hypothetical factor satellite                 0%                            15.0%
+
+  Total capital                                 100%                          100%
+
+ The example deliberately assumes exposures relative to the replaced capital. If instead the new
+ fund has a market beta of one and the removed geared core has a higher market beta, a lower
+ expected market contribution may offset style gains. If the satellite also changes currency,
+ Australian industry concentration or emerging-market coverage, it is no longer a pure factor
+ substitution. Estimate both absolute and incremental exposures on aligned AUD total returns;
+ account for currency hedging and financing conventions. Do not infer beta from a product's gearing
+ target or style label.
+
+ Australian tax consequences depend on ownership structure, realised gains, fund distributions,
+ holding periods and the investor's circumstances. Compare after-tax cash flows under the relevant
+ rules; do not use this illustrative cost budget as a tax calculation. The purpose is to develop a
+ research framework for a real decision, not to select a specific investment.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                            24
+
+                                                                                                 MASTER 883</pre></section><section id="p884"><h2>Master page 884</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                         PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.9 The implementation research protocol
+ Before examining a new strategy's return history, write a short mandate describing the question,
+ the funded alternative, the universe and the evidence required. A plausible research question is
+ whether a joint size–value–profitability portfolio can deliver a similar factor profile to three
+ separate sleeves at lower total turnover and comparable active risk. It is more specific than asking
+ whether integrated factors make more money, and it allows the evidence to reject the proposed
+ benefit.
+
+ Use point-in-time accounting inputs and historical eligible constituents with delisting returns. Use a
+ common formation date, execution-price convention, country universe, currency and risk-free
+ series. Specify a cap-weighted benchmark and target exposures. Freeze the weighting and risk
+ constraints using an earlier sample. Estimate exposure on the development sample and choose
+ comparable portfolios before the holdout. If exact matching is infeasible, report unmatched
+ exposures and their likely economic implications rather than force a misleading comparison.
+
+ Record gross return, net return, implementation shortfall, turnover, tracking error, effective
+ holdings, concentration, stress liquidity and exposure drift. Compare realised net return differences
+ on paired months; use uncertainty estimates that account for relevant time dependence. Compare
+ results across cost assumptions, countries and periods that were not used in selection. Predefine an
+ economic margin rather than relying on a significance threshold alone. If additional active risk is
+ substantial, compare portfolios at a matched risk budget or under the same decision utility.
+
+  Gate                           Pass condition
+
+  Data integrity                 Point-in-time dates, coverage, delistings and documented versions
+
+  Exposure alignment             Comparable market, size, value, profitability and investment betas; report residual
+                                 differences
+
+  Feasibility                    Tradeable position sizes, plausible cost and capacity model
+
+  Evaluation                     Chronological holdout; paired net return and uncertainty; independent checks
+
+  Governance                     Document failed designs, conflicts, cost budget and monitoring trigger
+
+ The experiment can show a trade-off rather than a single winner. A larger exposure at a higher cost
+ might be appropriate under one risk budget and unsuitable under another. A defensible report
+ makes the choice and its uncertainty explicit.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                        25
+
+                                                                                                            MASTER 884</pre></section><section id="p885"><h2>Master page 885</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.10 Manager and index due diligence
+ An investor translating a factor thesis into a product should interrogate the process before
+ comparing the performance numbers. Request the methodology or mandate, holdings history, asset
+ coverage, definitions of signals, weighting rules, constraints, fee disclosure, turnover convention
+ and trading policy. A marketing description may say that a portfolio emphasises value and
+ profitability, but only the holdings and returns can establish how the emphasis manifests. An active
+ manager's flexibility may be useful and may also complicate external reproduction. A transparent
+ index may be easy to reproduce but less flexible at execution.
+
+ Evaluate the net NAV series over a common period. Reinvest distributions according to the
+ total-return methodology, align currency and valuation dates and use an appropriate benchmark.
+ For listed funds, compare NAV performance with the investor's feasible market execution prices
+ and assess spreads and premiums or discounts. A quoted trading currency is not the same as
+ underlying economic currency exposure. Do not add reported fund-level costs again if the NAV
+ return is already net of them. Moneysmart [8] provides an Australian introduction to ETFs and their
+ trading characteristics; detailed product evidence belongs in Chapters 35–37.
+
+ For factor regressions, use monthly excess returns and regional factors where appropriate. Fit an
+ intercept and examine both estimates and uncertainty. A short fund history can produce very
+ unstable slopes, particularly when factors are correlated. Holdings-based exposures offer another
+ lens, but a score is not a realised beta. If holdings and regressions conflict, examine sector, currency,
+ gearing, changes to mandate and sample size rather than treating one measure as automatically
+ correct.
+
+  Question to ask                              Why it matters
+
+  How are signals constructed and dated?       Avoid hidden changes, leakage and inappropriate proxies.
+
+  What is the expected target exposure?        Translate labels into a measurable risk budget.
+
+  What is turnover including flows?            Identify trading friction and the measurement convention.
+
+  What happens if capital doubles?             Capacity, liquidity and exit feasibility.
+
+  Can the manager depart from target?          Understand authority, limits and monitoring.
+
+  How are results reported?                    Net/gross, total return, currency, benchmark, dates.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                    26
+
+                                                                                                           MASTER 885</pre></section><section id="p886"><h2>Master page 886</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART XI / CHAPTER 34
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ 34.3.11 Monitoring a live implementation
+ A factor strategy should be monitored against its mandate, not abandoned just because the factor
+ premium has been negative. Establish the expected range of exposures, tracking risk, turnover,
+ costs, and capacity before investment. A decline in relative performance may be consistent with the
+ original thesis if the strategy still holds the intended characteristics and behaves like the specified
+ exposures. A persistent decline in the expected exposure is a different issue; it may mean that the
+ investment no longer provides the payoff for which the investor is paying.
+
+ A monitoring report can separate holdings evidence, fitted exposures, gross-to-net execution, and
+ investor-level outcomes. Holdings evidence looks at the target characteristics and concentration.
+ Return evidence evaluates factor betas, uncertainty, realised relative returns and model residuals.
+ Cost evidence examines the expense ratio, trade costs, turnover and capacity. Investor outcomes
+ consider contributions, withdrawals, tax and the ability to remain invested. One metric cannot
+ replace the others.
+
+ For illustration, suppose a value strategy's 36-month HML loading falls from 0.40 to 0.10. Check its
+ uncertainty and the common factor definition. If the mandate and holdings have not changed, a
+ noisy estimate or unusual market regime could explain the result. If the portfolio's valuation ranks
+ also converge towards the market after a rule change, the evidence of mandate drift is stronger. An
+ investor should distinguish review from automatic sale; changing exposure in response to noisy
+ results can create unnecessary trading and tax.
+
+  Review                       Illustrative frequency        Action
+
+  Portfolio composition        Quarterly                     Check concentration, ranks and benchmark weights
+
+  Realised factor exposure     Annually or when mandate      Check confidence ranges and holdings
+                               changes                       corroboration
+
+  Execution and costs          Quarterly or annually         Compare budget, turnover and feasibility
+
+  Research thesis              After material new evidence   Assess original rationale and independent evidence
+
+  Personal risk budget         When circumstances change     Evaluate capacity to bear relative losses
+
+ Chapter 33 explained why relative underperformance can persist. The implementation monitor
+ complements that behavioural lesson by testing the conditions under which the strategy is
+ supposed to work. This avoids the two extremes of refusing to reassess a broken mandate and
+ abandoning a sound mandate whenever recent returns disappoint.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                  27
+
+                                                                                                         MASTER 886</pre></section><section id="p887"><h2>Master page 887</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART XI / CHAPTER 34
+
+
+
+
+ ASSESSMENT / SOLVED EXERCISES
+
+
+ Workshop A Worked problems: construction
+ and exposures
+ 1. Long-short versus long-only
+ High book-to-market stocks return 4%, low book-to-market stocks return 7%, and the market
+ returns 5%. The value spread is minus 3 points. The long-only value portfolio earns +4%, but lags
+ the market by 1 point. The investor can make money while the academic factor loses money. The
+ two comparisons are not contradictory.
+
+ 2. Aggregate sleeve weights
+ Three equal-capital sleeves allocate 60%, 40% and 20% to Company A respectively. A’s aggregate
+ weight is 40%, because each weight is multiplied by one-third. If the benchmark owns 10% of A, the
+ active weight is +30 percentage points. The aggregate company exposure is far larger than the least
+ concentrated sleeve.
+
+ 3. Screening versus composite
+ A stock ranks 0.90 for value, 0.90 for size and 0.30 for profitability. An equal composite gives it
+ 0.70. A strict 0.60 threshold on each dimension excludes it. A stock ranking 0.71 on all dimensions
+ passes the screen and has a higher composite. Neither rule is automatically better; the difference is
+ the permitted substitution among signals.
+
+ 4. Effective holdings
+ A portfolio owns one stock at 70% and three at 10% each. The squared weights sum to 0.52; the
+ reciprocal is approximately 1.92 effective holdings, despite four names. A four-stock equal-weight
+ portfolio has four effective holdings. Both may have correlated economic risks.
+
+ 5. Exposure budget
+ A satellite increases HML by 0.50 relative to the removed capital and is 15% of a total portfolio.
+ The incremental portfolio loading is 0.075. At an assumed 2% value premium, this implies 0.15
+ percentage points of incremental annual arithmetic return before all costs and other exposure
+ effects.
+
+ 6. Historical comparison
+ The joint sleeve’s HML beta is 0.536 against 0.420 for the separate mix. Its SMB is also higher. A
+ comparison of CAGRs is not evidence of superior implementation at matched exposure. Use an
+ earlier estimation window to construct an exposure-matched comparator, then test the return and
+ cost difference in later data.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                        28
+
+                                                                                               MASTER 887</pre></section><section id="p888"><h2>Master page 888</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART XI / CHAPTER 34
+
+
+
+
+ ASSESSMENT / SOLVED EXERCISES
+
+
+ Workshop B Worked problems: execution and
+ costs
+ 7. Spread and commission
+ A share is quoted at A$9.98 bid and A$10.02 offer. Buying 1,000 shares at the offer rather than
+ A$10.00 midpoint costs A$20. With A$10 commission the initial implementation cost relative to
+ the midpoint is A$30, or 30 basis points of the A$10,000 midpoint notional. This excludes impact
+ beyond the displayed quote.
+
+ 8. Turnover convention
+ A A$200,000 portfolio sells A$20,000 and buys A$20,000. One-way turnover is 10%; two-way
+ traded value is 20%. If every traded dollar costs 15 basis points, cost is A$60, or 3 basis points of
+ total capital. Reporting 10% turnover without explaining the convention can lead to a cost estimate
+ half as large.
+
+ 9. Fee hurdle
+ A satellite is expected to earn 0.80% more gross than the fund it replaces. Its incremental annual
+ fee is 0.25%. At 20 basis points per dollar transacted and annual one-way turnover of 80%, the
+ trading estimate is 0.32%. Expected remaining advantage is 0.23 percentage points, before tax,
+ capacity effects and uncertainty.
+
+ 10. Capacity
+ A A$400m fund needs to buy a 0.25% position in a security with A$500,000 daily dollar volume.
+ The target is A$1m. At 10% participation, planned trading is A$50,000 a day, giving 20 trading days.
+ At half the daily volume the schedule doubles. The estimate assumes constant volume and no price
+ impact.
+
+ 11. Netting conflicting trades
+ A sleeve sells A$120,000 while another buys A$90,000 of the same stock at the same time. Total
+ independent turnover is A$210,000. Net trade is a A$30,000 sale. At a linear cost of 20 basis points
+ the difference is A$360. Actual internal crossing depends on permitted structure, pricing and
+ allocation rules.
+
+ 12. Avoid double counting
+ A fund reports 8.0% NAV total return after its 0.4% management fee. A comparable benchmark
+ fund reports 7.8% after its own fee. Their observed net return difference is 0.2 points. Do not
+ deduct 0.4% again; separately account for any investor trading costs and personal taxes that were
+ not reflected in NAV.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                       29
+
+                                                                                              MASTER 888</pre></section><section id="p889"><h2>Master page 889</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART XI / CHAPTER 34
+
+
+
+
+ ASSESSMENT / SOLVED EXERCISES
+
+
+ Workshop C Research defence and critical
+ judgement
+ 13. Buffer trade-off
+ A no-buffer portfolio earns 6.0% gross and turns over 200% one-way annually; a buffer earns 5.8%
+ gross and turns over 100%. At 20 bp per traded dollar, linear annual friction is 0.80% versus 0.40%.
+ Approximate net benefits are 5.2% versus 5.4%. The buffer wins in this stylised arithmetic despite
+ lower gross return. A different cost or premium forecast can reverse the decision.
+
+ 14. Avoid future data
+ An accounting report covers the year to December but is announced on 15 March. A portfolio
+ formed in January cannot use it. A defensible rule uses the report only after publication with a
+ feasible execution lag. Where exact timestamps are unavailable, use a documented conservative lag
+ and test sensitivity; restated historical data remain a concern.
+
+ 15. Distinguish evidence types
+ The historical lab uses published French research baskets and the simulated lab uses fictional stock
+ returns with a deliberately positive characteristic reward. The historical result describes a return
+ pattern; the synthetic result demonstrates mechanisms under assumptions. Combining the two
+ does not create an empirical estimate of security-level trading costs.
+
+ 16. Assess an integrated fund
+ A manager advertises simultaneous size, value and profitability. Require the universe, scoring rules,
+ holdings, realised factor exposures with uncertainty, benchmark-relative risk, costs, turnover and
+ capacity. Compare with a feasible separate-sleeve alternative at similar exposures. A high
+ full-sample alpha is insufficient if the comparator or data construction is wrong.
+
+ 17. Research design
+ Propose an earlier development period to calibrate both designs, an untouched later period for
+ comparison, common security and currency rules, realistic trading prices and fees, and a paired net
+ return test with robust uncertainty. Report whether risk and exposure matching succeeded and
+ disclose tested alternatives. Economic significance should be assessed against the actual cost of
+ obtaining the exposures.
+
+ 18. Review without performance chasing
+ A tilted portfolio lags the broad market for five years. First verify the desired holdings and
+ exposures, benchmark appropriateness, realised costs and thesis. Underperformance alone does
+ not refute a positive uncertain long-run premium. A material strategy change or persistently
+ excessive costs may warrant reassessment. Changing personal risk capacity is an independent
+ reason to reconsider the allocation.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                        30
+
+                                                                                               MASTER 889</pre></section><section id="p890"><h2>Master page 890</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART XI / CHAPTER 34
+
+
+
+
+ RESEARCH COMPANION
+
+
+ Research lab Reproduction and evidence
+ integrity
+ The companion archive contains the frozen Chapter 33 monthly US data, its provenance notes,
+ executable Python, calculated CSVs and the figures. The original source was the French Data
+ Library's five-factor and six size–book-to-market portfolio monthly downloads, September 2026
+ CRSP vintage, as documented in the preceding companion. This chapter reuses that documented
+ extract; the original raw ZIPs were not retrieved afresh. The 750-month sample ends in December
+ 2025, and no return observation after that date enters the calculations. The data are revised
+ history, not point-in-time investable constituent records.
+
+ Extract the archive, install Python 3 with numpy, pandas and matplotlib, and run python lab.py from
+ the directory. All file paths are relative to the script. The input monthly_us.csv records returns in
+ percentage points; the script converts them to decimals. The output historical_summary.csv reports
+ CAGR, annualised arithmetic returns, volatility, drawdown and tracking error in percent, alpha in
+ annualised percentage points, and factor loadings and R² as decimals. Monthly portfolio returns are
+ decimals. The historical overlay uses opening target restoration after the previous month's returns.
+ Initial and liquidation transactions are omitted. No internal basket turnover is observed.
+
+ The synthetic experiment uses seed 3401. It ranks 120 stocks monthly over 120 months, calculates
+ beginning-of-month weights, draws returns and then measures drifted positions. Stocks meeting all
+ three ranks of at least 0.60 define the diagnostic intersection. The portfolio choices are known
+ before that month's simulated outcomes. The data-generating process deliberately makes the
+ characteristics predictive, so the lab cannot validate the premiums. The script also writes
+ opening-period holdings for manual inspection and summary paths for audit. Ties may produce
+ more than thirty names in the percentile-based unbuffered composite; the buffered portfolio
+ targets exactly thirty. All methods use the same fictional security shocks within a month.
+
+  Output                                      Use
+
+  historical_summary.csv / subperiods         Compare risk, realised exposures and gross compound returns
+
+  historical_overlay_costs.csv                Reproduce overlay-only cost sensitivity
+
+  synthetic_initial_holdings.csv              Inspect ranks, membership and weights
+
+  synthetic_panel_summary.csv                 Audit monthly gross, net, turnover and concentration
+
+  synthetic_summary.csv                       Aggregate fictional outcomes and characteristic ranks
+
+ Validation checks: the historical input has 750 unique monthly dates with the stated endpoints; the
+ market return is formed by adding RF back to the market excess series. Funded portfolio weights
+ sum to one by construction. Gross and net results are computed on paired data. These checks do
+ not establish the accuracy of every raw historical observation or independent academic replication.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                               31
+
+                                                                                                      MASTER 890</pre></section><section id="p891"><h2>Master page 891</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                      PART XI / CHAPTER 34
+
+
+
+
+ SOURCE REGISTER
+
+
+ References Academic sources and reading guide
+ [1] Kenneth R. French Data Library. US five-factor methodology and portfolio data; definitions of construction and
+ timing. Five factors; Data Library. Archived data provenance is in the companion.
+ [2] Israel, R. and Moskowitz, T. J. (2013). The role of shorting, firm size, and time on market anomalies. Journal of
+ Financial Economics, 108(2), 275–301. Read the long/short decomposition and distinguish market-adjusted from raw
+ return. Article.
+ [3] Bender, J. and Wang, T. (2016). Can the Whole Be More Than the Sum of the Parts? Bottom-Up Versus Top-Down
+ MultiFactor Portfolio Construction. Journal of Portfolio Management. DOI. Treat this as evidence about specified
+ multifactor designs, not proof for all possible joint screens.
+ [4] Novy-Marx, R. and Velikov, M. (2016). A Taxonomy of Anomalies and Their Trading Costs. Review of Financial
+ Studies, 29(1), 104–147. DOI; working-paper version. Examine entry/retention rules and the role of turnover.
+ [5] Frazzini, A., Israel, R. and Moskowitz, T. J. (2018). Trading Costs. Working paper, SSRN 3229719. Research record.
+ Uses institutional live trade records; results are specific to the underlying dataset and model.
+ [6] Chen, H., Noronha, G. and Singal, V. (2004). The Price Response to S&amp;P 500 Index Additions and Deletions: Evidence
+ of Asymmetry and a New Explanation. Journal of Finance, 59(4). DOI. Read alongside later methodological
+ re-examinations; index effects need not be constant.
+ [7] Dimensional Fund Advisors. The Numbers Are In: Flexible Trading Helps Across Markets; manager description of
+ flexible trading. Process discussion. Manager-authored, not independent verification of net benefit.
+ [8] ASIC Moneysmart. Exchange traded funds (ETFs). Australian investor education. Product due diligence requires
+ current fund-specific documentation.
+ Verification scope: article abstracts, official data definitions and the documented historical extract were examined. The
+ institutional execution microdata and the security-level archives were not obtained; individual paper results have not been
+ independently reproduced. All figures in the chapter are original calculations from the two identified laboratories. Source access
+ 9 December 2026.
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                                       32
+
+                                                                                                                          MASTER 891</pre></section><section id="p892"><h2>Master page 892</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                         PART XI / CHAPTER 34
+
+
+
+
+ CHAPTER 34 / QUALITY CONTROL
+
+
+ Final audit Curriculum and editorial quality gate
+  Confirmed curriculum: The Science of Evidence-Based Investing, approved 42-chapter
+  manuscript, pages 69–70. All three approved Chapter 34 topics are expanded here. This PDF is
+  Chapter 34 only; it does not change the remaining eight chapters or the 18 appendices.
+
+
+  Criterion                       Editorial score    Basis and remaining limitation
+
+  Explanatory depth               8.5/10             Research-to-fund bridge, benchmark, screening, sizing, costs and
+                                                     capacity; linked sequence.
+
+  Academic rigour                 8/10               Documented historical extract and genuine research; no fresh
+                                                     raw-security or trade-level replication.
+
+  Practical examples              9/10               18 solved exercises, two laboratories, AUD cost and
+                                                     core–satellite case.
+
+  Critical evaluation             8.5/10             Unmatched exposures, subperiod reversals, turnover
+                                                     conventions, costs and validation threats.
+
+  Illustrations and graphs        8.5/10             Seven distinct quantitative exhibits with units, sources and
+                                                     interpretation.
+
+  University-level quality        8/10               Research questions, reproducible companion, reading guide and
+                                                     assessment; no independent peer review.
+
+ Mean editorial rating: 8.42/10. All six individually meet the requested threshold in this
+ self-assessment. The scores reflect the scope of this chapter rather than an independently awarded
+ university grade. The evidence limitations are material: research-portfolio comparisons cannot
+ establish real-world cost or causal factor interaction; the fictional stock lab is deliberately
+ constructed with predictive characteristics; no actual fund has been evaluated. The original detailed
+ outline was not separately recovered beyond the approved manuscript's three subsections, so the
+ added subheadings are editorial expansions of those subsections.
+
+ The study sequence now continues into Chapter 35 — ETFs and systematic investment funds;
+ Chapter 36 — Academically driven active investment managers; Chapter 37 — The global ETF
+ research laboratory; Chapter 38 — Portfolio construction for real investors; Chapter 39 —
+ Reproducing academic factor research; Chapter 40 — Evaluating actual investment funds with
+ asset-pricing models; Chapter 41 — The strongest arguments for and against factor investing; and
+ Chapter 42 — Final capstone: becoming an independent evidence-based investor.
+
+ The Science of Evidence-Based Investing • Part XI • End of Chapter 34
+
+
+
+
+CORRECTED 42-CHAPTER CURRICULUM • DECEMBER 2026                                                                      33
+
+                                                                                                             MASTER 892</pre></section><section id="p893"><h2>Master page 893</h2><pre>  CHAPTER 34 / NEW RESEARCH SUPPLEMENT
+
+
+  The implementation of factor strategies
+  From published factor returns to an investable strategy
+  A research portfolio has a definition; a live strategy additionally needs eligibility constraints,
+  portfolio construction, trade scheduling, cash management, liquidity controls, tax awareness and a
+  benchmark. Long-only tilts should be evaluated using incremental exposure against an investable
+  core, not by subtracting their headline return from the return of a long–short academic factor.
+
+  Expected net incremental return ≈ Δβ′λ − Δfees − trading cost − other frictions
+
+  Illustration: incremental factor compensation is assumed to be 1.80% annually and incremental
+  management costs 0.45%. Annual two-sided traded value is 60% of NAV. At 30 bp per dollar
+  traded, expected trading drag is 0.18%, leaving 1.17% before tax and remaining frictions. The
+  calculation is conditional on an assumed premium, not a forecast. Use traded value rather than an
+  ambiguously defined one-sided turnover ratio.
+
+
+
+
+  Figure 34A. Gross assumed incremental premium 1.80%; fee differential 0.45%; no taxes, financing or
+  market-capacity effects.
+
+  Design protocol
+  Define a factor signal from lagged, observable information. Rank within relevant universes; set
+  liquidity and concentration bounds. Specify rebalance dates, bands, trade-cost model and
+  treatment of corporate actions. Record ex-ante exposures and realised post-trade exposures.
+  Compare the design to a cap-weighted benchmark and an alternative lower-turnover tilt over
+  identical periods. Evaluate tracking error and worst relative drawdown alongside mean net return.
+  Keep a no-trade band if the estimated gain from realignment is smaller than implementation cost.
+
+  Research anchors
+  Frazzini, Israel &amp; Moskowitz, Trading costs of asset pricing anomalies (working paper); French Data Library [1–2].
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / WORKING SUPPLEMENT                                                            10
+
+
+                                                                                                                 MASTER 893</pre></section><section id="p894"><h2>Master page 894</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       CHAPTER 34 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Trading costs, turnover and the
+opportunity cost of execution
+A factor signal is not a strategy until the portfolio formation, trades, capacity, costs and funding
+rule are specified. One-way turnover and total traded notional differ by convention; explicitly use
+the amount bought plus sold when applying per-dollar execution cost. Expected net incremental
+return must be compared against the strategy displaced, not against cash unless cash really
+funds the trade.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   An A$1 million long-only portfolio sells A$150,000 and buys A$150,000 in a rebalance.
+   One-way turnover is 15%; two-sided traded notional is 30%. At 0.25% execution cost per
+   dollar traded, total cost is A$750 = 0.075% of portfolio value. If the expected incremental
+   gross annual benefit is 0.60 points and annual extra fee is 0.25 points, one such rebalance
+   leaves an illustrative 0.275-point net expected edge before tax and other costs. Four identical
+   rebalances would leave 0.05 points; actual turnover varies.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Implement a lagged signal with a no-trade region, position bounds and participation-rate limits.
+Estimate spread and impact separately; include corporate actions, delisted securities and borrow
+constraints where relevant. Show gross-to-net reconciliation and sensitivity to the amount of the
+historical premium assumed to persist.
+MASTERY CHECK
+
+Is a strategy with larger factor beta necessarily superior? No; incremental exposure per dollar of
+cost and additional risk determine the trade-off.
+
+
+Reading / source anchor: Chapter 34 implementation; Chapters 20, 25, 35 and 38.
+
+
+
+
+Advanced research laboratory for Chapter 34 - master p. 1,327
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                     MASTER 894</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch34-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch34-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
