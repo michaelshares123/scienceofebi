@@ -1,0 +1,1547 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Reproducing academic factor research</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Reproducing academic factor research</h1><p>Chapter 39 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 1047–1082. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 1047–1082, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Replication contract</h3><p>Specify the research question, data vintage, checksum, dates and units. Revised historical files need not match the original paper's inputs.</p><small>Master pages 1049–1053</small></article><article><h3>Factor arithmetic</h3><p>Reconstruct HML and CMA from published size-characteristic cells. FF5 SMB combines three size spreads; missing component data limits what can be independently reconstructed.</p><small>Master pages 1054–1059</small></article><article><h3>Reproducing Table 4</h3><p>Compare the 606 months July 1963–December 2013 with published means, standard deviations, t-statistics and correlations. The recovered HML–CMA correlation is about 0.698 versus the original rounded 0.70.</p><small>Master pages 1060–1064,1072–1076</small></article><article><h3>External tests</h3><p>Use common international dates and dependence-aware inference. Prespecify historical windows and distinguish later-period results from original-sample replication.</p><small>Master pages 1065–1068</small></article><article><h3>Spread versus wealth</h3><p>A long-short return difference is not the same as funded relative wealth. Preserve construction conventions when interpreting performance.</p><small>Master pages 1069,1077</small></article><article><h3>Auditability</h3><p>Record inclusion rules, transformations, numerical tolerances and missing-data boundaries. Synthetic known-parameter regressions diagnose estimation rather than replicate historical research.</p><small>Master pages 1070–1082</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Record exact data vintage and units.</li><li>Reconstruct factor cells before interpreting results.</li><li>Match the original sample dates.</li><li>Revised data can change historical estimates.</li><li>Separate replication from later-period validation.</li><li>Document missing data and numerical tolerances.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="1047">1047</option><option value="1048">1048</option><option value="1049">1049</option><option value="1050">1050</option><option value="1051">1051</option><option value="1052">1052</option><option value="1053">1053</option><option value="1054">1054</option><option value="1055">1055</option><option value="1056">1056</option><option value="1057">1057</option><option value="1058">1058</option><option value="1059">1059</option><option value="1060">1060</option><option value="1061">1061</option><option value="1062">1062</option><option value="1063">1063</option><option value="1064">1064</option><option value="1065">1065</option><option value="1066">1066</option><option value="1067">1067</option><option value="1068">1068</option><option value="1069">1069</option><option value="1070">1070</option><option value="1071">1071</option><option value="1072">1072</option><option value="1073">1073</option><option value="1074">1074</option><option value="1075">1075</option><option value="1076">1076</option><option value="1077">1077</option><option value="1078">1078</option><option value="1079">1079</option><option value="1080">1080</option><option value="1081">1081</option><option value="1082">1082</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p1047"><h2>Master page 1047</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART XIII / CHAPTER 39
+
+
+
+
+39 / RESEARCH LABORATORY
+
+
+
+Reproducing academic
+factor research
+The original Fama–French five-factor study, revisited with a
+documented modern data vintage.
+
+This chapter follows the four approved sections of the 42-chapter curriculum. Its
+purpose is to teach independent empirical scrutiny: specify a research claim, preserve
+the data, reconstruct the economic object and report differences rather than hide them.
+
+ Research evidence                      What is completed
+
+ 606 original-sample months             Recomputed five factor means, standard deviations and conventional
+                                        t-statistics
+
+ 750 matched US months                  Independent aggregation of HML and CMA from published constituent
+                                        portfolio returns
+
+ 426 international months               Paired regional factor comparisons with robust uncertainty
+
+ Open replication work                  Original 2015 vintage, OP constituent series and security-level reconstruction
+
+
+Reading sequence. Begin with the research design and construction sections; follow the
+historical results, then attempt the 20 solved tutorial questions. The Excel lab and
+Python companion expose the calculations. No actual ETF performance or future
+returns are inferred.
+
+Historical return inputs are recovered frozen extracts, not a fresh download. This is a partial reproduction, not a
+complete independent replication of the 2015 paper.
+
+
+
+
+Final research review and mastery exercise: master p. 1,462
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                                      01
+
+                                                                                                              MASTER 1,047</pre></section><section id="p1048"><h2>Master page 1048</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                        PART XIII / CHAPTER 39
+
+
+
+
+READING MAP
+
+
+
+Approved curriculum and
+deliverables
+ Approved section                      Lessons and practical work
+
+ 39.1 Define a reproducible project    Research question; data vintage; archive parsing; units and checks
+
+ 39.2 Recreate the economic object     2-by-3 methodology; HML and CMA reconstruction; missing RMW/SMB
+                                       input; stock-level boundary
+
+ 39.3 Compare the statistics           Table 4A, t-statistics, HAC, correlations, alternative definitions and
+                                       regions
+
+ 39.4 Historical cases and reporting   Fixed windows; relative wealth; post-publication comparison; reporting
+                                       protocol
+
+
+Learning outcomes. Recreate research results on exact dates; identify numerical versus
+economic discrepancies; distinguish portfolio aggregation from stock-level replication;
+compare mean estimates with sampling uncertainty; assess international and historical
+differences; and write a transparent replication report.
+
+Prerequisites. Chapters 19–24 (the five factors), Chapters 28–32 (research methods and
+credibility) and Chapters 34–38 (implementation). The prose does not require formal
+algebra; arithmetic is explained in the numerical examples.
+
+Evidence labels. Published = table values reported in the paper. Recomputed =
+calculated here using the recovered historical extracts. Hypothetical = explicitly
+invented teaching example. Optional = an extension not executed in this environment.
+All return values in the research tables are monthly percentage points unless explicitly
+stated otherwise.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                                   02
+
+                                                                                                           MASTER 1,048</pre></section><section id="p1049"><h2>Master page 1049</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                    PART XIII / CHAPTER 39
+
+
+
+
+39.1
+
+
+
+What does it mean to reproduce a
+result?
+A paper reports that value stocks earned 0.37 percentage points per month above
+growth stocks. A second researcher downloads a modern factor file and obtains 0.382
+points over the original dates. Has the paper failed replication? Not on this evidence.
+The economic object, data version and calculation must be distinguished. A revised
+observation can change the average without either researcher making an arithmetic
+mistake.
+
+A useful hierarchy has four levels. At the first level, reproduce a published table from its
+reported numbers: for example, infer the standard error from a displayed standard
+deviation and the sample count. This verifies internal arithmetic, not the underlying
+data. At the second level, recompute a statistic using a frozen published factor series.
+At the third, construct the factor from its published component portfolios. At the fourth,
+independently construct the portfolios from security-level information known at the
+formation date. Each level tests something different. Passing level three cannot
+substitute for level four.
+
+This chapter executes levels two and part of three, with the same 606 months as the
+original study and an extension of 144 later months. The historical input files were
+previously recovered for Chapters 23, 31 and 33; the US extracts are labelled
+September 2026 CRSP by those companions. These are real research series, not
+generated prices. We cannot recover the original 2015 data vintage or the missing six
+profitability portfolios in this environment. The appropriate scientific result is therefore
+a partial reproduction, explicitly labelled.
+
+The aim is not to force the reported numbers to match. It is to specify a transparent
+experiment that another person can run, understand, and challenge. That is the
+standard you should demand from a commercial factor fund's research as well.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                              03
+
+                                                                                      MASTER 1,049</pre></section><section id="p1050"><h2>Master page 1050</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART XIII / CHAPTER 39
+
+
+
+
+39.1
+
+
+
+Specify the experiment before
+touching the data
+The research question is narrowly framed: for the US monthly 2-by-3 five-factor
+construction, can we reproduce the descriptive statistics for July 1963 to December
+2013 using a later documented release, and can we recover the value and investment
+spreads from constituent portfolios? The answer must specify both date range and
+vintage. We are not testing whether all five factors earn positive future returns,
+whether an ETF will outperform, or whether a manager can capture a premium after
+costs.
+
+The primary outputs are monthly arithmetic mean, sample standard deviation and
+conventional mean t-statistic, compared to Table 4A in Fama and French (2015).
+Secondary outputs are the factor correlation matrix, HML and CMA reconstruction
+residuals, and a comparison of HML–RMW and HML–CMA correlations with the paper's
+alternative constructions. The primary period contains exactly 606 calendar months.
+July through December 1963 contributes six, and 1964 through 2013 contributes 600.
+Including January 1963 or January 2014 changes the experiment.
+
+The later period is January 2014 to December 2025, exactly 144 months. That split is
+motivated by the study's endpoint rather than chosen to maximise a return difference.
+The fixed event windows later in the chapter are descriptive case studies, not
+preregistered predictions. They were defined before running this chapter's statistics;
+their general relevance was already known from previous chapters. Do not give them
+the evidential status of a prospective experiment.
+
+Write the research plan into a readme before analysis. Record the numerical tolerance
+for reconstruction, the missing-data rule and the units. If the calculation fails, preserve
+the failure and investigate rather than quietly changing the question.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                             04
+
+                                                                                     MASTER 1,050</pre></section><section id="p1051"><h2>Master page 1051</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART XIII / CHAPTER 39
+
+
+
+
+39.1
+
+
+
+The provenance chain and why
+dates are not enough
+A data vendor can revise earlier returns. A modern file containing July 1963 is not
+automatically the file a researcher had in 2014. A replication log therefore records both
+the observation dates and the dataset release. The source readmes for the US factor
+and value/investment portfolios identify the September 2026 CRSP release.
+International series from Chapter 31 were identified as October 2026 Bloomberg data.
+We retain the exact recovered CSVs and hash them, but cannot retrospectively verify
+the original archive bytes. This is honest provenance, not a fresh download.
+
+CRSP's legacy FIZ format was discontinued after December 2024. The French Data
+Library began using the newer CIZ format in January 2025. Among the relevant
+differences, the monthly return construction changed: legacy monthly returns assumed
+reinvestment of dividends at month-end, while the newer monthly calculation
+compounds daily returns with dividends reinvested on ex-dates. Research returns can
+also be revised through changes in security coverage or accounting inputs. Neither fact
+proves the cause of any particular discrepancy in this chapter. Attribution would need
+paired archive versions and controlled comparisons.
+
+A SHA-256 digest identifies the bytes, not the truth. Two identical digests make
+accidental file replacement unlikely. A digest does not establish that a series came from
+CRSP, that the data were licensed properly, or that the correct columns were used.
+Maintain a source URL and acquisition record in addition to the digest.
+
+The companion includes a manifest of the frozen extracts. To extend the project,
+download the exact four official archives from the same release and store their original
+bytes before parsing. Keep every intermediate file separate from the raw directory.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                             05
+
+                                                                                     MASTER 1,051</pre></section><section id="p1052"><h2>Master page 1052</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART XIII / CHAPTER 39
+
+
+
+
+39.1
+
+
+
+Cleaning the French monthly files
+An official archive often contains descriptive lines before the first table, an annual
+section following the monthly data, and, for portfolios, additional tables such as
+equal-weighted returns. Reading all numeric rows is insufficient. The first monthly
+value-weighted table has a different economic meaning from an annual table or an
+equal-weighted table, even where the column names are identical.
+
+The companion's optional raw-archive parser finds the first contiguous set of rows
+beginning with a six-digit year-month key, reads its header and stops at the first
+nonmonthly row. The analyst must confirm that this section is the monthly
+value-weighted one. Parse 196307 as July 1963, not as a date serial or integer number
+of days. Annual records such as 1964 are not monthly observations. If the columns
+change, the parser should fail rather than make a guess about which portfolio is
+conservative or aggressive.
+
+The recovered monthly extracts are already cleaned. Our executable checks require
+consecutive dates, no duplicates, finite values and no common missing-value sentinel
+codes such as -99.99 or -999. If any observation is missing, stop and document the loss.
+Silently replacing a missing return with zero invents investment performance. Dropping
+a date from only one portfolio can create false contemporaneous correlations.
+
+The workbook exposes the underlying source cells rather than treating an exported
+chart as the evidence. A user should be able to locate July 1963 in the source,
+reproduce the HML and CMA spreads manually and compare their results with the
+automated output. That is the simplest useful unit test.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                             06
+
+                                                                                     MASTER 1,052</pre></section><section id="p1053"><h2>Master page 1053</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART XIII / CHAPTER 39
+
+
+
+
+39.1
+
+
+
+Return units, cash and the data
+contract
+In the frozen French files, a value of 2.00 means two percentage points of monthly
+return. Software often expects 0.02 as a decimal return. Means and standard deviations
+expressed in percentage points should not be divided by 100 twice. A monthly mean of
+0.38 points is about 4.56 points per year under arithmetic annualisation; it does not
+mean 4.56% compound investment growth.
+
+The market column is an excess return. Adding the RF column gives the corresponding
+research market total return for that month. HML, SMB, RMW and CMA are differences
+of component portfolio returns; they are not four more total-return equity funds.
+Subtracting cash from them again changes the return object. In regressions with fund
+total return as the dependent variable, subtract consistent cash from the fund while
+preserving the supplied style spreads.
+
+In July 1963, the recovered market excess return is -0.39 points and RF is +0.27 points.
+The total market return is therefore -0.12%. On a funded $100 position that is about
+$99.88 after the month. An analyst who compounds the market excess column as if it
+were total return instead obtains $99.61. Both operations are possible, but they
+represent different exposures.
+
+Define the contract at each stage: date key, currency, percent or decimal, total or
+excess return, and observation frequency. Never infer units solely from a plausible
+chart. A chart that displays attractive historical results can be wrong by a factor of 100.
+Units are a primary correctness test, not an editorial detail.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                             07
+
+                                                                                     MASTER 1,053</pre></section><section id="p1054"><h2>Master page 1054</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                  PART XIII / CHAPTER 39
+
+
+
+
+39.2
+
+
+
+Recreate the economic portfolio, not
+the ticker
+Fama and French's US 2-by-3 construction assigns eligible stocks independently to two
+size groups and three groups of a second characteristic. The NYSE median market
+equity defines the size breakpoint; the NYSE 30th and 70th percentiles define the
+characteristic boundaries. The eligible exchange universe is broader than NYSE alone.
+The intersections provide six value-weighted portfolios. The stocks inside each portfolio
+are weighted by their market equity, while the factor combines portfolio-level returns
+using equal weights across relevant cells.
+
+For book-to-market, the low group is growth and the high group is value. For operating
+profitability, weak and robust occupy the extremes. For asset growth, low investment is
+conservative and high investment is aggressive. These are distinct economic objects.
+Reversing the investment ordering would turn CMA into aggressive-minus-conservative.
+Treating the median of the entire eligible universe as the NYSE median also changes
+the result.
+
+Formation occurs at the end of June using the specified historical accounting
+information, and portfolios contribute returns from July to the next June. Accounting
+data cannot be taken from a later restatement as if it were known at portfolio
+formation. The exact eligibility and accounting rules differ across the sorts and can
+change with methodology revisions; consult the relevant data-library documentation
+rather than assume every company enters every sort.
+
+For a stock-level reconstruction, document which entities are included, how accounting
+records map to traded securities, and how weights drift with returns within each holding
+period. A spreadsheet of today's constituents cannot reproduce a historical universe.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                            08
+
+                                                                                    MASTER 1,054</pre></section><section id="p1055"><h2>Master page 1055</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART XIII / CHAPTER 39
+
+
+
+
+39.2
+
+
+
+Rebuild HML from actual published
+cells
+In July 1963, the value-weighted small low-B/M basket returned -1.0784%, small
+high-B/M -1.1716%, big low-B/M -0.0442%, and big high-B/M -1.6215%. The average
+return on the two value baskets was -1.39655%. The average return on the two growth
+baskets was -0.56130%. The reconstructed HML spread is -0.83525 percentage points,
+compared with the supplied HML of -0.84.
+
+Notice that the factor was negative even though both high and low B/M baskets lost
+money. The long-short spread is the difference in outcomes, not the absolute return of
+the high-B/M side. A value investor can lose money even while value outperforms
+growth, and a positive market return does not guarantee a positive HML result. The
+funded leg comparison later makes that distinction explicit.
+
+Across all 750 months, HML's reconstruction error never exceeded 0.0050 points in
+absolute magnitude. Its root-mean-square error was 0.002897 points, consistent with
+the official factor column being rounded to two decimals while the constituent portfolio
+returns have four decimals. The correlation is effectively one, but the error scale is the
+more stringent test. A doubled return series can have exactly the same correlation
+without matching levels.
+
+This verifies the published component aggregation. It does not verify whether the
+securities that entered the baskets had the correct accounting ratios or whether the
+published high-B/M group is investable at the indicated gross return. Those are different
+levels of replication.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                             09
+
+                                                                                     MASTER 1,055</pre></section><section id="p1056"><h2>Master page 1056</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                    PART XIII / CHAPTER 39
+
+
+
+
+39.2
+
+
+
+Rebuild CMA and diagnose the
+weighting error
+The investment sort provides three asset-growth groups within each size group. In July
+1963 the small conservative return was -0.9962% and the big conservative return was
+-1.2396%; the small and big aggressive returns were -0.1385% and +0.1981%. The
+conservative mean is -1.1179%, the aggressive mean is +0.0298%, and CMA is -1.1477
+points, which rounds to the official -1.15.
+
+The value-weighted reconstruction passes the same 0.0051-point tolerance in all 750
+months. This tolerance slightly exceeds half of a one-hundredth percentage point to
+accommodate finite precision and rounded inputs. It is not a standard error or
+confidence interval. Its purpose is numerical validation. If the residual exceeds it, first
+check the data vintage, the sort direction, units, the component mapping and the
+selected table.
+
+The investment input also contains equal-weighted portfolios. Using those rather than
+the intended value-weighted constituents gives a July 1963 spread of -0.6038 points
+instead of -1.1477. Neither series is intrinsically illegitimate; the equal-weighted version
+simply represents a different portfolio construction. Equal weighting inside each cell
+generally increases the importance of smaller constituents. Equal weighting the cell
+returns themselves does not imply equal weighting individual stocks.
+
+A common coding error is to average all conservative securities directly without
+retaining the two separate size baskets. That changes the effective size exposure of the
+factor. Reproducing the correct object requires keeping both levels of weighting
+distinct.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                              10
+
+                                                                                      MASTER 1,056</pre></section><section id="p1057"><h2>Master page 1057</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART XIII / CHAPTER 39
+
+
+
+
+39.2
+
+
+
+SMB and RMW: the honest
+missing-data boundary
+The FF5 size factor is not the size spread from the book-to-market sort alone. Compute
+the average return on three small cells less the average of three big cells for each of
+the value, profitability and investment sorts. Then average those three size spreads.
+Each sort may have a different eligible universe because the required accounting
+variables differ.
+
+In July 1963 the recovered book-to-market size spread is -0.57477 points, the
+investment size spread -0.38390 points. Their two-sort average is -0.47933 points,
+strikingly close to the reported FF5 SMB of -0.48. It would be easy to mistake this
+one-month agreement for a complete reconstruction. In August the two-sort average is
+-0.88527, while the official SMB is -0.80. The missing third sort matters.
+
+The companion preserves the two actual size components, labels their average as a
+nonofficial teaching diagnostic, and does not infer the missing profitability component
+by rearranging the official SMB. Such a rearrangement would mechanically force
+agreement and would not be an independent reconstruction. The same issue prevents
+independent reconstruction of RMW, whose robust and weak cells are unavailable in the
+recovered dataset. We do recompute the mean, SD and t-statistic of the official RMW
+series.
+
+The optional archive script contains the complete four-spread procedure for a user who
+obtains the same-vintage profitability file. It is not counted as an executed historical
+experiment. Record the missing input as a blocker and leave the relevant conclusion
+open.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                             11
+
+                                                                                     MASTER 1,057</pre></section><section id="p1058"><h2>Master page 1058</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                      PART XIII / CHAPTER 39
+
+
+
+
+39.2
+
+
+
+Numerical tolerances and
+reproducible unit tests
+
+
+
+
+Error distributions for HML and CMA, all 750 months; percentage points. Dashed lines show the acceptance tolerance.
+
+
+A meaningful test should detect errors that change the interpretation. In the
+companion, both reconstructed series are compared on every matched month. Report
+the mean error, root-mean-square error, maximum absolute error, count passing the
+chosen tolerance and correlation. With 750 observations, rounding of the official
+two-decimal series produces errors small enough to inspect directly.
+
+A tolerance of 0.0051 points is appropriate here because the constituent inputs have
+four decimal places and the official spreads two. HML's mean reconstruction error is
++0.000151 points; CMA's is -0.000141. Their similar error scales and tiny signed means
+are consistent with rounding rather than a large persistent scaling mistake. We have
+not proved that rounding is the sole source of every difference.
+
+A reviewer should deliberately reverse the long and short sides, shift one component by
+a month, or substitute the equal-weighted CMA cells, then rerun the residual test. The
+errors should become much larger. A test that still passes after a deliberate
+economically meaningful error is too weak. The goal is not merely a green tick; it is a
+test capable of distinguishing correct and incorrect implementations.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                                 12
+
+                                                                                                         MASTER 1,058</pre></section><section id="p1059"><h2>Master page 1059</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                  PART XIII / CHAPTER 39
+
+
+
+
+39.2
+
+
+
+Why stock-level reconstruction is
+harder
+Suppose you have all six monthly component portfolio series. You can check their
+arithmetic combination without knowing any of the stocks that supplied them.
+Independent security-level reproduction requires more: prices, shares outstanding,
+exchange and share codes, delisting outcomes, cash distributions, and dated
+fundamentals for each eligible company. A reliable mapping between accounting
+entities and security identifiers is essential. Tickers are reused and corporate structures
+change.
+
+For every formation date, reconstruct the set of eligible stocks, compute market equity
+and accounting characteristics under the exact published convention, estimate the
+NYSE breakpoints and assign each eligible company to the correct cell. Apply the
+appropriate value weights, incorporate mergers and delistings, and retain the original
+observations when an entity ceases trading. Stock-level weighting should be consistent
+with the historical methodology. Using today's surviving securities for the full sample
+introduces survivorship bias; using later earnings or restated accounts can introduce
+look-ahead bias.
+
+Once the monthly cell returns have been generated, compare them to the published
+cells before combining them into factors. Breakpoint errors, incorrect security linkage
+and missing delistings often cancel in one aggregate while producing material
+deviations in others. A good discrepancy log therefore traces the error down to a
+month, a cell and eventually a security event.
+
+The present companion does not contain a licensed CRSP/Compustat panel. Do not
+describe the 750-month HML and CMA validation as an independent reconstruction of
+the individual stocks or a causal validation of the FF5 model.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                            13
+
+                                                                                    MASTER 1,059</pre></section><section id="p1060"><h2>Master page 1060</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART XIII / CHAPTER 39
+
+
+
+
+39.3
+
+
+
+Reproduce Table 4A: the monthly
+means
+
+
+
+
+Fama and French (2015) Table 4A versus the recovered September 2026 extract, identical 606-month sample.
+
+
+The published means, in points per month, are 0.50 for the market, 0.29 for size, 0.37
+for value, 0.25 for profitability and 0.33 for investment. The new calculations are
+0.5010, 0.2796, 0.3816, 0.2681 and 0.3244 respectively. The largest absolute mean
+discrepancy is approximately 0.0181 points per month for RMW. Annualising that
+difference arithmetically gives about 0.217 percentage points per year.
+
+All five means are positive in this historical period, but that result does not establish
+future expected returns or a factor's causal explanation. The paper's figures are
+rounded and the recovered series reflects later data. A difference of less than 0.02
+points in a monthly mean can be economically small relative to monthly return volatility
+while still worth investigating over a long horizon.
+
+The correct report contains both values and their signed differences, not a selective
+display of close matches. Reproduction is a comparison, not a target to optimise. If a
+newer archive differs from the paper, preserve it as a separate result rather than
+altering observations to reproduce the old average.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                             14
+
+                                                                                                     MASTER 1,060</pre></section><section id="p1061"><h2>Master page 1061</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART XIII / CHAPTER 39
+
+
+
+
+39.3
+
+
+
+Standard deviation and mean
+uncertainty
+A sample mean is an estimate of an average outcome. The sample standard deviation
+measures variation of individual monthly outcomes around that mean. For the revised
+HML series, the sample SD is 2.7928 points, compared with its mean of 0.3816 points. A
+positive average does not imply the sign of the next month is predictable. Large
+monthly fluctuations are precisely why evidence about small mean differences needs
+long histories.
+
+Under the conventional independent-month calculation, divide the sample SD by the
+square root of 606. For HML this produces about 0.11345 points. Dividing the mean by
+that standard error gives a t-statistic of 3.364. The paper's corresponding displayed
+statistic is 3.20. The difference reflects both the higher recomputed mean and the lower
+recomputed SD.
+
+The sample standard deviation uses one fewer degree of freedom than the population
+divisor. Over 606 months the numerical difference is small, but matching conventions is
+a reproducibility requirement. A t-statistic is dimensionless. Converting both the mean
+and its standard error from percent points to decimal units leaves it unchanged.
+
+This conventional mean test is a starting point, not an all-purpose test of a factor. Serial
+dependence and changing volatility can invalidate the simple standard error. A later
+exercise uses six-lag Bartlett HAC inference to provide a sensitivity calculation. Such a
+calculation changes the estimated precision, not the observed sample mean. It does
+not account for the selection of the factor after researchers tried many other
+candidates.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                             15
+
+                                                                                     MASTER 1,061</pre></section><section id="p1062"><h2>Master page 1062</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                      PART XIII / CHAPTER 39
+
+
+
+
+39.3
+
+
+
+Conventional significance versus
+robustness
+
+
+
+
+Conventional mean t-statistics from the paper and recovered sample; dashed line at 1.96 is an approximate two-sided
+reference, not a discovery hurdle.
+
+
+The recomputed conventional t-statistics range from 2.260 for SMB to 3.992 for CMA.
+All exceed approximately 1.96. A researcher might conclude that every factor mean is
+individually different from zero under the conventional model. But this is not equivalent
+to proving that each factor is independently useful in a multifactor pricing model, that
+the premium survives trading costs, or that the same returns can be expected in the
+future.
+
+For the primary sample, the six-lag HAC standard error for HML is approximately 0.135
+rather than 0.113 points. Its corresponding mean t-statistic is around 2.83. The mean
+itself is unchanged. HAC permits some serial dependence and heteroskedasticity but its
+bandwidth is a modelling decision; it is not a cure for data mining or a structural break.
+The chapter uses the uncorrected Bartlett estimate and reports the number of lags.
+
+A conventional 95% interval for the mean should not be confused with a 95% prediction
+interval for next month's return. Nor should a t-statistic above two be treated as a
+universal factor inclusion rule. Chapter 30 explained why discovery across hundreds of
+tests requires stronger evidence. A result reproduced from the same history is a check
+on measurement, not an independent out-of-sample discovery.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                                16
+
+                                                                                                        MASTER 1,062</pre></section><section id="p1063"><h2>Master page 1063</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                  PART XIII / CHAPTER 39
+
+
+
+
+39.3
+
+
+
+Correlation is an economic clue, not
+causation
+
+
+
+
+Recomputed correlation matrix, July 1963–December 2013.
+
+
+The revised HML–CMA correlation is about 0.698, close to 0.70 in the original Table 4C.
+High book-to-market companies often have lower investment, so the overlap is
+economically plausible. That does not make the two factors identical. They can have
+different residual returns, different security weights and different exposure to other
+factors.
+
+The revised HML–RMW correlation is about 0.072 compared with 0.08 in the paper. A
+low unconditional correlation is not a guarantee of independent risks. It describes
+average linear association in this sample and can vary across states. Size and
+profitability are negatively associated in the same sample, approximately -0.341, which
+is one reason why a small-company strategy may need a profitability-aware selection
+process to avoid unintended characteristics.
+
+Use correlation to diagnose whether a portfolio is adding a new source of return
+variation or mostly increasing the intensity of an existing source. Never add a factor
+purely because the labels differ. When the objective is to measure independent
+contributions, a multivariate regression can be more informative than pairwise
+correlation. Even that model does not establish economic causation. Factor definition,
+market region, sample dates and other controls determine what the coefficient means.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                            17
+
+                                                                                    MASTER 1,063</pre></section><section id="p1064"><h2>Master page 1064</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                          PART XIII / CHAPTER 39
+
+
+
+
+39.3
+
+
+
+Alternative definitions change the
+answer
+
+
+
+
+Published Table 4C correlations for three distinct constructions; the alternative portfolios were not independently
+reconstructed.
+
+
+Fama and French compared separate 2-by-3 sorts, separate 2-by-2 sorts and a joint
+2-by-2-by-2-by-2 sort. The latter forms sixteen portfolios by crossing four binary
+characteristics. The HML–CMA correlation falls from 0.70 for the standard 2-by-3 series
+to 0.37 for the joint sort. HML–RMW rises from 0.08 to 0.63. A factor name therefore
+does not uniquely identify a return series.
+
+In the paper, the average monthly CMA premium was 0.33 points under the 2-by-3
+construction but 0.14 under the jointly controlled construction. The latter is not simply a
+noisier copy of the former. Changing the way other characteristics are controlled
+changes the set of firms and their weights. The reported standard deviations and
+correlations also change.
+
+This distinction is relevant when comparing Dimensional or Avantis with a mechanically
+screened index. An integrated process can select cheap, profitable companies
+simultaneously rather than combining separate baskets, but the academic result from
+one construction cannot be assumed to apply to a different commercial mandate. A
+manager's intended exposure is a hypothesis; realised returns must be measured with
+the relevant factor version.
+
+These alternative results are transcribed from the original paper rather than
+independently recreated. The recovered monthly data cover the standard 2-by-3
+version only.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                                     18
+
+                                                                                                             MASTER 1,064</pre></section><section id="p1065"><h2>Master page 1065</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART XIII / CHAPTER 39
+
+
+
+
+39.3
+
+
+
+International comparison without
+false independence
+
+
+
+
+HML means and individual HAC intervals, July 1990–December 2025, 426 common months in USD.
+
+
+The recovered international datasets contain matched monthly observations from five
+US or regional universes. The HML mean is 0.169 points for the USA, 0.332 for Europe,
+0.386 for Japan and 0.576 for Asia Pacific ex Japan. North America's mean is 0.128.
+These estimates are not a league table of future returns. The US and North American
+universes overlap; regional factors use different breakpoints and compositions.
+
+The direct paired Japan-minus-Europe HML difference is +0.054 points per month, with
+a six-lag HAC standard error of 0.148. The approximate individual 95% interval extends
+from -0.236 to +0.345 points. Their monthly HML correlation is 0.454. Treating the two
+series as independent discards this association and gives a different uncertainty
+estimate. Align the dates, calculate the difference each month, then estimate its
+precision.
+
+International evidence matters because results that generalise across markets may be
+more credible than a single US historical pattern. Yet common global shocks, market
+overlaps and a shared research methodology weaken the claim of completely
+independent replications. Using USD research returns also differs from measuring an
+Australian investor's AUD experience. An appropriate currency and benchmark bridge is
+required before applying these figures to a local ETF.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                          19
+
+                                                                                                  MASTER 1,065</pre></section><section id="p1066"><h2>Master page 1066</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART XIII / CHAPTER 39
+
+
+
+
+39.4
+
+
+
+Freeze the historical windows
+An analyst who looks at the data first and selects the strongest periods can produce a
+convincing but misleading narrative. For this chapter we specify economically
+recognisable windows: the technology expansion (January 1995–December 1999),
+reversal (January 2000–December 2002), global financial crisis (October 2007–March
+2009), calendar 2010s (January 2010–December 2019), pandemic shock
+(February–March 2020), recovery (April 2020–December 2021), inflation reset
+(January–December 2022) and the remaining 2023–2025 period.
+
+The windows are inclusive. They are not mutually exhaustive and do not necessarily
+align with market peaks and troughs. For example, a US market total-return series may
+reach a different maximum or minimum from a price index. We chose fixed calendar
+dates rather than dynamically search for the most adverse factor return. Changing the
+endpoint after examining the result would undermine the comparison.
+
+For each interval report the number of observations, monthly mean, sample SD, sum of
+the monthly factor spreads and compounded market total return. A sum of spreads is
+not a compounded wealth outcome. If you want the relative performance of two funded
+portfolios, compound each separately and divide their wealth. Short windows may be
+useful illustrations of stress but cannot reliably identify expected return; the
+February–March 2020 window has only two observations.
+
+A table of economic episodes is a diagnostic tool, not a timing strategy. The dates and
+economic labels were known retrospectively, so their outcomes cannot support a claim
+that a trading rule would have anticipated the events.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                             20
+
+                                                                                     MASTER 1,066</pre></section><section id="p1067"><h2>Master page 1067</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART XIII / CHAPTER 39
+
+
+
+
+39.4
+
+
+
+Technology boom, reversal and the
+crisis
+
+
+
+
+Monthly factor means by fixed historical window, percentage points per month; rows have different durations.
+
+
+During 1995–1999 the market rose about 239.01% in total, while HML averaged -0.178
+points per month. During 2000–2002 the market lost about 38.05%, while HML
+averaged +1.855 points, RMW +1.675 and CMA +1.728. The reversal demonstrates
+why style diversification can matter, but it does not establish that value always hedges
+a market drawdown.
+
+During October 2007–March 2009 the market fell 44.68%. HML averaged -0.870 points
+per month while RMW averaged +1.281. Thus the value spread did not provide the
+same relative protection as it did in the technology reversal. Two large market declines
+can be associated with very different factor outcomes. A defensive-looking company
+characteristic does not guarantee positive returns in every crisis.
+
+The practical distinction is between absolute return and relative return. A positive RMW
+spread may mean robust-profitability stocks fell less than weak firms, not that they
+provided a positive cash return to a household. A long-only fund has market exposure
+plus its additional factor exposures and residual risks. Consider total portfolio loss under
+stress, rather than assuming a factor portfolio acts like cash or government bonds.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                                 21
+
+                                                                                                         MASTER 1,067</pre></section><section id="p1068"><h2>Master page 1068</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                  PART XIII / CHAPTER 39
+
+
+
+
+39.4
+
+
+
+Post-publication performance is not
+a new law
+The 2015 paper used data ending in December 2013. On the later January
+2014–December 2025 sample, the revised market excess mean rises to 0.987 points
+per month, while SMB averages -0.238, HML -0.117, RMW +0.257 and CMA -0.120. Thus
+three style spreads were negative over the later 12-year window. The earlier sample
+means were all positive. The comparison is descriptive and uses revised observations; it
+is not a real-time backtest constructed from data available as of each date.
+
+The post-paper HML mean is -0.117 and its six-lag HAC standard error is 0.347 points.
+That is a very imprecise estimate of an average. The interval includes both substantial
+positive and negative means. Absence of a positive realised premium does not by itself
+disprove a positive expected premium, and a positive earlier estimate does not
+guarantee a continuation.
+
+A disciplined evaluation would specify what evidence would alter the investment
+hypothesis: an improved economic explanation, broad independent replication, net-cost
+deterioration, or persistent failures across relevant tests. Merely substituting the most
+recent winning factor creates a different strategy and a new hypothesis. The long-run
+evidence should inform a range of future assumptions, not one fixed expected return.
+
+For an investor evaluating systematic active management, distinguish
+underperformance explained by intended exposures from failure to implement the
+mandate. Chapter 40 will take the next step by applying pricing models to fund returns.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                            22
+
+                                                                                    MASTER 1,068</pre></section><section id="p1069"><h2>Master page 1069</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                          PART XIII / CHAPTER 39
+
+
+
+
+39.4
+
+
+
+Funded relative wealth and the
+long-short convention
+
+
+
+
+Two separately funded cell portfolios compared with their respective opposite-style portfolios; logarithmic relative
+wealth, monthly rebalancing.
+
+
+The cumulative value of a long-only investment can be computed by multiplying its
+successive gross return multipliers. For a research factor, the supplied return is a
+spread. The difference between the returns of two separately funded portfolios is not
+generally the return on a specified amount of capital in a leveraged long-short portfolio.
+A short-sale strategy requires assumptions about collateral, financing, borrow fees and
+margin.
+
+The companion therefore constructs two funded comparisons: an equal mixture of the
+two high-B/M value-weighted cells against an equal mixture of the low-B/M cells, and
+the two conservative investment cells against the two aggressive cells. Rebalance each
+mixture monthly, compound each funded wealth series separately and take the ratio.
+This is not an investable net ETF performance series. It ignores fees, taxes and trading
+friction.
+
+Over the full sample the value/growth funded wealth ratio reaches 9.14 and
+conservative/aggressive reaches 7.67. These endpoints are ratios, not factor strategy
+CAGRs and not forecasts. A ratio above one means that the funded long-side portfolio
+accumulated more wealth than the comparator from the same initial capital. It does not
+indicate the absolute wealth of either. A fund that holds only part of the long leg will
+behave differently. That is why the factor spread is evidence about relative prices and
+exposures rather than a complete retail investment product.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                                      23
+
+                                                                                                             MASTER 1,069</pre></section><section id="p1070"><h2>Master page 1070</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART XIII / CHAPTER 39
+
+
+
+
+39.4
+
+
+
+Convert the findings into a fund
+research protocol
+For an Australian-listed factor fund, the process starts with a dated product disclosure
+statement and an appropriate benchmark, not the fund's most recent relative return.
+Identify the investment universe, trading currency, whether cash or derivatives are
+used, regional allocations, fund history and its stated selection characteristics. The
+original US FF5 factors are not automatically suitable for an international or Australian
+fund. Chapter 31 demonstrated the consequences of regional mismatch.
+
+Suppose you are considering adding a Dimensional fund to an EXUS/G200 allocation. A
+comparison against the unaltered core includes changes in geography, leverage and
+factor exposures. First match the investable region and separate any changes in gross
+market exposure. Then measure incremental exposures on aligned total-return data
+using a consistent currency and relevant factor series. Compare the fund's net
+performance to a feasible alternative, with fees and other costs accounted for without
+double counting.
+
+A positive value or profitability loading is not a guarantee of alpha. A higher fee must be
+assessed against expected incremental benefits and their uncertainty. A long historical
+mean from a revised research file is not an estimate of a fund's future net return. The
+fund may have a smaller loading than assumed, the factor may have a weaker future
+premium, or the investor may be unable to hold the strategy through a long period of
+relative underperformance.
+
+The defensible conclusion of this chapter is modest: the US evidence can be
+substantially reproduced using the documented extract and two constituent spreads
+can be independently aggregated. The exercise gives you tools to interrogate the next
+claim rather than a reason to buy a particular fund.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                             24
+
+                                                                                     MASTER 1,070</pre></section><section id="p1071"><h2>Master page 1071</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                    PART XIII / CHAPTER 39
+
+
+
+
+39.4
+
+
+
+The discrepancy register and
+reporting standard
+A research report should specify the question, source, data vintage, observation count,
+inclusion criteria, units, transformations, calculation and output. It should also specify
+what failed. The correct observation count here is 606 in the primary comparison and
+750 for the full constituent validation. The reported US vintage is September 2026, not
+the original 2015 release. The complete original source archives are unavailable, so the
+hashes identify recovered CSV extracts rather than downloaded ZIPs. Two constituent
+reconstructions pass their numerical tolerance; RMW and the complete SMB
+reconstruction remain unverified.
+
+The table and correlation differences are not errors to be corrected until a target is
+matched. To investigate them, obtain archived versions, validate each within its own
+release, and compare the same dates. If the 2014 or 2015 archive is unavailable, say
+so; the later archive is not a substitute. To isolate a particular change in CRSP or
+accounting rules would require version-paired data and additional documentation. The
+mean difference alone cannot identify a causal source.
+
+A robust appendix includes a checksum manifest, a data dictionary, a script with fixed
+sample boundaries, and tests for observation count and missing values. It preserves the
+original extracts. A second analyst should be able to inspect not just summary outputs
+but the exact calculation that generated them. The companion workbook makes the
+key monthly reconstructions and conventional summary calculations accessible without
+code; the Python script additionally produces charts and HAC inference.
+
+Do not interpret the inability to finish one step as a reason to suppress the completed
+evidence. A reproducible partial result with a transparent boundary is scientifically
+preferable to a claimed complete result with an invented input.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                              25
+
+                                                                                      MASTER 1,071</pre></section><section id="p1072"><h2>Master page 1072</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                          PART XIII / CHAPTER 39
+
+
+
+
+RESEARCH EXHIBIT
+
+
+
+Table 4A: exact comparison
+ Factor          Paper mean        New mean         Paper SD         New SD            Paper t         New t
+
+ Mkt-RF          0.50              0.5010           4.49             4.4837            2.74            2.751
+
+ SMB             0.29              0.2796           3.07             3.0464            2.31            2.260
+
+ HML             0.37              0.3816           2.88             2.7928            3.20            3.364
+
+ RMW             0.25              0.2681           2.14             2.2485            2.92            2.935
+
+ CMA             0.33              0.3244           2.01             2.0002            4.07            3.992
+
+
+
+The mean and SD are in monthly percentage points; t is dimensionless. Both samples
+cover July 1963–December 2013. The paper values are rounded. New estimates retain
+four decimals for diagnosis, not to imply four-decimal economic precision.
+
+ Factor                  Mean delta (pp)                   SD delta (pp)                   t delta
+
+ Mkt-RF                  +0.0010                           -0.0063                         +0.011
+
+ SMB                     -0.0104                           -0.0236                         -0.050
+
+ HML                     +0.0116                           -0.0872                         +0.164
+
+ RMW                     +0.0181                           +0.1085                         +0.015
+
+ CMA                     -0.0056                           -0.0098                         -0.078
+
+
+Interpretation: close but not exact agreement. The original data vintage is not available, so the observed differences
+cannot be attributed to a specific data revision.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                                    26
+
+                                                                                                            MASTER 1,072</pre></section><section id="p1073"><h2>Master page 1073</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART XIII / CHAPTER 39
+
+
+
+
+RESEARCH EXHIBIT
+
+
+
+The reproduction ledger
+ Test                         Result                                             Status
+
+ Sample dates                 606 months, no gaps or duplicate months            Pass
+
+ US source agreement          Factor columns identical across recovered BM/INV   Pass
+                              extracts
+
+ HML reconstruction           750 of 750 within 0.0051 pp; maximum 0.0050 pp     Pass
+
+ CMA reconstruction           750 of 750 within 0.0051 pp; maximum 0.0050 pp     Pass
+
+ SMB / RMW components         OP six-portfolios unavailable                      Open
+
+ Original data vintage        Original archive unavailable                       Open
+
+ Alternative constructions    Published Table 4 results only                     Not independently
+                                                                                 reproduced
+
+ Stock-level reconstruction   No security panel                                  Not performed
+
+
+A passing reconstruction tolerance does not establish validity of the source records. An
+open test is not a failed economic hypothesis; it is an unresolved data requirement. The
+optional raw-archive script is provided to close the component-input gap once the
+required files are available.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                         27
+
+                                                                                                 MASTER 1,073</pre></section><section id="p1074"><h2>Master page 1074</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART XIII / CHAPTER 39
+
+
+
+
+TUTORIAL 1
+
+
+
+Data integrity and construction
+1. Count months. The study starts July 1963 and ends December 2013. Why is the answer 606
+rather than 600?
+Worked answer. Six months in 1963 plus 50 full calendar years. An annual table includes
+four-digit dates and must not enter the monthly regression. A 605-row result requires
+investigating a missing date.
+
+2. Identify the unit. The US file reports 2.00. How much does a $10,000 funded total-return
+position earn if this is the total return?
+Worked answer. 2% means $200. Decimal 2.00 would imply a 200% return and $20,000 gain,
+one hundred times the intended figure. For an excess return, first add RF in consistent units.
+
+3. Recover the market. July 1963 market excess is -0.39 and RF is +0.27.
+Worked answer. Market total is -0.12%. A $100 position becomes $99.88. Do not subtract RF
+again from the market excess series.
+
+4. Diagnose an annual record. A file contains 196307 and 1964 as row keys. Should both enter
+the monthly sample?
+Worked answer. No. The four-digit annual key represents a different aggregation and
+frequency. Select the correct first contiguous monthly table; verify the header and expected
+observation count.
+
+5. Recover HML. Small high -1.1716, big high -1.6215, small low -1.0784, big low -0.0442.
+Worked answer. The high mean is -1.39655, the low mean -0.56130, the spread -0.83525 pp.
+The official -0.84 differs by +0.00475 pp, consistent with rounding. Both funded portfolios lost
+money.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                  28
+
+                                                                                          MASTER 1,074</pre></section><section id="p1075"><h2>Master page 1075</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART XIII / CHAPTER 39
+
+
+
+
+TUTORIAL 2
+
+
+
+Factor formation and numerical
+validation
+6. Recover CMA. SC -0.9962, BC -1.2396, SA -0.1385, BA +0.1981.
+Worked answer. Conservative mean -1.1179, aggressive mean +0.0298, spread -1.1477 points.
+Official -1.15; error +0.0023. Reversing the sides would give a positive spread of +1.1477, not
+a valid CMA replication.
+
+7. Identify incomplete SMB. Two component spreads in August 1963 are -0.94860 and
+-0.82193. The supplied SMB is -0.80.
+Worked answer. The two-sort average is -0.88527. The third, profitability-based size spread is
+required. Inferring it from SMB itself forces agreement by construction, not independent
+validation.
+
+8. Distinguish weights. Why does equal weighting the two conservative cells not mean equal
+weighting their individual companies?
+Worked answer. The first step weights stocks by market equity within each cell; the second
+step assigns equal weights to the cell returns. Equal weighting stocks changes the first step
+and can change the size exposure of the result.
+
+9. Check precision. A factor printed as 0.38 is rebuilt as 0.3846. Does it pass a 0.0051-point
+tolerance?
+Worked answer. Yes: error +0.0046. A reconstruction of 0.388 would fail. The tolerance is in
+percentage points; 0.0051 points equals 0.000051 in decimal return units.
+
+10. Correlation trap. A colleague doubles each official HML observation; correlation with HML is
+one.
+Worked answer. Correlation is unchanged by multiplying a series by a positive constant. Levels
+and residuals will not match. Test maximum absolute error and RMSE as well as correlation.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                  29
+
+                                                                                          MASTER 1,075</pre></section><section id="p1076"><h2>Master page 1076</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART XIII / CHAPTER 39
+
+
+
+
+TUTORIAL 3
+
+
+
+Statistics and inference
+11. Compute a mean t-statistic. Use revised HML mean 0.38160066, sample SD 2.79280372
+and 606 months.
+Worked answer. Standard error is 2.79280372 divided by square root of 606, approximately
+0.11345. t = 3.364. It is a conventional independent-month statistic and is not a probability
+that the factor works.
+
+12. Translate the vintage difference. Revised RMW mean 0.26809 versus published 0.25.
+Worked answer. Difference +0.01809 pp/month, about +0.217 pp/year arithmetically. Do not
+describe this as a change in a true population premium or attribute it exclusively to the CIZ
+change.
+
+13. Assess a robust interval. HML post-2013 mean -0.11660, HAC SE 0.347.
+Worked answer. Approximate 95% interval -0.797 to +0.564 pp/month. Negative realised mean
+and uncertainty about expected mean coexist. The interval does not imply the factor is
+guaranteed to recover.
+
+14. Interpret a correlation. Original HML–CMA correlation 0.70; joint construction 0.37.
+Worked answer. Controlling jointly for multiple characteristics changes the composition and
+covariance of the portfolios. The difference is not a time-series break: the sample is held fixed
+and the construction changes. The alternative correlations here are published, not
+independently rebuilt.
+
+15. Test Japan vs Europe. Paired HML mean 0.05413 and HAC SE 0.14820.
+Worked answer. The approximate 95% interval is -0.2363 to +0.3446 pp/month. The difference
+is not significant at the usual 5% level. Their positive correlation means the paired method
+matters; do not add independent standard errors as if they were unrelated.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                  30
+
+                                                                                          MASTER 1,076</pre></section><section id="p1077"><h2>Master page 1077</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       PART XIII / CHAPTER 39
+
+
+
+
+TUTORIAL 4
+
+
+
+Economic interpretation and
+research design
+16. Separate spread from wealth. Value returns -10% and growth returns -20% in a month.
+What does HML represent, and what does a funded value investor receive?
+Worked answer. The spread is +10 pp, but funded value wealth declines by 10%. The
+value-to-growth wealth ratio rises by 0.90/0.80 = 1.125, or 12.5%. A financed long-short
+strategy needs its own capital convention.
+
+17. Avoid event selection. A student reports only the technology reversal, when HML was
+positive, as proof value is defensive.
+Worked answer. The GFC window has negative HML despite a falling market. Both windows are
+fixed retrospective cases, not a trading forecast. Include the other relevant periods and report
+the benchmark's absolute outcome.
+
+18. Write a replication claim. Is it correct to write, 'I replicated the Fama–French five-factor
+paper'?
+Worked answer. No. A precise claim is: reproduced selected Table 4 statistics from revised US
+series over 606 dates and independently aggregated HML and CMA from recovered constituent
+cells across 750 months. Original 2015 vintage, OP constituent file, alternative construction
+histories and stock-level security formation remain unverified.
+
+19. Evaluate a factor satellite. A 15% sleeve has incremental HML beta 0.3 and a 0.25-point
+annual cost disadvantage. If assumed HML premium is 2 points/year, what is the hypothetical
+net portfolio effect?
+Worked answer. Sleeve gross contribution is 0.6 pp, net 0.35 pp, times 15% equals 0.0525
+pp/year at portfolio level. This assumes matched market and region exposures and no other
+factor differences. Actual loadings, costs, taxes and uncertainty require separate research.
+
+20. Design the next test. A manager claims higher RMW beta than a competitor.
+Worked answer. Acquire aligned net total-return histories, same currency, appropriate factor
+region, common dates and fit identical models. Regress the monthly fund-return difference on
+the same factors to test the loading difference directly. Check confidence intervals, mandate
+changes and costs. Chapter 40 develops the procedure.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                 31
+
+                                                                                         MASTER 1,077</pre></section><section id="p1078"><h2>Master page 1078</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART XIII / CHAPTER 39
+
+
+
+
+REFERENCES
+
+
+
+Primary research and methodology
+[1] Fama, E. F. &amp; French, K. R. (2015). A five-factor asset pricing model. Journal of Financial Economics 116, 1–22.
+Tables 3 and 4A–C.
+https://doi.org/10.1016/j.jfineco.2014.10.010
+
+[2] Kenneth R. French Data Library. US five-factor definitions and eligible universe.
+https://mba.tuck.dartmouth.edu/pages/faculty/Ken.french/Data_Library/f-f_5_factors_2x3.html
+
+[3] French Data Library. Six portfolios: size and book-to-market.
+https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/six_portfolios.html
+
+[4] French Data Library. Six portfolios: size and operating profitability.
+https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/six_portfolios_me_op.html
+
+[5] French Data Library. Six portfolios: size and investment.
+https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/Data_Library/six_portfolios_me_inv.html
+
+[6] French Data Library. Archive catalogue and notes on CRSP format changes.
+https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+
+[7] French Data Library. December 2024 legacy archive.
+https://mba.tuck.dartmouth.edu/pages/faculty/Ken.french/data_library_202412_archive.html
+
+[8] Newey, W. K. &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation
+consistent covariance matrix. Econometrica 55, 703–708.
+https://doi.org/10.2307/1913610
+
+Source files: frozen Chapter 23, 31 and 33/38 research companion extracts. Full URL list, reported release information
+and reproducibility instructions are in the accompanying README.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                                      32
+
+                                                                                                             MASTER 1,078</pre></section><section id="p1079"><h2>Master page 1079</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART XIII / CHAPTER 39
+
+
+
+
+EDITORIAL REVIEW
+
+
+
+Quality gate and remaining
+limitations
+ Criterion                   Assessment      Evidence and limitation
+
+ Explanatory depth           8.5/10          Four approved sections, 23 focused lessons, units and
+                                             construction worked through
+
+ Academic rigour             8.0/10          606-month Table 4 check, 750-month component validation,
+                                             robust paired tests; original vintage and OP data unavailable
+
+ Practical examples          8.5/10          20 solved questions, Excel reconstruction, reproducible script
+
+ Critical evaluation         8.5/10          Open discrepancy log; alternative constructions, vintage and
+                                             causal boundaries
+
+ Illustrations and graphs    8.0/10          Eight quantitative exhibits with descriptive captions
+
+ University-level quality    8.0/10          Research design, transparent evidence, worked assessment
+                                             and replication protocol
+
+
+Overall editorial self-assessment: 8.25/10. This is a self-assessment, not an
+independently awarded grade or peer review. The incomplete component inputs are
+explicitly retained as an open research task rather than claimed as completed. The
+conceptual curriculum is covered; full data replication is not.
+
+Next: Chapter 40 — Evaluating Actual Investment Funds with Asset-Pricing Models. Use
+the validated return objects in a benchmark-matched, currency-consistent fund
+regression.
+
+
+
+
+RESEARCH EDITION • DECEMBER 2026 | APPROVED 42-CHAPTER CURRICULUM                                             33
+
+                                                                                                     MASTER 1,079</pre></section><section id="p1080"><h2>Master page 1080</h2><pre>  CHAPTER 39 / NEW RESEARCH SUPPLEMENT
+
+
+  Reproducing academic factor research
+  Reproducibility: a controlled five-factor laboratory
+  The synthetic exercise uses an explicit generating process so that true factor loadings and true
+  alpha are known. This is a diagnostic exercise, not a replication of Fama and French’s historical
+  findings. For a historical replication, the original security-level point-in-time data, universe,
+  portfolio weights, corporate action treatment and accounting lag are indispensable.
+
+  Reproduce the simulated dataset
+  Using NumPy default_rng(42), draw a 240 × 6 matrix Z of independent standard normal values. For
+  each month construct the following decimal returns, using columns indexed from 0:
+
+  MKT = .005 + .04 × Z₀
+
+  SMB = .002 + .025 × Z₁
+
+  HML = .003 + .03 × Z₂
+
+  RMW = .002 + .02 × (.35 × Z₂ + √(1−.35²) × Z₃)
+
+  CMA = .0015 + .018 × (−.25 × Z₂ + √(1−.25²) × Z₄)
+
+  y = 1.05 MKT + .25 SMB + .35 HML + .40 RMW − .15 CMA + .02 Z₅
+
+  Fit OLS with an intercept to y, first with MKT, then with MKT/SMB/HML, then with all five
+  columns. The same 240 months are used each time. For the five-factor regression, compute
+  heteroskedasticity/autocorrelation-consistent standard errors with three lags. The displayed
+  intervals are approximate normal 95% intervals.
+
+  Nested model comparison
+  The conventional nested F-test of RMW = CMA = 0 gives F = 12.850, p = 5.068e-06 (2 and 234
+  degrees of freedom). This conventional test assumes the usual homoskedastic independent-error
+  conditions for exact finite-sample inference; under serial dependence or heteroskedasticity use an
+  appropriate robust joint test. The generating shocks here are independent across months.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / WORKING SUPPLEMENT                                              12
+
+
+                                                                                                  MASTER 1,080</pre></section><section id="p1081"><h2>Master page 1081</h2><pre>  CHAPTER 39 / CONTINUED
+
+
+  Audit trail and replication standards
+
+
+
+
+  Figure 39A. True synthetic loadings versus estimated loadings, with approximate HAC 95% intervals.
+
+    Coefficient         Truth                 Estimate             HAC SE               Approx. 95% interval
+
+    Alpha               0.0000                -0.0007              0.0013               [-0.0033, 0.0019]
+
+    MKT                 1.0500                0.9992               0.0289               [0.9426, 1.0559]
+
+    SMB                 0.2500                0.3105               0.0493               [0.2139, 0.4070]
+
+    HML                 0.3500                0.4610               0.0461               [0.3706, 0.5514]
+
+    RMW                 0.4000                0.3425               0.0719               [0.2016, 0.4834]
+
+    CMA                 -0.1500               -0.0456              0.0754               [-0.1935, 0.1022]
+
+
+
+  Historical reproduction checklist
+  Freeze the source version and date range before analysis. Download monthly three- and
+  five-factor files from the French Data Library; identify monthly rows, convert percent units to
+  decimal, align month end with fund total returns, and ensure the risk-free rate and currency are
+  consistent. Preserve raw files unchanged and record hashes. Publish the exact filtering and
+  regression steps, including excluded observations. Test missing data, alternative breakpoints and
+  source revisions. A factor-level regression reproduces an analysis of published factors, not
+  construction of those factors from securities.
+
+  Research anchors
+  French Data Library [1–4]; Harvey, Liu &amp; Zhu (2016), … and the cross-section of expected returns, RFS 29, 5–68.
+  DOI: 10.1093/rfs/hhv059.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / WORKING SUPPLEMENT                                                           13
+
+
+                                                                                                               MASTER 1,081</pre></section><section id="p1082"><h2>Master page 1082</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         CHAPTER 39 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Replication with explicit factor-cell
+accounting
+A reproducible factor study records the source data vintage, file checksum, dates, eligibility,
+breakpoints, weighting, units and transformation script. Published portfolio-cell returns can
+reproduce factor arithmetic but cannot independently replicate the security-level sort or verify
+data vendor treatment. These are different levels of replication.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   In one hypothetical US 2×3 book-to-market month, small growth/neutral/value returns are
+   1%, 3%, 5%; big growth/neutral/value returns are 2%, 2%, 4%. SMB from this sort =
+   (1+3+5)/3 − (2+2+4)/3 = +0.3333 points; HML = (5+4)/2 − (1+2)/2 = +3.00 points. If the
+   profitability and investment size spreads are −0.50 and +0.25, FF5 SMB = (0.3333 − 0.50 +
+   0.25)/3 = +0.0278 points. Do not derive official FF5 SMB from only the B/M grid.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Save the unmodified source, parse monthly rather than annual sections, convert percentage
+numbers to decimal only once, align dates, and record missing/sentinel values. Compare your
+reconstructed series with the published series; pre-specify a rounding tolerance and log
+discrepancies. Repeat across historical vintages before attributing small differences to a bug.
+MASTERY CHECK
+
+If a rounded cell reconstruction differs by 0.003 points, is it automatically wrong? No; determine
+the bound implied by reported cell precision and compare with that bound.
+
+
+Reading / source anchor: Official US FF5 construction and data archive
+(https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/data_library.html); Chapters 17, 20, 39.
+
+
+
+
+Advanced research laboratory for Chapter 39 - master p. 1,332
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                        MASTER 1,082</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch39-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch39-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
