@@ -1,0 +1,906 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The development of CAPM</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The development of CAPM</h1><p>Chapter 10 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 277–294. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 277–294, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Equilibrium</h3><p>Treynor and Sharpe connect portfolio risk to market prices. Market clearing links individual choices to aggregate supply under restrictive assumptions.</p><small>Master pages 277–279</small></article><article><h3>Beta</h3><p>Beta measures covariance with the market divided by market variance. Zero beta is not zero total risk; diversifiable uncertainty can still matter to households.</p><small>Master pages 280–281</small></article><article><h3>Security market line</h3><p>Expected return equals safe rate plus beta times expected market premium under CAPM. Capital market line instead uses total volatility of efficient portfolios.</p><small>Master pages 282–283</small></article><article><h3>Regression</h3><p>Sample beta and alpha depend on the benchmark and estimation period. A slope alone does not establish the model's expected-return restriction.</p><small>Master pages 283–285</small></article><article><h3>Research</h3><p>Historical US small-cap comparisons, paired bootstrap and controlled noisy-alpha simulations answer different questions. Resampling cannot create unprecedented crises; simulations inherit assumptions.</p><small>Master pages 286–290</small></article><article><h3>Limitations</h3><p>Market proxies and financing constraints matter. CAPM is a testable benchmark, not a guarantee of realised returns.</p><small>Master pages 291–294</small></article></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>CAPM prices market exposure under restrictive assumptions.</li><li>Beta is not total volatility.</li><li>Expected return equals safe rate plus beta times market premium.</li><li>Security market line differs from capital market line.</li><li>Estimated alpha is noisy and benchmark-dependent.</li><li>CAPM is a model, not a guarantee.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="277">277</option><option value="278">278</option><option value="279">279</option><option value="280">280</option><option value="281">281</option><option value="282">282</option><option value="283">283</option><option value="284">284</option><option value="285">285</option><option value="286">286</option><option value="287">287</option><option value="288">288</option><option value="289">289</option><option value="290">290</option><option value="291">291</option><option value="292">292</option><option value="293">293</option><option value="294">294</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p277"><h2>Master page 277</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART IV / CHAPTER 10
+
+
+
+
+ Chapter 10 — The
+ development of CAPM
+ The Science of Evidence-Based Investing · Part IV · The Capital Asset Pricing
+ Model
+
+ Reconstructed reading edition from the saved Chapter 10 document. The original
+ embedded PDF was located, but could not be transferred into the compilation
+ workspace. The chapter's conceptual sequence, worked cases, reported research
+ results and reference trail are retained in reflowed form; the illustrations are
+ recreated from the documented examples.
+
+ A fund earns 12% in a year when the market earns 10% and cash earns 3%. Its
+ manager claims two percentage points of outperformance. A trustee replies that the
+ fund took 40% more market risk than the index. Both statements could be true. If the
+ trustee’s beta estimate of 1.4 is a fair description of the exposure, the market paid 7
+ percentage points above cash that year. Taking 1.4 times that exposure gives 9.8
+ points above cash, or 12.8% in total. The manager beat the index and still finished 0.8
+ points behind a risk-matched benchmark.
+
+ That calculation raises two questions. Why use market exposure to decide what return
+ was reasonable? And how well did the trustee really know the fund’s beta before
+ seeing the result? The first is a question about equilibrium prices. The second is a
+ question about evidence. CAPM becomes much easier to use once the two are kept
+ separate.
+
+ Learning outcomes. Explain why a diversified investor cares about covariance,
+ derive the meaning of beta from a small table of outcomes, distinguish the capital and
+ security market lines, and judge a manager or a project using a risk-matched
+ comparison. The examples use percentages and dollars without formal derivations.
+ The historical laboratory and simulations below report the results preserved in the
+ saved chapter; the underlying companion is available from the original saved page.
+
+
+
+ 10.1 From a portfolio decision to market
+ equilibrium
+
+ Why the marginal buyer matters
+ Imagine a local manufacturer whose only factory faces flood risk. Its owner has
+ invested her savings in the business and depends on it for her salary. A flood could
+ simultaneously destroy her income and a large part of her wealth. A pension fund
+ buying a tiny stake in the same company bears a different economic exposure. If the
+
+
+
+
+Recovered chapter • December 2026                                                Chapter 10 / 1
+
+                                                                                     MASTER 277</pre></section><section id="p278"><h2>Master page 278</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART IV / CHAPTER 10
+
+
+
+ flood is local and the fund owns thousands of unrelated businesses, the factory’s
+ damage makes little difference to its total return. If the causes of the loss also hurt
+ many other holdings, the fund has much more reason to demand compensation.
+
+ There are two distinct financial consequences here. The expected cost of flood damage
+ reduces what a buyer expects to receive and can lower today’s price. The risk
+ premium compensates for uncertainty that changes the risk of the buyer’s portfolio.
+ An event with a known average cost can affect the first calculation even when its
+ random variation has little influence on the second. Executives still have sound
+ reasons to invest in drainage or insurance. Preventing damage can raise expected
+ cash flows, preserve access to finance or protect workers.
+
+ Chapter 8 asked which portfolio an investor would choose at given prices. Chapter 9
+ added a risk-free asset and showed how investors could hold the same risky mix in
+ different amounts. CAPM takes one further step. The quantities investors collectively
+ want to hold must match the assets available for them to own. If everybody wants
+ more of the same scarce claim at the quoted price, they cannot all buy it there. Price
+ changes until demand and supply are compatible.
+
+ What the original authors contributed
+
+  Contribution         Question to take to the paper                Why the distinction matters
+
+                                                                    His early manuscripts circulated before
+  Jack Treynor,        Can market value incorporate the risk a      the familiar journal sequence. Publication
+  early 1960s          security bears in a diversified portfolio?   dates give an incomplete intellectual
+                                                                    history. [1]
+
+                       What changes when investors who can
+                                                                    His graphical argument connects portfolio
+  William Sharpe,      combine a safe asset and a risky
+                                                                    selection to prices and separates total
+  1964                 portfolio must collectively clear the
+                                                                    from systematic risk. [2]
+                       market?
+
+                                                                    His treatment also asks how a proposed
+  John Lintner,        How do portfolio risk and the pricing of
+                                                                    investment interacts with the other assets
+  1965                 risky claims bear on capital budgets?
+                                                                    and projects a company owns. [3]
+
+                       Which prices and allocations can hold        He sets out a general-equilibrium model
+  Jan Mossin, 1966     simultaneously in a competitive              with investors choosing among risky
+                       exchange economy?                            claims. [4]
+
+
+ Read Sharpe’s opening discussion alongside his section on individual assets. The
+ graph that describes efficient portfolios does not describe every individual security.
+ Then read the opening of Lintner’s paper and his capital-budgeting discussion. A
+ company choosing a project cares about its cash flows and how they interact with
+ existing projects. Finally, read Mossin’s statement of the exchange problem. The
+ authors approach related results from different starting points. Treating them as three
+ independent empirical confirmations would give a theoretical argument evidential
+ weight it has not yet earned.
+
+
+
+
+Recovered chapter • December 2026                                                                    Chapter 10 / 2
+
+                                                                                                         MASTER 278</pre></section><section id="p279"><h2>Master page 279</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                      PART IV / CHAPTER 10
+
+
+
+ How the assumptions do the work
+ First, individuals compare portfolios over a common horizon using expected return
+ and variance. They share beliefs about returns and how assets move together. They
+ can trade the same divisible assets without material taxes, transaction costs or
+ position restrictions, and can borrow or lend at a common risk-free rate. Prices are
+ competitive. Under the usual regularity conditions, they identify the same tangency
+ portfolio of risky assets. A cautious investor puts less capital in it. A risk-tolerant
+ investor can borrow to hold more.
+
+ Now add up the risky positions. If every holder puts 8% of each risky dollar in a
+ company, the company accounts for 8% of aggregate risky holdings. Clearing requires
+ those holdings to equal the market value of the company’s outstanding claims in the
+ specified asset universe. This is the point at which a risky portfolio becomes the
+ market portfolio. With different tax treatment or borrowing costs, investors can
+ rationally hold different risky mixes. Aggregate holdings must still add up, but the
+ portfolio of one investor need no longer represent the marginal choice of all the
+ others.
+
+ Finally, consider a small switch from the market portfolio into an individual asset,
+ financed by reducing the market holding. The asset’s incremental contribution to risk
+ depends on how it moves with the rest of the portfolio. A fair equilibrium price must
+ give an expected reward consistent with that contribution. If an asset offered extra
+ expected return for the same marginal risk, investors would want more at its current
+ price. As its price rose, the expected return for a given future payoff would fall. This is
+ an equilibrium argument about expected payoffs. It promises neither an instant price
+ correction nor a guaranteed arbitrage profit.
+
+ Seeing beta in four possible outcomes
+ Suppose a year can be either weak or strong for the whole market, and a company can
+ independently have a good or bad year for a product launch. Give the four
+ combinations equal probability. The safe return is 3%. All entries below are invented
+ total returns.
+
+  Economy                      Launch                        Market                Company
+
+  Weak                         Disappoints                     −8%                     −20%
+
+  Weak                         Succeeds                        −8%                       +4%
+
+  Strong                       Disappoints                    +24%                     +12%
+
+  Strong                       Succeeds                       +24%                     +36%
+
+
+ Average the two company returns in the weak economy. The result is −8%. In the
+ strong economy the average is +24%. Moving from the weak economy to the strong
+ economy raises both average returns by 32 percentage points. That one-for-one
+ sensitivity gives the company a market beta of 1 in this constructed population. The
+
+
+
+
+Recovered chapter • December 2026                                                   Chapter 10 / 3
+
+                                                                                        MASTER 279</pre></section><section id="p280"><h2>Master page 280</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART IV / CHAPTER 10
+
+
+
+ market’s mean is 8%, and so is the company’s. Yet the company has 20% volatility
+ against the market’s 16%. Each possible launch outcome moves the company another
+ 12 points away from the corresponding market outcome.
+
+ The numbers explain the difference between beta and correlation. The company’s
+ correlation with the market is 0.80. Its volatility is 1.25 times the market’s.
+ Multiplying those two quantities gives a beta of 1. The market accounts for 64% of the
+ company’s variance in this one-factor example. Beta describes the slope of the
+ relationship. Correlation describes how closely the points align. The unexplained share
+ of variance measures the scatter around the line. These statistics answer three
+ different questions about the same four observations.
+
+
+
+
+ Suppose two identical companies face independent launch outcomes but the same
+ economic shock. In an equal-weight portfolio the launches can offset one another.
+ Across many independent launches, the variance contributed by the average launch
+ surprise declines roughly in proportion to the number of companies. The shared
+ economic shock reaches every holding and survives that averaging. If the launches
+ depend on the same regulator, a common manufacturing process or a shared source of
+ credit, independence is a poor assumption. A residual measured against one index can
+ contain another common exposure.
+
+ The risk-free rate, the premium and the price
+ Use a one-year risk-free rate of 3% and an expected market return of 8%. The market
+ is expected to pay 5 points above cash. A beta of 0.7 carries seven-tenths of that model
+ premium, or 3.5 points, giving an expected total return of 6.5%. A beta of 1.5 carries
+ 7.5 points above cash and an expected total return of 10.5%. These are arithmetic one-
+ period expectations. The expected market premium is an input, not a number CAPM
+ supplies for free.
+
+ A negative-beta claim shows why a low expected return can make economic sense. At
+ beta −0.4 the model assigns an expected return of 1% in this example. A diversified
+ investor accepts less than cash on average because the claim tends to help when the
+
+
+Recovered chapter • December 2026                                                Chapter 10 / 4
+
+                                                                                     MASTER 280</pre></section><section id="p281"><h2>Master page 281</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                      PART IV / CHAPTER 10
+
+
+
+ market does poorly. The claim can be volatile and can lose money even in a particular
+ market decline. Zero beta likewise means zero linear covariance with the market. A
+ coin toss independent of the market can be very risky to the person taking it.
+
+ A price example makes the premium tangible. Suppose two one-year equity claims
+ have the same expected payoff of $108. Give one a required return of 8% and the
+ other a required return of 10.5%, consistent with their assumed betas. The first is
+ worth $100. The second is worth about $97.74. A smaller purchase price is what
+ allows the same average payoff to offer a larger prospective return. This comparison
+ takes the two required returns as given. In a full equilibrium, prices, return betas and
+ the composition of the market have to be mutually consistent.
+
+
+
+ 10.2 Two different lines
+
+ The capital market line describes efficient portfolios
+ Continue to assume expected market return of 8%, market volatility of 16% and a
+ certain cash return of 3%. A $100 investor who places $50 in the market and $50 in
+ cash expects $105.50 at year end. Every market surprise is halved because only $50
+ experiences it. Volatility falls to 8%. At the other extreme, a $100 investor who
+ borrows $50 at the common model rate can buy $150 of the market. Expected wealth
+ after repaying $51.50 is $110.50. Volatility becomes 24%. Draw a line through these
+ choices with total volatility on the horizontal axis. This is the capital market line, or
+ CML.
+
+ The slope tells us how much expected excess return these efficient portfolios offer per
+ point of volatility. Moving from cash to the market adds 5 points of expected return for
+ 16 points of volatility. The slope is 0.3125. A proposed portfolio expected to earn 8%
+ with volatility of 20% is below the line. The investor could attain the same expected
+ return with 16% volatility by holding the market. The inefficient portfolio may still be
+ fairly priced security by security.
+
+
+
+
+Recovered chapter • December 2026                                                   Chapter 10 / 5
+
+                                                                                        MASTER 281</pre></section><section id="p282"><h2>Master page 282</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IV / CHAPTER 10
+
+
+
+ The security market line prices market exposure
+ Plot expected return vertically again, but replace total volatility on the horizontal axis
+ with market beta. The line starts at 3% when beta is zero and passes through 8%
+ when beta is one. Each additional unit of beta carries 5 percentage points of expected
+ return. This security market line, or SML, describes the model’s expected returns for
+ individual securities as well as portfolios. An individual security’s distance from the
+ line would matter for the pricing theory if its true expected return and true beta were
+ known. A historical average and fitted beta carry estimation error.
+
+                                    Market          Total    Expected   Position on the two
+  Position
+                                      beta      volatility     return   diagrams
+
+  Cash                                    0.0         0%         3.0%   Origin of both risk scales
+
+  Half market, half cash                  0.5         8%         5.5%   On both lines
+
+  Market                                  1.0        16%         8.0%   On both lines
+
+  Launch-sensitive                                                      On the SML, below the
+                                          1.0        20%         8.0%
+  company                                                               CML
+
+                                                                        On the SML, below the
+  Biotechnology company                   0.7     26.49%         6.5%
+                                                                        CML
+
+  150% market, financed
+                                          1.5        24%        10.5%   On both lines
+  at 3%
+
+
+ For the hypothetical biotechnology company, the market-linked part has 11.2%
+ volatility. Add an independent company-specific surprise with 24% volatility.
+ Independent variances add, producing about 26.49% total volatility. The larger spread
+ of outcomes does not increase its model-implied market premium. Concentrating a
+ personal portfolio in this company creates a genuine risk of loss, whether the market
+ rewards that concentration or not.
+
+
+
+
+Recovered chapter • December 2026                                                         Chapter 10 / 6
+
+                                                                                              MASTER 282</pre></section><section id="p283"><h2>Master page 283</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                      PART IV / CHAPTER 10
+
+
+
+ There is a third graph that is often mistaken for one of these two. A regression
+ scatterplot puts a market’s realised excess returns on the horizontal axis and a fund’s
+ realised excess returns on the vertical axis. Each point is a date. The slope is an
+ estimated beta. On an SML plot each point is a different asset or portfolio, and the
+ slope represents the expected market premium. Changing what a dot stands for
+ changes the economic question completely.
+
+ What changes when borrowing costs more
+ Suppose the investor financing a $150 market holding pays 6% on the $50 loan. On
+ average the risky position becomes $162, the debt becomes $53, and investor wealth
+ reaches $109. Expected return falls to 9%. The exposure to market surprises remains
+ one and a half times that of the market over this fixed one-year loan. The financing
+ spread trims 1.5 points from the return on the investor’s own $100. If the market
+ actually falls 20%, the position ends at $120 before debt repayment and $67 after it. A
+ better financing assumption changes the benchmark even though the beta arithmetic
+ is unchanged.
+
+ Black’s zero-beta model explores how a linear relation between expected return and
+ beta can survive under alternative financing assumptions. In the version without a
+ risk-free asset, the intercept is the expected return of a portfolio with zero covariance
+ with the efficient market portfolio. That portfolio can have substantial variance. It is
+ not interchangeable with a bank balance. For illustration, keep the market at 8% and
+ raise the zero-beta intercept from 3% to 5%. The implied premium per unit of beta
+ falls to 3 points. The predicted return at beta 0.5 rises from 5.5% to 6.5%, while at
+ beta 1.5 it falls from 10.5% to 9.5%. This rotation illustrates an economic mechanism.
+ It does not establish why any observed line is flat. [5]
+
+
+
+ 10.3 Using beta and alpha
+
+ What a regression estimates
+ For each date, take the fund’s total return and subtract cash for the same period. Do
+ the same for the market. A fitted line summarises their relationship. Its slope is how
+ much higher the fitted fund excess return is for a one-percentage-point increase in the
+ market excess return. Its intercept, alpha, is the fitted fund excess return when the
+ market excess return is zero. An intercept of one point with annual data means one
+ percentage point per year in this arithmetic regression. Monthly estimates require a
+ stated convention before they are reported annually.
+
+ A fitted observation has three parts: cash, the realised market excess return scaled by
+ estimated beta, and estimated alpha. The difference between the observed return and
+ that fitted value is the residual for that date. A zero-alpha benchmark leaves out the
+ fitted alpha. Its one-period gap therefore equals the fitted intercept plus the residual if
+ the same beta is used. This is why a single good or bad year is a poor estimator of
+ persistent alpha. In an ordinary least-squares regression with an intercept, residuals
+ average to zero over the fitted sample by construction. A model can satisfy that
+ property and still explain relatively little.
+
+
+Recovered chapter • December 2026                                                   Chapter 10 / 7
+
+                                                                                        MASTER 283</pre></section><section id="p284"><h2>Master page 284</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART IV / CHAPTER 10
+
+
+
+ An investor can estimate beta for risk management without adopting CAPM’s claim
+ about expected returns. A slope says how variables moved together in a sample. The
+ statement that market exposure alone sets expected compensation is a separate
+ economic hypothesis. The distinction becomes central in Fama–French models. An
+ omitted exposure such as small-company or value risk can appear partly in the market
+ slope if correlated with the index, partly in the intercept if it carries a premium, and
+ partly in the residual. A positive one-factor intercept cannot identify the mechanism.
+
+ The deceptively successful manager revisited
+ Return to the opening fund. With 12% earned versus a 10% market, a marketing sheet
+ can correctly report +2 points of raw outperformance. With cash at 3% and beta fixed
+ at 1.4 before the year, the risk-matched benchmark is 12.8% and the realised gap is
+ −0.8 points. If an equally defensible beta were 1.1, the benchmark would instead be
+ 10.7% and the gap +1.3 points. The change in verdict comes entirely from the
+ exposure estimate.
+
+    Beta assumed before the             Cash   Market excess   Risk-matched        Manager’s
+                     period           return          return           total            gap
+
+                              1.0         3%             7%           10.0%            +2.0 pp
+
+                              1.1         3%             7%           10.7%            +1.3 pp
+
+                              1.4         3%             7%           12.8%            −0.8 pp
+
+
+ Jensen applied a market-adjusted performance measure to 115 US open-end mutual
+ funds over 1945–1964, using the years available for each fund. He reported a mean
+ estimated intercept net of expenses of approximately −1.1% per year in his
+ continuously compounded convention. The relevant comparison is each fund’s return
+ relative to its model-implied benchmark, averaged across the sample. It is a historical
+ result for that set of funds. It does not tell us whether the manager in our example
+ showed skill, nor is it directly comparable to an arithmetic one-year gap. [6]
+
+ A trustee auditing this manager should ask which benchmark matches the strategy,
+ whether fund and benchmark include distributions, how costs are treated, and
+ whether beta was estimated before or after the result. A high-beta manager in a bull
+ market can look talented on a raw-return league table. A genuine skill signal would be
+ more persuasive if it persisted after costs on subsequent data and survived reasonable
+ changes in the benchmark.
+
+ An Australian geared equity mandate
+ Consider $100 of investor capital, of which $30 buys an Australian geared sleeve with
+ a 55% loan-to-asset ratio and $70 buys an ungeared overseas equity sleeve. Use a
+ common global equity benchmark measured in AUD. Suppose the underlying
+ Australian shares have a beta of 0.8 to that benchmark and the overseas shares have
+ beta 1.1. These are hypothetical inputs. At that instant, $30 supports approximately
+
+
+
+
+Recovered chapter • December 2026                                                     Chapter 10 / 8
+
+                                                                                          MASTER 284</pre></section><section id="p285"><h2>Master page 285</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                     PART IV / CHAPTER 10
+
+
+
+ $66.67 of domestic assets and $36.67 of financing. If the financing has zero
+ benchmark beta, the domestic assets contribute about 0.533 to account beta. The
+ overseas sleeve contributes 0.770. The result is approximately 1.303.
+
+ The denominator is the investor’s $100 of net capital. That is why the domestic weight
+ applied to its underlying share beta is about 66.7%. If a published fund beta already
+ measures its geared units, applying the leverage multiplier again counts the same
+ borrowing twice. If the domestic beta was measured against an Australian index and
+ the overseas beta against a USD technology index, the two coefficients cannot simply
+ be added. Re-estimate both against the same benchmark, in the same currency, with
+ aligned observation dates and cash rates.
+
+ A leveraged ETF supplies a different measurement problem. A hypothetical index
+ rising 10% and then falling 9.09% ends approximately where it began. A frictionless
+ product targeting three times each daily return would rise 30% and then fall about
+ 27.27%, leaving roughly $94.55 of an initial $100. A daily target against a sector index
+ also targets a different risk from the world market. The product’s stated multiple
+ alone cannot establish its annual global-market beta, alpha or expected compound
+ growth. [7]
+
+ The hurdle rate belongs to the project
+ Imagine an all-equity, one-year AUD investment with no interim distributions. Project
+ A operates an essential contracted service. Project B sells discretionary products with
+ strongly cyclical demand. Both cost $100 and both promise an expected year-end cash
+ flow of $109. Suppose comparable operating exposures imply equity betas of 0.6 for A
+ and 1.6 for B. With a 3% nominal AUD safe rate and 5% expected market premium,
+ their required equity returns are 6% and 11%. The present values are approximately
+ $102.83 and $98.20. Against the same $100 price, the first clears its hurdle and the
+ second falls short.
+
+ Using a single company-wide 8% hurdle would value both at $100.93 and approve
+ both. A conglomerate repeatedly using its average hurdle can encourage its riskier
+ divisions to expand and discourage sufficiently attractive safer projects. In practice
+ the betas are estimates. A pure-play approach starts with comparable businesses,
+ distinguishes their business exposure from their financing, then maps that business
+ exposure to the project’s planned financing. Changes in customer contracts or
+ operating leverage can undermine a seemingly close comparison. [3, 8]
+
+ The cash flows must match the discount rate. Equity cash flows after debt payments
+ can be discounted at the cost of equity. Cash flows available to all capital providers
+ require a consistent enterprise valuation approach. Nominal AUD cash flows require a
+ nominal AUD rate, with a coherent market and premium convention. A guessed beta
+ quoted to three decimal places adds very little precision if the project’s demand
+ sensitivity is uncertain.
+
+
+
+
+Recovered chapter • December 2026                                                  Chapter 10 / 9
+
+                                                                                       MASTER 285</pre></section><section id="p286"><h2>Master page 286</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART IV / CHAPTER 10
+
+
+
+
+ Historical laboratory: sixty years of US small-
+ company returns
+
+ The benchmark and the experiment
+ Use the US small-cap bottom-decile series as the asset, the S&amp;P 500 including
+ dividends as the market proxy, and the three-month Treasury bill series as the cash
+ proxy. Use calendar years 1966–2025, the first sixty-year span ending in 2025 that
+ begins in the year of Mossin’s publication. All three series are in nominal USD and
+ come from the same NYU Stern table. The provider uses the average bill rate over
+ each year as its proxy. That is observable retrospectively. It is not a guaranteed one-
+ year investment rate known in January. The inputs are annual table entries rounded to
+ two decimals. [9]
+
+ The S&amp;P 500 represents large US companies. The small-cap series is itself a risky
+ equity portfolio that shares some economic shocks with large companies, while
+ potentially bearing size, liquidity and industry exposures the proxy misses. The broad
+ theoretical market portfolio includes far more. No fund manager is involved in
+ constructing the regression, so interpreting a positive residual as stock-picking skill
+ would be a category mistake.
+
+ For each year, subtract the bill figure from each equity series. Fit a straight line to the
+ sixty resulting pairs, allowing an intercept. The estimates below are original chapter
+ calculations on those published observations. They are preserved as previously
+ reported; the full annual data have not been rerun for this compilation.
+
+  Fitting period                    Years   Beta         Annual alpha             Variation explained
+
+  1966–2025                           60    1.160              +1.45 pp                         42.4%
+
+  1966–1995                           30    1.424              +2.51 pp                         46.5%
+
+  1996–2025                           30    0.967              +0.90 pp                         41.5%
+
+
+ Over the full sample, market excess returns averaged 7.22 points per year and small-
+ cap excess returns averaged 9.83. At the estimated beta, roughly 8.38 points of that
+ small-cap mean correspond to exposure to the proxy. The remaining 1.45 points are
+ the fitted intercept. About 42% of the year-to-year variance in small-cap excess returns
+ lines up with the fitted market component. The unexplained variation is economically
+ substantial: the regression residual standard deviation is about 23.16 points per year.
+ A mean difference can be small compared with the dispersion of individual years.
+
+ Read three observations before interpreting the line
+
+  Calendar year         Market less bills    Small caps less bills   Fitted excess return    Residual
+
+  1967                          +19.51 pp             +111.58 pp               +24.09 pp    +87.49 pp
+
+  2008                          −37.95 pp               −46.08 pp              −42.57 pp     −3.51 pp
+
+
+
+
+Recovered chapter • December 2026                                                           Chapter 10 / 10
+
+                                                                                                 MASTER 286</pre></section><section id="p287"><h2>Master page 287</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART IV / CHAPTER 10
+
+
+
+  Calendar year         Market less bills   Small caps less bills   Fitted excess return    Residual
+
+  2024                          +19.70 pp               +3.52 pp              +24.31 pp    −20.79 pp
+
+
+ In 2008 small caps lost 44.68% in total. Their fitted excess return is −42.57 points,
+ and adding the 1.40% cash proxy gives a fitted total of −41.17%. A loss of more than
+ 40% can therefore sit fairly close to the fitted line. Contrast 1967 and 2024. Their
+ market excess returns were within 0.2 points of each other. Their small-cap excess
+ returns differed by more than 108 points. Beta alone is plainly a poor description of all
+ the risks in the small-cap holding.
+
+
+
+
+ A point far above the line has a large residual. A point with an unusual horizontal
+ coordinate can have substantial statistical leverage. To see which observation actually
+ changes the slope, refit the model sixty times, omitting one year on each pass.
+ Omitting 2003 makes the largest absolute change to beta, lowering it from about
+ 1.160 to 1.090. The largest absolute residual belonged to 1967. Disagreement
+ between those two rankings is expected: influence on a slope depends on horizontal
+ position as well as vertical error. Neither observation should be silently deleted from a
+ historical record.
+
+ What could a trustee have known beforehand?
+ The full-sample regression uses returns from both sides of any historical event. To
+ construct an attribution using an exposure estimate available before the year, fit beta
+ using the preceding twenty annual observations. Freeze that beta for the next year.
+ After the year ends, use its observed market and bill returns to calculate a zero-alpha
+ benchmark. Run this from 1986 through 2025, giving forty evaluations. This is out-of-
+ sample for the beta estimate. It remains ex-post attribution because the year’s actual
+ market return enters the benchmark.
+
+
+
+
+Recovered chapter • December 2026                                                          Chapter 10 / 11
+
+                                                                                                MASTER 287</pre></section><section id="p288"><h2>Master page 288</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART IV / CHAPTER 10
+
+
+
+
+Research workshop: paired bootstrap
+
+ Year           Training years              Prior beta         Matched return       Actual              Gap (pp)
+
+ 1986           1966–1985                   1.616              +26.09%              +2.09%              −24.00
+
+ 2003           1983–2002                   0.616              +17.86%              +91.23%             +73.37
+
+ 2025           2005–2024                   1.189              +20.34%              +16.53%             −3.81
+
+
+The forty signed gaps average −2.08 pp per year; mean absolute gap 15.84 pp. The +1.45 pp full-sample intercept uses
+different years and exposure rules. Compare prespecified beta windows over the same evaluation years to isolate the
+window effect. Prior twenty-year betas range 0.616–1.616; adjacent windows share 19 observations, so smoothness is
+partly mechanical. Annual observations cannot resolve intrayear liquidity or drawdowns; higher-frequency estimates
+introduce infrequent-trading choices.
+
+Resampling the historical record
+Draw paired observations from the 60-year historical input register (master p. 1,401). For block
+length k, draw ceiling(60/k) uniform start dates on 0–59, append consecutive dates modulo 60,
+truncate at 60 and fit an intercept and slope. Keep market and small-stock excess returns paired.
+Each row uses 10,000 resamples and a separate NumPy PCG64 default_rng seed 10100+k. These
+fresh outputs supersede the original unseeded numerical table.
+
+ Block (years)            Beta 95% range                                 Annual alpha 95% (pp)
+
+ 1                        0.822 to 1.505                                 -4.08 to +7.46
+
+ 3                        0.850 to 1.485                                 -5.41 to +8.70
+
+ 5                        0.831 to 1.513                                 -5.53 to +8.86
+
+
+What the intervals mean
+The annual intercept is an arithmetic percentage-point estimate, not a compound return. The
+percentile intervals describe sampling uncertainty under this resampling design. They depend on
+the market proxy, stationarity and how well the selected blocks preserve dependence. The
+2025-to-1966 wrap is synthetic. More draws reduce Monte Carlo noise, not historical uncertainty.
+
+All three fresh alpha intervals contain zero. See the reproducibility record for the independent regression checks.
+Historical source: NYU Stern, historical returns on stocks, bonds and bills
+
+
+
+
+MARKET-EVIDENCE REVIEWED EDITION / DECEMBER 2026                                                              MASTER 288</pre></section><section id="p289"><h2>Master page 289</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IV / CHAPTER 10
+
+
+
+
+Controlled experiment: noisy alpha
+A controlled world where true alpha is known
+For each horizon n, seed NumPy default_rng with 10200+n. Generate 10,000 independent n-month
+market histories from Normal(0.004, 0.04²), then generate equally shaped independent residuals
+from Normal(0, 0.04²). Fund excess return equals market excess return plus the residual. Estimate
+alpha and beta separately for each history. Multiply monthly alpha in decimal units by 1,200 to
+report annual percentage points. True beta is one and true alpha is zero.
+
+ Months        Beta 95% range               Annual alpha 95% (pp)            Alpha &gt; +3 pp
+
+ 36            0.658 to 1.340               -15.96 to +15.90                 35.67%
+
+ 120           0.822 to 1.181               -8.62 to +8.71                   25.57%
+
+
+Decision lesson
+Longer histories tighten the sampling distribution but do not remove estimation error. The share
+above three points is the probability of crossing an economic hurdle in this model, not a test
+calibrated at 5%. These are new experiments, not recovered original draws. Every draw is
+reproducible from the specified algorithm and seed.
+
+Critical limits
+Independent normal shocks, constant beta and a stable market distribution exclude changing
+exposures, skew, serial dependence, survival bias and real trading costs. By contrast, the block
+bootstrap samples observed historical return pairs. Its historical sampling design preserves some
+dependence in the observed record.
+
+
+
+
+MARKET-EVIDENCE REVIEWED EDITION / DECEMBER 2026                                          MASTER 289</pre></section><section id="p290"><h2>Master page 290</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART IV / CHAPTER 10
+
+
+
+ Historical resampling cannot generate an unprecedented crisis. A controlled simulation has a known
+ true alpha, but inherits its own assumptions. The methods answer complementary questions.
+
+
+
+
+ What a cross-sectional test adds
+ A single asset’s time-series regression estimates sensitivity and a conditional intercept
+ against a chosen proxy. CAPM makes a stronger claim across assets: expected returns
+ should rise with beta at a slope equal to the market premium. Fama and French
+ illustrate a test in their 2004 review. Each December they estimated US stock betas
+ using two to five years of earlier monthly returns, formed ten value-weighted
+ portfolios from those rankings, then recorded the following year’s portfolio returns.
+ Repeating the procedure produced 912 months for 1928–2003. They compared each
+ portfolio’s average annualised monthly return with the prediction based on its post-
+ ranking beta. [10]
+
+  Published endpoint                CAPM prediction   Observed average     Observed less predicted
+
+  Lowest prior-beta portfolio                 8.3%                11.1%                       +2.8 pp
+
+  Highest prior-beta portfolio               16.8%                13.7%                       −3.1 pp
+
+
+ The predicted endpoint spread was 8.5 points. The observed spread was 2.6 points.
+ The higher-beta portfolio still earned more on average. The challenge for the model is
+ the magnitude of the reward for additional beta. This published comparison uses
+ different securities, timing, weights, return frequency and a different market proxy
+ from our small-cap lab. The chapter’s calculations reproduce neither their ten
+ portfolios nor their figure. Each exercise answers a distinct question. [10]
+
+ Roll’s critique explains why a failed prediction admits more than one interpretation. A
+ test using an equity index tests the joint adequacy of the pricing relation and the proxy
+ for the true market. An inefficient proxy can leave systematic patterns in estimated
+ alpha. Conversely, a sample-efficient proxy can produce a tidy relation without
+ establishing the assumed economic mechanism. A researcher should identify the proxy
+ and report sensitivity to credible alternatives. Chapter 11 takes up more systematic
+ evidence about what CAPM gets right and where the data challenge it. [11]
+
+
+
+ Tutorial and worked answers
+ 1. Price the product-launch risk. In the four-state example, increase each
+ independent launch surprise from 12 to 20 points. What happens to beta, expected
+ company return and volatility? Worked answer. The two launch outcomes still cancel
+ within each economy. The weak-state mean stays −8%, the strong-state mean +24%
+ and beta remains 1. Expected return remains 8%. Total volatility rises to
+ approximately 25.61%, obtained by combining independent volatility components of
+ 16 and 20 points. An undiversified employee bears a wider range of outcomes from the
+ same expected investment.
+
+
+
+
+Recovered chapter • December 2026                                                          Chapter 10 / 14
+
+                                                                                                 MASTER 290</pre></section><section id="p291"><h2>Master page 291</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   PART IV / CHAPTER 10
+
+
+
+ 2. Identify the graph. A chart has one dot for each calendar year. The horizontal axis
+ is market return less bills and the vertical axis is fund return less bills. A student
+ labels it “the security market line”. Worked answer. It is a time-series regression
+ scatterplot. The fitted slope estimates the fund’s beta. An SML chart places different
+ assets or portfolios along a beta axis and compares their expected returns. A steeper
+ regression line indicates greater market sensitivity. A steeper SML indicates a larger
+ premium per unit of sensitivity.
+
+ 3. Put a financing spread in the correct place. An investor borrows $40 at 5% to
+ hold $140 of the market per $100 of capital. The market earns 9% and cash earns 3%.
+ What benchmark did the investor actually face? Worked answer. The assets gain
+ $12.60 and the debt costs $2, leaving a 10.60% return on net capital. A frictionless
+ cash-rate benchmark for beta 1.4 gives 11.40%. The 0.80-point difference is the $40
+ position multiplied by the two-point financing spread. It can arise with perfect
+ tracking of the underlying market.
+
+ 4. Audit a residual. In 2024 the small-cap total return was 8.70%, bills were 5.18%,
+ and the market total was 24.88%. Use the full-sample beta of about 1.160 and alpha of
+ 1.45 points. Worked answer. The market excess is 19.70 points. A zero-alpha
+ benchmark gives approximately 22.85 points excess or 28.03% total. Adding fitted
+ alpha raises the fitted total to around 29.49%, using the unrounded coefficients.
+ Against the observed 8.70%, the residual is approximately −20.79 points. The gap to
+ the zero-alpha benchmark is roughly −19.33 points. The two differences serve
+ different purposes.
+
+ 5. Evaluate an equity project. An all-equity project costs $100 and has an expected
+ one-year payoff of $107. The risk-free rate is 3%, the premium is 5%, and comparable
+ projects suggest beta could be 0.5 to 1.0. Worked answer. The required return
+ ranges from 5.5% to 8%. At the low hurdle the payoff is worth about $101.42, at the
+ high hurdle about $99.07. A beta of 0.8 gives a 7% hurdle and a break-even present
+ value of $100. The valuation decision turns on whether the project’s exposure is
+ plausibly above or below 0.8. Work on the comparable businesses and contract terms
+ has more decision value than a more precise decimal in the discount rate.
+
+ 6. Referee the performance claim. “The small-cap portfolio had positive annual
+ alpha over sixty years. This proves that a small-cap tilt will outperform.” Worked
+ answer. The original estimate is +1.45 points against a US large-cap and bill proxy. Its
+ three-year-block bootstrap range spans −5.14 to +8.77 points. The asset differs from
+ the proxy by construction. The fit uses annual USD data, its beta changes across
+ subperiods, and implementable net returns may differ. A stronger investigation would
+ specify the benchmark and portfolio rule before evaluation, use broader market and
+ size-factor controls, and test net performance on independent periods or markets. A
+ positive estimate motivates the investigation. It does not supply the conclusion.
+
+ Seminar question. A trustee says high volatility should always earn high returns
+ because bearing risk requires compensation. Use the four-state company to identify
+ the correct intuition, the missing assumption and a practical reason volatility still
+
+
+
+
+Recovered chapter • December 2026                                              Chapter 10 / 15
+
+                                                                                     MASTER 291</pre></section><section id="p292"><h2>Master page 292</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                     PART IV / CHAPTER 10
+
+
+
+ matters. A strong answer explains how the marginal investor prices covariance while
+ an individual household can care deeply about total variability, interim losses and
+ withdrawals.
+
+
+
+ Sources and reading guide
+ [1] Craig W. French (2003), The Treynor Capital Asset Pricing Model. Historical
+ account of the 1961 and 1962 manuscripts. Read the paper
+
+ [2] William F. Sharpe (1964), Capital Asset Prices: A Theory of Market Equilibrium
+ under Conditions of Risk, Journal of Finance 19, 425–442. Read the efficient-portfolio
+ argument, then the section on individual asset returns. Original paper
+
+ [3] John Lintner (1965), The Valuation of Risk Assets and the Selection of Risky
+ Investments in Stock Portfolios and Capital Budgets, Review of Economics and
+ Statistics 47, 13–37. See especially the opening and the discussion of capital budgets.
+ Paper
+
+ [4] Jan Mossin (1966), Equilibrium in a Capital Asset Market, Econometrica 34, 768–
+ 783. Read how the exchange economy and investor preferences are specified. Original
+ paper
+
+ [5] Fischer Black (1972), Capital Market Equilibrium with Restricted Borrowing,
+ Journal of Business 45, 444–455. The zero-beta example in this chapter is illustrative.
+ Paper record
+
+ [6] Michael C. Jensen (1968), The Performance of Mutual Funds in the Period 1945–
+ 1964, Journal of Finance 23, 389–416. See Table 4 and the discussion of return
+ conventions and expense treatment. Original paper
+
+ [7] US Securities and Exchange Commission, Updated Investor Bulletin: Leveraged
+ and Inverse ETFs. Source for the daily-reset distinction. Investor bulletin
+
+ [8] Aswath Damodaran, corporate finance teaching materials. See the treatment of
+ projects with different risk profiles and bottom-up betas. NYU Stern chapter
+
+ [9] Aswath Damodaran, Historical Returns on Stocks, Bonds and Bills, NYU Stern,
+ table updated January 2026. The calculations use rows 1966–2025 and the first three
+ asset columns. The table’s heading ends in 2024, but the displayed series includes
+ 2025. Annual data
+
+ [10] Eugene F. Fama and Kenneth R. French (2004), The Capital Asset Pricing Model:
+ Theory and Evidence, Journal of Economic Perspectives 18, 25–46. The endpoint
+ values and sampling design are from Figure 2 and its accompanying text. Paper and
+ exhibit
+
+ [11] Richard Roll (1977), A Critique of the Asset Pricing Theory’s Tests, Part I, Journal
+ of Financial Economics 4, 129–176. Read the opening argument on the relationship
+ between proxy efficiency and testability. Original paper90009-5)
+
+
+
+
+Recovered chapter • December 2026                                                Chapter 10 / 16
+
+                                                                                       MASTER 292</pre></section><section id="p293"><h2>Master page 293</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                    PART IV / CHAPTER 10
+
+
+
+
+ Editorial assessment
+ The saved chapter recorded a provisional 8.25/10 overall self-assessment, with scores
+ of 8–8.5 across six criteria. The reconstruction does not supersede those scores or
+ establish that the 9.5/10 target has been met. The original full historical scatter and
+ rolling-beta charts could not be transferred; the replacement exhibits use only the
+ stated observations and model inputs. External peer review and full independent
+ replication remain outstanding.
+
+
+
+
+Recovered chapter • December 2026                                               Chapter 10 / 17
+
+                                                                                      MASTER 293</pre></section><section id="p294"><h2>Master page 294</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       CHAPTER 10 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Deriving the security market line from the
+tangency condition
+In the frictionless mean-variance setup with a common risk-free rate, an interior tangency
+portfolio satisfies μ − rf·1 = k ΣwM for a positive constant k. Here μ is the vector of expected
+asset returns, Σ the covariance matrix and wM the market weights. Left-multiply by wM' to
+obtain k = (E[RM] − rf)/Var(RM). Substitute into each asset's equation to obtain E[Ri] − rf =
+Cov(Ri,RM)/Var(RM) × (E[RM] − rf). The covariance ratio is beta. This shows exactly which
+equilibrium and portfolio-efficiency assumptions connect a statistical sensitivity to a pricing
+restriction.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Market volatility is 16%, stock volatility 20%, correlation 0.80. Beta = 0.80×0.20/0.16 = 1. If
+   the expected market premium is 5% and cash is 3%, the model requires 8% expected total
+   return. Increasing independent stock-specific volatility changes total risk but need not
+   change beta or the CAPM-required return. In a single-factor regression with intercept, R² =
+   correlation² = 0.64 under the stated correlation.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Estimate beta on prior data, compare the same holding against a broader investable market
+proxy, and test mean out-of-sample zero-alpha benchmark gaps. CAPM does not imply that
+realised returns equal their conditional expected values each month.
+MASTERY CHECK
+
+Beta of 1 does not mean volatility equals market volatility, nor does R² of 0.64 mean 64% of
+average total return was earned by the market.
+
+
+Reading / source anchor: Sharpe (1964), Lintner (1965), Mossin (1966); Fama &amp; French (2004); Chapters 10–11.
+
+
+
+
+Advanced research laboratory for Chapter 10 - master p. 1,303
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                        MASTER 294</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch10-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch10-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
