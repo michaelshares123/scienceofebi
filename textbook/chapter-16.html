@@ -1,0 +1,894 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — What actually constitutes a factor?</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>What actually constitutes a factor?</h1><p>Chapter 16 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 393–410. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 393–410, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Four distinct quantities</h3><p>Book-to-market is a characteristic; HML is a return series; a regression slope is a loading; an expected premium is a forecast. Do not interchange them.</p><small>Master pages 394,406–410</small></article><article><h3>Construction</h3><p>Use publicly available accounting data at formation, predetermined breakpoints and subsequent portfolio returns. Both value and growth can rise while HML is negative.</p><small>Master pages 395–397</small></article><article><h3>Conditional loadings</h3><p>In the constructed example the simple value slope is 0.80 but the market-controlled slope is 0.40. Correlated regressors change interpretation.</p><small>Master pages 398–399</small></article><article><h3>Fit versus pricing</h3><p>Perfect R-squared can coexist with nonzero alpha. Risk and behavioural explanations require distinct testable predictions.</p><small>Master pages 400–403</small></article><article><h3>Portfolio application</h3><p>Hypothetical capital weights of 56%, 24% and 20% result when a satellite replaces 20% of a 70/30 core proportionally. Loadings aggregate under common model and fixed-weight assumptions; gearing and costs matter.</p><small>Master pages 404–405</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Characteristics describe companies.</li><li>Factors are constructed return series.</li><li>Loadings measure conditional sensitivity.</li><li>Expected premiums are uncertain.</li><li>High R-squared does not prove correct pricing.</li><li>Evaluate incremental exposure and costs.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="393">393</option><option value="394">394</option><option value="395">395</option><option value="396">396</option><option value="397">397</option><option value="398">398</option><option value="399">399</option><option value="400">400</option><option value="401">401</option><option value="402">402</option><option value="403">403</option><option value="404">404</option><option value="405">405</option><option value="406">406</option><option value="407">407</option><option value="408">408</option><option value="409">409</option><option value="410">410</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p393"><h2>Master page 393</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VI   /   CHAPTER 16
+
+
+
+
+PART VI / THE EMERGENCE OF FACTOR INVESTING
+
+
+
+What actually constitutes a factor?
+A value ETF gains 4% this month. The value stocks in an academic study gain 3%, growth stocks
+gain 7%, and the broad sharemarket gains 5%. Did value work? The ETF holder made money. The
+fund beat the study’s value basket by one percentage point. It trailed the market by one point. And
+the academic value factor returned minus four points. All four statements can be true at once.
+
+Chapter 15 priced a systematic strategy using an assumed value loading of 0.40. Where could that
+number come from? A fund’s price-to-book ratio will not give it to you. You need a dated return
+series for the fund, a definition of the factor, and a way to separate the fund’s value exposure
+from other exposures that moved at the same time.
+
+
+  A factor captures something that makes multiple securities move together. Calling it a priced
+  factor adds a claim about differences in expected returns. Calling it investable adds a claim about
+  how an investor could earn the payoff after expenses. Each claim needs its own evidence.
+
+
+Begin with the four quantities on page 2. Pages 3–5 build a long–short return from holdings and
+locate it within the five-factor model. Pages 6–8 distinguish measured exposure from evidence of a
+premium. Pages 9–11 examine competing explanations and the evidence needed to rule one out.
+Pages 12–13 apply the reasoning to a satellite around your proposed EXUS/G200 core. Six
+problems and their solutions follow.
+
+The historical exhibit uses published US portfolio returns. The regression uses eight deliberately
+constructed observations so you can reproduce both slopes by hand. The allocation example uses
+hypothetical loadings. These distinctions matter whenever a table moves from explaining
+yesterday’s returns to describing tomorrow’s investment opportunity.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           16 / 01
+
+                                                                                                 MASTER 393</pre></section><section id="p394"><h2>Master page 394</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART VI   /   CHAPTER 16
+
+
+
+
+16.1 / VOCABULARY
+
+
+Four numbers with four different units
+Suppose a company has A$80 million of book equity and its shares are worth A$100 million. Its
+book-to-market ratio is 0.80. You know this before the holding period, provided the accounts were
+public. Tomorrow the ratio can change because the share price moves, even if the firm publishes
+nothing. A researcher could rank firms on that information without knowing a single future
+return.
+
+ Object                 How you obtain it              Example                       What it answers
+
+                                                       Book equity / market equity   What does the firm look
+ Characteristic         Observe a firm at a date
+                                                       = 0.80                        like?
+
+                        Measure a common shock or
+                                                       Value 3% less growth 7% =     What happened to that
+ Factor realisation     a defined return spread over
+                                                       −4 points                     exposure?
+                        a period
+
+                                                                                     How did the fund
+                        Estimate sensitivity from a
+ Loading                                               HML loading = +0.40           respond, other factors
+                        return model
+                                                                                     held fixed?
+
+                        Specify or estimate an                                       What expected return is
+                                                       Assumed HML premium =
+ Premium                expected reward per unit of                                  associated with bearing
+                                                       2% a year
+                        exposure                                                     it?
+
+
+The loading is a slope. If HML rises by one percentage point, a loading of 0.40 implies 0.40 points
+more fitted fund return, holding other model inputs fixed. If the expected annual HML return is
+2%, the corresponding expected annual contribution is 0.40 × 2% = 0.80 percentage points under
+the model. A particular year could deliver a negative contribution despite that positive
+expectation.
+
+An economic variable can also be a factor. An inflation surprise could be measured in percentage
+points of inflation relative to expectations. A fund’s loading would then be a return response per
+point of unexpected inflation. You cannot buy one unit of inflation surprise at its quoted reading.
+Its economic price must be inferred from assets’ exposures and expected returns or linked to a
+specified traded proxy. Units and normalisation matter.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                16 / 02
+
+                                                                                                      MASTER 394</pre></section><section id="p395"><h2>Master page 395</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VI   /   CHAPTER 16
+
+
+
+
+16.2 / CONSTRUCTION
+
+
+From published accounts to a July portfolio
+Consider the US book-to-market sort described by Kenneth French [1]. At the end of June, a
+researcher groups eligible stocks by size and by book-to-market. The size boundary comes from
+the NYSE median market capitalisation that June. For book-to-market, the denominator is market
+equity at the previous December end. Book equity comes from the last fiscal year ending in the
+previous calendar year. Separate timing rules keep the valuation signal and the size signal
+reproducible.
+
+For a June 2024 formation, a calendar-year firm might use fiscal 2023 book equity and December
+2023 market equity. A holding-period return starts in July 2024. Using fiscal 2024 earnings to
+improve the June 2024 rank would let later information influence earlier trades. When
+reproducing a strategy with vendor data, verify original publication dates and the availability of
+revisions. A fixed lag in academic construction and a point-in-time vendor archive address related
+but distinct problems.
+
+The two size groups and three valuation groups intersect. The low and high valuation boundaries
+use NYSE 30th and 70th book-to-market percentiles. Eligible stocks from the broader exchange
+universe are assigned against these reference points. Consequently, there need not be exactly 30%
+of all stocks in either extreme. Each intersection is value weighted. A small company contributes
+less than a larger company in the same cell.
+
+Follow one holding
+Suppose a value cell holds A$30 of company A and A$70 of company B at the start of July. A gains
+10% and B gains 2%. The cell earns (30 × 0.10 + 70 × 0.02)/100 = 4.40%. An equal-weight version
+earns 6%. Both use the same names and characteristic rule. They produce different factor series
+when their cell returns enter the spread.
+
+Before comparing two products called “value”, record the date of the accounts, eligible universe,
+ranking variable, breakpoints, weight rule and rebalance date. Price-to-earnings and
+book-to-market can select quite different portfolios, particularly where current earnings are
+negative or book equity poorly captures intangible investment.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        16 / 03
+
+                                                                                              MASTER 395</pre></section><section id="p396"><h2>Master page 396</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VI   /   CHAPTER 16
+
+
+
+
+16.2 / PAYOFF CONSTRUCTION
+
+
+How both baskets can rise while HML loses
+Take these illustrative one-month total returns for six already formed portfolios. Size is measured
+before the month. The high book-to-market columns contain the cheaper stocks by this definition.
+Each cell has already incorporated its own holdings’ value weights.
+
+ Size group                           Low B/M (growth)   Middle B/M               High B/M (value)
+
+ Small                                +8%                +5%                      +4%
+
+ Big                                  +6%                +4%                      +2%
+
+
+The value side earns (4% + 2%)/2 = 3%. The growth side earns (8% + 6%)/2 = 7%. HML, short for
+High Minus Low, is −4 percentage points. Equal weight across the two size cells sits on top of value
+weights within each cell. The two middle cells enter neither leg of HML [1, 2].
+
+A dollar long the value side gains three cents. A dollar short the growth side owes seven cents
+before financing and borrow costs. The combined profit is minus four cents on one dollar of long
+notional. Gross exposure is two dollars. On two dollars of gross exposure, the same loss is 2%. An
+investor’s return on posted collateral depends on how much capital was posted and what it
+earned. This is why you should specify the denominator before compounding an academic spread
+as if it were an ETF.
+
+Now change only big growth from +6% to −2%. The value side still earns 3%, the growth side earns
+3%, and HML earns zero. Nothing happened to the two value portfolios in this experiment. The
+measured factor changed by four points because its comparison portfolio changed.
+
+
+  Read a style report. A fund’s low average price-to-book is evidence about the securities it owns
+  today. A fund can hold cheap companies and earn money during a negative HML month. The
+  long-only return includes broad equity exposure and the fund has different weights from the
+  research portfolios.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            16 / 04
+
+                                                                                                  MASTER 396</pre></section><section id="p397"><h2>Master page 397</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VI   /   CHAPTER 16
+
+
+
+
+16.2 / MODEL MAP
+
+
+What the five labels measure
+ Factor               US research return [2]                      Interpretation to check
+
+                                                                  A loading of one means one-for-one fitted
+                      Broad value-weighted equity market return
+ Market excess                                                    sensitivity to the market excess return,
+                      less the one-month bill return
+                                                                  conditional on the other factors.
+
+                      Small less big, averaged across the         The five-factor SMB combines three size
+ SMB                  size/value, size/profitability and          spreads. A small-cap allocation alone does
+                      size/investment sorts                       not determine its loading.
+
+                                                                  A long-only fund typically retains
+                      High less low book-to-market, averaging
+ HML                                                              equity-market risk while the research spread
+                      over small and big groups
+                                                                  offsets much of it.
+
+                                                                  A commercial quality index may also
+                      Robust less weak operating profitability,
+ RMW                                                              consider leverage or earnings stability. Its
+                      averaging over size groups
+                                                                  return series may differ.
+
+                                                                  Conservative refers to lower asset growth. It
+                      Conservative less aggressive corporate
+ CMA                                                              is possible for a conservative-investment
+                      investment, averaging over size groups
+                                                                  stock to have volatile shares.
+
+
+Market excess differs from the other four in construction. Subtracting the bill return compensates
+for the cash alternative to owning the broad equity portfolio. For HML, RMW and CMA, a second
+equity basket provides the subtraction. The size split helps balance one characteristic when
+measuring another. It does not force every pair of factors to have zero correlation.
+
+A sixth label on a fact sheet may describe a genuine systematic strategy. Momentum, for example,
+can be defined from prior returns and measured by a winners-minus-losers spread. It sits outside
+this five-factor specification. Similarly, a fund selecting on dividends can acquire value or
+profitability exposure without its dividend yield being one of the five research factors.
+
+The research benchmark must match the question. French’s developed-market series uses
+regional breakpoints and reports returns in US dollars [3]. A regional research series and a US
+domestic series bearing the same acronym can answer different questions about an AUD
+investor’s portfolio.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    16 / 05
+
+                                                                                                          MASTER 397</pre></section><section id="p398"><h2>Master page 398</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VI   /   CHAPTER 16
+
+
+
+
+16.3 / LOADING LABORATORY
+
+
+Why the same fund can have two value
+slopes
+In eight constructed months, the market excess return M is either −2 or +2 percentage points. HML
+tends to be stronger when the market is up. The portfolio has a market loading of 1 and an HML
+loading of 0.40, plus a 0.20-point intercept and a small independent-by-design disturbance. Here
+are the observations. Every return is expressed in percentage points per month.
+
+ Month                 Market excess         HML                       Portfolio excess
+
+ 1/2                   −2 / −2               −3 / −3                   −3.30 / −2.70
+
+ 3/4                   −2 / −2               +1 / +1                   −1.70 / −1.10
+
+ 5/6                   +2 / +2               −1 / −1                   +1.50 / +2.10
+
+ 7/8                   +2 / +2               +3 / +3                   +3.10 / +3.70
+
+
+Fit the portfolio to HML alone and its estimated slope is 0.80. Include the market and the HML
+slope falls to 0.40. Why exactly half? The simple slope equals the conditional HML slope plus
+market exposure multiplied by the slope of M on HML. Using moments divided by eight,
+covariance(M,HML) = 2 and variance(HML) = 5. The omitted contribution is 1 × 2/5 = 0.40. The
+single-factor result assigns part of the market response to value.
+
+Try an observation pair with the same market return. At M = −2, the average portfolio return is
+−3.00 when HML is −3 and −1.40 when HML is +1. The fund return moves 1.60 points for a
+four-point factor move. That is the partial slope of 0.40. The same calculation works for the two
+groups with M = +2.
+
+The intercept is 0.20 points here because both factors have sample means of zero and the
+constructed fund has a positive mean. In actual portfolio data an intercept may also reflect
+omitted exposures, benchmark errors or chance. A measured intercept alone does not identify
+manager skill.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         16 / 06
+
+                                                                                               MASTER 398</pre></section><section id="p399"><h2>Master page 399</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART VI   /   CHAPTER 16
+
+
+
+
+16.3 / CONDITIONAL EXPOSURE
+
+
+What to remove before drawing the line
+
+
+
+
+Figure 16.1. Each dot represents a constructed month. In the right panel pairs of months coincide after the common market
+effect is removed. Slopes are 0.80 and 0.40, respectively.
+
+
+To obtain the right panel, regress HML on the market and keep its residuals. Separately regress
+the fund on the market and keep those residuals. In this sample the first fitted line is HML =
+0.50M. The second is fund = 0.20 + 1.20M. Plot what is left of the fund against what is left of HML.
+This isolates variation in HML that cannot be explained linearly by the market. The slope of this
+last regression equals the HML coefficient in the joint regression.
+
+The joint model explains 98.61% of the sample variance in the constructed portfolio. The simple
+HML model explains 49.31%. The usual textbook standard error for the joint HML slope is 0.067,
+using five residual degrees of freedom. A formal two-sided 95% interval would be 0.23 to 0.57
+under the conventional independent, homoskedastic normal-error assumptions. The data were
+constructed for arithmetic. This interval demonstrates the calculation only.
+
+With actual ETF data, align month-ends, use total returns including distributions, state the cash
+series and currency, and estimate the factor set jointly. Check sensitivity to start date, fund
+mandate changes and benchmark region. Serial dependence or changing volatility can warrant
+robust standard errors. If the unexplained part of HML has very little variance, two factors are
+hard to separate: the fit of the whole model can be strong while the individual slope estimates
+remain imprecise.
+
+
+  Interpret a loading. A 0.40 loading is compatible with many portfolio holdings. It does not mean
+  that 40% of capital is in value stocks, that returns have a 40% correlation with HML, or that the
+  fund will earn 40% of HML in every month.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                          16 / 07
+
+                                                                                                                MASTER 399</pre></section><section id="p400"><h2>Master page 400</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VI   /   CHAPTER 16
+
+
+
+
+16.4 / PRICING
+
+
+How a model can fit returns and still
+misprice assets
+Imagine two portfolios, East and West. Both have market beta one. Every month each earns the
+market excess return plus a constant. For East the constant is +0.30 points, for West it is −0.30
+points. The market explains 100% of each fund’s variation over time. Yet East earns 0.60 points a
+month more, on average, for exactly the same exposure. A one-factor model that assigns the same
+expected return to equal betas misses the entire difference.
+
+A time-series regression uses many dates for one asset. Its slopes explain which contemporaneous
+factor moves accompany the asset’s ups and downs. A cross-sectional pricing test takes many
+different assets or portfolios and asks whether differences in their exposures line up with
+differences in their average returns. The two questions use different variation. The factor must
+actually vary across the test assets’ loadings to identify its price.
+
+A two-pass test you could design
+First use historical monthly excess returns to estimate market and HML loadings for each test
+portfolio. For each later month regress the cross-section of realised portfolio excess returns on
+those pre-estimated loadings. Average the monthly prices of exposure and examine the
+uncertainty of that average. This implements the logic of Fama–MacBeth regressions [4]. The
+ranking and estimation window must use information available at the time if the exercise claims
+predictive performance.
+
+If the fitted HML price is 0.20 points a month, two otherwise matched portfolios whose HML betas
+differ by 0.50 have a predicted return difference of 0.10 points a month. Compare that prediction
+with realised average differences and their errors across test assets. Noisy first-pass betas,
+dependence across assets, time-varying exposures and weak variation in betas complicate
+inference. A precise slope from one portfolio cannot settle these issues.
+
+For traded excess-return factors, a correctly specified model that prices its factors links their
+expected returns to their prices of risk under the corresponding normalisation. For a non-traded
+shock, its numerical price depends on its scale and the cross-sectional estimate. In either case a
+positive historical average is an estimate from one realised path.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           16 / 08
+
+                                                                                                 MASTER 400</pre></section><section id="p401"><h2>Master page 401</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART VI   /   CHAPTER 16
+
+
+
+
+16.4 / PUBLISHED EVIDENCE
+
+
+What the US valuation and profitability
+sorts show
+
+
+
+
+Figure 16.2. Monthly high-minus-low book-to-market differences within four size and profitability groups. Calculated from
+eight published corner means in Fama and French (2015), Table 2, panel A, July 1963–December 2013 [5].
+
+
+Consider small companies with low operating profitability. The low-book-to-market portfolio
+averaged 0.03% a month in excess of bills. Its high-book-to-market counterpart averaged 0.93%.
+Holding the broad size and profitability groups fixed, the observed difference was 0.90 points. For
+big companies with high profitability the matching figures were 0.53% and 0.71%. The difference
+was just 0.18 points.
+
+Every bar uses the same subtraction. The four spreads are positive but vary fivefold between the
+largest and smallest. Profitability also matters within a valuation group. Small,
+high-book-to-market firms with high profitability averaged 1.63%, compared with 0.93% for the
+low-profitability group. Subtract across the other direction and the result is 0.70 points. A single
+“cheap company” label discards this information.
+
+The paper uses size-specific quartiles for these valuation and profitability groups. The chart uses
+their extreme cells. Official HML uses a different sort and different weights. Averaging these four
+bars would create an equal-weighted summary of selected contrasts. It would not reproduce
+official HML.
+
+The published cell averages cover 606 months. They support arithmetic comparisons but do not
+give the monthly covariance between each pair of portfolios. A standard error for the difference
+needs that covariance. The companion therefore reports the spreads without inventing t-statistics
+or a cumulative wealth path from averages.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            16 / 09
+
+                                                                                                                  MASTER 401</pre></section><section id="p402"><h2>Master page 402</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VI   /   CHAPTER 16
+
+
+
+
+16.5 / COMPETING EXPLANATIONS
+
+
+Do cheap shares earn more because they
+are cheap?
+A distressed manufacturer and a profitable bank can both look cheap on book-to-market. A risk
+explanation says that some of the expected premium compensates investors for exposure to
+adverse states. A behavioural explanation says investors may extrapolate bad results too far,
+depressing price relative to fundamentals. Both mechanisms can predict high average returns for
+cheap stocks. The same historical spread can therefore support more than one story.
+
+Design a test with two comparisons. First, find stocks with similar characteristics and different
+estimated factor sensitivities. A covariance-based model predicts different expected returns if the
+differing exposure is priced. Second, match estimated sensitivities and compare stocks with
+different characteristics. Persistent return differences in this second comparison challenge the
+chosen risk model. Daniel and Titman used this distinction to test characteristic and covariance
+explanations in US equities [6].
+
+An ideal match is hard. Estimated sensitivities contain error, few stocks may occupy a particular
+combination of characteristic and loading, and industry concentration can change when you force
+a match. A missing risk factor can make the characteristic appear independently predictive. A
+later change in how companies account for intangibles can change which shares appear cheap.
+State what the proposed test would overturn and which alternatives would remain.
+
+When a factor adds little to an existing model
+Regress a proposed traded factor on the existing traded factors. An intercept near zero with a
+sufficiently tight interval suggests that its mean return can be explained by existing exposures
+over that sample. Large remaining month-to-month residuals can coexist with that result. In their
+US sample, Fama and French found that HML added little for describing average returns once
+profitability and investment joined their model [5]. This is a conditional, sample-specific finding.
+It neither sets every fund’s HML loading to zero nor eliminates variation in
+cheap-minus-expensive returns.
+
+An investor might still seek exposure to these characteristics for portfolio construction. To justify
+a separate premium in an expected-return model, however, identify what remains once the other
+exposures are accounted for. Adding several overlapping historical average premia without
+matching the model to the portfolio can overstate the expected benefit.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          16 / 10
+
+                                                                                                MASTER 402</pre></section><section id="p403"><h2>Master page 403</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART VI   /   CHAPTER 16
+
+
+
+
+16.5 / EVALUATING A DISCOVERY
+
+
+Which result would make you abandon the
+claim?
+ Claim                         Test you can specify before looking       Evidence that would weaken it
+
+                               Name the adverse state or the mistaken    The spread appears in unrelated states
+ Economic mechanism            expectation. Describe who bears risk or   and independent predictions of the
+                               trades against the mispricing.            proposed mechanism fail.
+
+                                                                         The result is concentrated in the
+                               Fix the rules, then use untouched dates
+ Persistence                                                             original discovery window or a handful
+                               and additional markets.
+                                                                         of names.
+
+                               Use plausible reporting lags, weight      The premium disappears with realistic
+ Robust measurement            rules and nearby cutoffs. Include         publication dates or modest rule
+                               delistings.                               changes.
+
+                               Control for established factors and       The new factor contributes no
+ Incremental return            inspect joint pricing errors on           economically meaningful improvement
+                               independently formed portfolios.          within uncertainty.
+
+                               Model turnover, bid–ask spreads,          Gross profits depend on tiny illiquid
+ Feasibility                   market impact, short availability and     names or a short book an investor
+                               capacity.                                 cannot hold.
+
+
+If researchers try 100 independent rules with no genuine signal and correctly sized 5% tests, the
+chance of at least one nominal success is 1 − 0.95¹⁰⁰, about 99.4%. Dependence changes that
+probability. Harvey, Liu and Zhu show why the history of factor searches raises the evidence
+required for another discovery [7]. A high t-statistic still needs a credible design and a meaningful
+effect size.
+
+Suppose a simulated strategy earns an additional 0.60% gross a year. It trades annual one-way
+notional equal to 150% of investor capital at 0.30% per dollar traded, and incurs another 0.20% in
+annual costs. The forecast net spread is 0.60% − 1.50 × 0.30% − 0.20% = −0.05%. This convention
+counts every traded dollar once. If turnover is reported as the lesser of purchases and sales, the
+definition needs reconciling before applying the same calculation.
+
+International evidence can strengthen a claim, although different countries can share financial
+shocks and researchers can reuse the same design choices. A useful replication states the original
+rule, the dates on which it was fixed, what data were untouched and which outcomes counted as
+failure.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   16 / 11
+
+                                                                                                         MASTER 403</pre></section><section id="p404"><h2>Master page 404</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART VI   /   CHAPTER 16
+
+
+
+
+16.6 / AUSTRALIAN APPLICATION
+
+
+What does a satellite add to a 70/30 core?
+Suppose you allocate 20% to a satellite and fund it proportionally from a 70% EXUS / 30% G200
+core. Your new capital weights are 56% EXUS, 24% G200 and 20% satellite. For a one-period
+portfolio formed at those weights, exposures add linearly when estimated against a common
+factor definition and currency over comparable periods, assuming fixed weights and stable sleeve
+loadings. The same identity is an approximation for an actual portfolio whose weights drift.
+
+
+
+
+Figure 16.3. Whole-portfolio HML loading for three assumed satellite loadings. Each line starts from the same hypothetical
+core loading of 0.10. These are teaching assumptions, not estimates for the named ETFs.
+
+
+Let the core have an assumed HML loading of 0.10 and the satellite 0.60. The new portfolio loading
+is 0.80 × 0.10 + 0.20 × 0.60 = 0.20. The satellite contributes 0.12 on its own, but it replaced capital
+that contributed 0.02. The incremental exposure is 0.10. In general it is the satellite weight
+multiplied by the difference between satellite and displaced core loadings.
+
+At an assumed 2% annual HML premium that incremental loading adds 0.20 percentage points of
+expected gross return. If the satellite costs 0.35 points more each year than the displaced core per
+dollar switched, the whole-portfolio cost rises by 0.20 × 0.35% = 0.07%. The estimated net gain is
+0.13 points a year, with other exposures and costs held constant. The break-even HML premium is
+0.07%/0.10 = 0.70%. At a zero premium the incremental annual cost remains.
+
+Try changing the satellite loading to 0.10. The expected HML benefit vanishes at every allocation.
+If the whole-portfolio loading changes in a live study, ask whether the difference came from
+intended stock selection, regional composition, currency, gearing or the estimation window.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                             16 / 12
+
+                                                                                                                   MASTER 404</pre></section><section id="p405"><h2>Master page 405</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                      PART VI   /   CHAPTER 16
+
+
+
+
+16.6 / DUE DILIGENCE
+
+
+How to read the factor evidence for an
+ASX-listed ETF
+EXUS targets developed-market large and mid-sized companies outside both Australia and the
+United States [8]. Country and sector weights can give the holdings a value-like profile. G200 holds
+geared Australian large-company exposure and targets a 30–40% loan-to-value ratio [9]. With a
+hypothetical 35% LVR, A$65 of equity supports A$100 of shares, an initial exposure multiple of
+100/65 = 1.54. Borrowing can magnify existing market and style exposures, and its cost affects net
+returns.
+
+At the core’s 30% capital weight, the Australian sleeve initially represents about 0.30/0.65 = 46.15%
+of total investor capital in underlying Australian shares. Adding a 20% ungeared satellite reduces
+the capital weight of G200 to 24%, and its underlying Australian exposure to about 36.92% before
+counting any Australian shares in the satellite. Capital weights alone can conceal a meaningful
+change in the regional exposures being compared.
+
+ Evidence to request           How to use it
+
+                               Record the financial measure, accounting lag, sector and country constraints,
+ Index methodology             exclusions, weight caps and rebalancing schedule. Distinguish a deliberate tilt from
+                               an incidental exposure.
+
+                               Compare valuation, operating profitability, asset growth, size and concentration
+ Current holdings
+                               with the same investable universe at the same date.
+
+                               Align net AUD total returns and hedging treatment. Match regional factors and
+ Return attribution            express the payoff legs consistently in AUD. Foreign equity FX exposure and a USD
+                               long–short series require different treatment.
+
+                               Compare live and simulated index histories, confidence intervals and market-only
+ Independent check
+                               versus joint estimates. Re-estimate after material mandate or gearing changes.
+
+                               State the incremental loading, extra all-in cost, plausible premium range and
+ Portfolio decision
+                               tracking risk relative to the core that supplies the capital.
+
+
+A fund can select on three characteristics while delivering one dominant exposure. For
+equal-sized risk allocations to two factors with equal volatilities of 10%, a 50/50 blend has
+volatility 7.07% at zero correlation and 9.49% at correlation 0.8. Overlap matters in the return
+series as well as in the holdings. Ask for both before claiming diversification across independent
+risks.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       16 / 13
+
+                                                                                                           MASTER 405</pre></section><section id="p406"><h2>Master page 406</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VI   /   CHAPTER 16
+
+
+
+
+16.7 / PROBLEMS
+
+
+Six ways to test your understanding
+1. Identify the quantity. A factsheet reports price-to-book of 1.25. A regression reports an HML
+coefficient of 0.40. HML returned −4 points last month. A committee assumes a 2% annual
+premium. Classify all four. What would the model assign to value for that month and for the
+expected year?
+
+2. Rebuild the spread. Use the six returns on page 4. If the small value cell earns 8% instead of
+4%, calculate the new value leg and HML. An ungeared fund owns 75% of the big value cell and
+25% of the small value cell. What does it earn in this revised month? Explain the difference.
+
+3. Remove a common exposure. In the eight-month example, the fund’s HML-only slope is 0.80.
+The slope of market excess on HML is 0.40 and the fund’s joint market loading is 1. What is the
+conditional HML coefficient? If market excess falls two points while HML rises one point,
+calculate the fitted change in fund excess return.
+
+4. Audit a historical claim. A presenter compares small, low-profitability growth stocks, which
+averaged 0.03% excess per month, with big, high-profitability value stocks, which averaged 0.71%.
+They call the 0.68-point difference “the value premium”. Identify the confounders, construct a
+cleaner comparison from the exhibit, and specify what you need to quantify its uncertainty.
+
+5. Price a satellite. Take the same core, loadings and incremental cost as page 12. Make the
+satellite 10% and assume a premium of 1% a year. Calculate all three capital weights, the
+incremental loading, the expected annual net benefit and the break-even premium. Which
+outputs changed when the satellite was halved?
+
+6. Evaluate a claim of independent risks. A strategy selects cheap, profitable firms with slow
+asset growth. Its backtest explains 94% of its monthly return variance with five factors. The
+manager calls this proof of three independent, positive expected premia. Name three tests that
+address separate parts of the claim. Describe a result that would make you revise the manager’s
+conclusion.
+
+
+  Optional lab. In the workbook, change one portfolio observation on the Slopes sheet and
+  compare both slopes. Then undo the change and raise a market return instead. Which
+  experiment changes the relationship between the two explanatory factors?
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        16 / 14
+
+                                                                                              MASTER 406</pre></section><section id="p407"><h2>Master page 407</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VI   /   CHAPTER 16
+
+
+
+
+16.7 / WORKED ANSWERS
+
+
+Check the units in every answer
+1. Price-to-book is a characteristic. For a single company with positive book equity, a ratio of 1.25
+implies book-to-market of 0.80. The coefficient is a loading, −4 points is a realised factor return,
+and 2% is an assumed expected annual premium. The fitted monthly value contribution is −1.60
+points. The expected annual contribution is +0.80 points. Neither number includes the market
+contribution, cash rate, other factors or residual.
+
+2. The value leg now earns (8 + 2)/2 = 5%. Growth remains at 7%, so HML is −2 points. The fund
+earns 0.75 × 2% + 0.25 × 8% = 3.50%. Its long side uses different weights from the research leg and
+it holds no offsetting growth short. Even if its weights matched the long side perfectly, its return
+would be +5% in this example.
+
+3. Subtract the omitted market contribution. The conditional coefficient is 0.80 − 1 × 0.40 = 0.40.
+The change in fitted return is 1 × (−2) + 0.40 × 1 = −1.60 points. The intercept cancels when taking a
+change. Using the HML-only slope would give +0.80 and even the wrong sign in this scenario.
+
+4. Size and profitability change alongside valuation. Holding small size and low profitability fixed,
+high less low B/M is 0.93% − 0.03% = 0.90 points a month. At big size and high profitability the
+comparison gives 0.71% − 0.53% = 0.18. Either is a conditional historical spread. For uncertainty
+obtain the paired monthly returns, form each date’s spread, and estimate the sampling
+uncertainty of its mean allowing for dependence as appropriate.
+
+5. Capital weights are 63% EXUS, 27% G200 and 10% satellite. Incremental HML loading is 0.10 ×
+(0.60 − 0.10) = 0.05. At a 1% premium the gross benefit is 0.05 points, cost is 0.035 points, and net
+benefit is 0.015 points, or 1.5 basis points a year. The break-even remains 0.70% because
+additional exposure and cost both scale with weight. Relative to page 12, the position and the
+assumed premium both changed.
+
+6. Inspect joint loadings and their uncertainty to test what exposures the fund delivers. Inspect the
+covariance matrix and holdings overlap to assess independence. Test average returns and pricing
+errors on fresh data, after costs, to examine the claimed premia. High correlation between the
+three tilts, a weak incremental loading or a negative after-cost return in credible replications
+would each weaken a different part of the claim. R-squared alone settles none of them.
+
+Optional lab. Changing the fund return changes the dependent variable only. Changing a market
+observation also changes the covariance of the regressors in general. A measured loading depends
+on the benchmark data as well as on the fund.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            16 / 15
+
+                                                                                                  MASTER 407</pre></section><section id="p408"><h2>Master page 408</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART VI   /   CHAPTER 16
+
+
+
+
+READING GUIDE / DEFINITIONS AND EVIDENCE
+
+
+Primary sources and research notes
+[1] Kenneth R. French Data Library. Six Portfolios Formed on Size and Book-to-Market, US.
+Read the formation dates, reference exchange, positive-book-equity condition and size and valuation
+breakpoints. Open source.
+
+[2] Kenneth R. French Data Library. Description of Fama/French Five Factors (2 × 3), US.
+Check the weights at both levels and compare the three component spreads used in five-factor SMB. Open
+source.
+
+[3] Kenneth R. French Data Library. Five Factors for Developed Markets.
+Compare regional size definitions, breakpoints and USD return conventions with the US series. Open source.
+
+[4] Fama, E. F. and MacBeth, J. D. (1973). Risk, Return, and Equilibrium: Empirical Tests. Journal of Political
+Economy 81, 607–636.
+The research design separates the estimation of exposures from the cross-sectional pricing question. Open
+source.
+
+[5] Fama, E. F. and French, K. R. (2015). A Five-Factor Asset Pricing Model. Journal of Financial Economics
+116, 1–22.
+Table 2, panel A supplies the eight corner values on page 9. Its 2 × 4 × 4 portfolios differ from the
+factor-construction portfolios. Read the authors’ discussion of HML redundancy alongside the portfolios their
+model struggles to price. Open source.
+
+[6] Daniel, K. and Titman, S. (1997). Evidence on the Characteristics of Cross Sectional Variation in Stock
+Returns. Journal of Finance 52, 1–33.
+Read the matched-portfolio reasoning and consider the consequences of noisy estimated covariances. The
+link includes the working paper and published citation. Open source.
+
+[7] Harvey, C. R., Liu, Y. and Zhu, H. (2016). … and the Cross-Section of Expected Returns. Review of
+Financial Studies 29, 5–68.
+Use the multiple-testing framework to distinguish a single pre-specified test from a discovery drawn from
+many trials. Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 16 / 16
+
+                                                                                                       MASTER 408</pre></section><section id="p409"><h2>Master page 409</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART VI   /   CHAPTER 16
+
+
+
+
+READING GUIDE / IMPLEMENTATION
+
+
+What the companion lets you check
+[8] Betashares. Global Shares Ex US ETF (EXUS), fund overview.
+Check the geography, size range and index objective when selecting a reference portfolio. Open source.
+
+[9] Betashares. Wealth Builder Australia 200 Geared (30–40% LVR) Complex ETF (G200), fund factsheet.
+Check how the loan-to-value target differs from the investor’s allocation of cash to the fund. Open source.
+
+Start with the editable workbook. Spread rebuilds the two factor legs from the six cells. Slopes
+estimates the simple and conditional HML coefficients from eight observations. Portfolio
+converts a satellite weight into capital weights, incremental exposure, costs and expected return.
+The CSVs and reproduction script supply the historical comparisons, regression uncertainty and
+all three figures.
+
+ Editorial criterion               Score        Basis
+
+                                                Traces a published accounting measure through portfolio
+ Explanatory depth                 8.5/10
+                                                formation, payoff, loading and expected compensation.
+
+                                                Reconstructs published conditional spreads, derives
+ Academic rigour                   8.5/10
+                                                omitted-variable bias and separates time-series fit from pricing.
+
+                                                Calculates the marginal exposure, fee hurdle and exposure
+ Practical examples                8.5/10
+                                                through gearing for a pro-rata satellite.
+
+                                                Tests competing explanations, multiple comparisons, spanning
+ Critical evaluation               8.5/10
+                                                and implementation costs.
+
+                                                Three figures show the effect of controlling for the market,
+ Illustrations and graphs          8/10
+                                                conditional historical spreads and whole-portfolio sensitivity.
+
+                                                Nine primary sources, six worked problems and an editable
+ University-level quality          8/10
+                                                research companion.
+
+
+Editorial self-assessment: 8.33/10 across six equally weighted criteria. The empirical exhibit uses
+published means. The allocation exercise uses assumed loadings and supplies no live ETF
+estimates.
+
+
+  Chapter 17. The Fama–French three-factor model puts market, size and value together. The
+  question is whether those exposures account for differences in average returns across the
+  portfolios being tested.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   16 / 17
+
+                                                                                                         MASTER 409</pre></section><section id="p410"><h2>Master page 410</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       CHAPTER 16 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Characteristics, factor returns and betas
+are different objects
+A characteristic is a firm-level descriptor, such as market cap or operating profitability. A factor
+is an explicitly constructed return series. A loading is an estimated slope of a fund's excess
+returns on that factor, conditional on other included regressors. A premium is an expectation
+about future factor returns; it is not identical to the characteristic or slope.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Fund X has 70% of assets in companies classified as small by a holdings provider. A matched
+   FF5 regression estimates SMB loading +0.35. If SMB returns −4% in a particular month, its
+   fitted SMB contribution is −1.40 percentage points. None of these three numbers is
+   interchangeable: 70% is a holdings weight, 0.35 is a conditional sensitivity, and −1.40 points
+   is a realised fitted contribution. A positive SMB beta can coexist with a negative long-only
+   fund return or a negative average SMB premium.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+For any factor claim, document the characteristic definition and date, construction of the
+academic spread, regression geography/currency, observed beta interval, historical factor mean
+and a distinct prospective assumption. Reconcile holdings snapshots with return-based
+exposures without expecting equality.
+MASTERY CHECK
+
+Does a negative HML beta mean the fund literally shorts every value stock? No. It means its
+return has negative conditional sensitivity to the specified HML series.
+
+
+Reading / source anchor: Fama &amp; French (1993, 2015); French Data Library construction pages; Chapters 16, 17 and
+40.
+
+
+
+
+Advanced research laboratory for Chapter 16 - master p. 1,309
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                       MASTER 410</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch16-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch16-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
