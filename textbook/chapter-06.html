@@ -2138,4 +2138,197 @@ and alternative exposures.
 Advanced research laboratory for Chapter 06 - master p. 1,299
 
 
-TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                         MASTER 188</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch06-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch06-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                         MASTER 188</pre></section></div><section id="restored-lab"><h2>Advanced research laboratory — master page 1299</h2><p>Hypothetical original inputs. Chart redrawn from published values, not an extracted original figure.</p><p><strong>Equation:</strong> Price = E[m × payoff]</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><caption>Original numerical exhibit</caption><thead><tr><th style="padding:8px;border:1px solid #94a3b8">Claim</th><th style="padding:8px;border:1px solid #94a3b8">Good / bad payoff</th><th style="padding:8px;border:1px solid #94a3b8">Price ($)</th><th style="padding:8px;border:1px solid #94a3b8">Expected return (%)</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">Safe</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">1.00 / 1.00</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0.95</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">5.26</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">Cyclical</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">1.30 / 0.70</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0.92</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">8.7</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">Hedge</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0.70 / 1.30</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0.98</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">2.04</td></tr></tbody></table></div><figure><svg viewBox="0 0 400 220" role="img" aria-label="Expected return (%) by Claim" style="width:100%;max-width:600px"><line x1="40" x2="370" y1="175" y2="175" stroke="currentColor" opacity=".5"/><rect x="45" y="84.31034482758619" width="40" height="90.68965517241381" fill="#0d9488"/><rect x="180" y="25" width="40" height="150" fill="#0d9488"/><rect x="315" y="139.82758620689654" width="40" height="35.17241379310346" fill="#0d9488"/><circle cx="65" cy="84.31034482758619" r="4" fill="#0d9488"/><text x="65" y="75.31034482758619" text-anchor="middle" font-size="11" fill="currentColor">5.26</text><text x="65" y="198" text-anchor="middle" font-size="11" fill="currentColor">Safe</text><circle cx="200" cy="25" r="4" fill="#0d9488"/><text x="200" y="16" text-anchor="middle" font-size="11" fill="currentColor">8.7</text><text x="200" y="198" text-anchor="middle" font-size="11" fill="currentColor">Cyclical</text><circle cx="335" cy="139.82758620689654" r="4" fill="#0d9488"/><text x="335" y="130.82758620689654" text-anchor="middle" font-size="11" fill="currentColor">2.04</text><text x="335" y="198" text-anchor="middle" font-size="11" fill="currentColor">Hedge</text><text x="200" y="216" text-anchor="middle" font-size="11" fill="currentColor">Claim</text></svg><figcaption>Expected return (%); source values.</figcaption></figure><details><summary>Original laboratory text</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    CHAPTER 06 / ADVANCED RESEARCH LAB
+
+
+
+
+The price of state-contingent payoffs
+Explain why equal expected cash flows can command different prices.
+METHOD AND INPUTS
+
+Two equally probable states have stochastic discount factors 0.85 (good) and 1.05 (bad). Price is the
+probability-weighted product of payoff and discount factor. All three claims pay $1 on average; the
+safe claim has price $0.95.
+
+ Claim                             Good / bad payoff                Price                          Expected return
+
+ Safe                              1.00 / 1.00                      $0.950                         5.26%
+
+ Cyclical                          1.30 / 0.70                      $0.920                         8.70%
+
+ Hedge                             0.70 / 1.30                      $0.980                         2.04%
+
+Expected return (%)
+
+                                                                 8.70
+
+
+
+                         5.26
+
+
+
+                                                                                                        2.04
+
+
+     0
+                         Safe                                   Cyclical                               Hedge
+
+
+INTERPRETATION AND CRITICAL LIMITS
+
+Negative covariance with the pricing kernel lowers price and raises expected return, all else equal.
+A hedge that pays more in the bad state is valuable and can have a lower expected return. The
+illustration assumes a specified positive discount factor; it is not an empirical estimate of utility or a
+universal risk premium.
+MASTERY CHALLENGE AND WORKED ANSWER
+
+Which claim commands the highest price, and why?
+The hedge: bad-state payoff is weighted by a larger discount factor, giving a price of $0.98 and a
+lower expected return.
+
+Evidence basis: Hypothetical inputs; calculations generated for this edition. Not historical performance.
+Reading anchor: Chapter 6; stochastic discount-factor identity E[mR]=1; Cochrane, Asset Pricing.
+Return to original chapter: master p. 142 | Prior technical note: p. 188.
+
+
+
+
+ LATEST PORTFOLIO-THEORY REVIEW • Master p. 1,393
+
+
+
+
+ACADEMIC EVIDENCE &amp; MASTERY EDITION / DECEMBER 2026                                                             MASTER 1,299</pre></details><details><summary>Original supplementary research — master page 1387</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          CHAPTER 06 / ESTIMATION UNCERTAINTY
+
+
+
+
+06 | Historical premiums: how uncertain is the mean?
+Using the same paired 98-year observations, arithmetic nominal equity minus bill return averages
+8.44 percentage points; annual sample standard deviation is 19.70 points. A conventional t interval
+is 4.49 to 12.39 points, assuming independent, identically distributed returns with a suitable
+sampling distribution. The interval is for a stable mean, not next year’s realised premium.
+
+Moving-block sensitivity
+Draw 10,000 samples for each block length, seed 20261211; choose starting positions uniformly
+among all complete blocks, concatenate until 98 observations, truncate the excess, and calculate
+the arithmetic mean. Keeping the equity and bill observations paired preserves their
+contemporaneous relation. Longer blocks preserve some local ordering; they do not preserve all
+dependence or solve nonstationarity.
+
+
+
+
+ Block length                  2.5th percentile              Median                         97.5th percentile
+
+ 1 year(s)                     4.45 pp                       8.44 pp                        12.32 pp
+
+ 5 year(s)                     4.92 pp                       8.46 pp                        11.86 pp
+
+ 10 year(s)                    5.27 pp                       8.57 pp                        11.86 pp
+
+
+Compare estimands rather than ranking point estimates
+Fama and French (2002) report 1951–2000 estimates of 2.55% using dividend growth and 4.32%
+using earnings growth, against 7.43% from realised average returns. Their sample and methods
+differ from the teaching exercise. A conditional forecast, a long-run mean, and a valuation-implied
+estimate answer distinct questions. The bootstrap percentiles are sensitivity statistics from a frozen
+US sample, not a confidence guarantee or investment recommendation.
+
+Fama and French (2002), The Equity Premium
+New empirical analysis and source cross-check completed. Historical 8.33 editorial rating retained pending the full
+chapter-level reassessment; no new grade is inferred from a single laboratory.
+
+
+
+
+FOUNDATIONS-REVIEWED EDITION / DECEMBER 2026                                                               MASTER 1,387</pre></details><details><summary>Original supplementary research — master page 1393</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                           CHAPTER 06 / OUT-OF-SAMPLE FORECASTS
+
+
+
+
+06 | Forecasting a premium is not observing one
+Take the archived Chapter 12 annual US equity and bill returns (1928–2025, nominal USD) and
+define the realised arithmetic excess return as equity less bills. Fix the common evaluation years
+1968–2025. Each rule is estimated only from observations before its test year. The fixed 5%
+assumption is a teaching comparator, not a fitted forecast. All four rules predict exactly the same
+58 annual outcomes.
+
+ Forecast rule                        Mean forecast   RMSE          OOS R²           Mean error
+
+ Expanding mean                       8.06%           17.01 pp      0.00%            -0.67 pp
+
+ 10-year trailing mean                6.83%           17.43 pp      -4.99%           +0.55 pp
+
+ 20-year trailing mean                7.04%           17.72 pp      -8.63%           +0.35 pp
+
+ Fixed 5%                             5.00%           16.96 pp      0.53%            +2.39 pp
+
+
+
+
+Read the statistic
+Out-of-sample R² = 1 − SSE(rule)/SSE(expanding mean), so a negative value means larger squared
+forecast errors than the benchmark. RMSE concerns one-year outcomes; it is not the uncertainty of
+the estimated long-run mean. Forecasts can be economically useful without forecasting shocks well,
+and this exercise does not test a trading rule.
+
+Mastery challenge
+Why not pick the window with the smallest error and describe that as a future advantage? Because
+the choice would use the evaluation sample. An honest next test freezes the rule before another
+sample; a trading evaluation also models financing, exposure changes, taxes and costs. Goyal,
+Welch and Zafirov (2024) evaluate published predictors, not these moving averages.
+
+Goyal, Welch &amp; Zafirov (2024), journal article
+Fama &amp; French (2002), The Equity Premium
+
+
+
+
+PORTFOLIO-THEORY REVIEWED EDITION / DECEMBER 2026                                         MASTER 1,393</pre></details><details><summary>Original supplementary research — master page 1394</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                     CHAPTER 06 / SOURCE INTERPRETATION
+
+
+
+
+06 | Three premium estimates, three different questions
+Reconcile the Australian and US evidence
+Mathews (2019), Table 2, reports Australian geometric equity and ten-year government-bond
+returns of 10.0% and 6.3%, and arithmetic means of 11.5% and 6.5%. The differences are 3.7 and
+5.0 percentage points respectively. His historical premium discussion is roughly four points relative
+to long bonds; that is not the same benchmark as a bill-based US arithmetic premium. The RBA
+series also combines historical sources across vintages.
+
+ Question                                               Calculation                       Result
+
+ Difference of reported geometric rates                 10.0 − 6.3                        3.7 pp
+
+ Relative compounded equity/bond rate                   1.100 / 1.063 − 1                 3.48%
+
+ Difference of arithmetic means                         11.5 − 6.5                        5.0 pp
+
+ Real equity rate from rounded means                    1.100 / 1.039 − 1                 5.87%
+
+
+Source and model boundaries
+Fama and French (2002) estimate US premiums for 1951–2000 using dividend and earnings growth;
+their reported 2.55% and 4.32% differ from the realised-average 7.43%. These are distinct
+estimation approaches, not three interchangeable estimates of one observed fact. Mehra and
+Prescott (1985) test a specified equilibrium model against US historical moments. The puzzle is
+conditional on that model and sample, not a theorem that all risky assets must earn a large
+premium.
+
+Worked interpretation
+If nominal expected equity return is 8% and expected inflation is 3%, 1.08/1.03 − 1 = 4.85% is an
+illustration using fixed inputs. When inflation is random, expected real return is E[(1 + nominal
+return)/(1 + inflation) − 1]; replacing both random variables with their expectations need not give
+the same answer. This distinction matters for retirement spending.
+
+RBA Mathews (2019), Table 2 and historical premium discussion
+Mehra &amp; Prescott (1985), original article
+
+
+
+
+PORTFOLIO-THEORY REVIEWED EDITION / DECEMBER 2026                                                  MASTER 1,394</pre></details><p><a href="references.html">Original academic source register</a></p></section></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch06-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch06-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
