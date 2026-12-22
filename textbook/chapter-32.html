@@ -1,0 +1,1289 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Estimating future factor premiums</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Estimating future factor premiums</h1><p>Chapter 32 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 797–826. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 797–826, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Historical estimates</h3><p>The chapter annualises arithmetic monthly means from 750 US observations; this is not compound wealth growth. Historical mean uncertainty remains substantial.</p><small>Master pages 798–801</small></article><article><h3>Shrinkage</h3><p>Combine a noisy estimate with an explicit prior; the result depends on relative uncertainty and prior assumptions. Shrinkage is not automatically a better forecast.</p><small>Master pages 802–805,826</small></article><article><h3>Future outcomes</h3><p>Even a known positive expected premium can produce prolonged negative realised spreads. Block resampling preserves some historical dependence, not every possible future regime.</p><small>Master pages 806–807</small></article><article><h3>Valuation timing</h3><p>Construct signals with available data and test against simple baselines. A timing rule with higher average exposure needs an exposure-matched comparison.</p><small>Master pages 808–813</small></article><article><h3>Net advantage</h3><p>Incremental loading means exposure relative to displaced holdings. Multiply by assumed premiums, subtract incremental costs, and assess tracking risk and scenarios.</p><small>Master pages 814–818</small></article><article><h3>Forecast discipline</h3><p>Record assumptions before outcomes, reconcile forecasts with realised results and express uncertainty in a decision memo.</p><small>Master pages 819–825</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Historical premiums are not forecasts.</li><li>Arithmetic annualisation is not CAGR.</li><li>Shrinkage depends on explicit assumptions.</li><li>Positive expectations can coexist with long losses.</li><li>Timing needs exposure-matched benchmarks.</li><li>Evaluate incremental premiums after costs.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="797">797</option><option value="798">798</option><option value="799">799</option><option value="800">800</option><option value="801">801</option><option value="802">802</option><option value="803">803</option><option value="804">804</option><option value="805">805</option><option value="806">806</option><option value="807">807</option><option value="808">808</option><option value="809">809</option><option value="810">810</option><option value="811">811</option><option value="812">812</option><option value="813">813</option><option value="814">814</option><option value="815">815</option><option value="816">816</option><option value="817">817</option><option value="818">818</option><option value="819">819</option><option value="820">820</option><option value="821">821</option><option value="822">822</option><option value="823">823</option><option value="824">824</option><option value="825">825</option><option value="826">826</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p797"><h2>Master page 797</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                        PART X   /   CHAPTER 32
+
+
+
+
+PART X / EXPECTED RETURNS, UNCERTAINTY AND INVESTMENT OUTCOMES
+
+
+
+Estimating future factor
+premiums
+Put yourself at the end of December 2025. US value stocks have earned an average spread of 3.43
+percentage points per year over more than six decades. A prospective fund has a value loading
+0.20 higher than the portfolio it would replace. What number belongs in your plan?
+
+Copying 3.43% into the assumption sheet is one possible choice. Multiplying by the incremental
+loading would then give 0.69 percentage points of expected gross sleeve return from value. In this
+chapter an explicit allowance for uncertainty reduces the premium assumption to 2.14%, taking
+the same contribution to 0.43 points. The underlying stocks, data and proposed fund have stayed
+the same. The difference comes entirely from the weight given to the historical estimate.
+
+ Question                     Experiment                                 Decision it informs
+
+ How much should              Estimate five US means, shrink them,       Which assumptions are defensible in a
+ history count?               then test forecasts one year at a time.    planning spreadsheet?
+
+                              Use July portfolio valuations to predict
+ Can valuations improve                                                  Would changing exposure have added
+                              subsequent value payoffs over 41
+ the forecast?                                                           enough after costs?
+                              evaluation years.
+
+                              Combine a distribution for the mean
+ What might an investor                                                  How wide a range should accompany the
+                              with historical blocks of monthly
+ experience?                                                             central estimate?
+                              shocks.
+
+ What reaches the             Translate five assumed incremental         How much does a satellite have to earn to
+ household?                   loadings into costs, risk and dollars.     justify its fee?
+
+
+The workbook lets you change the prior, the loading and the cost independently. Keep an eye on
+which change moves the decision furthest.
+
+
+
+
+Current implementation review and mastery exercise: master p. 1,451
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      32 / 01
+
+                                                                                                            MASTER 797</pre></section><section id="p798"><h2>Master page 798</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART X   /   CHAPTER 32
+
+
+
+
+32.1 / NAME THE QUANTITY
+
+
+Whose premium, measured over what
+interval?
+Start with three dates. In December, an investor assigns a 2% expectation to a factor for the
+coming year. By June, prices and financing conditions have changed and the investor's
+expectation for the remaining months may be different. At year-end the recorded factor return
+might be −12%. All three numbers can be coherent. The first two describe beliefs conditional on
+information at different dates. The third records an outcome.
+
+A long-run unconditional premium averages over possible economic states. A conditional
+premium is the expected reward given what is known now. A realised premium is a historical
+difference between returns. A sample average estimates a long-run expectation under
+assumptions about how representative and stable the history is. A changing composition of firms,
+an accounting revision or a shift in borrowing costs can alter that link.
+
+ Quantity                       Example                                 Appropriate use
+
+                                                                        An input for market exposure. Add the
+ Market excess return           US equities above the US bill rate.     matching cash assumption once when
+                                                                        forecasting a total return.
+
+                                US value portfolio return less US       An input per unit of sensitivity to that
+ Style premium
+                                growth portfolio return.                particular spread.
+
+                                Expected fund return less the return    A cost and tracking-risk comparison for
+ Active sleeve advantage
+                                on the assets displaced.                a funding decision.
+
+                                AUD wealth after contributions, fees,   A cash-flow model with explicit
+ Household outcome
+                                withdrawals and applicable tax.         currency and timing.
+
+
+Chapter 31 showed that a Japanese portfolio can have very different US and Japanese value
+loadings. Forecasting requires the same discipline: match the premium definition, geography and
+currency to the loading it multiplies. A beautifully estimated return on the wrong benchmark can
+be a poor input.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   32 / 02
+
+                                                                                                         MASTER 798</pre></section><section id="p799"><h2>Master page 799</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART X   /   CHAPTER 32
+
+
+
+
+32.1 / ARITHMETIC BEFORE ECONOMICS
+
+
+What exactly is 3.43% a year?
+The lab uses 750 US monthly observations from July 1963 through December 2025. We take the
+average monthly factor return in percentage points and multiply by twelve. That produces an
+annualised arithmetic premium. An annual payoff in the forecasting lab is the sum of twelve
+monthly percentage-point spreads. This choice keeps an estimable, additive dollar payoff on a
+constant unit of exposure [1].
+
+To see the distinction, suppose a funded investment gains 20% and then loses 20%. The arithmetic
+sum is zero. Its A$100 has become A$96 because the second percentage applies to A$120. For a
+research spread held at a fixed A$100 long and A$100 short scale, adding monthly spread payoffs
+can describe dollars per original long-side capital under the stated exposure convention. Turning
+that spread into a wealth path requires a financing account, a rule for margin and collateral, and
+an explicit rebalancing policy.
+
+The arithmetic mean is suitable for one-period expected contributions. Compound growth matters
+for purchasing power and terminal wealth. The two calculations should meet in a portfolio model
+that specifies what actually happens to capital each period. Raising one plus an annualised
+historical long–short mean to the tenth power would quietly introduce funding and reinvestment
+assumptions.
+
+
+  Units check. A 0.20 incremental loading times a 3% annual factor premium gives 0.60 percentage
+  points of expected annual sleeve advantage. If the sleeve is 15% of total capital, the contribution
+  to the portfolio is 0.09 points before costs. The same number is A$90 a year on A$100,000.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           32 / 03
+
+                                                                                                 MASTER 799</pre></section><section id="p800"><h2>Master page 800</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART X   /   CHAPTER 32
+
+
+
+
+32.1 / FULL-PERIOD EVIDENCE
+
+
+A long record still leaves room for
+disagreement
+ US factor              Annualised mean     SE of mean          Approx. 95% historical mean interval
+
+ Market less bills      7.13%               2.01 pp             3.20% to 11.06%
+
+ SMB · size             2.16%               1.41 pp             −0.60% to 4.93%
+
+ HML · value            3.43%               1.55 pp             0.39% to 6.47%
+
+ RMW · profitability    3.19%               1.08 pp             1.08% to 5.30%
+
+ CMA · investment       2.87%               1.04 pp             0.84% to 4.90%
+
+
+Each interval uses a six-lag Bartlett heteroskedasticity- and autocorrelation-consistent standard
+error on the monthly mean. Multiply both the mean and its standard error by twelve before
+constructing the annualised interval. This estimates uncertainty about a constant long-run mean
+under the stated sampling approximation. Next year's realised spread has an additional, much
+larger source of variation.
+
+The value estimate exceeds investment by about 0.56 points. That gap alone gives a weak reason
+to favour value. The estimates move together, so a formal comparison should subtract the two
+returns in each month and estimate uncertainty for that paired difference. The portfolio decision
+also requires knowing how much of each premium the candidate fund captures and what risk it
+adds.
+
+Even a six-decade average places a surprisingly broad range of numbers on the table. At the low
+end of the HML interval, a 0.20 loading delivers less than 0.08 points per year to a sleeve. At the
+high end, it delivers about 1.29 points. Costs that look negligible under the latter assumption can
+dominate under the former. These are illustrations using interval endpoints and a fixed loading.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         32 / 04
+
+                                                                                               MASTER 800</pre></section><section id="p801"><h2>Master page 801</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART X   /   CHAPTER 32
+
+
+
+
+32.1 / HISTORICAL WINDOWS
+
+
+What the investor in 2010 could have
+inferred
+Separate the same HML series into complete calendar decades. The annualised arithmetic means
+were 7.84% in the 1970s, 5.91% in the 1980s, 0.05% in the 1990s, 7.95% in the 2000s and −2.35% in
+the 2010s. An investor at the start of 2010 could see the strong 2000s. The following decade
+delivered a very different experience. Calling the earlier decade a new normal would have been
+costly.
+
+There are two legitimate reasons to shorten a window. The investable universe or implementation
+may have changed, making older observations less representative. Or a specific economic model
+may imply that the conditional premium evolves quickly. Both reasons need evidence available at
+the forecast date. Changing the start date after observing which decade looks attractive turns the
+window into a fitted parameter.
+
+A longer window lowers sampling noise when the return process is sufficiently stable. It can also
+blend an early high-cost, hard-to-trade market with a later, more competitive one. A short history
+responds quickly but has fewer independent economic episodes. Published decades are
+convenient for illustration; they do not identify the date of a structural break.
+
+A forecasting record worth keeping
+Record the forecast date, information cutoff, target series, horizon, method and cost basis before
+the next return arrives. Preserve the forecast even if it later looks embarrassing. For each update,
+distinguish new observations from changes to model assumptions. A planner who revises a
+premium after a poor year can then tell whether the data moved the estimate slightly or whether
+the planning method itself was replaced.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           32 / 05
+
+                                                                                                 MASTER 801</pre></section><section id="p802"><h2>Master page 802</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART X   /   CHAPTER 32
+
+
+
+
+32.1 / SHRINKAGE
+
+
+How 3.43 becomes 2.14
+Think of two uncertain opinions about the same annual mean. One is the sample estimate. The
+other, called a prior, represents an assumption written down before using this estimate. For a
+transparent exercise use a prior centred on zero for style premiums and on 4% for the market
+excess premium. Give each prior a standard deviation of two annual percentage points. These
+choices are illustrative. Zero gives a sceptical starting point for a costly long–short spread; market
+exposure receives a positive starting point.
+
+Under an approximate normal sampling model and a normal prior, the weight on the historical
+estimate equals the prior variance divided by the sum of prior variance and sampling variance.
+For HML, two squared is four, and the square of the historical standard error of 1.55 is about 2.41.
+The data weight is 4 divided by 6.41, or 62.4%. The remaining 37.6% goes to the prior centre.
+Multiplying the 3.43% historical mean by 62.4% gives 2.14%.
+
+ Factor                         Historical mean      Data weight              Planning input
+
+ Market                         7.13%                49.8%                    5.56%
+
+ SMB                            2.16%                66.8%                    1.44%
+
+ HML                            3.43%                62.4%                    2.14%
+
+ RMW                            3.19%                77.6%                    2.47%
+
+ CMA                            2.87%                78.8%                    2.26%
+
+
+RMW moves less toward its prior than HML because its sample mean is estimated more precisely.
+Jorion's work develops a multivariate shrinkage approach for portfolio choice [2]. This lab uses a
+simpler factor-by-factor normal model so each weight can be audited. Treating an estimated HAC
+standard error as fixed is an approximation.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         32 / 06
+
+                                                                                               MASTER 802</pre></section><section id="p803"><h2>Master page 803</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART X   /   CHAPTER 32
+
+
+
+
+32.1 / PRIOR SENSITIVITY
+
+
+Which assumption does the work?
+
+
+
+
+Figure 32.1. Historical means and approximate 95% HAC intervals, compared with the illustrative planning inputs. All
+quantities are annualised arithmetic percentage points.
+
+
+Keep HML's historical estimate and standard error fixed. If the prior standard deviation falls from
+two points to one, the history receives about 29.4% weight and the planning estimate falls to about
+1.01%. Widen the prior standard deviation to four points and the weight rises to about 86.9%,
+producing about 2.98%. Alternatively retain the two-point width but move the prior centre from
+zero to 1%. The planning input becomes about 2.52%.
+
+A prior can encode an economic mechanism, implementation frictions or a view informed by
+independent markets. If European and US value histories moved together, treating the European
+result as an independent prior and the US series as wholly new evidence can count shared events
+twice. Chapter 31's matched-region comparison showed how much that dependence can matter.
+
+The same care applies to costs and publication decay. A prior for a gross research spread should
+be paired with an explicit implementation deduction. If the prior already represents an after-cost
+fund premium, charging those same costs again understates the expected benefit. Document
+exactly what each haircut represents before combining them.
+
+
+   Under the two-point prior, the model's standard deviation for the underlying HML mean is 1.23
+   annual points. A normal approximate 95% credible interval is about −0.26% to +4.55%. Both the
+   centre and interval depend on the chosen prior and stable-mean model.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                               32 / 07
+
+                                                                                                                  MASTER 803</pre></section><section id="p804"><h2>Master page 804</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART X   /   CHAPTER 32
+
+
+
+
+RESEARCH LABORATORY / AN HONEST CONTEST
+
+
+Write down the forecast before the year
+starts
+Each December from 1983 through 2024, use only factor observations through that December to
+form a forecast for the next calendar year's sum of twelve monthly spreads. This yields 42
+one-year forecasts per factor, ending with 2025. The first forecast has 246 months of history. The
+last has 738. We retain the forecasts for every year and every method, including the disappointing
+ones.
+
+ Rule                        Input available at the forecast date            Why include it?
+
+                             All available monthly returns from July 1963,
+ Expanding mean                                                              A simple historical benchmark.
+                             annualised.
+
+                             Same history, date-specific HAC uncertainty,    Tests whether tempering noisy
+ Shrunk mean
+                             fixed prior centre and width.                   estimates improves accuracy.
+
+                                                                             Gives a faster response to
+ Trailing ten years          Latest 120 months, annualised.
+                                                                             changing conditions.
+
+                                                                             Tests how much value the
+ Fixed prior                 4% market excess, zero for each style.          changing estimates add beyond a
+                                                                             simple assumption.
+
+
+We calculate root mean square error, or RMSE. Subtract the forecast from the realised payoff,
+square the error, average across years and take the square root. A few large misses matter to this
+score. The companion also reports mean absolute error and signed bias. A model that gets
+direction right on many quiet years could still score poorly if its mistakes are large in turbulent
+years.
+
+This is a chronological reconstruction using revised research data. In particular, the full
+five-factor model was published long after the earliest simulated forecast date. The exercise asks
+how the estimators behave on these frozen definitions. It does not represent a live manager's
+contemporaneous 1983 forecast record. The prior settings and evaluation metric are teaching
+choices.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                  32 / 08
+
+                                                                                                       MASTER 804</pre></section><section id="p805"><h2>Master page 805</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART X   /   CHAPTER 32
+
+
+
+
+RESEARCH LABORATORY / WALK-FORWARD RESULTS
+
+
+Did shrinkage improve the forecast?
+ Factor                 Expanding          Shrunk           Trailing ten       Fixed prior
+
+ Market                 16.58              16.68            16.72              16.81
+
+ SMB                    9.95               9.27             10.20              9.00
+
+ HML                    14.50              14.27            14.75              14.34
+
+ RMW                    9.73               9.84             10.04              10.36
+
+ CMA                    9.84               9.75             10.03              9.93
+
+
+Cells show RMSE in annual percentage points across 42 calendar years. Lower values indicate
+smaller squared forecast errors on average. Shrinkage helped relative to the expanding mean for
+SMB, HML and CMA. The expanding mean performed better for market and RMW. The fixed
+zero-style forecast had the lowest SMB error in this set.
+
+For HML, the improvement from 14.50 to 14.27 points is modest beside the size of an ordinary
+forecast miss. This helps explain why forecasting expected returns can be valuable for disciplined
+planning even when annual outcomes are difficult to predict. An investor can avoid committing to
+an implausibly precise central value and still face an extremely wide realised-return range.
+
+A forecasting contest should retain its benchmark. Goyal and Welch tested equity-premium
+forecasting variables against a then-available historical mean and found substantial difficulty
+improving on that benchmark out of sample [3]. Their target was the equity premium. Here we
+apply the evaluation principle to separately defined factor payoffs.
+
+The smallest score in a 42-year table also comes with uncertainty. Each model faced the same
+years. A formal comparison would examine paired annual loss differences, including their
+dependence and the number of rules inspected. Treat the rankings here as measured sample
+outcomes. Carrying the winning rule forward as certain to dominate would create another
+selection problem.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                       32 / 09
+
+                                                                                             MASTER 805</pre></section><section id="p806"><h2>Master page 806</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART X    /   CHAPTER 32
+
+
+
+
+32.1 / WHAT A PREDICTION INTERVAL CONTAINS
+
+
+Can a good estimate still lose for ten
+years?
+Suppose the expected value premium were known to be exactly 2% a year. Investors would still
+face earnings news, changes in discount rates and periods when growth stocks rally. Their
+realised ten-year average can be negative even if the parameter they started with was correct.
+Now add uncertainty about the parameter itself: the investor could begin a decade with an overly
+generous central assumption.
+
+In a simple model, the variance of a future average includes a component from return shocks and
+a component from uncertainty about the mean. Independent yearly shocks average down with
+horizon. A single unknown mean shared by all years does not average down in the same way. If
+an analyst redraws the unknown long-run premium independently every month, much of that
+persistent parameter uncertainty gets averaged away by construction.
+
+Our experiment takes the HML planning mean of 2.14 annual points. Centre the historical
+monthly HML series by deducting its sample mean. Draw blocks of twelve consecutive centred
+months to generate future shocks. In the fixed-mean version every path gets the same 2.14-point
+annual drift. In the uncertain-mean version draw one annual drift per path from the approximate
+posterior with standard deviation 1.23 points. Keep that drift fixed for the entire path.
+
+Both versions use the same shock draws for a given horizon. This isolates uncertainty about the
+mean. The reported outcome is the average annual sum of factor payoffs on constant exposure. It
+differs from a funded ETF's compounded wealth, especially for a leveraged or dynamically
+rebalanced vehicle.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          32 / 10
+
+                                                                                                MASTER 806</pre></section><section id="p807"><h2>Master page 807</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                               PART X    /    CHAPTER 32
+
+
+
+
+RESEARCH LABORATORY / HORIZON RESULTS
+
+
+The range narrows, and disappointment
+persists
+
+
+
+
+Figure 32.2. Fraction of 20,000 illustrative HML paths with a negative average annual spread at each horizon. Each
+twelve-month block retains the historical sequence within that block.
+
+
+ Years              P5, uncertain mean           Median                       P95                       Negative paths
+
+ 1                  −16.19%                      2.15%                        22.39%                    43.0%
+
+ 5                  −7.21%                       1.95%                        11.80%                    36.2%
+
+ 10                 −4.65%                       2.11%                        9.11%                     30.4%
+
+ 20                 −2.90%                       2.14%                        7.28%                     24.3%
+
+
+At ten years, even the fixed-mean version produced negative average payoffs on 29.6% of paths.
+Allowing the mean to vary across paths raised this to 30.4%. At twenty years the corresponding
+figures were 22.2% and 24.3%. Under these specific assumptions ordinary return noise remains
+the main source of uncertainty at short horizons.
+
+Block sampling preserves some short-run dependence and the marginal tail observations in the
+recorded sample. Independently drawing successive yearly blocks breaks dependence that
+persists longer than a block. A future valuation regime, regulatory change or breakdown in the
+long–short trade may fall outside the model altogether. The model-based path fractions quantify
+this explicit experiment; their precision as Monte Carlo counts exceeds our knowledge of the
+actual future.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                               32 / 11
+
+                                                                                                                     MASTER 807</pre></section><section id="p808"><h2>Master page 808</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART X   /   CHAPTER 32
+
+
+
+
+32.2 / A VALUATION SPREAD
+
+
+What does it mean for value to be
+unusually cheap?
+Imagine two portfolios each backed by A$1 of reported book equity per share. One trades at
+A$0.80 and the other at A$4.00. Their book-to-market ratios are 1.25 and 0.25. The first portfolio
+offers five times as much book equity per dollar of price. If their future distributable cash flows
+and risk were identical, the cheaper claim would offer a better expected return. Those conditions
+are the difficult part of the argument.
+
+Growth firms may earn much more from each dollar of book equity. Some firms have valuable
+internally developed assets that accounting rules do not fully recognise. A troubled value firm
+may have overstated assets or large obligations. Alternatively, investors may have extrapolated
+recent growth too aggressively and priced the expensive firms above plausible cash flows. A
+single ratio cannot decide among these explanations.
+
+Cohen, Polk and Vuolteenaho study the value spread and its links to future profitability, risk and
+expected returns [4]. Their evidence motivates asking whether unusually wide spreads forecast
+higher value returns. Turning that idea into a usable timing decision requires a signal with dated
+inputs, a benchmark forecast, a position rule, a financing convention and an evaluation period.
+
+A valuation level and a subsequent return are also measured in different units. A log
+book-to-market spread of two does not mean a 2% expected return. A model must learn how
+many subsequent percentage points have historically accompanied a change in that log spread,
+then confront the uncertainty around that relationship.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         32 / 12
+
+                                                                                               MASTER 808</pre></section><section id="p809"><h2>Master page 809</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART X   /   CHAPTER 32
+
+
+
+
+32.2 / BUILD A DATED VALUATION SIGNAL
+
+
+From six portfolios to one observation
+per year
+Use French's six US size–book-to-market portfolios. The source provides portfolio-level
+value-weighted book-to-market measures using prior fiscal-year book equity and June market
+equity. In July of each year, take the small-value and big-value cells and average their reported
+ratios. Do the same for the small-growth and big-growth cells. Divide the two averages, then take
+the natural logarithm. The two neutral cells are retained in the input for audit. They do not enter
+the signal [5].
+
+For July 2024 the reported small-value and big-value ratios were 1.2402 and 0.8334. Their mean is
+1.0368. The two growth ratios, 0.1751 and 0.0893, average 0.1322. The ratio of the means is
+approximately 7.84. Its natural log is 2.06. The large number describes a wide separation in book
+equity per dollar of market price between these particular baskets.
+
+We choose July, the first month after annual June formation, then allow August for the
+observation to become available. Each payoff window runs from September through the
+following August. The signal is annual, the twelve-month payoff windows do not overlap, and the
+latest completed window in the frozen data ends in August 2025. The target is the published HML
+spread, which blends small and big value-minus-growth returns.
+
+The source files contain revised values. A one-month delay reduces an obvious look-ahead risk
+while leaving vintage and release-timing risk. To trade a historical rule as an actual investor, one
+would need timestamped original accounting and market records, executable instruments, and
+dated transaction costs. This reconstruction tests how a transparent signal behaved on the
+supplied vintage.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        32 / 13
+
+                                                                                              MASTER 809</pre></section><section id="p810"><h2>Master page 810</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART X   /   CHAPTER 32
+
+
+
+
+RESEARCH LABORATORY / VALUATION FORECASTS
+
+
+An apparent bargain still needs a
+baseline
+Start with 20 completed signal/payoff pairs for signal years 1964–1983. At the end of August 1984
+the last training payoff has just finished. Regress those historical twelve-month HML payoffs on
+an intercept and their corresponding July log spreads. Apply the fitted line to July 1984's observed
+spread. Freeze the forecast before the September 1984 return. In each subsequent August add the
+newly completed pair and refit.
+
+The 1984 log spread was 1.387. The valuation forecast for the next payoff was +4.89 points. An
+expanding mean using the same 20 historical payoffs forecast +5.86. The eventual twelve-month
+payoff was +11.57. Both were too low. At the final signal in 2024 the valuation model forecast
++8.46, the expanding mean +3.32, and the subsequent spread earned +0.56. A plausible
+relationship between value and valuation can make a poor forecast for a given year.
+
+ Forecasting contest                           Historical mean RMSE       Valuation regression RMSE
+
+ 1984–2003 signal years, 20 outcomes           14.72                      14.42
+
+ 2004–2024 signal years, 21 outcomes           12.80                      14.97
+
+ All 41 annual outcomes                        13.77                      14.70
+
+
+Overall, squared error was about 14% greater using the valuation forecast. The resulting
+out-of-sample R² against the mean benchmark is −0.140. This statistic compares two sets of
+forecast errors on new outcomes. A negative number is entirely possible. It is different from the
+in-sample five-factor R² used to explain a fund's monthly movements.
+
+The units and evaluation calendar differ from the earlier walk-forward contest.
+September-to-August HML sums are appropriate for a July valuation decision. Calendar-year
+error scores from the first lab cannot be compared directly with these numbers.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         32 / 14
+
+                                                                                               MASTER 810</pre></section><section id="p811"><h2>Master page 811</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART X    /   CHAPTER 32
+
+
+
+
+32.2 / FROM SIGNAL TO POSITION
+
+
+A tradable rule must specify the trade
+
+
+
+
+Figure 32.3. July log value spread and tercile boundaries estimated from earlier annual observations only. Exposure begins in
+September. The boundaries evolve as more history becomes available.
+
+
+Use the same prior 20 or more July signals to calculate the lower and upper thirds of their
+distribution. If the new signal is below the lower cutoff, hold a half-unit HML position. Inside the
+two boundaries hold one unit. Above the upper cutoff hold one and a half units. Freeze that
+weight for the next September–August research payoff. Start the exercise from one unit. This
+bounded rule avoids assuming we can forecast the exact size of the return.
+
+For each change in the exposure multiplier, charge 0.20 percentage points times the absolute
+change. Moving from 1.0 to 0.5 costs 0.10 points. Moving from 0.5 to 1.5 costs 0.20. This proxy
+covers the marginal tactical adjustment only. It assumes a linear cost and omits the underlying
+factor portfolio's ordinary turnover, borrow, financing and market impact. A real implementation
+would have to price them.
+
+In 1984 the spread fell below the lower threshold of 1.403, so the rule held 0.5. Half the actual
+11.57-point payoff less the 0.10 switch cost gave +5.685 points. In 2024 the spread exceeded the
+upper threshold of 1.578. The position stayed at 1.5 and the actual +0.56 points became +0.84. A
+fixed one-unit comparator earned the original spread each year.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                             32 / 15
+
+                                                                                                                   MASTER 811</pre></section><section id="p812"><h2>Master page 812</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART X   /   CHAPTER 32
+
+
+
+
+RESEARCH LABORATORY / AUDIT THE TIMING PAYOFF
+
+
+Was it timing skill or simply more value?
+The timing strategy held 0.5 units in nine years, 1.0 in ten years and 1.5 in twenty-two years. Its
+average exposure was 1.159. Static one-unit HML earned +2.011 annual points. The tactical rule
+earned +2.502 gross and +2.460 after incremental switching costs. The net advantage of 0.449
+points initially looks like a timing benefit. It has three components.
+
+ Component                                     Annual points             Interpretation
+
+                                                                         The extra 0.159 units times the
+ More average exposure                         +0.319
+                                                                         static spread's mean payoff.
+
+                                                                         The part attributable to exposure
+ Covariation of weight and payoff              +0.172                    moving around its sample
+                                                                         average.
+
+ Incremental switching cost                    −0.041                    0.20 points per unit changed.
+
+                                                                         Calculated with unrounded
+ Total advantage over one unit                 +0.449
+                                                                         values.
+
+
+Against a constant 1.159-unit position, the net advantage shrinks to 0.130 points per year. A
+three-year circular block sensitivity interval on that annual matched-exposure difference runs
+from about −1.22 to +1.55 points. The comparison holds the observed full-period average exposure
+fixed and treats it as known in this interval. A manager in 1984 could not have known the
+eventual average. Its role is retrospective attribution.
+
+The tactical net payoff's annual standard deviation was 18.83 points versus 13.59 for the static
+one-unit spread. In the September 2019–August 2020 window, HML lost 32.27 points of additive
+payoff. The tactical rule was already at 1.5 and lost 48.405 points. That example supplies a cost
+often absent from a timing forecast: the investor must be able to fund and tolerate the larger
+exposure when the signal looks most attractive. Asness and co-authors discuss practical
+difficulties in valuation-based factor timing [6].
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             32 / 16
+
+                                                                                                   MASTER 812</pre></section><section id="p813"><h2>Master page 813</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART X   /   CHAPTER 32
+
+
+
+
+METHODS CLINIC / WHY THE ANSWERS DIFFER
+
+
+Two scorecards for the same information
+The valuation regression had worse forecast RMSE, while the simple exposure rule earned a
+higher average payoff than one unit of HML. There is no contradiction. The regression is graded
+on the magnitude of every forecast miss. The position rule uses three bands, ignores the exact
+point forecast and spent extra time at its maximum exposure. A rule can have some useful
+directional information and poor calibration. Conversely, a statistically accurate forecast may
+lead to little trading value when the optimal change is tiny or expensive.
+
+Separate the test at 2004. In the first 20 evaluation years, static HML earned 4.94 points a year and
+the tactical rule earned 6.43 net of switching. In the next 21 years, static HML earned −0.78 and
+the tactical rule −1.32. Mean tactical exposure rose from 1.025 to 1.286 across those periods. A
+wide valuation spread can persist for years, making an apparently contrarian rule a prolonged
+directional bet.
+
+If you were evaluating this for a mandate, freeze a decision metric before seeing another market.
+An investor funding a fixed strategic value sleeve could compare a tactical adjustment with a
+static rule using the same expected risk budget and all-in trading costs. A forecasting researcher
+could compare predictive loss against the expanding mean and disclose how many alternative
+valuation measures, thresholds and horizons were inspected.
+
+The full record contains 41 annual evaluations. Adding ten variants and retaining whichever has
+the best hindsight payoff would reopen Chapter 30's multiple-testing problem. A distinct regional
+dataset with its own available-at-the-time valuations can test the mechanism, provided currency,
+definitions and trading assumptions survive the transfer.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         32 / 17
+
+                                                                                               MASTER 813</pre></section><section id="p814"><h2>Master page 814</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART X   /   CHAPTER 32
+
+
+
+
+32.2 / NET EXPECTED ADVANTAGE
+
+
+What fraction of a research premium
+reaches a fund?
+A portfolio's active loading is its exposure less the exposure already held in the assets that fund it.
+Suppose a value fund has a 0.50 HML loading and the displaced holdings have 0.30. The relevant
+difference is 0.20. Receiving the full 2.14% expected HML premium would require one additional
+unit of HML exposure. Buying the fund in this example captures about 0.43 points on the sleeve
+before considering other factors and costs.
+
+A first-pass expected excess return difference is the sum of active loadings times the matching
+assumed premiums. Add an alpha assumption only with independent grounds for expecting it to
+persist. Then deduct incremental management expenses, trading and financing costs to the extent
+they are absent from the chosen returns. If estimating active exposures from net fund returns,
+verify which fee effects already reside in the intercept. Charging the same expense twice can turn
+a sound calculation into a misleading negative result.
+
+For taxes, the trade changes distributions, realised gains, withholding and potentially the timing
+of future liabilities. The effect depends on fund structure, account ownership and the displaced
+holding. Use a pre-tax calculation when comparable tax inputs are unavailable and label it
+accordingly. Taking a generic tax rate off a gross long–short premium assumes a cash-flow pattern
+the underlying research series never promised.
+
+A cash-funded purchase and a proportionally funded satellite answer different questions. Cash
+funding adds equity-market exposure as well as the style exposure. A sale or redirection from an
+existing equity mix changes the market loading only by the difference. In a geared core even that
+difference can be material, and its expected market contribution can offset part of the proposed
+style advantage.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          32 / 18
+
+                                                                                                MASTER 814</pre></section><section id="p815"><h2>Master page 815</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART X   /   CHAPTER 32
+
+
+
+
+AUSTRALIAN APPLICATION / FIVE EXPOSURES AT ONCE
+
+
+Translate the forecast into EXUS/G200
+dollars
+Begin with a 70% EXUS and 30% G200 core. A 15% satellite funded pro rata leaves 59.5% EXUS,
+25.5% G200 and 15% satellite. Assume the incremental sleeve loadings in the table. These are
+worked inputs rather than live estimates. The premiums come from the US shrinkage illustration
+and are applied as a scenario for an AUD household.
+
+ Factor                   Active loading       Annual premium           Contribution to sleeve
+
+ Market                   −0.04                5.56%                    −0.222 pp
+
+ SMB                      +0.10                1.44%                    +0.144 pp
+
+ HML                      +0.20                2.14%                    +0.429 pp
+
+ RMW                      +0.08                2.47%                    +0.198 pp
+
+ CMA                      +0.03                2.26%                    +0.068 pp
+
+ Total                                                                  +0.616 pp
+
+
+Assume 0.25 points of incremental annual cost on the sleeve and zero incremental alpha. Net
+expected benefit is 0.366 points. On A$15,000 of a A$100,000 portfolio that is about A$54.95 per
+year before personal tax. Substituting the unshrunk historical means raises gross advantage to
+0.959 points and the annual dollar benefit to about A$106.29. The difference arises entirely from
+the forecast assumptions. Neither figure is an expected return estimated for either named ETF.
+
+Using the same US monthly factor covariance and fixed loadings gives a factor-driven annualised
+tracking error of 2.64% for the sleeve. At 15% weight that is roughly 0.40% of total capital, or
+A$395 of annual standard deviation per A$100,000. Compare that with the A$55 central
+advantage. Residual fund variation, FX, gearing dynamics, tax and uncertainty in the estimated
+loadings all warrant separate treatment for an actual portfolio.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           32 / 19
+
+                                                                                                 MASTER 815</pre></section><section id="p816"><h2>Master page 816</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART X   /   CHAPTER 32
+
+
+
+
+ROADMAP APPLICATION / SCENARIO DISCIPLINE
+
+
+A positive gross edge can almost vanish
+The roadmap gives three annual incremental gross advantages for a proposed tilt. Apply one
+0.25-point annual cost to each. To make the unit tangible, treat the figures as sleeve-level
+assumptions and fund A$15,000 of that sleeve from a A$100,000 core. The table shows the original
+net arithmetic and its portfolio translation.
+
+ Scenario                     Gross sleeve      Cost             Net sleeve         Annual dollars
+
+ Optimistic                   +0.70%            0.25%            +0.45%             +A$67.50
+
+ Cautious                     +0.30%            0.25%            +0.05%             +A$7.50
+
+ Adverse                      0.00%             0.25%            −0.25%             −A$37.50
+
+
+No probabilities have been assigned to the rows. Averaging them would implicitly give each
+one-third weight. A reader who believes the cautious case is much more plausible than either
+extreme should record the reason and the weights before calculating a probability-weighted
+mean. Where the probabilities are poorly grounded, the break-even question is more transparent.
+
+The break-even gross sleeve advantage is 0.25%. In the cautious case, just five basis points of extra
+trading drag consumes the entire margin. In the optimistic case, costs could rise by 45 basis points
+before consuming the margin. The same fee schedule is therefore either comfortably covered or
+barely covered depending on the premium and exposures achieved.
+
+For an investor who funds through contributions, changes to the starting mix may happen
+gradually. At A$5,000 invested in the new sleeve rather than A$15,000, the cautious case yields
+A$2.50 per year before personal tax. That calculation uses actual capital exposed. It avoids
+crediting the portfolio with a full target allocation while the household is still building it.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            32 / 20
+
+                                                                                                  MASTER 816</pre></section><section id="p817"><h2>Master page 817</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART X   /   CHAPTER 32
+
+
+
+
+DECISION LABORATORY / BREAK-EVEN ANALYSIS
+
+
+How wrong can the value forecast be?
+In the five-factor sleeve, the contributions from market, size, profitability and investment together
+sum to about +0.188 points. Costs are 0.25 points. Holding those four contributions fixed, value
+must provide roughly 0.062 points of expected sleeve advantage to reach break-even. At a 0.20
+incremental value loading, the required annual HML premium is approximately 0.31%. This
+threshold asks less of value than a value-only calculation would because the other factors make a
+net positive contribution.
+
+Change just one input. Suppose the active market loading is −0.10 rather than −0.04. The extra
+−0.06 of market sensitivity times the assumed 5.56% market premium reduces the gross expected
+advantage by about 0.334 points. The required HML premium rises by about 1.67 points to
+approximately 1.98%. A 2.14% planning estimate that previously cleared the hurdle by a wide
+margin now only narrowly clears it.
+
+This sensitivity matters for a satellite funded from a geared core. The market exposure sacrificed
+by replacing part of that core can be economically larger than the entire estimated style premium.
+A proper fund-level implementation would estimate the return on the satellite minus the actual
+funding mix over common dates and check the stability of both market and style exposures. It
+would also model how gearing changes during market moves.
+
+The worksheet lets you alter one input at a time. If the opportunity hinges on a tiny change in one
+uncertain beta, record that dependence in the decision. A displayed forecast with three decimal
+places can still describe an investment case that turns on assumptions measured far less precisely.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         32 / 21
+
+                                                                                              MASTER 817</pre></section><section id="p818"><h2>Master page 818</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART X   /   CHAPTER 32
+
+
+
+
+DECISION LABORATORY / DOUBLE THE HISTORICAL MEAN?
+
+
+Why the allocation does not follow from a
+rank
+Suppose two candidate sleeves have expected active returns of 2% and 1% and annual tracking
+errors of 20% and 5%, respectively. The first has twice the expected return. It also has four times
+the standalone active volatility. An investor assigning twice as many dollars to it will generally
+take much more than twice the active risk contribution, depending on the correlation and the rest
+of the portfolio.
+
+To make the decision concrete, assume zero covariance between the sleeves and a quadratic
+penalty on active variance. With unconstrained weights, the preferred size of a position is
+proportional to its mean divided by its variance. The ratio of the first weight to the second in this
+teaching example is (0.02/0.20²) divided by (0.01/0.05²), or 0.125. A higher expected return
+accompanies a much smaller weight under those particular assumptions. A covariance term,
+leverage limits, costs or a different objective would change the answer.
+
+A historical rank also conceals estimation error. If both return estimates came from noisy returns,
+the highest in-sample mean is especially likely to have benefited from favourable noise. Two
+funds might both carry the same value exposure, giving little independent opportunity even if
+each has an attractive standalone history. Chapter 30's shared short leg provided an empirical
+example of that overlap.
+
+For a household, the practical question is how the new sleeve changes total risk, relative
+performance, funding flexibility and the chance of abandoning the plan. The relevant forecast is
+the expected marginal payoff at a tolerable position size. A leaderboard of gross historical
+averages leaves that quantity undetermined.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         32 / 22
+
+                                                                                               MASTER 818</pre></section><section id="p819"><h2>Master page 819</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART X   /   CHAPTER 32
+
+
+
+
+METHODS CLINIC / ARITHMETIC YOU CAN INSPECT
+
+
+Reconcile a single forecast year
+Take calendar 2025. At the end of 2024, the US HML expanding mean implied +3.375 annual
+points. The same information under our shrinkage rule gave +2.084. The most recent ten-year
+mean was −2.184. The sceptical fixed centre gave zero. The subsequent sum of monthly HML
+payoffs for January–December 2025 was +6.900.
+
+ End-2024 rule                        Forecast        Actual less forecast   Squared error
+
+ Expanding mean                       +3.375          +3.525                 12.43
+
+ Shrunk mean                          +2.084          +4.816                 23.20
+
+ Trailing ten years                   −2.184          +9.084                 82.52
+
+ Fixed zero                           0.000           +6.900                 47.61
+
+
+The expanding mean won this single year. The shrinkage rule had lower RMSE across all 42 value
+forecasts. A forecast review should allow both observations to coexist. Squared errors carry
+squared percentage-point units; taking their mean and square root restores the original annual
+percentage-point scale.
+
+The valuation lab's 2024 signal has a different outcome. Its +0.56 is the September 2024–August
+2025 sum. The calendar-year figure starts four months later and ends four months later. In a
+spreadsheet labelled simply “2025 return”, these two numbers would appear to contradict each
+other. Record the signal date, forecast origin, first payoff month and last payoff month as distinct
+fields.
+
+For annual sums, all twelve monthly observations must be present before the year contributes a
+realised score. Generating a forecast with incomplete realised outcomes is legitimate. Grading it as
+though missing returns were zero introduces an avoidable downward distortion.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        32 / 23
+
+                                                                                              MASTER 819</pre></section><section id="p820"><h2>Master page 820</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART X   /   CHAPTER 32
+
+
+
+
+METHODS CLINIC / MODEL RISK AND COMMUNICATION
+
+
+A forecast memo an investment
+committee can challenge
+Object. Estimate a gross, annualised arithmetic premium on a named factor and convert it to the
+net annual advantage of a funded satellite. State the benchmark, active loading, currency and
+capital base. A premium on US HML and a premium on an Australian long-only value fund are
+different forecast objects.
+
+Evidence. The US sample contains 750 monthly observations through December 2025. The HML
+historical mean was 3.43% annually with a 1.55-point standard error. Cross-regional work in
+Chapter 31 supports examining a value effect outside North America, while documenting
+substantial common dependence. Historical replication can inform the plausibility of a positive
+premium without fixing its future magnitude.
+
+Assumptions. In the simple prior exercise the style centre is zero, the market centre 4% and the
+prior standard deviation two points. The assumption sheet should preserve alternatives with
+different centres or widths. For the AUD portfolio case use measured active exposures and cost
+estimates when available, or identify them as scenarios. Maintain dated copies so later changes
+can be explained.
+
+Evidence that would change the estimate. A structural change in the investable universe, a
+durable increase in the cost of capturing the spread, or independently verified weakening across
+comparable markets can justify revisiting the method. One disappointing year mainly updates the
+realised record. Under the stated model, observations arriving in a noisy series receive limited
+weight in the estimated mean.
+
+Decision. The worked five-factor sleeve has a modest positive central net advantage, sensitive to
+lost market exposure. The historical valuation rule did not establish a dependable improvement
+in annual payoff forecasts. The supportable conclusion concerns a range of conditional outcomes
+and a break-even hurdle. The case for a specific purchase still depends on the actual vehicle and
+the investor's capacity for relative losses.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                       32 / 24
+
+                                                                                             MASTER 820</pre></section><section id="p821"><h2>Master page 821</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART X   /   CHAPTER 32
+
+
+
+
+SEMINAR / PROBLEMS 1–4
+
+
+Distinguish the estimate from the
+experience
+1. What would you put in a one-year forecast? A fund has an incremental HML
+loading of 0.20. The annual premium assumption is 2.14%. How much value
+contribution does the assumption imply?
+Worked answer. The sleeve receives about 0.428 annual percentage points before costs and all
+other exposures. At a 15% portfolio weight that is approximately 0.064 points, or A$64 per
+A$100,000 in total capital. The calculation values one channel. Funding, tax and other active
+loadings can move the total.
+
+2. Why is a two-point prior width consequential? Worked answer. Its squared
+width is four. Compare that with HML's squared standard error of about 2.41.
+The data receive about 62.4% of the combined estimate. A narrower prior
+places more weight on its centre. If the prior centre itself were informed by the
+same US sample, this arithmetic would overstate the amount of independent
+evidence.
+3. Does a positive historical confidence interval rule out a negative decade?
+Worked answer. No. The historical interval estimates a mean under sampling
+assumptions. A future decade contains return shocks as well as uncertainty
+about that mean. In the fixed-mean experiment, 29.6% of ten-year paths had a
+negative average despite a positive drift in every path. The result depends on
+the historical blocks and model.
+4. Can 3.43% be compounded for ten years to forecast an ETF? Worked answer.
+An ETF wealth forecast requires the return on the actual funded portfolio, the
+path of rebalancing, financing, fee and tax assumptions, currency and
+distributions. The 3.43% figure is an annualised arithmetic research spread. It
+can contribute through an estimated factor loading once the portfolio and cash
+conventions are defined.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                       32 / 25
+
+                                                                                             MASTER 821</pre></section><section id="p822"><h2>Master page 822</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                         PART X   /   CHAPTER 32
+
+
+
+
+SEMINAR / PROBLEMS 5–8
+
+
+Test the timing claim
+5. Rebuild the July 2024 valuation signal Worked answer. Average 1.2402 and
+0.8334 to obtain 1.0368. Average 0.1751 and 0.0893 to obtain 0.1322. Divide to
+get about 7.84 and take the natural logarithm to obtain 2.06. The construction
+gives equal influence to the small and big portfolio ratios on each side. Each
+individual source-cell ratio uses the provider's value-weighting rule.
+6. Why is a signal from July matched to September's return? Worked answer.
+August supplies an assumed information and execution delay. It also allows the
+preceding annual payoff, which ends in August, to enter the training sample
+before the following September position starts. Revised source files leave a
+separate vintage uncertainty. A live implementation needs actual release dates
+and executable prices.
+7. Is a negative out-of-sample R² possible? Worked answer. Yes. The valuation
+forecast had RMSE of 14.70 versus 13.77 for the expanding mean. One minus
+the ratio of their squared errors is about −0.14. A negative value means the
+proposed forecast did worse on that comparison. An ordinary in-sample OLS fit
+with an intercept has a different reference calculation.
+8. How much of the 0.449-point net gain came from moving at the right time?
+Worked answer. Excess average exposure accounted for about 0.319 points.
+The remainder after tactical costs was about 0.130 points. Sampling
+uncertainty was considerable. The attribution uses the realised average
+exposure retrospectively, so the matched comparator is a diagnostic. Record a
+prospective risk budget before claiming implementable timing skill.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                       32 / 26
+
+                                                                             MASTER 822</pre></section><section id="p823"><h2>Master page 823</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                            PART X   /   CHAPTER 32
+
+
+
+
+SEMINAR / PROBLEMS 9–12
+
+
+Make the result investable
+9. Reconcile the cautious roadmap case Worked answer. A gross advantage of
+0.30 points less 0.25 points in costs gives 0.05 points on the sleeve. Multiplying
+A$15,000 by 0.0005 gives A$7.50 annually before personal tax. A 0.05-point
+increase in incremental annual costs consumes it. The probability of this
+scenario is unspecified.
+10. Why can market beta dominate a style forecast? Worked answer. Relative to
+the funding portfolio, a 0.06 additional reduction in market loading costs about
+0.334 annual points under the assumed 5.56% market premium. It requires
+about 1.67 additional points of HML premium to compensate at an incremental
+HML loading of 0.20. A change to a geared funding sleeve therefore deserves
+explicit attention.
+11. How do you introduce persistent mean uncertainty in a simulation? Worked
+answer. Draw one plausible annual mean for each path and use it for the whole
+horizon. Draw return innovations separately. Redrawing the long-run mean
+every month makes persistent uncertainty diversify away too rapidly. A model
+of genuinely time-varying premiums would instead need a specified transition
+process and its own validation.
+12. Should a factor with twice the mean get twice the weight? Worked answer.
+Estimate how it changes the portfolio's expected advantage and variance,
+including covariance with existing positions. Then examine the uncertainty in
+that estimate, implementation costs and exposure already present. The
+worked zero-covariance example gives the higher-mean, higher-volatility asset
+only one eighth of the other's weight under a particular variance penalty.
+Different objectives produce different allocations.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                          32 / 27
+
+                                                                                MASTER 823</pre></section><section id="p824"><h2>Master page 824</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART X   /   CHAPTER 32
+
+
+
+
+SOURCES AND FURTHER READING / 1 OF 2
+
+
+Data, estimators and forecasting
+benchmarks
+[1] Kenneth R. French Data Library. US five-factor research returns and construction notes.
+The US five-factor extract uses July 1963–December 2025. The monthly market excess, SMB, HML, RMW and
+CMA are the five forecast targets. Open source.
+
+[2] Jorion, P. (1986). Bayes-Stein Estimation for Portfolio Analysis. Journal of Financial and Quantitative
+Analysis 21, 279–292.
+Estimation risk and shrinkage in portfolio choice. The chapter's explicitly specified one-dimensional prior per
+factor is a separate teaching design. Open source.
+
+[3] Welch, I. and Goyal, A. (2008). A Comprehensive Look at the Empirical Performance of Equity Premium
+Prediction. Review of Financial Studies 21, 1455–1508.
+Comparison with a historical mean in real-time-style forecasting exercises. The chapter's HML experiments
+use different data, targets and rules. Open source.
+
+[4] Cohen, R. B., Polk, C. and Vuolteenaho, T. The Value Spread. NBER Working Paper 8242, published in
+Journal of Finance (2003).
+How value–growth valuations relate to profitability and expected returns. The chapter's six-cell proxy and
+timing thresholds are original to its laboratory. Open source.
+
+The fitted means use a stable-mean approximation with six-lag HAC uncertainty. The
+normal-prior calculation treats each estimated standard error as known. The horizon
+experiments preserve twelve-month return blocks and draw one mean per simulated path. They
+omit regime changes outside the historical data and capital-account features of an investable
+long–short strategy.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 32 / 28
+
+                                                                                                       MASTER 824</pre></section><section id="p825"><h2>Master page 825</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART X   /   CHAPTER 32
+
+
+
+
+SOURCES AND FURTHER READING / 2 OF 2
+
+
+Replicating the valuation and portfolio
+experiments
+[5] Kenneth R. French Data Library. Six portfolios formed on size and book-to-market, downloadable US
+data.
+The input uses July rows from the portfolio-average book-equity to June-market-equity table. The companion
+includes the six extracted columns and their original names. Open source.
+
+[6] Asness, C., Chandra, S., Ilmanen, A. and Israel, R. (2017). Contrarian Factor Timing Is Deceptively
+Difficult. Journal of Portfolio Management.
+Discussion of valuation-based factor timing, strategic exposures and implementation. Open source.
+
+Using the research companion
+Open the workbook to change HML's prior, reproduce the July valuation ratio, test a timing
+position, price each incremental sleeve exposure and compare the roadmap's three fee scenarios.
+Separate sheets retain the annual forecast errors and horizon percentiles. The two
+monthly/annual input files and reproduction script recalculate all empirical results offline. The
+input and output manifest identifies the exact files behind this edition.
+
+For a prospective forecast, first specify the investor's funding mix, then use matched geographic
+and currency benchmarks. Keep an as-of dated record of the assumptions. In future reviews,
+compare the frozen forecast with the realised result using the same units and the exact payoff
+window.
+
+Editorial self-assessment: 8.8/10. The chapter tests historical and shrunk estimates on common
+dates, separates uncertainty about the mean from realised path risk, and evaluates both
+predictive accuracy and after-switching-cost timing payoffs. Historical inputs are revised US
+research series. Prior settings, future volatility assumptions, timing thresholds, costs and ETF
+exposures are modelling choices. The next chapter examines what prolonged relative
+underperformance means for the investor who has to hold the position.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                32 / 29
+
+                                                                                                      MASTER 825</pre></section><section id="p826"><h2>Master page 826</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         CHAPTER 32 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Shrinkage of expected factor premiums
+Historical sample means are noisy estimates of future expected returns. A simple normal-normal
+Bayesian illustration combines a prior mean with a noisy sample estimate, weighted by precision.
+This separates an assumed prior about the premium from evidence about the historical mean.
+The result remains conditional on stationarity and the uncertainty model.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Assume an annual premium has prior mean 2%, prior standard deviation 2 percentage
+   points. A historical estimate is 6% with standard error 4 points. Prior variance =4; estimate
+   variance =16 (in squared percentage points). Posterior mean = (2/4 + 6/16)/(1/4+1/16) =
+   2.8%. Posterior variance = 1/(1/4+1/16) = 3.2, with posterior SD 1.79 points. The 6%
+   observed mean is not adopted directly. If a prospective exposure is 0.25, its assumed gross
+   mean contribution is 0.70 points annually, before costs.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Compare multiple defensible prior centres, sample windows and standard-error estimates. Test
+against a no-premium scenario, and track forecasts frozen as of each date. Evaluate calibration
+and errors on subsequent observations, not just an in-sample fit. Dependence and structural
+breaks can invalidate the normal illustration.
+MASTERY CHECK
+
+Why should a more imprecise historical estimate receive less weight? Because its sampling
+distribution gives less evidence about the unknown mean, given the assumed likelihood.
+
+
+Reading / source anchor: Chapter 32 expected-return forecasts, estimation uncertainty and Chapter 30 multiplicity.
+
+
+
+
+Advanced research laboratory for Chapter 32 - master p. 1,325
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 826</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch32-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch32-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
