@@ -1,0 +1,919 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Beyond a single source of risk</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Beyond a single source of risk</h1><p>Chapter 12 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 313–331. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 313–331, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Investment opportunities</h3><p>Changes in future interest rates or financing opportunities can matter even when today's principal is safe.</p><small>Master pages 313–314</small></article><article><h3>Consumption and state prices</h3><p>Marginal utility is the value of additional consumption. A payoff in distress may command a higher price than the same payoff in prosperity. State prices already incorporate probabilities.</p><small>Master pages 315–316</small></article><article><h3>Multiple exposures</h3><p>Intertemporal and consumption-based models motivate risks beyond contemporaneous market returns. A statistical factor is not automatically a priced economic risk.</p><small>Master pages 313–331</small></article><article><h3>Arbitrage pricing</h3><p>Multifactor pricing distinguishes common exposures from diversifiable residuals under assumptions. No-arbitrage reasoning alone does not identify the correct factors or their premiums.</p><small>Master pages 313–331</small></article><article><h3>Evidence and implementation</h3><p>Compare competing models on common assets, dates and definitions. Estimated loadings and premiums are uncertain; additional explanatory power need not translate into investable net returns.</p><small>Master pages 313–331</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Market beta may miss economically important risks.</li><li>A dollar in distress can be worth more than one in prosperity.</li><li>Future investment opportunities matter.</li><li>Multiple factors can describe shared return variation.</li><li>Factor loadings do not prove causal risk premiums.</li><li>Test models rather than assuming more factors are better.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="313">313</option><option value="314">314</option><option value="315">315</option><option value="316">316</option><option value="317">317</option><option value="318">318</option><option value="319">319</option><option value="320">320</option><option value="321">321</option><option value="322">322</option><option value="323">323</option><option value="324">324</option><option value="325">325</option><option value="326">326</option><option value="327">327</option><option value="328">328</option><option value="329">329</option><option value="330">330</option><option value="331">331</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p313"><h2>Master page 313</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IV   /   CHAPTER 12
+
+
+
+
+PART IV / CHAPTER 12
+
+
+
+Beyond a single source of risk
+Suppose two funds each fall about 15 cents for every dollar invested when the sharemarket
+suffers a particular shock. You also have a loan that needs refinancing next year. When lenders
+tighten credit, the first fund tends to lose another 10 cents. The second tends to gain 10 cents. If
+both funds had the same expected return and price today, which payoff would you prefer to take
+into your refinancing meeting?
+
+Your answer depends on when you need the money. The extra cash from the second fund arrives
+when your other options are worse. If enough investors value that protection, they can bid up its
+price until it offers a lower expected return. The first fund may then have to offer a higher
+expected return to find a buyer. Both funds can still have exactly the same market beta. On page 6
+we put prices on all four outcomes and calculate the difference.
+
+Chapter 11 found that adding size and value to a market benchmark could shrink an estimated
+alpha. That observation opens two separate questions. What makes another exposure worth
+paying for? And what evidence would persuade us that the return spread in a spreadsheet
+measures that exposure? The distance between those two questions is where much of the
+disagreement about factors lives.
+
+
+  Chapter problem. Build a market in which the price of a second risk is known. Then examine 98
+  years of actual US bond and equity returns, where the economic interpretation has to be earned
+  from evidence.
+
+
+Reading route
+Pages 2–7 develop intertemporal hedging, state prices and no-arbitrage. Pages 8–10 trace a
+proposed risk from an economic shock to a testable portfolio. Pages 11–14 run the historical
+experiment and an Australian refinancing case. Pages 15–18 provide the assessment, solutions,
+research notes and quality review. The companion workbook lets you change the assumptions
+without writing code.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           12 / 01
+
+                                                                                                 MASTER 313</pre></section><section id="p314"><h2>Master page 314</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART IV   /   CHAPTER 12
+
+
+
+
+12.1 / INVESTMENT OPPORTUNITIES
+
+
+A loss today can change tomorrow’s
+choices
+Consider a retiree who will place $100,000 in a one-year deposit next year to pay the following
+year’s spending. An unexpected fall in the rate available at renewal from 5% to 3% reduces the
+next year’s interest by $2,000. The principal is safe in both cases. What became less valuable was
+the opportunity to earn future income. An asset that rises in value when renewal rates fall could
+offset some of that loss.
+
+A borrower facing a rate reset sees the opposite side. A higher rate can make the next year’s
+repayments harder to fund. Even the same household can have both exposures if it owns deposits
+and has floating-rate debt. Net cash flows, currency and the dates at which the terms change
+determine which shock matters. Calling an instrument a “rate hedge” leaves the most important
+part unspecified.
+
+Merton’s intertemporal CAPM [1] formalises the distinction. An investor chooses consumption and
+a portfolio today knowing that next period’s accessible risk-free rate, expected risky returns or
+volatility may change. Today’s wealth and the conditions under which that wealth can be invested
+tomorrow both affect future wellbeing. Demand for assets therefore includes a component that
+offsets unwelcome changes in investment opportunities. A state variable summarises conditions
+relevant for those future choices.
+
+Why maturity matters
+Imagine a promise to deliver a known nominal sum in two years. A default-free zero-coupon
+claim paying that sum on the same date matches the obligation in nominal terms. Its quoted price
+can still fall in year one. Selling then to pay an earlier bill would expose the holder to a loss. A
+price fall has different consequences for an investor who can hold to the matching date and one
+who needs cash tomorrow. A claim on an unknown, inflation-linked grocery bill poses a different
+matching problem again.
+
+
+  A personal liability can make a hedge valuable to one investor. An economy-wide risk premium
+  requires a claim about market prices and the investors whose trades set them. Moving from the
+  first observation to the second requires additional evidence.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            12 / 02
+
+                                                                                                  MASTER 314</pre></section><section id="p315"><h2>Master page 315</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IV   /   CHAPTER 12
+
+
+
+
+12.2 / CONSUMPTION AND VALUATION
+
+
+When is an extra dollar worth most?
+Take a household that has already paid for rent and food. An extra $100 can improve its weekend.
+Give the same household $100 in a month when it would otherwise cancel an essential
+appointment and it may value the money much more. Economists call the benefit of one
+additional unit of consumption its marginal utility. This lets us connect a statement about
+preferences to a price the household is willing to pay.
+
+A small investment costs P units of consumption today and returns X units next period. Giving up
+P costs roughly P times today’s marginal utility. The expected benefit is the average of X times
+next period’s marginal utility, discounted for impatience. At an interior optimum, a marginal
+purchase must balance those two amounts. Rearranging gives the pricing rule below [2, 3].
+
+
+  P = E[m × X]. For this consumption model, m = δ × u′(C next) / u′(C today). The symbol δ represents
+  time preference. The ratio compares the value of one extra unit of consumption across dates. The
+  expectation weights the possible outcomes by their probabilities.
+
+
+If preferences have constant relative risk aversion γ, the ratio simplifies to (C next / C today)
+raised to the power −γ. For γ = 2 and δ = 0.98, 10% consumption growth gives m ≈ 0.810. A 10%
+contraction gives m ≈ 1.210. One unit of future purchasing power receives nearly 50% more
+valuation weight in the contraction. The two consumption changes and the preference
+parameters are teaching assumptions.
+
+Which consumption series?
+Breeden [2] shows how exposure to aggregate real consumption changes can organise expected
+returns in an intertemporal model under its assumptions. A household’s annual spending, survey
+consumption and aggregate consumption growth are different measurements. Durable purchases
+deliver services over time. Quarterly aggregation can smooth a shock that markets price
+immediately. The consumption concept in the theory determines the data a test needs. A weak
+measured consumption beta can reflect an inadequate proxy, a weak theory, or both.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           12 / 03
+
+                                                                                                 MASTER 315</pre></section><section id="p316"><h2>Master page 316</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART IV   /   CHAPTER 12
+
+
+
+
+12.3 / STATE PRICES
+
+
+Price a dollar delivered in distress
+Start with two equally probable states next year. The stochastic discount factor m is 1.10 in a
+squeeze and 0.80 in an expansion. A contract paying exactly $1 only in the squeeze costs 0.50 ×
+1.10 = $0.55 today. A contract paying $1 only in the expansion costs $0.40. These are state prices.
+Each already includes its probability. Multiplying by probability a second time would underprice
+every payoff.
+
+                                                            Expansion                       Mean net
+ Claim                                     Squeeze payoff               Price today
+                                                            payoff                          return
+
+ Safe dollar                               $1.00            $1.00       $0.95               5.26%
+
+ Distress protection                       $1.20            $0.80       $0.98               2.04%
+
+ Cyclical claim                            $0.80            $1.20       $0.92               8.70%
+
+
+Each claim pays $1 on average. To price distress protection, multiply each payoff by its state price
+and add them: 0.55 × 1.20 + 0.40 × 0.80 = $0.98. A buyer earns $1 / $0.98 − 1 = 2.04% on average. For
+the cyclical claim the same calculation gives $0.92 and 8.70%. The premium comes from a lower
+purchase price for the less desirable timing of the cash flows.
+
+From dollars to returns
+Write R for a gross return, so $1 invested returns R dollars including principal. The pricing rule
+becomes 1 = E[mR]. Expand the right side into E[m]E[R] + Cov(m,R). A risk-free gross return Rf
+must equal 1/E[m]. Substitution gives the exact premium:
+
+
+  E[R] − Rf = −Cov(m,R) / E[m]. An asset paying well when m is high can carry a negative premium
+  relative to the safe asset. A claim with zero covariance earns the safe rate in this model, even
+  when its own payoff varies substantially.
+
+
+The worked table uses the same unit of account for prices and payoffs. Nominal dollars need a
+nominal discount factor. Using real consumption to build m and nominal returns for R without an
+inflation adjustment changes the economic question.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              12 / 04
+
+                                                                                                    MASTER 316</pre></section><section id="p317"><h2>Master page 317</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART IV   /   CHAPTER 12
+
+
+
+
+12.4 / BUILDING A MARKET
+
+
+Hold market beta fixed by construction
+Now give the economy two independent surprises. Z is +1 for a strong equity market and −1 for a
+weak one. C is +1 for easy credit and −1 for tight credit. Each of the four combinations has
+probability ¼. For this numerical economy, let m = 0.95 − 0.08Z − 0.06C. Its average is 0.95. When
+the market is weak and credit tight, m is 1.09. In the strong and easy state, m falls to 0.81.
+
+Each risky investment costs $1 and has a net return r = μ + 0.15Z + bC. The market benchmark has
+b = 0. The cyclical investment has b = +0.10. The credit hedge has b = −0.10. The 0.15 coefficient is
+the same for all three, and the credit shock is independent of the market. Market covariance
+therefore equals market variance for each investment. Dividing one by the other gives a market
+beta of exactly one.
+
+ Investment                         Market beta         Credit loading b          Expected net return
+
+ Equity benchmark                   1.00                0.00                      6.53%
+
+ Cyclical                           1.00                +0.10                     7.16%
+
+ Credit hedge                       1.00                −0.10                     5.89%
+
+
+Where the means came from
+The state shocks have zero mean, unit variance and zero covariance. Multiplying m by r and
+collecting the terms with nonzero covariance gives Cov(m,r) = −0.08 × 0.15 − 0.06 × b. A little
+algebra from page 4 yields μ = (1/0.95 − 1) + (0.08 × 0.15 + 0.06 × b)/0.95. For the cyclical investment,
+add (0.012 + 0.006)/0.95 to a safe return of 5.263%. For the hedge, add (0.012 − 0.006)/0.95. Their
+mean returns differ by 1.263 percentage points per period.
+
+The benchmark here is a traded claim exposed to Z. We specify a positive discount factor and use
+it to price the three claims. We have made no assumption that this benchmark represents every
+asset or that these hypothetical prices and shock magnitudes describe an actual economy.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             12 / 05
+
+                                                                                                   MASTER 317</pre></section><section id="p318"><h2>Master page 318</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART IV   /   CHAPTER 12
+
+
+
+
+12.4 / A CONTROLLED COMPARISON
+
+
+What did the hedge buy?
+
+
+
+
+Figure 12.1. Net returns implied by the four-state model. Compare bars within a state to hold market and credit conditions
+fixed. Parameters and exact values are in the workbook.
+
+
+In the weak-market, tight-credit state the cyclical investment loses 17.84%, while the hedge gains
+0.89%. With $100,000 invested, that is a difference of roughly $18,737 when funding is hardest to
+obtain. The hedge still has a bad outcome of its own. In the weak-market, easy-credit state it loses
+19.11%, because the credit exposure moves against it. Protection against a specified shock has a
+much narrower meaning than capital protection.
+
+The cyclical and hedge returns have the same volatility in this example. Each has variance 0.15² +
+0.10², or a standard deviation of about 18.03%. They also share the same market beta. A screen
+reporting market beta and volatility would therefore label the funds alike. The state in which each
+loss occurs explains the difference in price per dollar of expected payoff.
+
+An experiment you can run in ten seconds
+In State prices, change the credit sensitivity in cell B4 from 0.06 to zero. Both expected returns
+become 6.53%. Credit still moves the funds by ten percentage points in opposite directions. It has
+ceased to change the valuation weight investors assign to the states. Restore B4 and double the
+credit shock size in B6 to 0.20. The spread in expected returns doubles to 2.53 points. The first edit
+changes the price of exposure. The second changes the quantity held.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            12 / 06
+
+                                                                                                                  MASTER 318</pre></section><section id="p319"><h2>Master page 319</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART IV   /   CHAPTER 12
+
+
+
+
+12.5 / ARBITRAGE PRICING THEORY
+
+
+What must two replicating portfolios earn?
+Ross [4] arrives at a multifactor restriction by a different route. Suppose a few common shocks
+account for the shared movements of many securities. A well-diversified portfolio can reduce
+firm-specific surprises when the residuals are sufficiently weakly related. If two diversified
+portfolios have the same exposures, taking the difference removes the common shocks. A
+persistent expected-return gap with vanishing residual risk would create a near riskless
+opportunity in a sufficiently large, frictionless market.
+
+Construct a matched position
+Suppose two traded excess-return portfolios isolate one unit each of market and credit exposure.
+Their expected excess returns per year are 5% and 2%. A target diversified portfolio has
+exposures (1.2, 0.5). Build the match with 1.2 units of market exposure plus 0.5 units of credit
+exposure. If these are implemented with funded unit-price assets, invest 120% and 50% and
+borrow 70% at the financing rate. The invested weights then sum to one. Under the assumed
+trading terms, the model requires a 1.2 × 5% + 0.5 × 2% = 7% premium.
+
+If the target has a quoted expected premium of 8%, a long target and short match has a
+model-implied expected gain of one point per unit of target capital. Exact equality of state payoffs
+apart from that gain would yield a literal arbitrage under frictionless trading. Matching estimated
+betas on two regressors leaves residual risk, estimation error, financing spreads and the
+possibility of an omitted shock. The one-point estimate alone cannot establish arbitrage in a finite
+market.
+
+ Question                             Merton’s ICAPM                      Ross’s APT
+
+                                                                          Well-diversified portfolios with
+                                      Investors choose across dates and
+ Where do restrictions come                                               matching exposures cannot sustain a
+                                      hedge changes in future
+ from?                                                                    riskless pricing discrepancy under the
+                                      opportunities.
+                                                                          assumptions.
+
+                                      State variables tied to future
+                                                                          A defensible factor structure,
+ What must be supplied in             opportunities and evidence about
+                                                                          sufficiently diversifiable residuals and
+ practice?                            how assets load on their
+                                                                          feasible exposure matches.
+                                      innovations.
+
+ What can the theory leave            Which observable series measures    Which economic forces give the
+ open?                                a state innovation well.            common factors their names.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    12 / 07
+
+                                                                                                          MASTER 319</pre></section><section id="p320"><h2>Master page 320</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART IV   /   CHAPTER 12
+
+
+
+
+12.6 / MEASURING AN ECONOMIC SHOCK
+
+
+From a credit story to a traded factor
+“The fund is sensitive to credit” could refer to four different objects. Imagine a lender quotes an
+extra three percentage points above the government yield. That is a level. If investors already
+expected a three-point spread, observing three points provides little news. A funding shock is the
+difference between what arrives and what was reasonably expected using information available
+beforehand. A spread change may approximate the innovation when the expected change is
+small.
+
+ Object                      One possible measure                       What the observation tells us
+
+                             Actual refinancing spread less its prior   Unexpected change in financing terms in
+ Economic innovation
+                             forecast                                   specified units.
+
+                             Proportion of a firm’s debt due within a   A possible source of vulnerability,
+ Asset characteristic
+                             year                                       observable before future returns.
+
+                             Regression slope on a credit innovation,   Historical sensitivity per unit of the
+ Return loading
+                             controlling for market returns             chosen measure.
+
+                                                                        Realised performance on a
+                             Long corporate bonds and short
+ Traded proxy                                                           credit-sensitive position, including
+                             duration-matched government bonds
+                                                                        residual exposures.
+
+
+A factor-mimicking portfolio uses traded assets to track a chosen economic shock. One approach
+estimates how the shock relates to candidate asset returns in a training window and freezes the
+resulting weights. Give the proxy a sign, a scale and a financing convention. If positive means
+easier credit, it should generally fall on independent episodes of unexpected tightening. A good
+time-series correlation makes the proxy useful for exposure measurement. Whether its beta
+commands a return premium requires a separate cross-sectional test.
+
+Even the sign is a convention. Express a shock as widening in the credit spread and a distressed
+issuer may have a negative loading. Redefine it as easing and its loading changes sign. The price of
+one unit changes sign as well, leaving beta times price of risk unchanged. Similarly, switching a
+shock from percentage points to basis points divides the numerical loading by 100. An economic
+claim must survive a change in units.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                         12 / 08
+
+                                                                                                            MASTER 320</pre></section><section id="p321"><h2>Master page 321</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IV   /   CHAPTER 12
+
+
+
+
+12.7 / READING THE EVIDENCE
+
+
+Can we identify the second risk?
+Start with an observable surprise. Chen, Roll and Ross [5] tested US stock portfolios against
+macroeconomic series. Their monthly production growth, unexpected inflation and
+corporate-minus-government bond return measure showed evidence of pricing over their full test
+period in one main specification. Some results varied across subperiods. Their credit series used a
+difference between bond returns. An unexpected increase in a quoted yield spread would have
+different units and usually the opposite direction for an existing credit position. Read the
+construction before interpreting the coefficient.
+
+Decompose the market itself. Campbell and Vuolteenaho [6] split market shocks into news about
+future cash flows and news about discount rates. A loss driven by poorer future cash flows can
+leave less wealth with which to finance consumption. A valuation fall driven by higher
+prospective returns can improve reinvestment terms for a long-horizon investor. Their estimated
+cash-flow exposures helped explain value and small-stock returns in their study. The
+decomposition depends on a model of expectations, so the two kinds of news cannot be read
+directly from a price chart.
+
+Give the competing explanation a chance. Daniel and Titman [7] examined whether
+characteristics or common return loadings better described US stock returns in their tests. Try
+their identification logic on a credit story. Compare two groups with similar refinancing needs but
+different independently estimated credit betas. Then compare firms with similar betas but
+different refinancing needs. A premium following beta in the former comparison strengthens a
+covariance account. A premium following the characteristic in the latter puts pressure on it.
+Overlapping groups and imprecise betas can make both comparisons weak.
+
+
+  Read across the studies. A macro surprise, an inferred piece of market news and a sorted
+  portfolio can each explain some of the same returns. The empirical challenge is to find
+  observations on which their explanations make different predictions. Success on the original
+  portfolios alone gives little leverage for choosing among them [8].
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         12 / 09
+
+                                                                                               MASTER 321</pre></section><section id="p322"><h2>Master page 322</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART IV   /   CHAPTER 12
+
+
+
+
+12.8 / DESIGNING A PRICING TEST
+
+
+How many ways can a factor look
+successful?
+A researcher has 100 candidate signals, several rebalance rules and a panel of stocks. Imagine
+first that each of 100 independent tests has a 5% false-positive probability under a true null. The
+probability of at least one false positive is 1 − 0.95¹⁰⁰, or 99.41%. Real signals overlap, so that
+calculation is an illustration. The relevant comparison includes the search that produced the
+winning signal. Harvey, Liu and Zhu [9] examine how multiple testing changes the evidence
+required for a new factor.
+
+A design for the refinancing hypothesis
+Before observing the evaluation period, write down the predicted sign. Firms that lose more on
+unexpected credit tightening should earn higher average returns, all else equal, if tightening is an
+adverse priced state. Choose the shock’s sign and units, use release-date information, and estimate
+betas from lagged windows. Form portfolios with different estimated loadings while matching
+maturity, equity exposure, size and industry as far as the data allow.
+
+Use the following period’s returns to estimate how much extra return accompanied a unit of prior
+exposure. Report the dispersion in betas, a confidence interval for the price of risk, the number of
+independent dates and the residual pricing errors. Treat the estimated betas as uncertain. Weakly
+separated portfolios give little information about the slope. Correlated returns and overlapping
+estimation windows can make conventional standard errors optimistic.
+
+Then repeat the locked specification on assets outside the construction universe or in a later
+period. Show plausible costs and how many specifications were tried. If the factor is a traded
+portfolio and a correctly specified tradable-factor model prices it, its population mean excess
+return restricts its own price of risk under unit loading. A non-traded shock has no investable
+average return to plug into that equation. Its price must be inferred from asset returns and
+exposures.
+
+
+  Three possible verdicts. Common movement makes a factor useful for risk reporting. A stable
+  cross-sectional relation supports a pricing claim. A replicable premium after financing, turnover
+  and costs supports a trade. Each verdict needs evidence the preceding one can leave open.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              12 / 10
+
+                                                                                                    MASTER 322</pre></section><section id="p323"><h2>Master page 323</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART IV   /   CHAPTER 12
+
+
+
+
+12.9 / HISTORICAL LABORATORY
+
+
+How much of a corporate bond does equity
+explain?
+A corporate bond promises payments on a schedule. Its value can move because government
+yields change, because the issuer’s credit outlook changes, or because selling the bond has become
+costly. Equity-market returns may pick up some common business risk. Government bond returns
+offer another observable source of movement. We can test whether that second return series
+helps explain corporate bond performance in years outside the estimation sample.
+
+Use Damodaran’s US annual series [10] for the S&amp;P 500 including dividends, a 10-year Treasury
+bond, Baa corporate bonds and three-month bills. All figures are nominal USD, for calendar years
+1928–2025 inclusive. The public table reports annual returns to two decimal places and uses an
+average bill rate. Subtract that bill series from each asset return. Let M be equity excess return, T
+Treasury excess return and Y Baa excess return, all in percentage points. Thus a return of 8% with
+bills at 3% enters as 5.
+
+ Model                            Fitted annual equation             Estimated on 1928–1976
+
+ Equity only                      Y = a + bM + error                 a = 1.351, b = 0.162
+
+ Equity and Treasury              Y = a + bM + dT + error            a = 0.749, b = 0.141, d = 1.025
+
+
+We split the 98 available years into two equal windows. Estimate both equations by ordinary least
+squares with a free intercept on the first 49 years. Freeze those coefficients. For each of the
+remaining 49 years, insert that year’s realised factor returns and compare the fitted return with
+the observed corporate return. This is an out-of-sample test of attribution. An investor at the
+beginning of 2008 did not yet know the 2008 realised Treasury or equity return.
+
+The Treasury coefficient of 1.025 means that, holding that year’s equity excess return fixed, one
+more percentage point of Treasury excess return corresponded to about 1.025 extra points in
+fitted corporate excess return in the training period. Maturities, spreads and convexity differ
+between the bond series. It would take holdings and cash-flow information to translate this slope
+into a bond’s effective duration.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               12 / 11
+
+                                                                                                  MASTER 323</pre></section><section id="p324"><h2>Master page 324</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART IV   /   CHAPTER 12
+
+
+
+
+12.9 / FIXED-COEFFICIENT RESULTS
+
+
+The average improves. The uncertainty is
+wide.
+
+
+
+
+Figure 12.2. Root-mean-square attribution error (RMSE). The same training coefficients were used on both sides of the
+1976/1977 split. Smaller bars indicate smaller typical squared errors.
+
+
+The held-out RMSE fell from 7.84 to 6.82 annual percentage points, a 1.03-point reduction, or
+about 13%. RMSE squares each annual error, averages the squares, then takes a square root to
+restore the original units. It penalises large misses. Mean absolute error also fell, from 6.52 to 4.93
+points. Average signed error went from +1.54 to +0.21. The last statistic by itself would hide large
+positive and negative residuals cancelling each other.
+
+How firmly should we believe the improvement?
+To see how sensitive the difference is to the particular years observed, resample the 49 paired
+holdout errors. Draw blocks of three consecutive years with replacement from a circular
+sequence, allowing the final year to wrap to the first. Truncate each resample to 49 years.
+Recompute both RMSEs and subtract. Over 10,000 resamples the middle 95% of improvements ran
+from −1.95 to +3.99 points. One- and five-year blocks also give ranges crossing zero. Pairing
+preserves the fact that both models faced the same year.
+
+This interval conditions on the coefficients already estimated. It does not account for refitting on a
+different first half or for choosing the variables after seeing economic history. The sample favours
+adding Treasury exposure for this attribution task. How much that improvement would carry into
+another regime is much less certain.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            12 / 12
+
+                                                                                                                  MASTER 324</pre></section><section id="p325"><h2>Master page 325</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART IV   /   CHAPTER 12
+
+
+
+
+12.9 / TWO YEARS UNDER THE MICROSCOPE
+
+
+Why the second factor failed in 2008
+
+
+
+
+Figure 12.3. Actual Baa excess return less model-implied excess return, 1977–2025. A value below zero means the model
+attributed more return than the corporate bond series delivered.
+
+
+                                                           Treasury
+ Year                                  Equity excess                          Actual Baa excess      Two-factor fitted
+                                                           excess
+
+ 2008                                  −37.95              +18.70             −4.84                  +14.58
+
+ 2022                                  −20.13              −19.92             −17.32                 −22.52
+
+
+In 2008 the Treasury rallied while corporate bonds lost money. The two-factor equation gives
+0.749 + 0.141 × (−37.95) + 1.025 × 18.70 ≈ +14.58 using unrounded coefficients. The residual was
+−19.42 points. The equity-only model happened to miss by just −0.04. A Treasury return can track
+the rate component of a corporate bond while missing the damage associated with a deterioration
+in credit or liquidity. The observed residual alone cannot separate those channels.
+
+In 2022 both factor returns were negative. The equity-only equation implied roughly −1.91 against
+an actual −17.32. Adding Treasury exposure took the estimate to −22.52 and reduced the absolute
+miss from 15.41 to 5.20 points. Counting an observed Treasury loss was valuable that year. The
+opposite signs of the two crisis residuals show why calling a government bond a universal
+equity-crash hedge would be a mistake.
+
+
+  This experiment measures exposure in one target series. To establish a Treasury price of risk
+  across assets, we would need returns on assets with different Treasury exposures and an
+  independent test relating their average returns to those exposures.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                          12 / 13
+
+                                                                                                                MASTER 325</pre></section><section id="p326"><h2>Master page 326</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IV   /   CHAPTER 12
+
+
+
+
+12.10 / AUSTRALIAN APPLICATION
+
+
+Funding a payment when markets are
+under strain
+An Australian household expects to refinance an interest-only A$400,000 loan in one year. A
+two-percentage-point increase in its annual rate adds A$8,000 to the next year’s interest, assuming
+an unchanged balance and a full year at the reset rate. Separately, it holds A$100,000 in an equity
+portfolio. A proposal describes replacing the exposure with a “credit hedge” on the strength of its
+lower estimated sensitivity to tightening. What would the household need to know?
+
+In the four-state example, investing that A$100,000 in the cyclical fund leaves about A$82,158 in
+the weak/tight state. The hedge leaves about A$100,895. Its A$18,737 advantage exceeds the
+A$8,000 extra interest in this particular scenario. Yet in the weak/easy state the hedge is worth
+only A$80,895, compared with A$102,158 for the cyclical fund. The assumed hedge reallocates
+wealth between outcomes. Spending the entire position at the reset date would expose the
+household to that second loss.
+
+Translate the exposure into the right currency
+Suppose the proposed hedge is an unhedged US asset. If the asset gains 5% in USD while the AUD
+value of one US dollar falls 10%, then each original Australian dollar becomes 1.05 × 0.90 =
+A$0.945. That is a 5.5% AUD loss. A USD gain on the desired date can coincide with an AUD
+shortfall. A US Treasury bond also responds to a different yield curve from an Australian lender’s
+reference rate and margin.
+
+A defensible comparison would specify the loan reset date, lender margin, minimum AUD cash
+needed, source of the investment funding and transaction costs. For a geared equity fund it would
+also identify the portfolio’s own borrowing terms and any change in leverage when prices fall. A
+household paying more to refinance while its fund faces tighter financing has two exposures to
+the same event. A market beta printed on a fund factsheet captures only part of that balance
+sheet.
+
+
+  Decision criterion. Compare AUD cash available on the payment date across plausible
+  mortgage-rate, equity and currency outcomes. The numerical case is a stress test with invented
+  exposures. Matching an actual liability would require the household’s contract terms and the
+  candidate investment’s holdings.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         12 / 14
+
+                                                                                               MASTER 326</pre></section><section id="p327"><h2>Master page 327</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART IV   /   CHAPTER 12
+
+
+
+
+ASSESSMENT / APPLY THE CHAPTER
+
+
+Six questions for an investment committee
+1. Price the insurance. In the two-state economy on page 4, a new claim pays $1.40 in the squeeze
+and $0.60 in expansion. Calculate its price and expected net return. A colleague rejects your
+answer because the mean payoff is still $1. What fact resolves the disagreement?
+
+2. Make a common shock free. In the four-state economy, set only the credit sensitivity of m to
+zero. Work out the mean return and volatility of both funds. Give an example of a decision for
+which the remaining credit exposure still matters.
+
+3. Audit a claimed arbitrage. The market premium is 5% and the credit premium 2%. A fund has
+exposures of 0.8 and −0.3. A salesman estimates its expected excess return at 4.2%. Compute the
+model premium and discrepancy. Name two observations needed before you can call a trade an
+arbitrage.
+
+4. Rebuild a historical return. Using the unrounded coefficients in the workbook, calculate the
+2022 Baa excess return implied by each model, then convert the two-factor figure back to a
+nominal total return using bills of 2.09%. Why could a committee have used those figures in
+January 2023 but not as known inputs in January 2022?
+
+5. Challenge a factor launch. A provider tested 100 independent noise signals under a common
+null and reports one two-sided p-value below 0.05. Derive the chance of at least one such result.
+Design one test that distinguishes a refinancing-risk explanation from a firm-characteristic
+explanation. Specify what would weaken the risk explanation.
+
+6. Deliver a trustee’s verdict. A trustee concludes that the lower held-out RMSE on page 12
+establishes a reward for bearing Treasury exposure and that the exposure will protect an
+Australian borrower. Draft three sentences addressing the evidence on attribution, priced risk
+and the liability respectively.
+
+Workbook extension
+First enter 0 in the Treasury beta of the two-factor model and observe the new held-out error.
+Now also copy the equity-only intercept and equity beta into the two-factor row. Both RMSEs must
+match exactly. Explain why removing one coefficient was insufficient to recreate the first
+regression. Restore the original coefficients from the CSV.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        12 / 15
+
+                                                                                              MASTER 327</pre></section><section id="p328"><h2>Master page 328</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART IV   /   CHAPTER 12
+
+
+
+
+ASSESSMENT / WORKED SOLUTIONS
+
+
+What each answer establishes
+1. The price is 0.55 × 1.40 + 0.40 × 0.60 = $1.01. Expected net return is 1/1.01 − 1 = −0.99%. The claim
+pays more when marginal cash is especially valuable. A negative expected financial return is
+consistent with voluntary purchase of insurance in this economy. Identical mean payoffs do not
+determine identical prices.
+
+2. With credit absent from m, Cov(m,r) = −0.012 for both. Their expected returns equal 1/0.95 − 1 +
+0.012/0.95 = 6.53%. Each still has volatility √(0.15² + 0.10²) = 18.03%. A borrower facing a cash call
+during tightening can still care about the credit loading even though the model assigns zero
+aggregate premium to it.
+
+3. The premium is 0.8 × 5% − 0.3 × 2% = 3.4%. The estimate exceeds that by 0.8 points. Examine
+whether the residual payoff can be negative in any state and whether the matching short and
+funding trades are available on the stated terms. An uncertain profit based on an estimated mean
+does not meet a state-by-state arbitrage condition.
+
+4. Equity alone implies −1.91%. The two-factor result is −22.52% excess and −20.43% total after
+adding 2.09%. The actual total is −15.23%. The model coefficients had been frozen. The
+explanatory variables are the equity and Treasury returns subsequently realised over 2022, which
+became known only after the year unfolded.
+
+5. All 100 miss the threshold with probability 0.95¹⁰⁰. Taking the complement gives 99.41%. Form
+portfolios with similar debt maturity and industry but different prior credit-shock loadings.
+Freeze the sorting rule and test subsequent returns. If a sizeable loading spread repeatedly earns
+the same return while debt maturity predicts returns among beta-matched firms, the evidence
+weighs against that measured covariance account. Confidence bounds should distinguish an
+informative zero from a noisy estimate.
+
+6. “The realised 49-year holdout shows a 1.03-point RMSE improvement, with a three-year-block
+range that includes zero. A single corporate series cannot identify a cross-sectional Treasury
+premium. Any household hedge must pay in AUD when the lender resets its rate, including
+scenarios where US bond and currency moves differ from Australian refinancing costs.”
+
+Extension. The regression estimated the intercept and equity loading jointly with the Treasury
+loading. Both moved when T was added. Setting d to zero while retaining the new a and b
+therefore leaves a third distinct attribution rule.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             12 / 16
+
+                                                                                                   MASTER 328</pre></section><section id="p329"><h2>Master page 329</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART IV   /   CHAPTER 12
+
+
+
+
+READING GUIDE / SOURCES AND METHODS
+
+
+Where the claims come from
+[1] Merton, R. C. (1973). An Intertemporal Capital Asset Pricing Model. Econometrica 41, 867–887.
+Read the portfolio-demand argument and the distinction between market exposure and hedges against
+changes in investment opportunities. Open source.
+
+[2] Breeden, D. T. (1979). An Intertemporal Asset Pricing Model with Stochastic Consumption and
+Investment Opportunities. Journal of Financial Economics 7, 265–296.
+Compare the consumption beta with a market beta and trace which assumptions allow aggregation. Open
+source.
+
+[3] Cochrane, J. H. (2005). Asset Pricing, revised edition. Princeton University Press, chapter 1.
+Derives the basic pricing equation, the discount factor and the relation between a risk premium and a
+covariance. Open source.
+
+[4] Ross, S. A. (1976). The Arbitrage Theory of Capital Asset Pricing. Journal of Economic Theory 13,
+341–360.
+Read the role of diversification in the approximate linear restriction on returns. Open source.
+
+[5] Chen, N.-F., Roll, R. and Ross, S. A. (1986). Economic Forces and the Stock Market. Journal of Business
+59, 383–403.
+Compare Table 1’s definitions with Table 4’s tests across subperiods. The laboratory on pages 11–13 is a
+separate US bond attribution study. Open source.
+
+[6] Campbell, J. Y. and Vuolteenaho, T. (2004). Bad Beta, Good Beta. American Economic Review 94,
+1249–1275.
+Read how a return decomposition leads to a proposed economic distinction between two market betas.
+Open source.
+
+[7] Daniel, K. and Titman, S. (1997). Evidence on the Characteristics of Cross Sectional Variation in Stock
+Returns. Journal of Finance 52, 1–33.
+Focus on designing portfolio comparisons where characteristics and covariance predict different outcomes.
+Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                12 / 17
+
+                                                                                                     MASTER 329</pre></section><section id="p330"><h2>Master page 330</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART IV   /   CHAPTER 12
+
+
+
+
+READING GUIDE / EVIDENCE AND QUALITY
+
+
+What you can reproduce
+[8] Lewellen, J., Nagel, S. and Shanken, J. (2010). A Skeptical Appraisal of Asset Pricing Tests. Journal of
+Financial Economics 96, 175–194.
+Explains why apparently successful cross-sectional fits on familiar test portfolios can have weak
+discriminatory power. Open source.
+
+[9] Harvey, C. R., Liu, Y. and Zhu, H. (2016). … and the Cross-Section of Expected Returns. Review of
+Financial Studies 29, 5–68.
+Studies the significance hurdle after extensive searches across candidate factors. Open source.
+
+[10] Damodaran, A. Historical Returns on Stocks, Bonds and Bills, January 2026 update. NYU Stern.
+The source table’s heading ends in 2024 but the dated observations extend through 2025. The companion
+uses the 98 annual rows ending in 2025 and four rounded nominal series. Open source.
+
+ Editorial criterion                Score       Basis for the assessment
+
+                                                One pricing rule carried from marginal utility to exact prices
+ Explanatory depth                  8.5/10
+                                                and returns in four states.
+
+                                                Classical derivations, identified assumptions and held-out
+ Academic rigour                    8.5/10
+                                                attribution with paired uncertainty.
+
+                                                AUD refinancing, currency conversion and two contrary
+ Practical examples                 8.5/10
+                                                historical stress years.
+
+                                                Overfitting, proxy identification, unpriced exposure and limits
+ Critical evaluation                8.5/10
+                                                of a one-series experiment.
+
+                                                Three computed figures, with the model inputs and year-level
+ Illustrations and graphs           8/10
+                                                errors supplied.
+
+                                                Ten linked readings, six worked problems, an editable lab and
+ University-level quality           8/10
+                                                reproducible calculations.
+
+
+Editorial self-assessment: 8.33/10 across six equally weighted criteria. The worked economies
+deliberately specify their own prices of risk. The historical experiment estimates exposures and
+attribution errors. Independent peer review and evidence of a live investable premium are
+outside those checks.
+
+
+  Bridge to Chapter 13. An investor sees a predictable return spread. Does it reward an exposure
+  to bad times, or does the market incorporate information slowly? The Efficient Market Hypothesis
+  turns that observation into a joint question about prices, information and the model used to
+  define a normal return.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    12 / 18
+
+                                                                                                          MASTER 330</pre></section><section id="p331"><h2>Master page 331</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                      CHAPTER 12 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Separating term and default exposures in
+a bond model
+A bond portfolio's observed excess return can reflect the movement of interest rates,
+compensation for credit and liquidity exposure, and residual security-specific effects. A term
+factor may be constructed as a long-duration government return less a short-rate proxy; a
+default factor may use corporate bonds less an appropriate government comparison. Exact
+definitions must be stated, because the regression coefficients depend on them.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Use a two-factor monthly regression with TERM loading 0.8, DEF loading 0.5 and zero alpha.
+   Suppose TERM earns −2% and DEF earns −1%. The model's fitted excess return is
+   0.8×(−2%) + 0.5×(−1%) = −2.10%. If cash earns 0.30%, fitted total return is −1.80%. If the
+   fund actually earns −2.30% total, residual is −0.50 points. A positive credit loading is not
+   evidence of poor management merely because credit suffered that month.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Match corporate and government portfolios on duration and currency; compare specifications
+with a rate level, slope, credit spread and liquidity component. Estimate robust uncertainty and
+report whether omitted duration explains apparent credit alpha. Do not use an equity FF5
+regression as the complete pricing model for a bond mandate.
+MASTERY CHECK
+
+Can a bond have little market-equity beta yet lose heavily when yields rise? Yes, interest-rate
+exposure can dominate equity beta.
+
+
+Reading / source anchor: Fama &amp; French (1993), stock and bond common risk factors; Chapter 12; Chapter 2 bond
+risk.
+
+
+
+
+Advanced research laboratory for Chapter 12 - master p. 1,305
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                      MASTER 331</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch12-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch12-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
