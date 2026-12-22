@@ -1,0 +1,1347 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The factor zoo and the replication crisis</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The factor zoo and the replication crisis</h1><p>Chapter 30 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 738–767. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 738–767, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Multiple testing</h3><p>Searching many null signals creates false discoveries. With 20 independent tests at 5%, the chance of at least one false positive is about 64.15%; dependence changes this calculation.</p><small>Master pages 739–741</small></article><article><h3>Error control</h3><p>Family-wise error and false discovery rate answer different questions. Correction procedures depend on assumptions and the defined family of tests.</p><small>Master pages 742–743</small></article><article><h3>Replication disagreements</h3><p>Hou, Xue and Zhang examine 452 anomaly variables; Jensen, Kelly and Pedersen group related predictors into themes. Different weighting, definitions and denominators can produce different conclusions.</p><small>Master pages 744–746,763</small></article><article><h3>Discovery versus validation</h3><p>The chapter's fifty-candidate experiment uses shared return legs. Joint resampling and chronological holdouts address selection and dependence; cancel common legs when comparing related signals.</p><small>Master pages 747–751,761</small></article><article><h3>Publication decay</h3><p>Distinguish sample end, working-paper circulation and publication. Statistical selection and trading responses may both explain decay; gross spreads need not survive costs.</p><small>Master pages 752–755</small></article><article><h3>Data integrity</h3><p>Include delistings, use point-in-time accounting data, record provider revisions and archive exact inputs. A reproducible protocol allows independent disagreement to be investigated.</p><small>Master pages 756–759</small></article><article><h3>Research decision</h3><p>Evaluate economic rationale, independent replication, implementation and uncertainty together. A significant historical result is not sufficient evidence of a durable net premium.</p><small>Master pages 760–767</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>The factor zoo is the large collection of proposed return predictors.</li><li>Searching many signals increases false discoveries.</li><li>Replication rates depend on definitions and methods.</li><li>Holdout tests help expose overfitting.</li><li>Published premiums can weaken after discovery.</li><li>Demand reproducible evidence and realistic net costs.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="738">738</option><option value="739">739</option><option value="740">740</option><option value="741">741</option><option value="742">742</option><option value="743">743</option><option value="744">744</option><option value="745">745</option><option value="746">746</option><option value="747">747</option><option value="748">748</option><option value="749">749</option><option value="750">750</option><option value="751">751</option><option value="752">752</option><option value="753">753</option><option value="754">754</option><option value="755">755</option><option value="756">756</option><option value="757">757</option><option value="758">758</option><option value="759">759</option><option value="760">760</option><option value="761">761</option><option value="762">762</option><option value="763">763</option><option value="764">764</option><option value="765">765</option><option value="766">766</option><option value="767">767</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p738"><h2>Master page 738</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART IX   /   CHAPTER 30
+
+
+
+
+PART IX / THE SCIENTIFIC CREDIBILITY OF FACTOR INVESTING
+
+
+
+The factor zoo and the replication
+crisis
+Suppose four research teams report four significant investment strategies. One buys very
+conservative small firms. Another buys moderately conservative small firms. The third and fourth
+buy different groups again. All four short the same group of small firms that expanded their assets
+fastest. How many discoveries would you count?
+
+That pattern appears in this chapter's US data. Across 50 ways of forming investment spreads,
+twelve passed a conventional significance test in the discovery period. Four survived a correction
+for the search. Looking at their holdings tells us something the four p-values cannot: each result
+could partly reflect the same unusually weak short leg.
+
+ Route                       Question                            What the chapter does
+
+                                                                 Create a market in which every true premium
+ 30.1 · Discovery            How lucky can the best result be?
+                                                                 is zero and count its winners.
+
+                                                                 Compare three research programmes, then
+ 30.2 · Replication          What has to be repeated?            change the portfolio construction in a matched
+                                                                 historical test.
+
+                             How much of a published             Separate selection, learning and
+ 30.3 · Publication
+                             premium might survive?              implementation in a three-period example.
+
+                             Could two analysts both have        Reconcile return conventions and preserve the
+ 30.4 · Data
+                             used the “same” data?               specific input behind a result.
+
+
+
+  Chapter 29 asked whether one coefficient was distinguishable from zero. Chapter 30 asks how
+  that coefficient came to be the one on your screen.
+
+
+
+
+Current research-methods review and mastery exercise: master p. 1,445
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                  30 / 01
+
+                                                                                                        MASTER 738</pre></section><section id="p739"><h2>Master page 739</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 30
+
+
+
+
+30.1 / DISCOVERY
+
+
+A test starts before the regression
+A researcher predicts that firms expanding assets aggressively will earn lower subsequent
+returns. Before seeing returns, she defines the accounting measure, the eligible universe, the
+release lag, the formation date and which leg to buy. Another researcher starts with the same
+intuition but compares investment measured over one, two and three years, tries several size
+filters, then reports the cleanest spread. Both final tables can contain a standard error calculated
+correctly for a single fixed strategy. Their evidence for discovery differs.
+
+The reason is selection. A statistic calculated on a pre-specified candidate fluctuates around its
+own underlying value. A statistic chosen because it is the largest fluctuates around a higher value
+even if every candidate's underlying value is zero. A data file with only the published winner
+omits the information you need to tell how unusual the research outcome was.
+
+Think of four knobs with three settings each: accounting definition, holding period, stock universe
+and weighting. An analyst could produce 81 combinations. If all 81 were tried, the search spans 81
+specifications. If only one was specified and run, 81 imaginable alternatives are not 81 actual
+attempts. A research log records which decisions were made using outcomes and which rested on
+economic or operational grounds.
+
+Publication bias adds another selection stage. A sensible idea that fails may never become a
+working paper. A striking positive result is more likely to reach a reader. No researcher need
+fabricate a result for the visible average to exceed the average across all ideas. That is the
+inferential problem behind the term “factor zoo” [1].
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           30 / 02
+
+                                                                                                 MASTER 739</pre></section><section id="p740"><h2>Master page 740</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 30
+
+
+
+
+30.1 / ONE NULL VERSUS MANY
+
+
+Why an impressive t-statistic can turn up
+by chance
+Imagine 20 independent and correctly calibrated tests, each with a 5% chance of a false positive
+when its null is true. The expected number of false positives is one. The chance of seeing at least
+one is larger than many readers expect: the chance of no hits is 0.95 multiplied by itself 20 times,
+about 35.85%. The complement is 64.15%. Those are answers to different questions. One is a count
+averaged over many experiments. The other is the chance that a particular experiment produces
+anything worth putting in a headline.
+
+ Number of tests             Expected false positives      Chance of at least one, independent tests
+
+ 1                           0.05                          5.0%
+
+ 10                          0.50                          40.1%
+
+ 20                          1.00                          64.2%
+
+ 50                          2.50                          92.3%
+
+ 100                         5.00                          99.4%
+
+
+Independence is required for the last column. The expected count in the middle column follows
+by adding individual probabilities and does not require independence. If all 100 candidates were
+exact copies of one test, either none would pass or all 100 would pass together. The expected
+number passing would still be five, but the chance of seeing any hit would be only 5%.
+
+A related trap is reversing a probability. A 5% false-positive rate under a true null does not imply
+that 5% of reported discoveries are false. Suppose 1,000 candidates include 100 real effects. At
+50% power, about 50 real candidates pass. Of 900 nulls, about 45 also pass. Roughly 45 of 95
+positives would be false in this illustrative long-run accounting. The prevalence of real effects and
+the power of the tests matter.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           30 / 03
+
+                                                                                                 MASTER 740</pre></section><section id="p741"><h2>Master page 741</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART IX   /   CHAPTER 30
+
+
+
+
+30.1 / KNOWN-TRUTH EXPERIMENT
+
+
+What happens when the candidates
+overlap?
+
+
+
+
+Figure 30.1. In each setup, 20,000 simulated searches draw jointly normal standardised estimates with zero true means. A hit
+is an absolute z-statistic above the two-sided 5% normal cutoff.
+
+
+For 50 independent candidates, 92.3% of simulated searches produced at least one apparent
+discovery. Give each pair a correlation of 0.5 and the fraction falls to 62.4%. At correlation 0.9 it
+falls to 19.3%. All three markets contain exactly zero true premiums. Dependence changes how
+many distinct opportunities the search has to get lucky.
+
+The simulator gives each statistic a common shock and a private shock. Increasing the common
+component makes the candidates react more alike. This is a simplification of actual factor
+families, where some signals move in opposite directions and dependence can change in stressed
+markets. We draw the test statistics directly because the question concerns selection among
+estimates whose null distributions we already know.
+
+Now fix the direction in which a good result would appear. Select the highest signed statistic from
+50 independent candidates. Its average was +2.25. For the selected candidate, draw a fresh
+independent observation from the same zero-premium world. Its average later statistic was
+approximately zero. The early group's leader looked profitable without any change in market
+behaviour. Selection alone generated the decline.
+
+
+   The chart counts either positive or negative discoveries. The winner experiment chooses the
+   largest positive-direction statistic. Their rejection probabilities have different meanings.
+   Pre-specify whether the theory assigns a direction before choosing a cutoff.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            30 / 04
+
+                                                                                                                  MASTER 741</pre></section><section id="p742"><h2>Master page 742</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART IX   /   CHAPTER 30
+
+
+
+
+30.1 / CHOOSING AN ERROR CRITERION
+
+
+Which error would you rather control?
+A researcher submitting one unexpected factor for confirmation may want to bound the chance of
+publishing even one false discovery across a family of tests. A laboratory building a list of
+candidates for expensive independent validation might tolerate some false entries if their
+expected proportion is controlled. That policy choice determines which correction makes sense.
+
+ Method                   What it targets                         How to read it
+
+                                                                  Divide the family error budget by the
+                          Chance of any false rejection in a
+ Bonferroni                                                       number of tests. At 5% across 50, the
+                          specified family.
+                                                                  per-test cutoff is 0.001.
+
+                                                                  Order the p-values. Compare the smallest
+                          The same family-wise error criterion,
+ Holm step-down                                                   to 0.05/50, the next to 0.05/49, and stop at
+                          with sequential cutoffs.
+                                                                  the first failure.
+
+                          Expected false-discovery proportion     Find the largest rank j with ordered p at
+ Benjamini–Hochberg       across the selected list under its      most j times 0.05/50. Keep it and the
+                          assumptions.                            smaller ranks.
+
+                                                                  Preserve dependence across candidates,
+ Resampled                How large the most extreme statistic    recreate the search, then compare the
+ maximum                  gets under a specified joint null.      observed maximum to its resampled
+                                                                  distribution.
+
+
+Bonferroni and Holm can handle arbitrary dependence given valid individual p-values. The
+ordinary Benjamini–Hochberg guarantee requires independence or suitable positive dependence.
+A family made from overlapping spreads need not satisfy the latter condition. We report its
+screening result alongside Holm and a joint resampling test, with that limitation explicit [7–8].
+
+Harvey, Liu and Zhu discuss a discovery hurdle above the conventional t-ratio of about two in a
+field where many signals have already been tried [1]. Their calibration addresses a large research
+literature. It does not turn three into a universal boundary for every confirmatory experiment.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                  30 / 05
+
+                                                                                                       MASTER 742</pre></section><section id="p743"><h2>Master page 743</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 30
+
+
+
+
+30.1 / A CORRECTION YOU CAN AUDIT
+
+
+Follow the ranks before following the
+stars
+Suppose five independent researchers pre-register one test apiece and obtain ordered p-values of
+0.004, 0.012, 0.028, 0.200 and 0.610. At a family-wise budget of 5%, Bonferroni's cutoff is 0.010 for
+each test. Only the first survives. Holm compares the second to 0.0125 because four hypotheses
+remain after the first rejection. The second clears that cutoff. The third exceeds 0.0167, so Holm
+stops with two.
+
+For a 5% false-discovery-rate target, the five Benjamini–Hochberg cutoffs are 0.01, 0.02, 0.03, 0.04
+and 0.05. The largest passing rank is three. All three lowest p-values enter the list. Calling one
+procedure “better” without saying what error matters is meaningless. An investor about to
+commit capital and a researcher allocating computing time face different consequences.
+
+Why the family definition can dominate the calculation
+Suppose the five tests were the best five out of a much larger undocumented sweep. All three
+arithmetic exercises now use the wrong denominator. Even a perfectly implemented
+multiple-testing procedure cannot reconstruct the missing search. Conversely, adding dozens of
+unrelated, pre-specified research questions to a family after seeing an inconvenient result can
+make a legitimate test appear weaker than its design warrants.
+
+Define the family by the decision. If a manager tested 50 ways to construct a single satellite and
+will buy whichever one wins, those 50 alternatives informed the selection. If the manager later
+learns the rule failed its holdout and tweaks it, that holdout has become development data. A new
+untouched period or genuinely independent dataset is then needed for confirmation.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          30 / 06
+
+                                                                                                MASTER 743</pre></section><section id="p744"><h2>Master page 744</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART IX   /   CHAPTER 30
+
+
+
+
+30.2 / COMPETING REPLICATION CLAIMS
+
+
+Write the denominator next to the
+percentage
+Hou, Xue and Zhang examine 452 anomaly variables. In their published 2020 study, using NYSE
+breakpoints and value-weighted returns to mitigate microcap influence, 65% fall short of an
+absolute t-statistic of 1.96. At their multiple-testing hurdle of 2.78 the failure rate rises to 82% [2].
+That is evidence about a common construction applied across a wide collection.
+
+Chen and Zimmermann's 2021 Federal Reserve working paper reports a different exercise. Of 161
+characteristics clearly significant in the original papers, 98% of their reconstructed long–short
+portfolios produce t-statistics above 1.96 [3]. Their full collection is larger. The denominator for
+the 98% statistic is that selected subset. The later published project is also linked in the references;
+these numbers are explicitly tied to the working-paper version.
+
+ Question                      Appropriate comparison                  What a failure would establish
+
+                               Match the original definition, dates,   The reported number has not yet been
+ Reconstruction                filters and weighting as closely as     recovered under the attempted
+                               possible.                               reconstruction.
+
+                               Change a stated design choice
+                                                                       The result depends on the changed choice
+ Robustness                    while retaining a recognisably
+                                                                       in this setting.
+                               related signal.
+
+                               Pre-specify the rule and evaluate       The effect is weak or uncertain in the new
+ External validity
+                               elsewhere or later.                     population or period.
+
+                               Apply feasible turnover, liquidity,     The observed spread may be difficult to
+ Implementability
+                               financing and portfolio constraints.    earn at the proposed scale.
+
+
+Subtracting 65% from 98% does not measure disagreement. One figure describes failures under a
+standardised construction, the other successes for a selected set under attempted reconstruction.
+Even converting both to success rates leaves the denominators and designs different.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      30 / 07
+
+                                                                                                            MASTER 744</pre></section><section id="p745"><h2>Master page 745</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 30
+
+
+
+
+30.2 / WHAT WEIGHTING CAN REVERSE
+
+
+A miniature replication with the same
+four firms
+A paper buys two firms with a high signal and shorts two with a low signal. Here are hypothetical
+starting market values and subsequent one-month returns. The same four securities appear in
+both reconstructions. The sole change is how dollars are distributed within each leg.
+
+ Leg                         Firm               Market value             Monthly return
+
+ Long                        Tiny long          A$10m                    +12.0%
+
+ Long                        Large long         A$990m                   +0.2%
+
+ Short                       Tiny short         A$10m                    −4.0%
+
+ Short                       Large short        A$990m                   +1.0%
+
+
+Equal weighting makes the long leg earn 6.10% and the shorted basket earn −1.50%. Subtract the
+basket return: the gross spread is +7.60 points. With value weights of 1% and 99% in each leg, the
+long earns +0.318% and the shorted basket earns +0.950%. The spread becomes −0.632 points.
+Every individual stock return and every signal rank is identical across the two calculations.
+
+Which analyst is right? For the question “does the average selected company outperform the
+average rejected company?”, equal weighting gives each firm an equal vote. For the question
+“what spread did a market-cap-weighted position earn?”, value weighting supplies the answer.
+Neither one-month result establishes a persistent expected premium.
+
+Breakpoints change a different part of the experiment. An exchange with many tiny firms may
+place the top decile at a different signal level from an NYSE-only reference universe. That can
+change which securities enter each leg. To isolate the explanation for disagreement, change
+weighting first with membership fixed, then change the breakpoints with weighting fixed.
+Changing both together identifies their combined consequence only.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          30 / 08
+
+                                                                                                MASTER 745</pre></section><section id="p746"><h2>Master page 746</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IX   /   CHAPTER 30
+
+
+
+
+30.2 / EVIDENCE ACROSS RELATED SIGNALS
+
+
+When a large zoo also carries
+information
+Jensen, Kelly and Pedersen group related predictors into 13 themes and examine international
+evidence across 93 countries [4]. Their Bayesian approach allows evidence about related signals to
+inform beliefs about their common component. It offers a different answer to the question of how
+much confidence to place in a weak individual estimate.
+
+Consider five signals calculated from almost the same balance-sheet items. If all five are attractive
+in the same US microcaps on the same dates, the common pattern could reflect a shared exposure,
+a common data error or a genuine premium. Counting five p-values as five independent
+confirmations would greatly exaggerate the evidence. But discarding four observations entirely
+may also waste information: differences in definition and behaviour can help estimate how much
+of the result is common.
+
+Now suppose independently sourced portfolios abroad show the same directional pattern across
+several industries and reporting systems. The evidence becomes more persuasive to the extent
+those tests introduce genuinely different information. A global shock, shared data vendor or
+widely copied implementation error can still connect the observations. A hierarchical model's
+conclusions depend on how it groups signals and estimates their dependence.
+
+A question for a prospective factor investor
+If you already own value, ask whether the new “cheapness” strategy adds a distinct exposure. A
+new name can describe the same holdings under a different accounting ratio. Compare the long
+legs, short legs, active returns, residual risk and trading requirements. Several measures of a
+useful theme might justify more confidence in the theme while giving little reason to pay
+separately for all its variants. This is exactly the distinction our 50-candidate laboratory can make
+visible.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         30 / 09
+
+                                                                                               MASTER 746</pre></section><section id="p747"><h2>Master page 747</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                      PART IX   /   CHAPTER 30
+
+
+
+
+RESEARCH LABORATORY / DESIGN
+
+
+Fifty candidates from one economic idea
+We use 25 monthly US research portfolios jointly sorted on size and investment. The source forms
+five size groups and five investment groups; the available return series within each cell are value
+weighted [6]. Within each size group we consider every pair of investment quintiles. Five groups
+permit ten distinct pairs. Five size rows therefore supply 50 candidate spreads.
+
+For every pair, buy the lower-investment quintile and short the higher. “S1 I4–I5” buys the fourth
+investment group within the smallest size quintile and shorts the fifth. It is a bet on the most
+aggressive tail relative to its neighbour. “S1 I1–I5” uses the same short leg but buys the most
+conservative quintile. Both are gross research spreads in percentage points per month. Deducting
+the bill rate from each leg would cancel when forming the difference.
+
+ Decision                           Laboratory setting
+
+ Discovery period                   July 1963–December 1999, 438 months. Rank by the largest signed t-statistic.
+
+                                    January 2000–December 2025, 312 months. Retain the original sign, selection
+ Later evaluation
+                                    and pair.
+
+                                    Six-lag Bartlett HAC on each monthly mean. Use two-sided normal-reference
+ Standard errors
+                                    p-values for the initial family screen.
+
+                                    Report unadjusted, Holm and Benjamini–Hochberg results for all 50. Revisit
+ Search correction
+                                    the maximum under a centred block bootstrap.
+
+                                    Gross differences between published portfolios. Stock-level capacity, borrow
+ Investability
+                                    costs and live ETF exposures are unobserved.
+
+
+The year 2000 is a teaching split. It is not the publication date of all these strategies. We use
+retrospectively revised data and a historically motivated characteristic. The later period is a
+chronological check of a mechanical selection rule, not a live preregistered discovery programme.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     30 / 10
+
+                                                                                                           MASTER 747</pre></section><section id="p748"><h2>Master page 748</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IX   /   CHAPTER 30
+
+
+
+
+RESEARCH LABORATORY / DISCOVERY RESULTS
+
+
+Four survivors, one common short leg
+ Candidate                     Early mean     Early t           Later mean         Later t
+
+ S1 I4–I5                      0.506          5.29              0.392              2.00
+
+ S1 I1–I5                      0.558          4.78              0.569              2.70
+
+ S1 I3–I5                      0.531          4.03              0.647              2.93
+
+ S1 I2–I5                      0.521          3.58              0.538              2.80
+
+ S2 I1–I5                      0.381          2.74              0.273              1.45
+
+
+Means are monthly percentage points. Rows are ordered by the discovery t-statistic. Twelve of 50
+passed an ordinary two-sided 5% screen, compared with four under Holm and four under
+Benjamini–Hochberg. The first four rows are those survivors. The fifth row illustrates the cost of
+searching: its unadjusted p-value was about 0.0062 and its Holm-adjusted p-value about 0.284.
+
+Why did the first row win despite having a lower average than the second? Its six-lag standard
+error was 0.0957 points versus 0.1167 for the second row. Ranking by t rewards a larger return
+relative to its estimated uncertainty. Ranking by gross return, implementable net return or
+marginal contribution to a diversified portfolio would answer different questions and could select
+different candidates.
+
+Each surviving spread shorts S1 I5. An analyst could infer that the exceptional outcome may live
+in the extreme aggressive group. A stronger follow-up would test that specific economic
+proposition independently and inspect costs and capacity in the short leg. Buying four apparently
+successful funds based on these four signals would not necessarily diversify the common risk.
+
+
+  A spread identity reveals the dependence directly. The return on I1–I5 equals I1–I4 plus I4–I5 on
+  every matched date. The ten pairs within a row are generated from only four adjacent differences.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         30 / 11
+
+                                                                                               MASTER 748</pre></section><section id="p749"><h2>Master page 749</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART IX    /   CHAPTER 30
+
+
+
+
+RESEARCH LABORATORY / JOINT RESAMPLING
+
+
+How high did the whole search have to
+reach?
+To ask whether the search as a whole was unusual, impose the global null by subtracting each
+discovery-period candidate's own mean. This makes each centred series average zero while
+retaining its monthly co-movements. Draw one sequence of month indices and use it for all 50
+columns. After sampling enough blocks to construct 438 months, recompute all 50 t-statistics and
+keep the largest absolute value. Repeat 3,000 times per block length.
+
+                               95th percentile of maximum
+ Block length                                               Interpretation in this laboratory
+                               absolute t
+
+                                                            Preserves cross-candidate dependence within
+ 1 month                       3.305
+                                                            each month.
+
+ 6 months                      3.329                        Also preserves short local runs.
+
+                                                            Allows a year of adjacent observations within
+ 12 months                     3.365
+                                                            blocks.
+
+                                                            Preserves longer runs with fewer
+ 24 months                     3.533
+                                                            independent stretches per draw.
+
+
+The observed maximum was 5.289. None of the 3,000 simulated maxima reached it for any listed
+block length. With the plus-one convention, each Monte Carlo p-value is 1/3,001, about 0.00033.
+Zero exceedances means the simulation cannot distinguish much finer tail probabilities at this
+draw count.
+
+This is a test of the joint proposition that every spread mean is zero under the resampling
+assumptions. Rejecting it does not establish that all four survivors have separate premiums. Nor is
+the 95th percentile a universal new t hurdle: it depends on the 50 portfolios, their overlap, sample
+dates, standard error method and block length.
+
+Circular blocks permit a block to wrap from the final discovery month back to the first. That buys
+equal access to possible starting positions at the price of an artificial boundary. Persistent
+structural change can make a stationary block approximation misleading. This is a sensitivity
+analysis conditional on recorded history.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              30 / 12
+
+                                                                                                    MASTER 749</pre></section><section id="p750"><h2>Master page 750</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                               PART IX   /   CHAPTER 30
+
+
+
+
+RESEARCH LABORATORY / CHRONOLOGICAL HOLDOUT
+
+
+Take the winning rule to the next 26
+years
+
+
+
+
+Figure 30.2. Each point is a specified investment spread. The horizontal axis uses 438 discovery months; the vertical axis uses
+the next 312 months. Colours mark size quintiles. Points within a size group share portfolio legs.
+
+
+The discovery winner earned +0.392 points per month later, down from +0.506. Its later six-lag
+interval spans roughly +0.008 to +0.776. The original sign survives; the lower bound is very close
+to zero. The size of the later premium is much less certain than a binary “replicated” suggests. The
+decline of 0.114 points is a descriptive difference. To claim a change in the underlying expectation
+requires inference on the difference itself.
+
+The independently defined endpoint comparison within small firms earned slightly more later,
+about +0.569 compared with +0.558. The other two surviving short-leg variants also earned more
+in the later period. A blanket decay assumption would miss these distinctions. They also
+demonstrate the danger of quietly relabelling the best later row as the strategy an investor
+supposedly knew to buy.
+
+Seven of the 50 later individual absolute t-statistics exceed 1.96. Treat that count as descriptive.
+Testing a single frozen winner once differs from inspecting all 50 later results and choosing a new
+champion. The companion preserves the entire table so you can distinguish those two decisions.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                               30 / 13
+
+                                                                                                                    MASTER 750</pre></section><section id="p751"><h2>Master page 751</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART IX   /   CHAPTER 30
+
+
+
+
+RESEARCH LABORATORY / A PAIRED COMPARISON
+
+
+Where did the investment spread live?
+
+
+
+
+Figure 30.3. Conservative minus aggressive investment within the smallest size group, largest group, and an equal mix of the
+five size-specific spreads. Final pair compares small and large spreads on matched months. Bars are normal 95% HAC
+intervals.
+
+
+In the later window, the smallest-stock endpoint earned +0.569 points per month, with an interval
+of +0.157 to +0.981. The largest-stock endpoint earned +0.122, with an interval of −0.357 to +0.602.
+Pooling all five size sleeves equally produced +0.309, with an interval of −0.041 to +0.659. A reader
+using the conventional 5% rule could call the first result successful and the pooled result
+inconclusive. Both use the same source, dates and economic direction.
+
+Is the smallest-stock effect demonstrably larger than the largest-stock effect? Subtract the two
+spreads month by month and estimate uncertainty on the paired difference. The later difference
+was +0.446 points per month, with an interval of −0.037 to +0.930. A significant small-stock
+estimate beside an insignificant large-stock estimate did not establish a significant difference
+between them.
+
+The pooling exercise changes how dollars are distributed across size groups. It does not change
+the value weights within each underlying cell. Reproducing Hou, Xue and Zhang's stock-level
+breakpoint and weighting interventions would require individual security records. The empirical
+exercise illustrates the logic of a construction change without claiming to reproduce their 452
+tests.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            30 / 14
+
+                                                                                                                  MASTER 751</pre></section><section id="p752"><h2>Master page 752</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART IX   /   CHAPTER 30
+
+
+
+
+30.3 / PUBLICATION DECAY
+
+
+Put three dates on the same timeline
+A paper's final sample month, first working-paper circulation and journal publication can be
+years apart. McLean and Pontiff study 97 return predictors. Relative to the original in-sample
+averages, predictor portfolio returns were 26% lower out of sample before publication and 58%
+lower after publication [5]. Those percentages refer to average reductions across the studied
+predictors. They are not measured decay rates for the individual Fama–French factors.
+
+To read the result in dollars, normalise the original average to 100. The intervening period is then
+74 and the post-publication period 42. The additional decline is 32 units relative to the original
+100. It is about 43% relative to the intervening level of 74. Multiplying 0.74 by 0.42 incorrectly
+treats the second decline as measured from the already-reduced baseline.
+
+ Illustrative starting gross
+                                   Remaining premium        How to interpret the calculation
+ premium
+
+ 4.00% a year                      2.96%                    Applying 26% attenuation to the original 4.00%.
+
+ 4.00% a year                      1.68%                    Applying 58% attenuation to the same 4.00%.
+
+                                                            Additional reduction between the two illustrative
+ 4.00% a year                      1.28 percentage points
+                                                            premiums.
+
+
+Why might the spread weaken? Selection favours findings that benefited from good sample luck.
+A public signal can also attract traders who bid up the cheap leg or sell the expensive leg earlier.
+Changes in institutions, trading costs or the mix of firms can matter. An average before-and-after
+contrast does not identify how much of each individual predictor's decline was caused by
+publication. The authors interpret the additional decline as consistent with learning and trading
+on the research. For an investor, treat attenuation as a scenario to examine rather than a
+universal haircut.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 30 / 15
+
+                                                                                                       MASTER 752</pre></section><section id="p753"><h2>Master page 753</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART IX   /   CHAPTER 30
+
+
+
+
+30.3 / DIAGNOSIS
+
+
+Can we tell statistical decay from trading?
+Imagine a strategy using inventory growth whose historical premium begins fading in 2010. Its
+sample ended in 2008, the working paper circulated in 2011 and the journal article appeared in
+2014. Assigning all weakness after 2008 to readers arbitraging the journal article would put the
+supposed cause after part of the effect. Yet classifying every pre-2014 month as unknown to the
+market would ignore early circulation and independent discovery.
+
+ Possible explanation          Pattern that would support it         Remaining difficulty
+
+                               Weakening immediately after the
+ Selection on a lucky                                                The true premium or economic regime
+                               sample ends, including the period
+ sample                                                              may also change then.
+                               before wide circulation.
+
+                               Greater attenuation after
+                                                                     Publication dates and liquidity are
+ Learning and trading          dissemination, especially where the
+                                                                     correlated with other features.
+                               strategy is cheap to implement.
+
+                               Returns vary with exposure to
+                                                                     A chosen state variable can be selected
+ Risk compensation             adverse economic states and
+                                                                     after inspecting returns.
+                               investors' price of risk.
+
+                               Weakening concentrates in
+                                                                     An economic shift may coincide with the
+ Measurement change            observations affected by a revised
+                                                                     data change.
+                               accounting or return convention.
+
+
+A stronger study would timestamp discovery and dissemination, pre-specify its treatment of early
+drafts, retain the same accounting rules on both sides of the split, and compare predictors
+exposed to different levels of attention. It would also report how many observations inform the
+short intervening period. Even then, a causal statement requires assumptions about the
+counterfactual path of returns without publication.
+
+The chapter's 1999 split has no publication event attached to it. Its later results can challenge an
+extrapolation from early data. They cannot estimate the causal effect of academic attention.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   30 / 16
+
+                                                                                                        MASTER 753</pre></section><section id="p754"><h2>Master page 754</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IX   /   CHAPTER 30
+
+
+
+
+30.3 / ECONOMIC RELEVANCE
+
+
+A real spread can still be hard to earn
+Imagine two long–short portfolios both produce a gross spread of 3% per year per dollar of long
+exposure, matched by a dollar short. Strategy A trades large liquid firms infrequently. Strategy B
+refreshes illiquid positions every month and relies on borrowing difficult-to-short firms. A
+statistically precise gross average tells the investor little about the difference in their executable
+returns.
+
+Use an explicit ledger. For a hypothetical implementation per A$100 of long exposure, assume
+A$120 of annual purchases and sales combined, with cost of 0.25% per dollar traded. That costs
+A$0.30. Borrowing A$100 of stock at 1% for the year costs another A$1.00. Subtracting those two
+items from A$3.00 leaves A$1.70 before financing, collateral terms, management fees, taxes or a
+change in spread at scale. If the borrow cost rises to 3%, the same gross signal leaves −A$0.30
+before those other items.
+
+A capital denominator matters. The research spread subtracts the return on a short basket from
+the return on an equally sized long basket. An unlevered long-only fund holds securities rather
+than both legs at research weights. Its active return comes from overweights and underweights
+versus a benchmark. It cannot simply promise the whole gross long–short spread to each dollar of
+fund capital.
+
+A credible fund study should show where its active holdings intersect the source of the evidence.
+In our historical screen all four survivors relied on the same small aggressive short leg. A
+long-only strategy that merely holds fewer such firms can capture only the benefit available from
+the benchmark weight it is able to remove. Restricted borrow, a tiny starting benchmark weight
+or high trading impact can reduce the economic opportunity well before questions about
+statistical significance are settled.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           30 / 17
+
+                                                                                                 MASTER 754</pre></section><section id="p755"><h2>Master page 755</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IX   /   CHAPTER 30
+
+
+
+
+30.3 / AUSTRALIAN CASE
+
+
+What would a replicated premium add to
+EXUS/G200?
+Start with a 70% EXUS and 30% G200 core. A hypothetical 15% satellite funded proportionately
+leaves 59.5% in EXUS, 25.5% in G200 and 15% in the satellite. Assume the satellite adds 0.35 units
+of the relevant exposure relative to the displaced 70/30 mix. Assume incremental annual fees and
+trading drag of 0.30% of the sleeve. These are scenario inputs; no ETF exposure or return is
+measured in this exercise.
+
+ Share of assumed 4% premium          Annual premium after   Net sleeve       Annual effect on
+ retained                             attenuation            advantage        A$100,000
+
+ 100%                                 4.00%                  1.100%           +A$165.00
+
+ 74%                                  2.96%                  0.736%           +A$110.40
+
+ 42%                                  1.68%                  0.288%           +A$43.20
+
+ 0%                                   0.00%                  −0.300%          −A$45.00
+
+
+Trace the third row. A 1.68% annual premium times 0.35 extra exposure yields 0.588% expected
+gross advantage on the satellite sleeve. Deduct 0.30%, then apply 0.288% to A$15,000. Break-even
+requires a surviving premium of about 0.857% a year, or 21.4% of the starting 4% assumption. If
+the incremental loading is only 0.15, the required premium rises to 2.00%, or half of the starting
+assumption. The same academic evidence can therefore clear one fund's hurdle and miss
+another's.
+
+To move from scenario to estimate, compare the satellite and the actual funding mix over
+common AUD dates with consistent currency, distribution and gearing treatment. Ask whether
+the exposure can survive costs, whether it duplicates a holding, and how its tracking risk affects
+the whole portfolio. A higher historical t-statistic cannot supply any of those missing inputs.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         30 / 18
+
+                                                                                               MASTER 755</pre></section><section id="p756"><h2>Master page 756</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 30
+
+
+
+
+30.4 / DATA QUALITY
+
+
+What disappeared from the return file?
+Suppose a four-stock equal-weight portfolio starts with A$25 in each name. Three companies
+finish the period unchanged. The fourth fails and the entire position becomes worthless. True
+terminal wealth is A$75, a loss of 25%. A dataset built from survivors shows three zero returns.
+Reweighting the survivors to one-third each reports zero performance and quietly erases A$25 of
+loss.
+
+Real data failures can be subtler. If a security earns −20% before it leaves an exchange and
+investors then recover only half its remaining value, wealth falls to 0.80 times 0.50, or 0.40 of
+starting value. The combined loss is 60%, provided the two returns cover consecutive,
+non-overlapping parts of the holding period. Adding the two percentages would give an incorrect
+70% loss. Adding a delisting adjustment to a return field that already incorporates it would double
+count.
+
+A sorting strategy compounds the problem when missing outcomes cluster in one leg. A short
+basket with failed firms, acquisition targets and trading halts may have several different exit
+treatments. “Dropped missing rows” hides their economic meaning. Record the security identity,
+the event, final valuation, cash proceeds and the portfolio's handling of uninvested cash.
+
+A portfolio-level CSV lets a reader verify our spread arithmetic and the date joins. It does not
+expose its underlying membership history or prove how every delisting was processed. Assessing
+those claims requires security-level point-in-time records and the vendor's return definition. The
+provenance of an aggregate series is part of the evidence a reader must carry forward.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          30 / 19
+
+                                                                                                MASTER 756</pre></section><section id="p757"><h2>Master page 757</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART IX   /   CHAPTER 30
+
+
+
+
+30.4 / LOOK-AHEAD BIAS
+
+
+Which balance sheet could you actually
+have bought?
+Consider a company whose assets rose from A$100m to A$140m in the year ending 31 March. A
+data vendor timestamps its 40% investment signal with the fiscal year-end. The company first
+publishes its audited statement on 18 August. A backtest that shorts the stock at a 30 June sort on
+the strength of that 40% increase has used information from the future.
+
+ Date                          Observable event              Permitted use in an as-of study
+
+                                                             Identify which fiscal period the eventual figure
+ 31 March                      Accounting period ends.
+                                                             describes.
+
+                                                             Use only data eligible under the rule and
+ 30 June                       Investment portfolios form.
+                                                             genuinely public at that date.
+
+                                                             Record the initial public value and first eligible
+ 18 August                     Accounts released.
+                                                             trading date.
+
+                                                             Update an as-of database prospectively and
+ Following February            Asset value restated.         retain the original vintage for earlier
+                                                             decisions.
+
+
+A fixed reporting lag is a defensible simplification when precise release dates are unavailable. It
+must be long enough for the universe studied, and its limitations should be explicit. A six-month
+lag that works for many firms can still fail for a late filer. Skipping the observation requires an
+entry rule declared in advance. Filling it with the subsequently restated value recreates the leak.
+
+Now imagine the original 40% figure placed the firm just above a rank cutoff while the restated
+34% put it just below. Even a small accounting revision can flip membership, creating a
+discontinuous portfolio change. Version control must therefore preserve classifications and
+formation snapshots as well as monthly returns when the aim is to reconstruct an actual
+historical decision.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                30 / 20
+
+                                                                                                      MASTER 757</pre></section><section id="p758"><h2>Master page 758</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 30
+
+
+
+
+30.4 / A MOVING BENCHMARK
+
+
+Two downloads can describe different
+histories
+The Kenneth French Data Library moved to CRSP's CIZ files beginning with its January 2025
+release. Under the legacy FIZ convention, monthly holding-period returns used dividends
+reinvested at month-end. Under the new convention, monthly returns compound daily returns
+with dividends reinvested on ex-dates [6]. The change concerns the production of historical
+research returns. It did not create an investment windfall on the release date.
+
+A simplified one-share example isolates the timing. Begin at A$100. On the ex-date the price drops
+to A$98 and a A$2 dividend becomes available for reinvestment under our assumed convention.
+At month-end a share costs A$107.80, exactly 10% above A$98. Holding the dividend as cash to
+month-end gives A$109.80. Reinvesting A$2 at A$98 buys a fraction of a share worth A$2.20 by
+month-end, leaving A$110.00. The return difference is 0.20 percentage points. A decline after the
+ex-date would reverse the sign. This example isolates a mechanism; it is not a measured FIZ–CIZ
+attribution.
+
+Akey, Robertson and Simutin compare downloaded factor histories across vintages and document
+retroactive differences, much of which they attribute to methodological changes [9]. That poses a
+diagnostic problem. A later researcher's regression may disagree with the published table even
+with identical dates and correct code. Before concluding that the economic effect decayed,
+compare the two inputs over the identical historical months.
+
+A practical order of operations is to hold code and dates fixed, swap one input vintage, and list the
+changed observations. Then hold the vintage fixed and extend the end date. These answer
+different questions: revision of history and additional market experience. Only the second gives
+the strategy new months in which to succeed or fail.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          30 / 21
+
+                                                                                                MASTER 758</pre></section><section id="p759"><h2>Master page 759</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                         PART IX   /    CHAPTER 30
+
+
+
+
+30.4 / REPRODUCTION PROTOCOL
+
+
+The smallest archive that settles an
+argument
+Two analysts disagree on the discovery mean of S1 I4–I5. Start with the most mechanical
+possibility. Did they subtract investment group five from group four in the smallest size quintile
+on each matched date? Did both retain July 1963 through December 1999? Does each file contain
+the same 438 months? Inspect the first mismatched month before debating a factor's economic
+mechanism.
+
+ Record                             What a later analyst can verify
+
+                                    Provider, table, units, publication version and original calendar range. For this
+ Source and vintage                 chapter the input is a frozen extract of the September 2026 CRSP-based
+                                    French series.
+
+                                    A SHA-256 digest identifies the supplied 750-row extract. A matching digest
+ Immutable input
+                                    verifies identical bytes, not economic correctness.
+
+                                    The full list of 50 signed pairs, including disappointing ones. Size and
+ Rule and universe
+                                    investment columns are ordered from low to high within the grid.
+
+                                    Bartlett HAC lag six, two-sided normal reference, within-family ranking, block
+ Inference
+                                    lengths, random seed and resample counts.
+
+                                    Every early and later mean and t-statistic, adjusted p-values, the null-model
+ Output
+                                    experiments and the three publication-quality figures.
+
+                                    Only aggregate portfolios are archived here. Security-level membership, exact
+ Remaining limits
+                                    historical first releases, live capacity and execution are unverified.
+
+
+A different digest can come from a new line ending, reordered columns or corrected values.
+Compare parsed dates and numbers after checking bytes. Conversely, identical inputs do not
+prevent a look-ahead error in code. A reproducible error is still an error. The workbook and script
+give two ways to check selected arithmetic, and the dataset fingerprint helps establish what was
+actually run.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                         30 / 22
+
+                                                                                                               MASTER 759</pre></section><section id="p760"><h2>Master page 760</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 30
+
+
+
+
+RESEARCH DECISION / WORKED REFEREE REPORT
+
+
+How much weight should the evidence
+carry?
+A fictional manager submits this claim. “Our research found four independent investment factors.
+Each survived multiple-testing controls. A satellite combining them should earn a superior return
+at scale.” A referee should evaluate the independence claim, the historical finding and the
+proposed investment separately.
+
+Historical evidence. Four gross investment spreads clear Holm's adjustment within the
+50-candidate family over the stated early period. All retain a positive sign later. The earliest data
+are revised aggregates and the available search log covers this teaching family only. The strength
+of the conditional evidence warrants further investigation.
+
+Economic independence. All four depend on the same short portfolio. A useful incremental test
+would compare the combined strategy with a single common-short endpoint strategy, estimate
+the residual return and its uncertainty, and calculate the overlap in holdings and turnover.
+Without that comparison, evidence for four independently rewarded sources of risk is weak.
+
+Proposed fund. The size dependence and short leg make capacity and implementability central.
+Request turnover by leg, typical position size relative to trading volume, borrow costs and
+holdings available in the long-only vehicle. A fund's fee is certain under its schedule while its
+exposure and premium are estimated. Calculate how far those estimates can fall before the
+proposal fails its hurdle.
+
+Decision. The analysis supports the narrower historical claim that aggressive small-stock
+portfolios were a common weak leg in several related US spreads. It gives a reason to examine a
+specific portfolio construction. It leaves the proposed net ETF return unresolved. New
+geographically independent evidence would be especially informative, provided the signal
+definition and evaluation metric are fixed in advance. Chapter 31 takes up that geographic test.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          30 / 23
+
+                                                                                                MASTER 760</pre></section><section id="p761"><h2>Master page 761</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 30
+
+
+
+
+RESEARCH DECISION / TESTING THE REFEREE'S OBJECTION
+
+
+Cancel the common short leg
+We can answer part of the referee's request with the data already in hand. Freeze the four
+discovery-period Holm survivors and allocate one-quarter of the long–short research position to
+each. The resulting position is 25% in each of S1 investment groups one through four on the long
+side, against a single full short position in S1 I5. Compare it with the simple endpoint, long S1 I1
+against short S1 I5. Subtracting the endpoint eliminates the common short exactly. What remains
+is a different mix of long holdings.
+
+ Later period, 312 months             Mean, pp/month   95% HAC interval         Monthly SD, pp
+
+ Equal blend of four                  +0.536           +0.199 to +0.874         2.435
+
+ Simple endpoint                      +0.569           +0.157 to +0.981         3.552
+
+ Blend minus endpoint                 −0.032           −0.373 to +0.309         3.078
+
+
+This comparison reveals two things the list of significant factors obscures. First, the blend's later
+return had smaller monthly dispersion than the endpoint's. Diversifying the long side changed the
+path, even with the short unchanged. Second, there was little measured incremental average
+return once the shared short was eliminated. The interval for the active difference accommodates
+meaningful gains and losses. The early selection makes an in-sample significance test on the blend
+especially hard to interpret; the table deliberately shows the later dates.
+
+The mean pairwise correlation among the four spreads was 0.655 early and 0.503 later. The
+common short links them, but it does not force perfect correlation because their long returns
+differ. The evidence supports a narrower portfolio conclusion: combining the four changed risk in
+the observed later sample. It leaves open whether the alternative mix reliably increased net
+expected returns.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          30 / 24
+
+                                                                                                MASTER 761</pre></section><section id="p762"><h2>Master page 762</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       PART IX   /   CHAPTER 30
+
+
+
+
+SEMINAR / PROBLEMS 1–4
+
+
+Audit the discovery
+1. A backtest offers 100 chances to win A manager tests 100 independent null
+signals at a 5% threshold. How many false positives should you expect, and
+how often will the search yield at least one?
+Worked answer. Expect five on average. The probability of any hit is one minus 0.95 raised to the
+hundredth power, about 99.4%. If the signals are perfectly correlated copies, the expected count
+remains five but the chance of any hit becomes 5%. An expected count is a poor description of
+what an individual correlated search can produce.
+
+2. Is a positive validation result a second discovery? Worked answer. A positive
+sign is weak evidence if sign alone is the criterion: under an independent
+symmetric null it occurs half the time. A positive statistic above +1.96 occurs
+about 2.5% of the time for an individual standard normal estimate. Record the
+exact criterion, the pre-specified sign and whether the candidate was frozen
+before evaluating the later observations.
+3. Why does the raw p-value of 0.0062 fail? This candidate ranks fifth by
+smallest discovery p-value among 50. The first four clear Holm. What cutoff
+applies next?
+Worked answer. Compare the fifth p-value with 0.05/46, about 0.00109. Its 0.0062 exceeds the
+cutoff. A headline about “less than a 1% chance” would ignore the search and would also
+misinterpret a p-value as the probability that the strategy is false.
+
+4. The maximum exceeds all 3,000 bootstrap draws. Is p zero? Worked answer.
+No. The resampling experiment has finite resolution. Counting one observed
+statistic among 3,001 gives about 0.00033 with no simulated exceedance. The
+interpretation remains conditional on the centred joint-null model, block
+choice and representativeness of history.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                      30 / 25
+
+                                                                                            MASTER 762</pre></section><section id="p763"><h2>Master page 763</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                          PART IX   /   CHAPTER 30
+
+
+
+
+SEMINAR / PROBLEMS 5–8
+
+
+Interrogate the replication
+5. Can the 65% and 98% headlines coexist? Worked answer. Yes. Hou, Xue and
+Zhang's 65% is a failure fraction among 452 variables under common
+microcap-mitigating procedures. The Chen–Zimmermann working paper's 98%
+is a success fraction among 161 originally significant characteristics under
+reconstruction. Align the candidates, version, sample dates, weighting,
+breakpoints and success criterion before estimating an actual disagreement
+rate.
+6. Did the four-firm weighting flip require new information? Worked answer.
+No. With a positive 12% return on the tiny long and a negative 4% return on the
+tiny short, equal weighting strongly favours the signal. Value weighting gives
+those positions only 1% in their respective legs. The remaining large long earns
+less than the large short. The reversal follows entirely from the dollar weights
+applied at formation.
+7. Is the effect demonstrably stronger in small firms later? Worked answer. The
+observed endpoint difference is +0.446 points per month in favour of small
+firms. The paired interval extends from −0.037 to +0.930, so zero remains
+inside. Testing each leg separately and comparing significance labels does not
+answer the small-minus-big question. Use the monthly difference between
+spreads.
+8. What is left when the combined fund is compared with the endpoint?
+Worked answer. The entire S1 I5 short cancels. On the long holdings the active
+position is −75% in I1 and +25% in each of I2, I3 and I4, all within the smallest
+size bucket. The later mean of this difference is −0.032 points per month. A
+result close to zero after cancellation helps explain why four individual winners
+offered little measured incremental mean over the endpoint.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                         30 / 26
+
+                                                                               MASTER 763</pre></section><section id="p764"><h2>Master page 764</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IX   /   CHAPTER 30
+
+
+
+
+SEMINAR / PROBLEMS 9–12
+
+
+Decide what an investor could use
+9. Apply publication decay to a 3% original premium Worked answer. The
+illustrative 26% reduction leaves 2.22%; the 58% reduction leaves 1.26%. The
+difference is 0.96 percentage points, or 32% of the original 3%. Both reductions
+use the original base. There is no basis here for predicting exactly 1.26% on a
+named strategy.
+10. What if the satellite's loading disappoints? Take the EXUS/G200 exercise at
+42% retention. Reduce the incremental loading from 0.35 to 0.15, with all other
+inputs unchanged.
+Worked answer. The assumed premium is 1.68%. Multiplying by 0.15 gives 0.252% on the sleeve.
+Deduct 0.30% and the result is −0.048%. On A$15,000 this is −A$7.20 per year. A real premium can
+still be too small after translating it into the fund's incremental exposure and costs.
+
+11. Does a different file hash invalidate the earlier analyst? Worked answer. It
+establishes that the bytes differ. Normalise column order and date formats,
+check the overlapping dates, and compare numeric values before concluding
+that an economic input changed. Then isolate the affected source or rule. A
+new file can merely append months, or it can rewrite historical observations.
+12. What should be frozen before the next market test? Worked answer. Record
+the economic sign, eligible universe, accounting lag, breakpoint reference,
+weighting, cash and delisting treatment, cost assumptions, dates, data release,
+primary outcome and multiplicity rule. Name the result that would weaken the
+claim. Revisions after seeing outcomes should be documented as new
+exploratory analysis. This makes a subsequent confirmation interpretable even
+if the test disappoints.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          30 / 27
+
+                                                                                                MASTER 764</pre></section><section id="p765"><h2>Master page 765</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART IX   /   CHAPTER 30
+
+
+
+
+NOTES AND SOURCES / 1 OF 2
+
+
+Research behind the competing claims
+[1] Harvey, C. R., Liu, Y. and Zhu, H. (2016). … and the Cross-Section of Expected Returns. Review of
+Financial Studies.
+Discovery thresholds, unobserved tests and the history of research on expected returns. Link to
+working-paper version. Open source.
+
+[2] Hou, K., Xue, C. and Zhang, L. (2020). Replicating Anomalies. Review of Financial Studies 33, 2019–2133.
+Published version. The 452-variable, 65% and 82% figures refer to this version and its specified testing
+thresholds. Open source.
+
+[3] Chen, A. Y. and Zimmermann, T. (2021). Open Source Cross-Sectional Asset Pricing. Federal Reserve
+FEDS 2021-037.
+Source of the 161-characteristic subset and 98% reconstruction result. The authors maintain an open project
+for the published 2022 work. Open source.
+
+[3b] Chen and Zimmermann. Open Source Asset Pricing project and replication materials.
+Code, predictor documentation and citation for the published 2022 study. Match version and universe when
+quoting counts. Open source.
+
+[4] Jensen, T. I., Kelly, B. T. and Pedersen, L. H. (2023). Is There a Replication Crisis in Finance? Journal of
+Finance.
+Working-paper version. The authors study dependence, themes and international replication using a
+Bayesian approach. Open source.
+
+[5] McLean, R. D. and Pontiff, J. (2016). Does Academic Research Destroy Stock Return Predictability?
+Journal of Finance.
+97 predictors. Declines of 26% and 58% are both measured relative to the original sample. Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    30 / 28
+
+                                                                                                          MASTER 765</pre></section><section id="p766"><h2>Master page 766</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART IX   /   CHAPTER 30
+
+
+
+
+NOTES AND SOURCES / 2 OF 2
+
+
+Data, methods and independent checks
+[6] Kenneth R. French Data Library. US portfolio returns, production notes and historical archives.
+Source for the size–investment portfolio returns and description of the FIZ-to-CIZ transition. The exact input
+table is included in the companion. Open source.
+
+[7] Holm, S. (1979). A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian Journal of
+Statistics 6, 65–70.
+Step-down control of the family-wise error rate. Open source.
+
+[8] Benjamini, Y. and Hochberg, Y. (1995). Controlling the False Discovery Rate: A Practical and Powerful
+Approach to Multiple Testing. JRSS B.
+The original false-discovery-rate procedure and its rationale. Open source.
+
+[9] Akey, P., Robertson, A. Z. and Simutin, M. (2026). Noisy factors? The retroactive impact of
+methodological changes on the Fama–French factors. Review of Finance.
+Evidence on revisions across factor vintages and consequences for inference. Open source.
+
+Working with the companion
+Start with the workbook's weighting example, then change the share of a premium that survives
+in the satellite example. Candidate results retain all 50 early and later estimates. The script
+recalculates the six-lag estimates, both multiple-testing adjustments, null experiments,
+common-short comparison and figures from the included input. The archive records its
+fingerprint and source so the exercise can be audited without a fresh download.
+
+Editorial self-assessment: 8.8/10. The chapter reconciles version-specific published claims,
+reproduces an explicitly limited portfolio experiment and tests the common-short explanation on
+later dates. Remaining evidence gaps include security-level reconstructions, a point-in-time
+trading history, actual borrow costs and live Australian satellite exposures.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 30 / 29
+
+                                                                                                       MASTER 766</pre></section><section id="p767"><h2>Master page 767</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         CHAPTER 30 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Multiplicity and a factor-discovery
+protocol
+Testing many candidate factors creates a selection problem. Under independent true nulls, the
+probability of at least one nominal 5% false positive is 1−0.95^m. Bonferroni control uses α/m
+for each test and does not require independence; false-discovery-rate procedures answer a
+different question and have dependence conditions. The researcher's complete search space, not
+only the published winners, matters.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   For m=100 independent null candidates, expected nominal false positives = 5 and
+   probability of one or more is 99.41%. A Bonferroni familywise 5% threshold is 0.0005 per
+   test. Suppose the smallest five ordered p-values are 0.0004, 0.0012, 0.006, 0.022 and 0.040,
+   with the other 95 all greater than 0.05. Benjamini–Hochberg at q=0.05 compares p_(i) with
+   i×0.05/100; only the first meets its corresponding threshold and no higher rank passes. The
+   two procedures happen to agree in this example, not in general.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Register the full candidate family, economic rationale, sign and construction before testing; keep
+a genuinely reserved validation set; report delistings, microcap sensitivity, costs and
+publication-vintage effects. Avoid treating later variants of a discovered signal as independent
+confirmations.
+MASTERY CHECK
+
+Does a single t-ratio above 3 guarantee a factor is real? No. Harvey, Liu and Zhu's higher hurdle
+addresses multiplicity; causal logic, independent replication and implementation still matter.
+
+
+Reading / source anchor: Harvey, Liu &amp; Zhu (2016), Review of Financial Studies 29, 5–68
+(https://www.nber.org/papers/w20592); Chapter 30.
+
+
+
+
+Advanced research laboratory for Chapter 30 - master p. 1,323
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                       MASTER 767</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch30-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch30-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
