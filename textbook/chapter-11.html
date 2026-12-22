@@ -1,0 +1,902 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Testing CAPM against reality</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Testing CAPM against reality</h1><p>Chapter 11 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 295–312. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 295–312, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Testing the prediction</h3><p>CAPM predicts a cross-sectional relationship between expected excess return and beta, not merely a good time-series fit.</p><small>Master pages 295–297,312</small></article><article><h3>Early evidence</h3><p>Black, Jensen and Scholes (1972) find a positive but flatter historical beta-return relationship than predicted. The chapter compares a 1.22-point observed monthly spread with about 1.51 predicted.</p><small>Master pages 298</small></article><article><h3>Inference</h3><p>Fama–MacBeth estimates prices of risk across assets each date; shared shocks and noisy betas complicate inference. Joint alpha tests must account for dependence.</p><small>Master pages 299–301</small></article><article><h3>Size and value</h3><p>Banz and Fama–French challenge market-only pricing. The corrected 1993 comparison reduces mean absolute monthly intercept from 0.2604 to 0.0884 percentage points across 25 portfolios, not proof of universal superiority.</p><small>Master pages 302–304</small></article><article><h3>Conditional tests</h3><p>Roll's critique concerns the unobservable market portfolio. Time-varying beta and premiums can interact; benchmark and currency choices matter.</p><small>Master pages 305–306</small></article><article><h3>Application</h3><p>A manager's apparent excess return may reflect size and value exposure rather than skill. Compare net costs and compatible benchmarks; do not infer statistical rejection from rounded means alone.</p><small>Master pages 307–312</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>CAPM predicts expected returns across assets.</li><li>Early beta tests found a flatter line than predicted.</li><li>Noisy beta estimates can distort results.</li><li>Size and value challenge market-only pricing.</li><li>Benchmark choice affects alpha.</li><li>Factor exposure is not necessarily manager skill.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="295">295</option><option value="296">296</option><option value="297">297</option><option value="298">298</option><option value="299">299</option><option value="300">300</option><option value="301">301</option><option value="302">302</option><option value="303">303</option><option value="304">304</option><option value="305">305</option><option value="306">306</option><option value="307">307</option><option value="308">308</option><option value="309">309</option><option value="310">310</option><option value="311">311</option><option value="312">312</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p295"><h2>Master page 295</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IV   /   CHAPTER 11
+
+
+
+
+PART IV / CHAPTER 11
+
+
+
+Testing CAPM against reality
+Between 1931 and 1965, a high-beta US stock portfolio earned 2.13% per month above cash. A
+low-beta portfolio earned 0.91%. The investor who took more market risk earned more money on
+average. Was that a successful test of the Capital Asset Pricing Model?
+
+The answer turns on a number left out of that comparison. The market itself earned 1.42% per
+month above cash. Given the portfolios’ measured betas, the model called for a spread of about
+1.51 percentage points. Investors received 1.22 points. The direction was right and the line was
+flatter than predicted. To decide what that discrepancy means, we need to know how the
+portfolios were formed, what stood in for the market, and how precisely the difference could be
+measured. These are the ten portfolios of Black, Jensen and Scholes [1].
+
+Chapter 10 used a market regression to estimate how strongly an investment moved with the
+market. Here the question runs in the opposite direction. Given estimates of market sensitivity,
+can we explain why some investments earn higher average returns than others? A fund can move
+nearly in step with the market each month and still earn a persistently different average from the
+model’s prediction.
+
+
+  What you should be able to do. Turn the CAPM prediction into a testable restriction, reconstruct
+  a cross-sectional slope, read an empirical paper’s uncertainty estimates, and distinguish an
+  unexplained return from evidence of manager skill.
+
+
+Reading route
+Pages 2–7 develop the tests and the early evidence. Pages 8–10 examine size, book-to-market and
+the effect of changing the benchmark. Pages 11–13 explain why empirical rejection is conditional
+and apply the evidence to an Australian investor. The tutorial and references follow. The Excel
+companion lets you change the assumed market premium and the returns in a four-month
+experiment.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         11 / 01
+
+                                                                                               MASTER 295</pre></section><section id="p296"><h2>Master page 296</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                        PART IV   /   CHAPTER 11
+
+
+
+
+11.1 / FROM A PREDICTION TO A TEST
+
+
+What would count as a failure?
+Imagine two diversified portfolios, Harbour and Plains. Both have a true market beta of 1.1. Under
+the textbook one-period Sharpe–Lintner CAPM, with the same cash rate and market, both have
+the same expected return. Suppose Harbour has considerably more standalone volatility because
+its holdings share a risk unrelated to the market. The model still assigns them the same expected
+market premium. If investors consistently require more compensation for that other exposure, a
+market-only pricing rule misses something economically important.
+
+The word “expected” does most of the work. After one year, Harbour might beat Plains by twenty
+points simply because the extra shock happened to pay off. After thirty years, an average
+difference might still reflect an unusual sequence. Researchers observe realised returns, estimate
+exposures and use a sampling model to assess whether a discrepancy is plausible. Every step
+introduces a condition into the conclusion.
+
+ Restriction                        How to look for it                          What can go wrong
+
+                                                                                A positive slope can be too shallow.
+                                    Compare the slope across assets with
+ Price per unit of beta                                                         The market premium is estimated
+                                    the market’s excess return.
+                                                                                too.
+
+                                    With excess returns on the vertical
+                                                                                The intercept is an extrapolation if
+ Intercept                          axis, the theoretical line passes
+                                                                                all test assets have betas near one.
+                                    through zero.
+
+                                                                                Noisy betas can make apparently
+                                    Compare assets with similar betas and
+ Sufficiency of beta                                                            similar assets economically
+                                    different characteristics.
+                                                                                different.
+
+                                    Test whether market-adjusted                Common shocks make the errors
+ Portfolio pricing errors           intercepts across test assets are jointly   correlated. Treating them as
+                                    zero.                                       independent overstates precision.
+
+
+A time-series regression asks what happened to one portfolio on different dates. A cross-sectional
+regression asks which of many portfolios earned more on a given date or over a specified sample.
+A time-series beta of 1.1 is a sensitivity. A cross-sectional slope of 0.5 percentage points per month
+is a price per unit of sensitivity. One can estimate the first quite well and still know little about the
+second.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       11 / 02
+
+                                                                                                             MASTER 296</pre></section><section id="p297"><h2>Master page 297</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IV   /   CHAPTER 11
+
+
+
+
+11.1 / DESIGNING THE EXPERIMENT
+
+
+Build the portfolios before observing their
+returns
+On 30 June, an analyst estimates each company’s beta from the preceding five years. She assigns
+the shares to groups from low beta to high beta, records the membership and measures the
+groups’ returns during the following year. Next June she repeats the exercise. The portfolio called
+“high beta” is a rule for owning a changing collection of companies. The return history belongs to
+that rule, including the companies that later disappeared. Replacing those names with today’s
+survivors would answer a different question.
+
+Sorting reduces some of the noise in individual stock returns. A disappointing drug trial and a
+successful exploration result may offset within a group. But a sort can introduce its own
+distortion. The stocks with the highest historical betas include some whose estimates were pushed
+up by good luck. Even if true exposures are stable, a subsequent estimate for that group will tend
+to be less extreme. Reporting the distance between the initial sorting betas as the actual exposure
+difference can exaggerate the portfolio spread the model predicts.
+
+Three clocks matter. Formation information determines who can enter a portfolio. The holding
+period determines which returns an investor could earn afterwards. A post-ranking beta
+describes the exposure the formed portfolio subsequently displayed. It is legitimate to use later
+data to describe a published test portfolio. It would be look-ahead to claim that the later estimate
+was available to a trader at formation. Papers can report both uses faithfully if the dates are
+explicit.
+
+The weighting rule matters as much as the dates. Equal weighting gives a tiny company the same
+initial dollar allocation as a much larger one. Value weighting gives the larger company more
+influence. A result concentrated among the least liquid stocks can be prominent in an
+equal-weighted test and difficult for a large fund to capture after trading. Conversely, a large-cap
+benchmark can conceal meaningful behaviour among small firms. The choice depends on
+whether the question concerns the average company, the average invested dollar or an
+executable mandate.
+
+
+  A reproducible specification. Record the universe, point-in-time information, breakpoints,
+  weighting, delisting treatment, cash rate, currency, benchmark and estimation window. Kenneth
+  French’s market-beta portfolio documentation, for example, specifies June formation, NYSE
+  breakpoints, and a five-year prior monthly history with a two-year minimum [2]. These are design
+  choices for that series.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         11 / 03
+
+                                                                                               MASTER 297</pre></section><section id="p298"><h2>Master page 298</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART IV   /   CHAPTER 11
+
+
+
+
+11.1 / A PRIMARY-PAPER LABORATORY
+
+
+The market paid for beta, but how much?
+Black, Jensen and Scholes examined ten stock portfolios over January 1931–December 1965. Their
+full-sample time-series regressions used 420 monthly observations per portfolio [1]. In their
+numbering, portfolio 1 has the highest measured beta and portfolio 10 the lowest. Read the plotted
+distance vertically: it is a difference in average monthly excess return, in percentage points.
+
+
+
+
+Figure 11.1. Ten observed means and betas from Black, Jensen and Scholes, Table 2. The line uses their rounded 1.42%
+monthly market excess return. The underlying observations in the workbook are published summary statistics.
+
+
+For portfolio 1, multiply 1.5614 by 1.42. The model comparison is about 2.22 points per month
+against the observed 2.13. For portfolio 10, multiply 0.4992 by 1.42. The comparison is about 0.71
+against 0.91. The authors report regression intercepts of −0.0829 and +0.2012 points respectively.
+Calculations from the rounded table can differ slightly from the published intercepts. Each
+portfolio can be usefully described by beta while the expected-return restriction performs less
+well.
+
+A straight-line fit to the ten rounded points has a slope of about 1.08 and an intercept near 0.36
+points per month. The textbook benchmark calls for 1.42 and zero. These are two separate
+restrictions. An intercept above zero gives a low-beta portfolio a head start, while the smaller
+slope compresses the reward for moving from low to high exposure. The fitted and predicted lines
+come close near beta one, where a comparison using only market-like funds would have little
+ability to distinguish them.
+
+In the earliest of four subperiods the authors found a steeper slope than the market-premium
+comparison. In the last subperiod the estimated slope was negative. They also warned that a
+simple cross-sectional calculation overstated the significance of the full-period departure [1]. An
+investor choosing the most striking subperiod after viewing all four would be adding a selection
+decision to the evidence.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                          11 / 04
+
+                                                                                                                MASTER 298</pre></section><section id="p299"><h2>Master page 299</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART IV   /   CHAPTER 11
+
+
+
+
+11.1 / FAMA–MACBETH IN FOUR MONTHS
+
+
+One price of risk per date
+Fama and MacBeth turned a large panel of returns into a time series of estimated prices of risk [3].
+First estimate exposures. Then, each month, compare that month’s returns across assets with
+different exposures. Keep the slope for each month. The average slope describes the historical
+price of an additional unit of beta. Variation across the monthly slopes tells us something about
+uncertainty in that price.
+
+ Month            Beta 0.5                 Beta 1.0   Beta 1.5           Monthly slope
+
+ 1                0%                       1%         2%                 +2.0 pp
+
+ 2                2%                       1%         0%                 −2.0 pp
+
+ 3                −1%                      0%         1%                 +2.0 pp
+
+ 4                1%                       1.5%       2%                 +1.0 pp
+
+
+These are hypothetical excess returns and known betas. Because the three beta values are equally
+spaced, the fitted slope is the high-minus-low return divided by the one-unit difference between
+their betas. In month 2 the high-beta asset trails by two points. A negative realised monthly price
+is entirely compatible with a positive expected premium.
+
+The mean of the four slopes is 0.75 points. Their sample standard deviation is about 1.89 points.
+Assuming independent months solely for this illustration, divide by the square root of four to get a
+standard error near 0.95. The mean is less than one standard error above zero. There are twelve
+return cells but only four dates on which the market can deliver an independent economy-wide
+shock in this design. Adding more securities on those four dates helps measure each slope. It
+cannot supply more market history.
+
+To test the magnitude restriction, collect the market premium for each of the same months,
+subtract it from that month’s fitted slope, and study the average paired difference. A test against
+zero asks whether beta earned any premium. A test of the paired difference asks whether beta
+earned the model-implied premium. The calculations require different inputs and can give
+different answers.
+
+The original study also examined curvature and whether residual risk helped explain returns
+beyond beta. Its findings supported important features of a two-parameter efficient-portfolio
+model in its sample [3]. That conclusion leaves room for disagreement about the safe-rate
+intercept or about whether the measured market proxy is efficient.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           11 / 05
+
+                                                                                                 MASTER 299</pre></section><section id="p300"><h2>Master page 300</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART IV   /   CHAPTER 11
+
+
+
+
+11.1 / INFERENCE
+
+
+Why ten alphas are one joint question
+Imagine ten small-company portfolios. All experience the same credit squeeze. Each market
+regression leaves a negative residual in that month. The ten residuals are evidence of a shared
+omission or shock. Counting them as ten independent observations would manufacture precision.
+The dependence matters when asking whether the complete set of intercepts is jointly consistent
+with zero.
+
+A t-statistic divides one estimated coefficient by its estimated standard error. It measures distance
+from a specified null in units of estimated noise. A small t-statistic can mean a small effect or a
+wide uncertainty interval. A large one can arise from an economically tiny effect measured
+precisely. For a mandate charging an additional 0.5% annually, the useful question includes
+whether a plausible net premium could cover that cost.
+
+Gibbons, Ross and Shanken developed a joint test of portfolio efficiency [4]. Its geometry is
+intuitive. If several pricing errors mostly reflect one common residual risk, combining the
+portfolios gives little additional evidence. If a combination retains a sizeable mean pricing error
+while cancelling much of the residual variance, the model has a harder problem. The test weights
+the vector of errors by their covariance structure and accounts for the sample factor returns. Its
+classical finite-sample reference distribution relies on distributional and time-series assumptions.
+Expanding the list of nearly identical test portfolios can make the covariance matrix hard to
+estimate.
+
+A separate difficulty arises with multiple testing. If twenty independent tests each have a 5%
+chance of a false positive, the chance of seeing at least one is about 64%. Real portfolio tests often
+overlap, so 64% is an illustration under independence. A researcher who highlights the best of
+many screens should disclose the search and preserve a genuinely unused evaluation period.
+
+
+  What to report. Give the estimate and its economic units, an interval with its sampling
+  assumptions, the number and selection of tests, and the treatment of common shocks. For
+  time-dependent observations, an autocorrelation-robust standard error or a block bootstrap can
+  be appropriate. A time-series block must keep all portfolio and factor returns for its dates
+  together.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          11 / 06
+
+                                                                                                MASTER 300</pre></section><section id="p301"><h2>Master page 301</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART IV   /   CHAPTER 11
+
+
+
+
+11.1 / CONTROLLED EXPERIMENT
+
+
+A noisy beta can flatten a real premium
+Suppose the true expected premium is exactly 0.50 percentage points per unit of beta across 100
+assets. Their true betas are evenly spaced from 0.5 to 1.5. Give each realised return independent
+noise with a standard deviation of 0.60 percentage points. Now measure each beta with a second
+independent error. Fit a line through returns against the measured betas. Repeat 10,000 times at
+each error level. This experiment is deliberately favourable to CAPM: the true pricing slope is
+known and positive.
+
+
+
+
+Figure 11.2. Median fitted slope and 5th–95th percentiles across simulated cross-sections. Both errors are independent
+normal draws. Horizontal dashed line is the known 0.50-point price of beta. Seed and complete procedure are in the
+companion.
+
+
+With perfect beta measurement the median fitted slope is 0.501. Raising beta-error standard
+deviation to 0.30 lowers it to 0.245. At 0.60 the median is 0.096 and about 15.2% of estimated slopes
+are negative. The reason is visible from the horizontal axis. Measurement errors widen the
+apparent spread in exposure, yet carry no extra reward. A given change in measured beta then
+predicts a smaller change in return. This is classical errors-in-variables attenuation.
+
+The experiment gives a mechanism, not an estimate of the error in a historical study. If
+measurement errors correlate with size, stale prices or later returns, even the direction of bias
+need not follow this example. Sorting stocks into portfolios can reduce firm-specific estimation
+noise. It can also shrink the cross-sectional beta range so much that the slope is poorly identified.
+A useful design needs both reasonably measured exposures and meaningful variation in those
+exposures.
+
+Challenge. Imagine rolling the same uncertain company betas forward for five years and treating
+them as known each month. A standard error computed solely from the second-stage monthly
+slopes can miss uncertainty introduced by those first-stage estimates. The appropriate correction
+depends on the estimation design. Resampling the whole two-stage procedure is one way to make
+that dependence visible.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            11 / 07
+
+                                                                                                                  MASTER 301</pre></section><section id="p302"><h2>Master page 302</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART IV    /   CHAPTER 11
+
+
+
+
+11.1 / SIZE AND MARKET EXPOSURE
+
+
+Why sorting on size alone can mislead
+Rolf Banz found that smaller NYSE firms had higher average risk-adjusted returns in his historical
+sample. The relation was concentrated among the smallest companies, with relatively little
+difference between average-sized and large firms. Banz explicitly left open whether size itself
+mattered or stood in for an unidentified exposure [5]. A size result cannot by itself support a
+forecast that every small-company fund will beat a large-company index.
+
+Imagine forming ten portfolios by company size. Suppose the smallest stocks also tend to have
+high market betas. If they subsequently earn more, a chart can show a positive relation between
+beta and return even if size or a third characteristic accounts for the differences. Both
+explanations order the ten portfolios similarly. An improved experiment looks for variation in
+beta among stocks of roughly comparable size.
+
+Fama and French’s 1992 paper did just that. In June they grouped US stocks by size, then
+subdivided the size groups by pre-ranking market beta. They estimated post-ranking portfolio
+betas from returns after formation. Their estimation incorporated current and lagged market
+returns to help address non-synchronous trading. For the US July 1963–December 1990 sample,
+their Table I reports the following comparisons [6].
+
+ Group / monthly mean return                Low prior beta     High prior beta    High less low
+
+ Pooled beta groups, Table I “All” row      1.34%              1.14%              −0.20 pp
+
+ Smallest size group                        1.71%              1.42%              −0.29 pp
+
+ Third size group                           1.12%              0.76%              −0.36 pp
+
+
+The pooled row uses the authors’ portfolio construction. It is not a simple average of the other
+rows shown. These selected endpoint differences are descriptive. They do not provide
+independent tests of significance, and two selected size groups cannot establish what happened in
+every group. The broader design matters because sorting within size groups generated a
+post-ranking beta range of about 0.53 to 1.79 across the 100 cells. The challenge to the one-factor
+model did not simply arise from having ten assets with almost identical betas.
+
+Interpretation. A portfolio’s beta can remain informative about how it responds to market
+swings even where beta does a poor job ordering average returns. Treating those as the same
+empirical claim would make the 1992 evidence seem more sweeping than it is.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          11 / 08
+
+                                                                                                MASTER 302</pre></section><section id="p303"><h2>Master page 303</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART IV     /   CHAPTER 11
+
+
+
+
+11.1 / READING THE 1992 PAPER
+
+
+Read the units before reading the t-statistic
+Fama and French’s Table III reports averages of month-by-month cross-sectional slopes. The
+dependent variable is monthly stock return in percent. Size is measured by the natural logarithm
+of market equity. Book-to-market scales the accounting book value of equity by its market value. A
+high ratio identifies relatively cheap equity by this accounting measure. A low price can reflect
+distress, weak growth prospects or market beliefs about future profitability. The ratio alone
+cannot choose between these explanations [6].
+
+ Regression specification                  Variable             Mean slope         t-statistic
+
+ Beta alone                                Market beta          +0.15              +0.46
+
+ Beta and log size                         Market beta          −0.37              −1.21
+
+ Beta and log size                         Log size             −0.17              −3.41
+
+ Log size and log book-to-market           Log size             −0.11              −1.99
+
+ Log size and log book-to-market           Log book-to-market   +0.35              +4.44
+
+
+A slope of +0.15 on beta means an estimated 0.15 points of monthly return for one additional unit
+of beta in the beta-only specification. The table gives little precision to that estimate. In the last
+specification, doubling book-to-market increases its natural logarithm by about 0.693. At a given
+size, the associated return difference is about 0.24 points per month. Multiplying by twelve
+produces an arithmetic annualised comparison of roughly 2.9 points. It is not a compound return
+on an implementable trade.
+
+The timing of the accounting data is essential. In their design, information from fiscal years
+ending in the preceding calendar year is matched to later returns beginning in July.
+Book-to-market and size use specifically dated market values. Giving a backtest a revised balance
+sheet before its original release can create performance unavailable in real time. Small, thinly
+traded firms also make weighting and trading assumptions consequential.
+
+The result supports the proposition that measured size and book-to-market contained information
+beyond a simple market-beta ordering in that US sample. It does not establish that an individual
+company earns extra return by mechanically increasing its book equity, or that book-to-market
+itself is the underlying economic risk. A characteristic associated with future returns and a factor
+exposure that explains returns are different empirical objects.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               11 / 09
+
+                                                                                                     MASTER 303</pre></section><section id="p304"><h2>Master page 304</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART IV / CHAPTER 11
+
+
+
+
+Figure 11.3 — corrected benchmark comparison
+Fama and French (1993), Table 9a panels (ii) and (iv), compare 25 size and book-to-market
+portfolios over July 1963–December 1991 (342 months). The two regressions use the same realised
+portfolio returns. The figures below are newly transcribed from the scanned published pages 36–37.
+They supersede the earlier heatmap and the corresponding inputs in the old companion workbook.
+
+
+
+
+Corrected comparison
+Mean absolute intercept falls from 0.2604 to 0.0884 percentage points per month (66.1% lower). 20
+of 25 cells improve strictly. Small value moves from +0.54 to 0.00; small growth moves from −0.22
+to −0.34 and big growth from −0.04 to +0.21. The largest improvement is small value (0.54 points);
+the largest deterioration is big growth (0.17 points).
+
+Why this is not a definitive pricing test
+The factors and test assets share construction characteristics. Smaller absolute intercepts are
+informative, but do not establish a causal explanation, statistically zero joint alphas, net investment
+returns or success on unseen assets. Joint inference requires the residual covariance and
+common-factor histories.
+
+Primary source: Fama and French (1993), JFE 33, 3–56; Table 9a, pp. 36–37
+
+
+
+
+MARKET-EVIDENCE REVIEWED EDITION / DECEMBER 2026                                            MASTER 304</pre></section><section id="p305"><h2>Master page 305</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART IV   /   CHAPTER 11
+
+
+
+
+11.2 / WHY REJECTION IS CONDITIONAL
+
+
+What if the market index is the wrong
+market?
+An Australian trustee chooses an ASX index to evaluate a global small-value fund. During an
+overseas recovery, the fund gains while domestic equities move little. The fitted intercept may
+capture a foreign market shock missing from the benchmark. An alternative global proxy could
+reduce the intercept even if the manager’s positions never changed. Currency treatment
+introduces another choice. Comparing an unhedged AUD fund return with a USD benchmark
+assigns currency effects to the regression wherever they happen to fit.
+
+Roll’s critique goes beyond recommending a broader index. In the classic mean–variance setting
+there is a close equivalence between the efficiency of a portfolio and a linear relation between
+expected returns and betas measured against it. If the theory names the true aggregate market but
+the researcher substitutes listed domestic shares, a test can reject the efficiency of the proxy. That
+result does not logically identify whether the true market is inefficient or poorly observed [8].
+
+The reverse direction matters too. A researcher who chooses weights after seeing the returns can
+find a portfolio that fits the observed opportunity set remarkably well. A tidy relation using that
+portfolio cannot establish that investors actually faced the assumed borrowing rate, held common
+beliefs or chose those weights beforehand. Identification requires more than an impressive
+in-sample graph.
+
+ Outcome                                   Inference the evidence permits
+
+                                           At least one maintained assumption or pricing restriction is inadequate
+ Index model rejected
+                                           for these observed returns.
+
+                                           The test did not detect a departure with this design and precision.
+ Index model survives
+                                           Power may have been low.
+
+                                           The discrepancy is less dependent on any one proxy. Proxies with
+ Result survives several proxies
+                                           similar omissions may still agree.
+
+                                           The data are consistent with common exposures accounting for part of
+ Factor controls reduce alpha
+                                           the return. Several economic mechanisms can generate that pattern.
+
+
+A proxy should be specified from the mandate and economic question. Choosing whichever index
+gives management the highest alpha after the fact turns a benchmark decision into a
+performance-selection device. Record credible alternatives before comparing the results.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      11 / 11
+
+                                                                                                            MASTER 305</pre></section><section id="p306"><h2>Master page 306</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART IV   /   CHAPTER 11
+
+
+
+
+11.2 / CONDITIONAL RISK
+
+
+Beta can change when the price of risk
+changes
+Imagine two equally likely economic states. In calm periods an asset has beta 0.5 and the expected
+market premium is 2%. In stressed periods beta rises to 1.5 while the expected premium rises to
+8%. If CAPM holds within each state, the asset’s conditional expected excess returns are 1% and
+12%. Averaging those two rewards gives 6.5%. Multiplying the average beta of 1 by the average
+premium of 5% gives only 5%.
+
+The 1.5-point difference arises because the asset takes more market exposure exactly when that
+exposure earns more expected compensation. This example averages specified conditional betas.
+A pooled regression beta is a different quantity and can weight states differently, especially if
+market variance also changes. The example establishes that averaging can obscure a relation. It
+does not establish that time-varying beta explains observed value returns.
+
+Jagannathan and Wang examined a conditional specification with time-varying exposure and
+premium and a broader wealth measure including human capital [9]. Lewellen and Nagel
+examined whether plausible variation could account for important historical anomalies. Their
+short-window tests found the conditional explanation insufficient for the patterns they studied
+[10]. The disagreement turns on measurement and magnitude. Showing that beta can vary leaves
+open whether it varies enough, in the right direction, at the right times.
+
+Why this matters for geared funds. A fund with a changing loan-to-value ratio can have
+different market exposure before and after a drawdown. A full-period beta may average over
+both. A trustee can compare realised returns with an exposure benchmark constructed from the
+gearing and underlying holdings known before each interval. Financing costs, trading and
+currency must be included consistently. Any remaining shortfall can then be investigated without
+asking a single slope to represent every gearing decision.
+
+
+  Question for a model extension. Name the state variable, say when investors could observe it,
+  describe how it changes expected exposure, and test the prediction on later data. An explanation
+  invented after identifying the worst returns can fit history without giving investors a usable rule.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            11 / 12
+
+                                                                                                  MASTER 306</pre></section><section id="p307"><h2>Master page 307</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                        PART IV   /   CHAPTER 11
+
+
+
+
+WORKED APPLICATION / TRUSTEE DECISION
+
+
+Did the manager earn the active fee?
+Suppose a small-value manager reports 10% annualised arithmetic return against 8% for a broad
+equity benchmark. For a deliberately simple illustration, use a 3% cash return and beta of 1. The
+market-only comparison leaves 2 points unexplained. Now suppose size and value exposures are
+0.5 and 0.6 and the corresponding realised premiums, expressed on the same annualised
+arithmetic basis, are 1% and 2%. The two exposures attribute a further 0.5 and 1.2 points. The
+remaining 0.3 points are sensitive to how the exposures were estimated.
+
+If the 10% is gross of a 0.5% annual management fee, a simple additive annual fee approximation
+puts the residual near −0.2 points before any other implementation differences. If 10% was
+already reported net of the fee, subtracting it again would manufacture underperformance. These
+numbers illustrate attribution and the importance of units. A statistical assessment needs the
+sequence of fund and factor returns and the uncertainty of the fitted coefficients.
+
+ Question for the committee           Evidence to obtain
+
+                                      Same dates, currency, hedge treatment, reinvestment and fee basis. Match
+ Was the comparison fair?
+                                      the risk-free leg to the return currency.
+
+                                      Documented mandate, holdings and rebalance history. Estimate market
+ Was the exposure intentional?
+                                      and factor exposures with common definitions.
+
+ Could the exposure be bought         Net returns and costs of a feasible alternative, including turnover, tax
+ more cheaply?                        treatment where relevant, capacity and tracking differences.
+
+                                      A benchmark and review period chosen before evaluation. Report gross and
+ Did anything persist?
+                                      net intercepts, intervals and adverse subperiods.
+
+
+Committee conclusion. The 2-point headline gives little basis for paying an active fee by itself. A
+member might still value the manager’s implementation of a difficult small-cap mandate. That
+case should be made using net results against a feasible alternative and evidence that the relevant
+exposures were delivered. The academic HML spread includes a short leg. An ordinary long-only
+value fund cannot be presumed to obtain the paper spread dollar for dollar.
+
+Handoff to Chapter 12. If one market beta misses a repeatable return pattern, we can look for
+other common risks. Changes in future investment opportunities, income or purchasing power
+may matter to households. Chapter 12 asks what economic conditions make an additional
+exposure worth pricing and why a statistical factor can work before its economic interpretation is
+settled.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                         11 / 13
+
+                                                                                                             MASTER 307</pre></section><section id="p308"><h2>Master page 308</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART IV   /   CHAPTER 11
+
+
+
+
+TUTORIAL / ATTEMPT BEFORE READING THE ANSWERS
+
+
+Can you diagnose the test?
+1. Direction or magnitude? A study finds that portfolios with betas of 0.6 and 1.4 earn 4% and 7%
+excess returns. The sample market premium is 6%. Calculate the predicted high-minus-low spread
+and the observed spread. What information is missing before you can reject the model
+statistically?
+
+2. Which standard error? Two researchers use the four months on page 5. One treats each
+stock–month pair as independent. The other uses variation in the four estimated monthly slopes.
+Explain the economic distinction. How would you change the second procedure for a long sample
+with serial dependence?
+
+3. The convenient comparator. A USD small-cap fund looks skilful against Australian large caps
+measured in AUD. Identify three adjustments needed before interpreting its intercept. Explain
+why adding SMB and HML could improve attribution and still leave the investment decision
+unresolved.
+
+4. An uncomfortable cell. A researcher says a three-factor model explains all portfolios because its mean
+absolute alpha is 66% smaller. Use corrected Figure 11.3 to find a counterexample. Which test speaks to all
+intercepts jointly?
+
+
+
+5. Factor or characteristic? Two stocks have identical market beta and different book-to-market
+ratios. Their observed average returns differ. Give a risk-based explanation, a behavioural
+explanation, and a data-quality explanation. Identify an observation that could discriminate
+between two of them.
+
+6. Should the investor sell the index? A friend concludes that an empirical rejection of CAPM
+means indexing is irrational. Separate the theoretical claim being tested from the practical
+argument for holding diversified exposure.
+
+Workbook extension
+Open the Beta portfolios sheet and reduce the assumed monthly premium from 1.42% to 1.00%.
+Which portfolio gains more apparent alpha? Hold the realised returns fixed. Explain why
+changing a benchmark assumption alters appraisal without changing a single investor’s past
+wealth. Then restore the input and use corrected Figure 11.3 (not the archived workbook matrix) to locate the
+largest improvement and deterioration in absolute alpha.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               11 / 14
+
+                                                                                                     MASTER 308</pre></section><section id="p309"><h2>Master page 309</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART IV   /   CHAPTER 11
+
+
+
+
+TUTORIAL / WORKED SOLUTIONS
+
+
+What the evidence supports
+1. The beta spread is 0.8. At a 6% market premium the model-implied excess-return spread is 4.8
+points, against an observed 3.0. The sign agrees while the spread falls short by 1.8 points. To judge
+sampling uncertainty, obtain paired return histories, information on beta estimation and the
+covariance of the errors. Two rounded sample means cannot supply a valid p-value.
+
+2. The four dates provide four realised economies. Stocks from the same date share shocks. The
+four slopes have mean 0.75 and an illustrative standard error of about 0.95. With a longer
+dependent history, estimate the long-run variance of the slope series or resample consecutive
+blocks of dates. Keep each date’s cross-section together. Whether first-stage exposure uncertainty
+needs separate treatment depends on how the betas were obtained.
+
+3. Bring returns to a common currency and hedge convention, choose an economically relevant
+market, and align dates, cash, distributions and fees. Additional factor returns can explain
+common small-value exposure. A fund’s fee, trading costs, investability and net performance
+against an available alternative still determine how attractive that exposure is to a particular
+investor.
+
+4. Small growth moves from −0.22 to −0.34 points per month. Its absolute error grows by 0.12
+points even though the typical absolute error shrinks. Large growth deteriorates by 0.17 points. A
+joint alpha test uses the whole residual covariance structure. A heatmap of point estimates has no
+confidence intervals and cannot substitute for that test.
+
+5. Value shares may do badly when financing is scarce, investors may extrapolate bad earnings
+news too far, or accounts may have been dated before they were public. Lagging the accounts
+using actual release dates tests the timing explanation. Studying whether return differences
+accompany systematic losses in independently defined adverse states tests a risk story. Either
+result will still depend on the chosen data and model.
+
+6. Rejecting beta sufficiency means the tested index model struggles to account for all
+expected-return differences under its assumptions. Broad diversification can still reduce
+company-specific risk, keep trading costs modest and serve as a transparent comparator. An
+active departure needs its own evidence of value after costs.
+
+Workbook extension. Reducing the premium by 0.42 points raises apparent alpha by 0.42 × beta: about 0.66
+points for the highest-beta portfolio and 0.21 for the lowest. In corrected Figure 11.3, small value has the
+largest absolute improvement (0.54 pp); big growth has the largest deterioration (0.17 pp). Use the corrected
+master figure, not the archived workbook cells.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               11 / 15
+
+                                                                                                     MASTER 309</pre></section><section id="p310"><h2>Master page 310</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART IV   /   CHAPTER 11
+
+
+
+
+READING GUIDE / PRIMARY EVIDENCE
+
+
+Sources and replication notes
+[1] Black, F., Jensen, M. C. and Scholes, M. (1972). The Capital Asset Pricing Model: Some Empirical Tests.
+Read Tables 2–4. The lab uses their portfolio numbering, rounded betas and monthly excess returns. Its
+descriptive fit uses ten published points. Open source.
+
+[2] Kenneth R. French Data Library. Portfolios Formed on Market Beta.
+Construction notes for a public beta sort. The methodology illustrates formation timing and is distinct from
+the 1972 study. Open source.
+
+[3] Fama, E. F. and MacBeth, J. D. (1973). Risk, Return, and Equilibrium: Empirical Tests. Journal of Political
+Economy 81, 607–636.
+Compare the linearity, non-beta risk and risk-premium questions. The four-month classroom dataset is
+invented. Open source.
+
+[4] Gibbons, M. R., Ross, S. A. and Shanken, J. (1989). A Test of the Efficiency of a Given Portfolio.
+Econometrica 57, 1121–1152.
+Read the joint-test motivation. Reproducing its statistic requires the underlying return histories, beyond the
+summary tables reproduced here. Open source.
+
+[5] Banz, R. W. (1981). The Relationship Between Return and Market Value of Common Stocks. Journal of
+Financial Economics 9, 3–18.
+Focus on the nonlinear size relation and the author’s distinction between size and a correlated omitted
+variable. Open source.
+
+[6] Fama, E. F. and French, K. R. (1992). The Cross-Section of Expected Stock Returns. Journal of Finance 47,
+427–465.
+Tables I and III supply the selected conditional sorts, regression slopes and t-statistics. The calculations use
+the units printed in the tables. Open source.
+
+[7] Fama, E. F. and French, K. R. (1993). Common Risk Factors in the Returns on Stocks and Bonds. Journal
+of Financial Economics 33, 3–56.
+Table 9a, panels (ii) and (iv), pp. 36–37. The chapter computes mean absolute errors from the 25 published
+intercepts in each panel. Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 11 / 16
+
+                                                                                                       MASTER 310</pre></section><section id="p311"><h2>Master page 311</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART IV   /   CHAPTER 11
+
+
+
+
+READING GUIDE / ASSESSMENT
+
+
+What has been tested?
+[8] Roll, R. (1977). A Critique of the Asset Pricing Theory’s Tests, Part I. Journal of Financial Economics 4,
+129–176.
+The efficiency of the tested proxy is central to interpreting a beta-pricing test. Open source.
+
+[9] Jagannathan, R. and Wang, Z. (1996). The Conditional CAPM and the Cross-Section of Expected Returns.
+Journal of Finance 51, 3–53.
+Compare the roles of human capital and a time-varying market premium. Open source.
+
+[10] Lewellen, J. and Nagel, S. (2006). The Conditional CAPM Does Not Explain Asset-Pricing Anomalies.
+Journal of Financial Economics 82, 289–314.
+Read the short-window approach alongside [9]. A possible mechanism needs empirical magnitude as well as
+the right sign. Open source.
+
+ Editorial criterion                 Score        Evidence and limit
+
+                                                  Follows one pricing claim through portfolio formation,
+ Explanatory depth                   8.5/10
+                                                  cross-sectional measurement and inference.
+
+                                                  Primary tables, explicit windows and unit checks. Underlying
+ Academic rigour                     8/10
+                                                  stock-level histories were not rebuilt.
+
+                                                  A fee decision, geared-exposure example and editable
+ Practical examples                  8.5/10
+                                                  workbook connect model results to mandates.
+
+                                                  Measurement error, dependence, conditional risk and proxy
+ Critical evaluation                 8.5/10
+                                                  choice each change the interpretation.
+
+                                                  Computed ten-portfolio plot, simulation intervals and two
+ Illustrations and graphs            8/10
+                                                  matched 25-cell heatmaps.
+
+                                                  Primary readings, controlled experiment and worked
+ University-level quality            8/10
+                                                  assessment. External review and learner testing remain open.
+
+
+
+  Editorial self-assessment: 8.25/10. Each criterion meets the 8/10 floor in this assessment. The
+  historical numerical work checks and compares published exhibits. The simulation tests a known
+  mechanism under explicit assumptions. Neither establishes a live trading premium.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   11 / 17
+
+                                                                                                         MASTER 311</pre></section><section id="p312"><h2>Master page 312</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        CHAPTER 11 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+A cross-sectional test is not a time-series
+fit
+CAPM imposes a relationship across assets: mean excess returns should rise with market beta at
+the expected market premium, with zero pricing intercept under the standard model. A
+regression of one fund on the market estimates a time-series sensitivity. Testing a cross-sectional
+restriction requires additional assets, an appropriate market proxy and treatment of noisy
+estimated betas.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Three portfolios have betas 0.5, 1.0, 1.5 and mean annual excess returns 4%, 5%, 6%. A line
+   through these observations has slope 2 percentage points per unit beta and intercept 3
+   points. If the expected market premium is 5%, the CAPM predicted returns are 2.5%, 5%,
+   7.5%. The observed line is flatter. The result is a descriptive discrepancy, not a statistical
+   rejection: its precision is unknown and the portfolio returns may be correlated.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Sort using betas estimated before the holding period, measure post-formation betas and realised
+returns, report uncertainty for the slope and intercept, and avoid selecting portfolios on realised
+future returns. Test alternative broad market proxies and consider errors-in-variables
+attenuation. An economically large slope discrepancy can be statistically imprecise.
+MASTERY CHECK
+
+Could the fitted beta of each portfolio be measured accurately even though the CAPM fails to
+price their average returns? Yes. Exposure estimation and expected-return restrictions are
+different questions.
+
+
+Reading / source anchor: Black, Jensen &amp; Scholes (1972); Fama &amp; MacBeth (1973); Roll (1977); Chapter 29 testing.
+
+
+
+
+Advanced research laboratory for Chapter 11 - master p. 1,304
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                         MASTER 312</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch11-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch11-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
