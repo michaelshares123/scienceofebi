@@ -1,0 +1,77 @@
+{
+  "scope": "Static pre-correction baseline only",
+  "records": [
+    {
+      "path": "appendix-j.html",
+      "sha": "d93710431d420ec8a391e09e83ebc528baeec317",
+      "modes": 3,
+      "restored": true,
+      "sourceText": true,
+      "inside": true
+    },
+    {
+      "path": "appendix-k.html",
+      "sha": "609c369e658638ca62f00b7294f2a53c6068e146",
+      "modes": 3,
+      "restored": true,
+      "sourceText": true,
+      "inside": true
+    },
+    {
+      "path": "appendix-l.html",
+      "sha": "999de7876b511f89cd267255324b1b3956d055ef",
+      "modes": 3,
+      "restored": true,
+      "sourceText": true,
+      "inside": true
+    },
+    {
+      "path": "appendix-m.html",
+      "sha": "744e9a82942ee959401138f53776c0c0284c133e",
+      "modes": 3,
+      "restored": true,
+      "sourceText": true,
+      "inside": true
+    },
+    {
+      "path": "appendix-n.html",
+      "sha": "5cba72e8210b7930e59a5bad17ec536aa81f0b62",
+      "modes": 3,
+      "restored": true,
+      "sourceText": true,
+      "inside": true
+    },
+    {
+      "path": "appendix-o.html",
+      "sha": "d0282cef7f3e4c9c35cbefc1a60891d641b36f7b",
+      "modes": 3,
+      "restored": true,
+      "sourceText": true,
+      "inside": true
+    },
+    {
+      "path": "appendix-p.html",
+      "sha": "85c8d9ea5a66bd8ea6aaaf5d80f15e02efe0d1fd",
+      "modes": 3,
+      "restored": true,
+      "sourceText": true,
+      "inside": true
+    },
+    {
+      "path": "appendix-q.html",
+      "sha": "589960e55f36634ae504ff0c330938a6007a1c0a",
+      "modes": 3,
+      "restored": true,
+      "sourceText": true,
+      "inside": true
+    },
+    {
+      "path": "appendix-r.html",
+      "sha": "916e02c960060b61577c343f0f2e13a9e72c2b3b",
+      "modes": 3,
+      "restored": true,
+      "sourceText": true,
+      "inside": true
+    }
+  ]
+}
