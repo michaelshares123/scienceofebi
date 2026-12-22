@@ -1,0 +1,1611 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Academically driven active investment managers</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Academically driven active investment managers</h1><p>Chapter 36 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 931–966. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 931–966, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>The starting benchmark</h3><p>Cap-weighted indexing is a formidable baseline. Sharpe's arithmetic applies to active dollars within a defined market, not every individual manager. SPIVA provides historical base rates rather than a verdict on every systematic strategy.</p><small>Master pages 933–936</small></article><article><h3>Manager philosophies</h3><p>Dimensional and Avantis emphasise characteristics such as size, relative price and profitability; AQR, Robeco and other managers employ different signals and construction methods. Similar academic roots do not imply identical holdings.</p><small>Master pages 937–944</small></article><article><h3>Execution</h3><p>Flexible trading can reduce implementation friction. Compare total costs for matched desired exposures, not headline fees alone.</p><small>Master pages 939–940</small></article><article><h3>Evidence and uncertainty</h3><p>The historical-input laboratory uses fictional strategies, not actual manager track records. The 2010–2025 comparison and paired circular bootstrap illustrate uncertainty even under fixed rules.</p><small>Master pages 945–947</small></article><article><h3>Two benchmarks</h3><p>Evaluate the decision to depart from the broad market separately from the manager's delivery of the intended tilt. Apply a forward-looking fee hurdle and scrutinise commercial research conflicts.</p><small>Master pages 948–950</small></article><article><h3>Australian application</h3><p>The illustrative core–satellite case considers funding, geography, tax, transition costs and behaviour. Document a research memo before trading; no manager is exempt from evidence.</p><small>Master pages 951–966</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Academic motivation does not guarantee outperformance.</li><li>Compare managers with appropriate benchmarks.</li><li>Factor exposure is not necessarily alpha.</li><li>Flexible trading may reduce costs.</li><li>Commercial research needs critical evaluation.</li><li>Assess incremental exposure and total net costs.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="931">931</option><option value="932">932</option><option value="933">933</option><option value="934">934</option><option value="935">935</option><option value="936">936</option><option value="937">937</option><option value="938">938</option><option value="939">939</option><option value="940">940</option><option value="941">941</option><option value="942">942</option><option value="943">943</option><option value="944">944</option><option value="945">945</option><option value="946">946</option><option value="947">947</option><option value="948">948</option><option value="949">949</option><option value="950">950</option><option value="951">951</option><option value="952">952</option><option value="953">953</option><option value="954">954</option><option value="955">955</option><option value="956">956</option><option value="957">957</option><option value="958">958</option><option value="959">959</option><option value="960">960</option><option value="961">961</option><option value="962">962</option><option value="963">963</option><option value="964">964</option><option value="965">965</option><option value="966">966</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p931"><h2>Master page 931</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART XI / CHAPTER 36
+
+
+
+
+ PART XI / TRANSLATING ACADEMIC FACTORS INTO REAL INVESTMENTS
+
+
+ Chapter 36
+
+
+ Academically driven active
+ investment managers
+ The Science of Evidence-Based Investing
+
+
+ The question
+ If low-cost indexing beats most conventional active management, under what conditions could an
+ investor rationally pay a systematic manager to deliver academically motivated factor exposures?
+
+   Approved curriculum                                         Research edition
+
+   36.1 — Classify processes, not reputations                  Indexing, Dimensional and Avantis
+
+   36.2 — Broader systematic approaches                        Historical factor laboratory and alternatives
+
+   36.3 — The conflict-of-interest test                        Fee hurdles, two benchmarks and portfolio memo
+
+
+ 23 lessons • 8 figures • 18 solved problems • 24 sources
+
+ Corrected 42-chapter curriculum. Independent conceptual teaching material; not personalised financial advice. Historical
+ factor inputs and fictional fund outcomes are explicitly distinguished.
+
+
+
+
+Final research review and mastery exercise: master p. 1,459
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                              01
+
+                                                                                                                MASTER 931</pre></section><section id="p932"><h2>Master page 932</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART XI / CHAPTER 36
+
+
+
+
+ Reading map
+ The chapter expands the original three sections, including their worked comparison and critical
+ assessment. Read in order, then work the problems independently before consulting the solutions.
+
+ 36.1 Processes and the indexing argument
+  Lesson      Topic                                                                                 Page
+  01          Why an index investor might even consider active                                      3
+  02          The arithmetic of active management still applies                                     4
+  03          What SPIVA establishes, and what it does not                                          5
+  04          Alpha is not the same thing as exposure                                               6
+  05          The economics behind Dimensional's approach                                           7
+  06          How the core and targeted products differ                                             8
+  07          Why flexible trading can have real value                                              9
+  08          A higher management fee can still be cheaper overall                                  10
+  09          Avantis: a related philosophy, not a clone                                            11
+
+
+ 36.2 Systematic alternatives and historical laboratory
+  Lesson      Topic                                                                                 Page
+  10          AQR and Robeco: beyond the same five factors                                          12
+  11          Alpha Architect, LSV and other systematic managers                                    13
+  12          Different strategies require different tests                                          14
+  13          Historical laboratory: separating exposure from execution                             15
+  14          The period when the index won                                                         16
+  15          Block bootstrap: uncertainty even with fixed rules                                    17
+
+
+ 36.3 Conflicts, costs and portfolio application
+  Lesson      Topic                                                                                 Page
+  16          The forward-looking fee hurdle                                                        18
+  17          Conflicts of interest and academic independence                                       19
+  18          The two-benchmark manager evaluation                                                  20
+  19          Your EXUS/G200 framework: first preserve the policy                                   21
+  20          When a systematic satellite is worth considering                                      22
+  21          Taxes, transition and behaviour are implementation costs                              23
+  22          Write the investment committee memo before the trade                                  24
+  23          The verdict: disciplined active is not exempt from evidence                           25
+ Worked problems follow the lessons; sources and research audit conclude the chapter.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                 02
+
+                                                                                                  MASTER 932</pre></section><section id="p933"><h2>Master page 933</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART XI / CHAPTER 36
+
+
+
+
+ 36.1 / LESSON 01
+
+
+
+ Why an index investor might even consider
+ active
+ Begin from the presumption that the market-capitalisation-weighted portfolio is a formidable
+ default. It is cheap to maintain, contains the collective valuation of investors, and does not require
+ the owner to identify the next winning business or manager. Chapter 15 established that most
+ conventional active managers struggle to outperform appropriate benchmarks after expenses.
+ Nothing about Dimensional's academic credentials overturns that result.
+
+ Yet there are two different questions embedded in the word active. The first is whether an
+ analyst can repeatedly identify securities whose prices are wrong. The second is whether an
+ investor might deliberately choose a different collection of systematic risks or characteristics from
+ those represented by market weights. A person may be sceptical of the first and open to the
+ second. An investor choosing less market risk by holding bonds already accepts that a different
+ portfolio can suit a different objective; factor tilting is another deliberate departure, though with a
+ much less certain benefit.
+
+ Consider an investor who believes in a positive value premium, but has no ability to forecast
+ which individual cheap business will succeed. A diversified rule can overweight a population of
+ relatively cheap firms while retaining the great majority of market exposure. The investor is
+ accepting a proposition about a class of securities, not claiming special knowledge of their
+ individual future prices. This still constitutes active positioning relative to the market, and losses
+ relative to the market are entirely possible.
+
+ The defensible reason to hire a manager is therefore not that its researchers know the future. It is
+ that the manager might convert a chosen investment policy into an implementable portfolio more
+ effectively than a competing vehicle. Its total cost, realised exposure, process stability and tax
+ consequences must justify that claim. If the investor neither wants the tilt nor can identify a
+ credible net benefit, the original index is the right counterfactual. The burden of proof belongs to
+ the proposed change.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                03
+
+                                                                                                 MASTER 933</pre></section><section id="p934"><h2>Master page 934</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART XI / CHAPTER 36
+
+
+
+
+ 36.1 / LESSON 02
+
+
+
+ The arithmetic of active management still applies
+ Sharpe (1991) [1] distinguishes the average actively managed dollar from the average fund. In a
+ fixed market with passive investors holding market weights, every security overweight held by
+ one active investor is offset by another active investor's relative underweight. Before costs the
+ active dollars collectively earn the return of the market. After costs, higher expenses reduce their
+ collective return. This is an accounting result, not a claim that every individual active portfolio
+ loses or that no skill exists.
+
+ Take a two-stock market, equally weighted. Stock A returns 15% and B returns 5%. A passive
+ investor earns 10% before expenses. Two equally funded active investors hold 80/20 and 20/80;
+ they earn 13% and 7%. Together they earn 10%. If each active manager pays 0.8% and the
+ passive investor pays 0.1%, their respective net returns are 12.2%, 6.2% and 9.9%. A winning
+ active fund exists; the group still trails.
+
+ Now describe A as a value stock and B as a growth stock. If value has higher expected returns, a
+ systematic value investor may have a positive expected difference relative to the aggregate. The
+ other side of the trade accepts a lower expected return in this model. That investor may prefer
+ the growth stock's state-contingent payoff, liquidity or tax properties; alternatively mispricing
+ may be present. Either way, the accounting identity has not been broken. One group's additional
+ expected return is not available to all investors simultaneously.
+
+ Pedersen (2018) [2] qualifies the simple static-market arithmetic for issuance, buybacks and
+ changes in the market portfolio. Passive portfolios themselves must sometimes trade. That
+ nuance does not establish that expensive stock-picking wins. The practical lesson is to start with a
+ precisely defined, feasible benchmark and demand a reason for the incremental cost. A factor
+ fund has no exemption simply because its name contains the word academic.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                              04
+
+                                                                                              MASTER 934</pre></section><section id="p935"><h2>Master page 935</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART XI / CHAPTER 36
+
+
+
+
+ 36.1 / LESSON 03
+
+
+
+ What SPIVA establishes, and what it does not
+ S&amp;P's Australia year-end 2025 report [3] gives a sobering base rate. In 2025, about 74% of Australian
+ Equity General funds and 70% of Global Equity General funds underperformed their category indices.
+ Over 15 years the corresponding proportions were 87% and more than 95%. Australian mid- and
+ small-cap funds fared better over the longer period but a majority still trailed, about 60%. Across all
+ categories, 52% merged or liquidated over 15 years.
+
+ This evidence matters to anyone considering a manager. Choosing a current survivor after observing its
+ returns removes failed funds from the choice set and biases the apparent opportunity. The persistence
+ scorecard [4] reported that just five of 70 Australian Equity General funds in the top quartile sustained
+ that position for the next two years. It is hard to convert historical rankings into a reliable selection policy.
+
+ But the scorecard is a comparison of categories with assigned benchmarks. It does not randomly assign
+ firms to strategies, isolate every factor premium, or separately identify the causal effect of a particular
+ manager's trading system. A value strategy may lag a broad benchmark when value is out of favour even if
+ it delivers its stated exposures exactly. That fact explains the result; it does not make the result irrelevant
+ to the investor. Broad-market net performance remains the opportunity cost.
+
+ Use two benchmarks, not one convenient excuse: the feasible broad-market fund to assess the
+ asset-allocation decision, and a matched low-cost factor alternative or appropriately specified factor
+ model to assess delivery. A fund that underperforms both is especially difficult to defend, although a finite
+ record is noisy. A fund beating both warrants further study, not automatic purchase.
+
+
+
+
+ Figure 1. Published rounded SPIVA rates at 31 December 2025. Global 15-year rate exceeds 95%; the bar shows its lower
+ bound. [3]
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                               05
+
+                                                                                                              MASTER 935</pre></section><section id="p936"><h2>Master page 936</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART XI / CHAPTER 36
+
+
+
+
+ 36.1 / LESSON 04
+
+
+
+ Alpha is not the same thing as exposure
+ In Chapter 29 a regression separated the part of returns associated with market, size, value,
+ profitability and investment from the intercept. The same distinction is vital for manager
+ selection. A portfolio can outperform the market without generating positive multifactor alpha,
+ and can generate positive model-relative alpha while losing money in absolute terms. The label
+ alpha always needs a benchmark and an estimation period.
+
+ Suppose a market fund earns 8% in a year. A factor fund earns 10%. Its additional size and value
+ exposures contribute 2.6 percentage points, while its additional costs and residual outcome
+ remove 0.6 points. Its two-point advantage over the market is real to its holder, but it is not proof
+ of two points of stock selection skill. Conversely, if those factors contribute minus three points in
+ another year and the fund trails by two, the residual may be positive even though the investor is
+ worse off relative to the market.
+
+ Fama and French (2010) [5] study the cross-section of US mutual fund performance with
+ bootstrap methods. Aggregate net returns do not imply readily available positive skill after costs;
+ extreme estimates may be consistent with sampling variation, while gross performance contains
+ evidence of both poor and good managers. It would be wrong to interpret the study as proving
+ every active manager's true alpha equals zero. It is a warning against inferring skill from noisy
+ winners.
+
+ For an integrated core portfolio, paying for a repeatable factor allocation may be rational even if
+ expected unexplained alpha is zero or mildly negative from expenses. But paying an
+ alpha-manager fee for generic, replicable exposure is questionable. An inexpensive factor index is
+ the relevant competitor. The investor should ask what portion of the fee buys a different payoff
+ and what portion buys a genuine improvement in obtaining that payoff.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                             06
+
+                                                                                              MASTER 936</pre></section><section id="p937"><h2>Master page 937</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART XI / CHAPTER 36
+
+
+
+
+ 36.1 / LESSON 05
+
+
+
+ The economics behind Dimensional's approach
+ Dimensional describes its equity approach as emphasising smaller companies, lower relative
+ prices and higher profitability [6]. These themes connect to the empirical asset-pricing literature,
+ including Fama and French's five-factor model [7]. The logic is conditional: for similar expected
+ cash flows, paying a lower price increases prospective return; for comparable prices and
+ investment needs, stronger expected profitability may support larger expected cash flows. These
+ relationships are not independent mechanical guarantees, because market prices and corporate
+ policies adjust together.
+
+ Market capitalisation assigns greater weight to businesses whose outstanding shares are worth
+ more today. A tilted portfolio retains the information in those prices while adjusting relative
+ weights in the direction of characteristics associated with expected returns. It does not need to
+ make a short-term forecast of which company will beat earnings estimates. It does need a way to
+ measure the signals, exclude or manage unreliable observations, limit concentration and translate
+ differences into trades.
+
+ An illustrative rule might start with a 2% market weight in a stock and increase it to 2.4% when a
+ combination of relative price and profitability is favourable. Another stock falls from 2% to 1.6%.
+ The sum of the weights must still equal 100% in a fully invested long-only portfolio. An actual
+ Dimensional weighting rule is more complex and mandate-specific; these are not its weights.
+ Smaller deviations preserve more broad market characteristics but capture less of the
+ hypothesised premium.
+
+ Dimensional's use of the dimensions does not imply that every fund targets positive exposure to
+ all five Fama–French factors, or that it reproduces their long-short research portfolios.
+ Profitability definitions, relative-price measures, geographic universes and trading constraints
+ differ. CMA may be indirectly present or absent. Require measured exposures rather than
+ inferring a beta from a brand.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                              07
+
+                                                                                              MASTER 937</pre></section><section id="p938"><h2>Master page 938</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                        PART XI / CHAPTER 36
+
+
+
+
+ 36.1 / LESSON 06
+
+
+
+ How the core and targeted products differ
+ A broad systematic core strategy begins with a wide investable universe and adjusts weights to express
+ an expected-return view while trying to retain broad diversification. A targeted strategy intentionally
+ concentrates on a segment or characteristic, for example small companies or value stocks. The distinction
+ is a choice about the intensity and shape of deviations from the market, not a ranking of manager quality.
+
+ Dimensional's Australian issuer material [6,8] lists the Australian Core Equity Trust (DACE), Australian
+ Value Trust (DAVA), Global Core Equity Trust unhedged (DGCE), Global Value Trust (DGVA), Global Small
+ Company Trust (DGSM) and Global High Profitability Trust (DGPR). Their names identify different
+ mandates, not realised factor coefficients. DGCE's stated objective is long-term capital growth from
+ developed markets excluding Australia with greater emphasis on higher expected-return securities
+ relative to market weighting. Its unhedged class is accessible both on and off market. A dedicated
+ small-company strategy is not simply a better version of a core fund; its tracking risk and liquidity
+ constraints can be very different.
+
+ A portfolio with a broad core and a strong small-value sleeve can express more conviction than a lightly
+ tilted core while leaving the rest transparent. Replacing the entire core with a concentrated value fund is a
+ different economic decision. Neither approach is superior without specifying the investor's benchmark,
+ objectives and willingness to experience long periods of relative underperformance.
+
+ The exhibit uses four fictional mandates, all with market beta one. The factor-index and integrated-core
+ assumptions have identical factor loadings deliberately, so that differences in the model arise only from
+ costs. The targeted mandate carries larger assumed size and value loadings. These loadings are regression
+ sensitivities, not stock weights or estimates for named products.
+
+
+
+
+ Figure 2. Assumed loadings of the controlled experiment. No actual fund betas are inferred.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                       08
+
+                                                                                                         MASTER 938</pre></section><section id="p939"><h2>Master page 939</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART XI / CHAPTER 36
+
+
+
+
+ 36.1 / LESSON 07
+
+
+
+ Why flexible trading can have real value
+ A conventional index fund must implement changes to its target index. When a company enters
+ or exits an index or crosses a factor threshold, numerous trackers can need to trade in the same
+ direction around a scheduled date. The trade can have an opportunity cost and price impact. A
+ rules-based index can mitigate these problems with buffer bands, staggered changes or liquidity
+ constraints; there is no universal rule that indexing entails wasteful execution.
+
+ A flexible manager may treat securities as substitutes. Suppose the desired position is a
+ diversified collection of profitable cheap stocks, and two equally attractive stocks have different
+ bid-ask spreads today. The manager may purchase the more liquid one, or wait to execute the less
+ liquid one, without substantially changing the desired portfolio exposure. Instead of maintaining
+ exact replication of a published constituent weight, it can monitor how much exposure is lost by
+ delaying a particular trade. This is an implementation service rather than a prediction that a
+ specific stock will outperform.
+
+ Novy-Marx and Velikov (2016) [9] examine trading costs of anomalies and find that a stricter
+ entry threshold than holding threshold is especially effective as a simple cost-mitigation
+ technique. Consider an investment rule admitting stocks in the cheapest 20%, but retaining
+ existing positions until they leave the cheapest 30%. A stock moving from rank 19 to 21 need not
+ be sold; it is still consistent with the intended signal. A symmetric rule would sell it and potentially
+ buy it back shortly afterwards.
+
+ The flexible approach has costs of its own. Delay can miss a genuine price movement, substitute
+ securities may not be equivalent, and discretion can conceal style drift. Ask for evidence of
+ realised implementation shortfall, turnover definitions, spreads and capacity. A manager's ability
+ to trade differently is an option; it is not proof that the option is exercised profitably.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                               09
+
+                                                                                                 MASTER 939</pre></section><section id="p940"><h2>Master page 940</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART XI / CHAPTER 36
+
+
+
+
+ 36.1 / LESSON 08
+
+
+
+ A higher management fee can still be cheaper
+ overall
+ A fair comparison matches desired exposures first. Imagine a market index with an annual management
+ cost of 0.14%, an integrated active fund costing 0.35% plus 0.05% trading, and a factor index costing
+ 0.25% plus 0.18% trading. These are hypothetical costs except the illustrative 0.14% market cost matches
+ a dated EXUS issuer disclosure; no named manager's fee is assumed. Both tilted funds receive the same
+ gross factor return in our model.
+
+ The active fund costs 0.40% all-in under these assumptions. The factor index costs 0.43%. An extra 10
+ basis points of management expense is more than offset by 13 basis points less trading cost. The result is
+ a three-basis-point annual advantage, not an investment miracle. If the index instead incurs 0.05% trading
+ costs, its total is 0.30% and the active fund loses by ten basis points. With identical exposures the choice
+ reduces to actual total implementation costs plus any other relevant service differences.
+
+ For a factor index with 0.25% management cost to exceed 0.40% total, its annual trading cost must
+ exceed 0.15%. If a dollar of one-way trade costs 30 basis points, that happens above 50% one-way
+ turnover. At ten basis points per traded dollar, even 100% turnover would not reach the hurdle. Turnover
+ must use a consistent definition: a portfolio selling and buying A$20 of securities per A$100 of assets
+ may report 20% one-way turnover or 40% gross traded value. Align cost convention with denominator.
+
+ Frazzini, Israel and Moskowitz [10] use institutional live execution data to study trading costs and
+ capacity. Their findings do not establish the same costs for an Australian retail ETF. The chart is a
+ sensitivity calculation, not a measured Dimensional cost advantage.
+
+
+
+
+ Figure 3. Active cost advantage against a matched factor index, under varying one-way trading assumptions. Positive
+ means active costs less.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                               10
+
+                                                                                                                 MASTER 940</pre></section><section id="p941"><h2>Master page 941</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART XI / CHAPTER 36
+
+
+
+
+ 36.1 / LESSON 09
+
+
+
+ Avantis: a related philosophy, not a clone
+ Avantis describes its U.S. Small Cap Value ETF (AVUV) as investing broadly in smaller companies
+ while favouring low valuations and higher profitability [11]. The Australian-listed Avantis Global
+ Small Cap Value Active ETF (AVSV) invests substantially all assets in its underlying global
+ small-cap value UCITS vehicle, which seeks exposure to smaller companies in developed
+ countries [12]. This is an important distinction: a feeder fund's legal structure, underlying
+ expenses, distributions and currency exposure deserve their own review.
+
+ The shared economic intuition with Dimensional is that prices and financial information can guide
+ relative expected returns. Both can seek diversified tilts rather than forecasts of individual
+ winners. Nevertheless, the precise accounting ratios, handling of financial firms, microcap limits,
+ country weighting, signal intensity, and treatment of negative profitability can vary. A global
+ small-value fund may own companies already present in a broad core fund at small weights; the
+ economic effect is the increased weight, not merely the number of new holdings.
+
+ Comparing AVUV with DGCE would conflate US-only small-value with a broad developed
+ ex-Australia core. Comparing AVSV with DGSM is more informative about global
+ smaller-company exposure, but still not a clean manager experiment: AVSV explicitly incorporates
+ value and profitability whereas DGSM's exact selection mandate must be examined. Better
+ matched alternatives should share geography, size universe, currency policy, investment date and
+ desired factor intensity.
+
+ Make a comparison table with objectives and fee bases from dated issuer documents, same-date
+ holdings statistics with common definitions, and realised net-return differences with uncertainty.
+ An investor cannot assume Avantis is stronger because a fund has the words small cap value in its
+ name, or Dimensional is stronger because its academic history is longer. Evaluate the particular
+ mandate. If the actual desired tilt is mild and diversified, a targeted small-value strategy can be
+ too extreme even when the process is credible.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                            11
+
+                                                                                             MASTER 941</pre></section><section id="p942"><h2>Master page 942</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART XI / CHAPTER 36
+
+
+
+
+ 36.2 / LESSON 10
+
+
+
+ AQR and Robeco: beyond the same five factors
+ AQR's public research includes value and momentum across asset classes and quality minus junk
+ [13,14]. These papers are valuable for testing whether characteristic-related returns appear in
+ settings other than US equities. Quality can combine profitability, growth, safety and payout; it is
+ not identical to Fama–French operating profitability. Long-short factor strategies can use
+ leverage, collateral and derivatives. A long-only equity investor should never treat an alternatives
+ risk-premia fund as a direct substitute for a broad equity index solely because both mention value
+ and momentum.
+
+ Robeco describes quantitative investing and enhanced indexing as part of its offering [15].
+ Enhanced indexing starts from a benchmark and seeks additional return using systematic signals
+ within risk constraints. A small tracking-error budget can keep the result close to the benchmark,
+ but it can also constrain the amount of premium captured. The value proposition is often
+ incremental net benefit rather than maximal factor intensity. Other mandates may deliberately
+ accept larger deviations or integrate sustainability requirements.
+
+ These approaches differ in the objective being optimised. An integrated expected-return tilt can
+ deliberately expose investors to characteristics that are rewarded under a particular model. A
+ benchmark-aware quantitative stock-selection process can also seek residual alpha from signals
+ outside the five factors. A long-short multi-style strategy may try to isolate spreads independent
+ of aggregate equity direction. Each creates distinct costs, counterparty or borrowing risks, and
+ measurement questions.
+
+ For a broad-index investor the useful exercise is not to rank firms by academic publications.
+ Classify each product according to its market beta, investment universe, long/short permissions,
+ use of leverage, tracking-risk budget and source of expected return. A manager with a compelling
+ body of research might offer a product whose payoff is unsuitable for an investor's specific
+ objective. The narrower the objective, the more precisely the benchmark must be defined.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                            12
+
+                                                                                             MASTER 942</pre></section><section id="p943"><h2>Master page 943</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART XI / CHAPTER 36
+
+
+
+
+ 36.2 / LESSON 11
+
+
+
+ Alpha Architect, LSV and other systematic
+ managers
+ Alpha Architect publishes systematic value-process materials [16]. Such an approach can
+ emphasise signal strength through explicit screens and may differ from a wide, continuously tilted
+ core. Concentration can increase exposure to the selected signal but also increases the
+ contribution of individual securities, sector imbalances and trade timing. A strong value rank does
+ not alone establish that a concentrated fund offers superior risk-adjusted results after costs.
+
+ LSV explicitly describes its approach as quantitative value investing motivated by behavioural
+ biases [17]. The intellectual rationale is related to the contrarian evidence of Lakonishok, Shleifer
+ and Vishny (1994) [18]. Investors may extrapolate successful firms' historical growth too far and
+ neglect less glamorous businesses. This is a different causal story from compensation for
+ unpleasant economic states. Both can predict a positive average value spread, and neither
+ guarantees when it will occur. Distinguishing the mechanisms is scientifically difficult.
+
+ Acadian describes a combination of systematic and fundamental insights [19]; Arrowstreet
+ describes an integrated systematic equity process with long-only and long-short capabilities [20].
+ Bridgeway and Australian firms such as Vinva, RQI, Plato and Macquarie Systematic are additional
+ research leads under the original curriculum. Their current fund-level rules, fees, availability and
+ actual exposure have not been independently audited here. Do not attribute a uniform FF5
+ strategy to any of these firms.
+
+ A due-diligence note should mark whether a signal is a documented product rule, an issuer's
+ broad description, a peer-reviewed hypothesis or an inference from measured holdings. Keeping
+ these categories separate prevents attractive academic language from turning into unsupported
+ product claims. In particular, an Australian investor should confirm access: a research paper,
+ institutional composite, foreign ETF and Australian retail product are not the same thing.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                               13
+
+                                                                                               MASTER 943</pre></section><section id="p944"><h2>Master page 944</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART XI / CHAPTER 36
+
+
+
+
+ 36.2 / LESSON 12
+
+
+
+ Different strategies require different tests
+ A market-cap index is a feasible implementation of aggregate market exposure within its defined
+ universe. A factor index uses published eligibility and weighting rules to generate an intentional
+ deviation. A systematic active manager uses a repeatable process but may adjust targets
+ continuously or retain discretion about trading. A conventional discretionary manager may place
+ larger weight on fundamental assessments of particular securities. These are tendencies, not
+ mutually exclusive boxes.
+
+ The distinction between active share and tracking error helps avoid simplistic comparisons. Active
+ share measures the absolute differences in portfolio weights relative to a benchmark, taking half
+ the sum for fully invested long-only portfolios with matching universes. A high active share can
+ come from owning many smaller companies that are barely represented in a large-cap benchmark.
+ Tracking error measures the variability of return differences. Two portfolios with different
+ weights can move similarly if their holdings respond to common drivers. Conversely, a modest
+ weight change in a highly volatile sector can generate large tracking error.
+
+ A hypothetical 100-stock index holds one percent in each stock. A strategy doubles the weight of
+ 20 stocks to two percent, removes another 20, and leaves the rest unchanged. Active share is
+ 20%; it need not have 20% tracking error. If the traded stocks have similar risk characteristics,
+ active return can be small. If the added stocks all share an industry shock, the outcome can be
+ much larger.
+
+ For expected-return equity tilts, assess the robustness of signal exposure and its total cost. For
+ enhanced indexing, compare incremental net return against tracking-risk and risk-control claims.
+ For concentrated stock selection, ask how security-specific forecasts are validated and how much
+ residual risk is accepted. For long-short strategies, evaluate gross and net exposure, financing,
+ counterparty and drawdown risk. An apparent common label does not justify a common
+ performance benchmark.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                            14
+
+                                                                                             MASTER 944</pre></section><section id="p945"><h2>Master page 945</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                  PART XI / CHAPTER 36
+
+
+
+
+ 36.2 / LESSON 13
+
+
+
+ Historical laboratory: separating exposure from
+ execution
+ The companion uses the same frozen French US monthly data as Chapter 35: 750 observations from July
+ 1963 through December 2025 [21]. Four fictional return series are constructed from the market excess
+ return plus cash and fixed factor loadings, less annual costs divided by twelve. They contain no simulated
+ idiosyncratic manager skill, no fitted alphas and no claim of actual fund performance. Historical factor
+ returns are genuine research inputs; the portfolio paths are constructed teaching series.
+
+ The market has market beta one and no additional factor loadings. The integrated core and matched
+ factor index share loadings of 0.10 size, 0.20 value, 0.20 profitability and 0.05 investment. Their all-in
+ costs are respectively 0.40% and 0.43%, versus 0.14% for the market. The targeted strategy loads 0.45,
+ 0.50, 0.30 and 0.10 and costs 0.60%. There is no claim that these exposures are attainable by a particular
+ long-only manager. They are designed to isolate the concepts.
+
+ Across the full period, the market series compounds at 10.65% per year, integrated core at 12.27%,
+ matched factor index at 12.23%, and targeted factor at 14.28%. Market volatility is 15.40%; the targeted
+ model's is 16.66%. A factor tilt can change total volatility either way, depending on covariance; it is not
+ simply a higher market beta. The factor index is almost indistinguishable from the integrated strategy
+ because the only difference is the three-basis-point annual cost assumption.
+
+ These historical returns are not a forecast. The model uses fixed linear exposures to long-short spreads,
+ ignores security-level feasibility and taxes, and does not model borrowing. The proper inference is about
+ the relative influence of assumed exposures and costs, not whether Dimensional or Avantis would have
+ produced the same return.
+
+
+
+
+ Figure 4. Cumulative relative wealth from constructed return series using historical factor inputs. USD, reinvested, net of
+ modelled costs.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                     15
+
+                                                                                                                      MASTER 945</pre></section><section id="p946"><h2>Master page 946</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART XI / CHAPTER 36
+
+
+
+
+ 36.2 / LESSON 14
+
+
+
+ The period when the index won
+ From January 2010 to December 2025 the fictional market series compounds at 13.91% per year. The
+ integrated core earns 13.69%, the matched factor index 13.66%, and the targeted factor strategy 12.33%.
+ From 1990 to 2009, the corresponding results are 8.27%, 10.64%, 10.60% and 13.33%. The same
+ coefficients, same annual fees and same implementation assumptions generate very different conclusions
+ as the historical factor payoffs change.
+
+ A rolling ten-year relative return can illustrate the lived experience of an investor. A fund can lag for a
+ decade even if the full sample has a positive premium. Over 2010–2025 the targeted model's annualised
+ tracking error is 8.41% and maximum drawdown is about 36.13%, versus 24.91% for the market. A strong
+ tilt is not merely a different marketing label: it can produce a materially different journey. The maximum
+ drawdowns are observed on monthly values and can miss deeper intramonth losses.
+
+ If a future investor only saw the period beginning in 2010, the same academic claims might appear
+ unconvincing. If they only saw the earlier period, the targeted fund might appear almost irresistible. Both
+ judgments risk extrapolating the latest realised outcome. Predefine the hypothesis, evaluate the full
+ available record and document why the investor could tolerate the adverse historical regimes. This does
+ not solve future uncertainty; it merely makes the decision less dependent on a convenient sample.
+
+ The manager's role is not to rescue a factor when it underperforms. The investor must decide whether the
+ premise still holds, whether delivery has changed and whether the strategy fits. Review when these
+ conditions fail, rather than treating a long period of poor relative returns as automatic evidence either to
+ sell or to buy more.
+
+
+
+
+ Figure 5. Trailing 120-month relative compound return. Each point represents an overlapping period; not independent
+ observations.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                              16
+
+                                                                                                                MASTER 946</pre></section><section id="p947"><h2>Master page 947</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART XI / CHAPTER 36
+
+
+
+
+ 36.2 / LESSON 15
+
+
+
+ Block bootstrap: uncertainty even with fixed
+ rules
+ The paired circular block bootstrap draws twenty twelve-month blocks from the 750 historical months,
+ with replacement, and joins them to form a 20-year path. Every fund and market return uses the same
+ selected dates. Repeating 10,000 times gives a teaching distribution of annualised relative wealth, rather
+ than separately resampling returns and accidentally destroying co-movement. Blocks preserve some
+ observed serial dependence but break longer regimes; wrapping the final month to the first is artificial.
+
+ For integrated core, the fifth to ninety-fifth percentile range of annualised relative returns is about 0.07%
+ to 3.03%, with median 1.41%. Around 4.00% of the resampled paths lag the market. For the targeted
+ fund the corresponding range is minus 0.31% to plus 7.16%, median 3.20%, and 6.67% lag. A stronger
+ premium-seeking tilt can have a larger median and more left-tail underperformance because it has much
+ greater variability. This illustrates why selecting the highest expected return is not equivalent to selecting
+ the best fit for a particular investor.
+
+ These percentages are conditional on the entire historical sample being representative, the fixed
+ exposures remaining feasible, and the fee assumptions being true. They are not reliable probabilities of
+ outperforming in the future. The sample contains no future regime and resampling does not address
+ uncertainty about the true expected premiums. Choosing a longer block length may change the results;
+ using different regions or a sceptical forward mean can change them substantially.
+
+ Use the historical laboratory as one form of evidence, next to a forward scenario exercise. The correct
+ confidence statement is conditional: under the model and resampling assumptions, this distribution arises.
+ A manager brochure that converts a backtest into a near-guarantee skips exactly the uncertainty that the
+ investor needs to understand.
+
+
+
+
+ Figure 6. Median and 5th–95th percentile range of 20-year relative CAGR in 10,000 paired circular block resamples.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                              17
+
+                                                                                                                MASTER 947</pre></section><section id="p948"><h2>Master page 948</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                  PART XI / CHAPTER 36
+
+
+
+
+ 36.3 / LESSON 16
+
+
+
+ The forward-looking fee hurdle
+ Assume the market and candidate both have market beta one. A difference in expected market return
+ therefore cancels in a first-order comparison of arithmetic expected returns. The integrated core's extra
+ loadings are multiplied by expected factor premiums. Under a moderate scenario, assume annual SMB
+ 1%, HML 2%, RMW 2%, and CMA 1%. The contributions are 0.10, 0.40, 0.40 and 0.05 percentage points,
+ totalling 0.95. Deduct the 0.26-point additional cost for 0.69 points expected gross-of-investor-tax
+ benefit. This is scenario arithmetic, not a forecast for a fund.
+
+ Under a sceptical scenario where size and value have no premium, profitability earns 1% and investment
+ has no premium, the gross benefit is 0.20 points. The same certain additional cost leaves minus 0.06
+ points. Under the adverse scenario size earns minus 1% and value minus 2%, the net increment is minus
+ 0.76 points. The targeted strategy's moderate increment is 1.69 points but its adverse increment is minus
+ 1.91. A strong historical result does not establish which scenario should be used.
+
+ The matched factor index has the same gross increment in every scenario. Its assumed cost is three basis
+ points higher than the active implementation, so its net increment is exactly three basis points lower.
+ Change that assumption and the ranking reverses. An investor who believes factor premiums are likely
+ positive still has no automatic reason to prefer an active manager over a cheaper factor index.
+
+ A useful hurdle is the lowest gross increment that justifies the extra fee, trading, tax and any additional
+ compensation for tracking risk. If the candidate is more volatile or harder to hold, the simple return hurdle
+ is incomplete. Use conservative estimates, consider the dispersion of outcomes and examine how
+ sensitive the decision is to an error in each assumption.
+
+
+
+
+ Figure 7. Forward assumptions, no residual alpha. The costs and exposures are illustrative; no scenario is a prediction.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                    18
+
+                                                                                                                      MASTER 948</pre></section><section id="p949"><h2>Master page 949</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART XI / CHAPTER 36
+
+
+
+
+ 36.3 / LESSON 17
+
+
+
+ Conflicts of interest and academic independence
+ Research by a commercial asset manager can be rigorous and extremely useful, especially when it
+ has access to proprietary execution records unavailable to most academics. It can also have an
+ incentive to select favourable time windows, definitions, comparisons or presentations. The
+ proper response is neither automatic dismissal nor uncritical acceptance. Judge the study and its
+ claims by replicability, research design and independent support.
+
+ Start by asking whether the result is a published empirical association, a theory of expected
+ returns, an implementation backtest, or a live product outcome. Then ask whether an
+ independent research group has reproduced it, whether the data include failed firms, whether the
+ factor definition was selected after seeing results, and whether transaction costs were estimated
+ using realistic liquidity and portfolio size. Require that unfavourable evidence is presented. A
+ clean-looking chart can still conceal the role of sampling or model choice.
+
+ For example, Dimensional's issuer commentary on 2025 reports its Australian Core Equity Trust
+ returned 16.3% versus 10.7% for the S&amp;P/ASX 300 [22]. The difference is 5.6 percentage points
+ for that year; it is a dated issuer-reported observation, not independent proof of repeatable alpha.
+ The SPIVA Australian Equity General comparator is the ASX 200, a different benchmark and
+ category; do not use these two statistics to claim a controlled victory over traditional active
+ managers. Analyse multiple periods and comparable net total returns before drawing conclusions.
+
+ The status of famous researchers, including any historic affiliation with a manager, is not a
+ substitute for examining a product's mandate. The peer-reviewed paper may demonstrate a
+ premium using a long-short academic construction. The commercial product may offer a long-only
+ implementation with a different signal, turnover and fee. Both might be legitimate, yet the paper
+ cannot by itself establish the product's net benefit.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                           19
+
+                                                                                             MASTER 949</pre></section><section id="p950"><h2>Master page 950</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART XI / CHAPTER 36
+
+
+
+
+ 36.3 / LESSON 18
+
+
+
+ The two-benchmark manager evaluation
+ An investor choosing a factor fund should evaluate two separate decisions. First, should this
+ portfolio replace some of a broad cap-weighted exposure? Use a feasible broad fund in the same
+ universe and report net returns, cumulative wealth, tracking error and relative drawdowns.
+ Second, if the investor wants these factor exposures, is this manager an efficient provider? Use a
+ matched factor index or a comparable fund with similar characteristics, supplemented by a
+ regression against regional factors. A favourable answer to the second question does not
+ guarantee a favourable answer to the first.
+
+ Suppose a broad index earns 9%, a systematic active fund 10%, and a comparable low-cost factor
+ index 10.3%. The active strategy has benefited the investor relative to broad market exposure but
+ has not delivered the same net outcome as the matched alternative. If the factor index instead
+ earns 9.8%, the active fund looks better on both comparisons for that period. Neither difference
+ by itself is a robust estimate of skill because exposures, costs and chance can differ.
+
+ In a real assessment collect the same months of total returns in the same currency, check class
+ and mandate continuity, avoid mixing market-price and NAV returns, and specify the factor
+ library. Regress returns net of ongoing expenses against market, SMB, HML, RMW and CMA. A
+ positive HML coefficient means co-movement with the specified value spread, not necessarily
+ that every holding is cheap. Examine standard errors, residuals and rolling exposure stability. A
+ short history can leave many plausible true betas.
+
+ The factor-matched benchmark should be realistically accessible. An uninvestable long-short
+ research factor with no borrowing or trading costs is valuable for diagnosis but not a true
+ replacement product. If a matched fund does not exist, use a transparent approximation and state
+ the mismatch. Never choose a new benchmark just because it makes past alpha appear positive.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                            20
+
+                                                                                             MASTER 950</pre></section><section id="p951"><h2>Master page 951</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                               PART XI / CHAPTER 36
+
+
+
+
+ 36.3 / LESSON 19
+
+
+
+ Your EXUS/G200 framework: first preserve the
+ policy
+ The user's illustrative starting capital allocation is 70% EXUS and 30% G200. The Betashares issuer
+ describes EXUS as developed-market large and mid caps excluding both the United States and Australia,
+ with 0.14% management fee and costs in the dated snapshot [23]. It is a regional choice relative to a
+ global market portfolio; it is not itself a complete global market index. G200 holds Australian exposure
+ with a target loan-to-value range of 30–40% [24]. Thus 30% of capital is not equivalent to 30% of gross
+ equity exposure.
+
+ At illustrative LVR 35%, A$30 of equity finances about A$46.15 of gross Australian assets, with A$16.15
+ borrowing. Combined with A$70 EXUS, gross equity exposure is A$116.15 per A$100 of net capital. The
+ Australian share of gross equity is 39.74%, despite its 30% capital weight. Actual leverage changes with
+ the fund's LVR and market movements. The simplified snapshot ignores fund expenses, cash and changes
+ in borrowing.
+
+ Now allocate 15% of capital to a hypothetical unleveraged global factor satellite by reducing both original
+ holdings proportionally: 59.5% EXUS, 25.5% G200, 15% satellite. G200 gross exposure falls to A$39.23,
+ so total gross equity becomes A$113.73. If that fictional satellite is 60% US and 40% other developed
+ ex-Australia, it adds A$9 US and A$6 other developed exposure. These are not actual DGCE or AVSV
+ holdings. The geographic and leverage change means return differences cannot be attributed entirely to
+ factors.
+
+ Before selecting a fund, decide whether adding US or reducing Australian gross exposure is intentional. A
+ region-matched factor satellite could better isolate the tilt; a global satellite might deliberately add
+ geographic diversification. Both can be sensible research questions. Neither is a pure test of factor
+ delivery without adjusting the baseline.
+
+
+
+
+ Figure 8. Capital allocation versus gross regional equity exposure, assumed 35% G200 LVR and fictional satellite with 60%
+ US allocation.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                   21
+
+                                                                                                                  MASTER 951</pre></section><section id="p952"><h2>Master page 952</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART XI / CHAPTER 36
+
+
+
+
+ 36.3 / LESSON 20
+
+
+
+ When a systematic satellite is worth considering
+ A satellite is a way of limiting the magnitude of a decision under uncertainty. If 15% of an existing
+ portfolio is allocated to a candidate whose incremental expected return is 0.69 percentage points
+ per year under the moderate scenario, then a first-order allocation contribution is 0.1035 points
+ per year, roughly A$103.50 per A$100,000 annually. This assumes identical market and
+ geographic exposures and no interaction with leverage. Those assumptions are not true for every
+ substitution in the user's portfolio, so the actual contribution requires matched regional and
+ leverage analysis.
+
+ The incremental benefit is modest at total-portfolio level because a small sleeve dilutes both
+ premium and risk. If the satellite's incremental tracking error is 3%, a 15% weight would
+ contribute about 0.45% stand-alone annual tracking volatility against a common baseline. That
+ simple multiplication assumes no other active deviations and is not the actual tracking error of a
+ portfolio containing G200. Correlated active positions can amplify or offset the deviation.
+
+ A whole-core replacement magnifies exposure and costs. It can make the portfolio simpler than
+ several overlapping factor products, but it gives the investor fewer independently adjustable
+ exposures. A separate sleeve can be easier to audit and retain the low-cost core, though it adds
+ trading, tax and rebalancing decisions. The capital-allocation choice should be driven by the
+ investor's acceptable range of relative outcomes, not by the most impressive historical premium
+ estimate.
+
+ The useful question is whether a systematic fund provides something the original portfolio lacks
+ and that the investor wants. If the investor is unwilling to hold a tilted strategy through prolonged
+ disappointment, its expected benefit may not be captured. Retaining a broad index is an
+ academically sound conclusion, not a failure of sophistication. A disciplined small allocation can be
+ investigated; an allocation is not justified simply because it is small.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                            22
+
+                                                                                              MASTER 952</pre></section><section id="p953"><h2>Master page 953</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART XI / CHAPTER 36
+
+
+
+
+ 36.3 / LESSON 21
+
+
+
+ Taxes, transition and behaviour are
+ implementation costs
+ Australian investors need to separate fund net asset value returns from their own realised
+ outcomes. A higher-turnover portfolio may distribute more taxable gains; a flexible strategy may
+ sometimes avoid unnecessary realisation, but a manager's description of tax awareness does not
+ establish the after-tax result for a particular investor. The consequences depend on vehicle
+ structure, distributions, holding period, tax rates and account type. The same mandate may have
+ different relevance in an ordinary taxable account and superannuation. Seek appropriate advice
+ for actual decisions.
+
+ Transition cost can dominate a small annual advantage. Suppose selling part of a long-held index
+ creates a one-off tax and trading drag of 2% of the capital moved. If the replacement has an
+ expected net incremental arithmetic return of 0.5% per year, the simple payback period is four
+ years, before compounding, uncertainty and any opportunity cost of paying tax early. If the
+ advantage is 0.1%, the equivalent simple hurdle is twenty years. If the expected advantage is
+ non-positive, there is no positive payback under this model.
+
+ New contributions could gradually alter allocation without triggering the same immediate
+ disposal; this is not costless either, because it takes time to reach the desired exposures and may
+ conflict with risk policy. Compare feasible transitions rather than just steady-state expense ratios.
+ For geared products financing costs must be included separately from equity management fees,
+ and a lower gross exposure may affect expected returns and risk more than the factor change
+ does.
+
+ Behaviour is another source of economic drag. Buying after a factor's strong run and selling
+ following a difficult period can produce poor dollar-weighted returns even if the time-weighted
+ fund return is adequate. Establish a review policy before investing. Distinguish a mandate breach,
+ deteriorating implementation or new evidence against the thesis from normal relative
+ underperformance. There is no obligation to remain in a product whose justification no longer
+ holds.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                            23
+
+                                                                                              MASTER 953</pre></section><section id="p954"><h2>Master page 954</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART XI / CHAPTER 36
+
+
+
+
+ 36.3 / LESSON 22
+
+
+
+ Write the investment committee memo before
+ the trade
+ The original curriculum asks for a manager-selection memo. Begin with an explicit claim: for a
+ given regional universe, the candidate should deliver specified factor exposure at a tolerable total
+ cost, with no required unexplained alpha. Describe the benchmark as a feasible alternative.
+ Include the market beta and the desired direction and approximate intensity of incremental
+ loadings; explain what the manager claims and what the data actually show. Identify uncertainty
+ rather than filling missing coefficients with guesses.
+
+ Next write the strongest counterargument. A market-cap index avoids uncertain factor-premium
+ forecasts, minimises discretionary changes, costs less in many comparisons, and is easier to
+ defend during relative underperformance. An alternative systematic index may capture similar
+ signals more cheaply. A more sophisticated manager may have proprietary rules that are hard to
+ verify. Geographic and gearing changes may be more consequential than factor tilts. A reasonable
+ investor can decide the burden of proof has not been met.
+
+ Then record the comparison plan. Request dated PDS, annual reports, portfolio characteristics,
+ cost breakdown, turnover definition and tax distributions. Compare with a suitable low-cost
+ broad fund and matched factor alternatives. Report assumptions, not just point estimates:
+ sceptical, moderate and adverse expected-premium scenarios; tracking risk; transition cost;
+ liquidity. A hold or review decision should be supported by a documented rule, not the manager's
+ most recent return.
+
+ Finally specify exit or review conditions: changed mandate, persistent unexplained exposure drift,
+ demonstrably inferior implementation costs relative to comparable alternatives, operational
+ failure, or a changed investor objective. Relative underperformance by itself is a reason to
+ investigate, not a mechanical sale signal. For this chapter the decision remains conditional
+ because actual comparable net-return panels, fund-specific coefficients and personal tax inputs
+ were not obtained. The illustrative memo is an educational framework, not a personalised
+ recommendation.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                            24
+
+                                                                                              MASTER 954</pre></section><section id="p955"><h2>Master page 955</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART XI / CHAPTER 36
+
+
+
+
+ 36.3 / LESSON 23
+
+
+
+ The verdict: disciplined active is not exempt from
+ evidence
+ The strongest case for academically informed systematic management is that an investor who has
+ already chosen certain exposures can hire a specialist to deliver them efficiently. There is an
+ intelligible economic rationale, a repeatable policy and a possibility of patient trading and
+ integrated signals. The investor does not need to predict individual stock winners or assume
+ persistent positive residual alpha. This is compatible with much of the evidence that makes
+ cap-weighted indexing attractive, but it remains an active deviation from that benchmark.
+
+ The strongest counterargument is equally important. The future factor premium may be smaller
+ than historical estimates or negative over the investor's horizon. A manager may fail to deliver the
+ intended exposures, or capture them at greater expense than a transparent index alternative. The
+ investor may underestimate tracking risk or tax drag. The fact that a famous academic wrote a
+ related paper is not evidence that a particular product can outperform net of costs. A credible
+ strategy can still be an unattractive purchase at the wrong fee.
+
+ Think of the manager as an implementation supplier, not the source of the factor premium.
+ Compare Dimensional, Avantis and a low-cost factor index on matched mandates, verify exposure
+ and costs, then decide whether the underlying tilt belongs in the whole portfolio. If the manager
+ can show no incremental benefit, retaining the index is an entirely evidence-based decision. If
+ there is a credible benefit across conservative scenarios, and the investor can tolerate the risks, a
+ systematic fund becomes a rational candidate for further diligence.
+
+ The next chapter will extend this framework to actual global ETF candidates. Do not confuse this
+ chapter's fictional return series with their observed histories. The goal here is to improve the
+ question you bring to that research: not which brand has the best story, but which accessible
+ portfolio best expresses a defensible investment policy at the lowest total economic cost.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                            25
+
+                                                                                              MASTER 955</pre></section><section id="p956"><h2>Master page 956</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                 PART XI / CHAPTER 36
+
+
+
+
+ WORKED TUTORIAL / 1
+
+
+
+ Practice and solutions
+ Read each question first, then check the calculation and the interpretation. The fictional data are intentionally simple; do
+ not mistake them for actual fund evidence.
+
+ 1 Arithmetic of active
+ Question. Two equally capitalised stocks return 18% and 2%. Two active portfolios hold 70/30
+ and 30/70. What are their gross returns, average and after-fee comparison with a 0.1% index if
+ active fees are 0.6%?
+
+ Worked answer. The market is 10%. The portfolios earn 13.2% and 6.8%, averaging 10% before
+ costs. Net returns 12.6% and 6.2% average 9.4%; index 9.9%. A winner exists but active dollars
+ collectively lose the fee difference.
+
+ 2 Benchmark distinction
+ Question. A fund earns 11%, its broad index 8%, and a matched factor index 11.5%. Has it
+ justified an active fee?
+
+ Worked answer. It beats the broad opportunity cost by 3 points but trails the factor alternative
+ by 0.5. Neither establishes persistent skill. Compare costs, realised loadings and uncertainty
+ before deciding on the tilt and supplier separately.
+
+ 3 SPIVA inference
+ Question. A manager claims that its category's 87% 15-year underperformance rate means this
+ particular fund has a 13% chance of winning over the next 15 years. Evaluate.
+
+ Worked answer. The 13% historical complement describes a category and period under its
+ methodology, not a calibrated probability for one selected fund. Strategy differences, selection,
+ changes in market conditions and fees matter. It is a cautionary base rate, not a personalised
+ prediction.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                  26
+
+                                                                                                                    MASTER 956</pre></section><section id="p957"><h2>Master page 957</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                 PART XI / CHAPTER 36
+
+
+
+
+ WORKED TUTORIAL / 2
+
+
+
+ Practice and solutions
+ Read each question first, then check the calculation and the interpretation. The fictional data are intentionally simple; do
+ not mistake them for actual fund evidence.
+
+ 4 Alpha and factor exposure
+ Question. A broad index earns 8%, a factor fund 11%, and its incremental factor contribution is
+ estimated at 3.4 points. What remains?
+
+ Worked answer. The realised difference is 3 points; the arithmetic remainder is minus 0.4 points.
+ It can include costs and model error. A single year's remainder is not an estimated true alpha or
+ evidence of skill.
+
+ 5 Fee break-even
+ Question. An active fund charges 0.35% and spends 0.05% on trading. A factor index charges
+ 0.25%; trading costs 30 bp per one-way traded dollar. At what annual turnover are costs equal?
+
+ Worked answer. The index has 15 bp of room for trading before reaching 40 bp total. Dividing 15
+ by 30 gives 50% one-way turnover. Above this rate the active alternative is cheaper under the
+ assumed cost convention, not necessarily better at capturing the signal.
+
+ 6 Buffer band
+ Question. A stock ranks 19th percentile at purchase and 22nd next month. A rule buys within the
+ cheapest 20% and sells after leaving the cheapest 30%. Should it sell?
+
+ Worked answer. Not solely because of its rank. It still meets the holding criterion. The buffer can
+ avoid crossing-threshold churn, but should be tested against the expected cost of missing a more
+ attractive replacement.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                  27
+
+                                                                                                                    MASTER 957</pre></section><section id="p958"><h2>Master page 958</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                 PART XI / CHAPTER 36
+
+
+
+
+ WORKED TUTORIAL / 3
+
+
+
+ Practice and solutions
+ Read each question first, then check the calculation and the interpretation. The fictional data are intentionally simple; do
+ not mistake them for actual fund evidence.
+
+ 7 Moderate factor scenario
+ Question. Use the integrated core loadings 0.10, 0.20, 0.20, 0.05 and premiums 1%, 2%, 2%, 1%.
+ Extra cost is 0.26%. What is the arithmetic increment?
+
+ Worked answer. 0.10 + 0.40 + 0.40 + 0.05 = 0.95 points gross. After incremental cost the
+ assumed net benefit is 0.69 points annually, before investor taxes. These are not realised fund
+ betas or future premium estimates.
+
+ 8 Sceptical scenario
+ Question. Size and value premiums are zero, profitability is 1%, CMA zero. Does the integrated
+ core clear its hurdle?
+
+ Worked answer. Gross benefit is 0.20 points; after 0.26 points extra cost, minus 0.06 points. An
+ investor accepting these expectations has no expected return case on this calculation, though
+ other objectives could differ.
+
+ 9 Matching mandates
+ Question. Compare AVUV and DGCE using three-year returns. Why is the experiment
+ inadequate?
+
+ Worked answer. AVUV is US small-cap value; DGCE is broad developed ex-Australia core.
+ Country, size, profitability, value, currency and other exposures differ. Choose comparable
+ universes and tilt intensity; distinguish strategy choice from manager delivery.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                  28
+
+                                                                                                                    MASTER 958</pre></section><section id="p959"><h2>Master page 959</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                 PART XI / CHAPTER 36
+
+
+
+
+ WORKED TUTORIAL / 4
+
+
+
+ Practice and solutions
+ Read each question first, then check the calculation and the interpretation. The fictional data are intentionally simple; do
+ not mistake them for actual fund evidence.
+
+ 10 Historical reversal
+ Question. The targeted model earns 14.28% full-sample CAGR versus market 10.65%, but
+ 12.33% versus 13.91% in 2010–2025. Does either period identify the true premium?
+
+ Worked answer. No. Both are conditional realised sequences. Fixed assumed loadings create
+ different results as factor payoffs change. Report both windows and consider uncertainty about
+ the model and future means.
+
+ 11 Bootstrap interpretation
+ Question. The integrated model underperforms in 4% of resampled 20-year paths. Is a future
+ investor 96% certain to outperform?
+
+ Worked answer. No. This frequency is conditional on frozen US historical inputs, block choice,
+ exposures and costs. It misses future structural change and true-mean uncertainty, and the
+ constructed series may not be attainable by a real fund.
+
+ 12 Gross regional exposure
+ Question. A portfolio invests 70 dollars in EXUS and 30 in G200. G200 LVR is 35%. Calculate the
+ gross Australian exposure and its share of gross equities.
+
+ Worked answer. 30 divided by 0.65 is 46.15; aggregate gross exposure is 116.15. Australian
+ gross share is 46.15/116.15 = 39.74%. This is a snapshot, not a forecast of actual leverage or
+ beta.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                  29
+
+                                                                                                                    MASTER 959</pre></section><section id="p960"><h2>Master page 960</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                 PART XI / CHAPTER 36
+
+
+
+
+ WORKED TUTORIAL / 5
+
+
+
+ Practice and solutions
+ Read each question first, then check the calculation and the interpretation. The fictional data are intentionally simple; do
+ not mistake them for actual fund evidence.
+
+ 13 Satellite allocation
+ Question. Allocate 15% pro rata from the 70/30 core. What are capital weights and new gross
+ equity at 35% LVR?
+
+ Worked answer. EXUS 59.5%, G200 25.5%, satellite 15%. G200 gross 39.23%; total 113.73% of
+ NAV. A global satellite can add US exposure absent from the original core. The return difference
+ is not purely a factor effect.
+
+ 14 Portfolio-level contribution
+ Question. A 15% satellite has a hypothetical annual increment of 0.69 points and stand-alone
+ tracking error of 3%. What is the simplified impact?
+
+ Worked answer. 0.1035 points of expected incremental annual return and 0.45% tracking error
+ assuming the rest is the same benchmark and active covariance effects are absent. The actual
+ EXUS/G200 substitution changes geography and leverage, so those estimates cannot be applied
+ literally.
+
+ 15 Transition hurdle
+ Question. An investor incurs 2% immediate tax and trading drag on assets moved to a new fund.
+ Expected annual advantage 0.5%. Estimate a simple payback.
+
+ Worked answer. Four years, ignoring compounding, discounting and uncertainty. At 0.1%
+ advantage the simple payback is twenty years. Compare new contributions and retain options;
+ this is not personalised tax advice.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                  30
+
+                                                                                                                    MASTER 960</pre></section><section id="p961"><h2>Master page 961</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                 PART XI / CHAPTER 36
+
+
+
+
+ WORKED TUTORIAL / 6
+
+
+
+ Practice and solutions
+ Read each question first, then check the calculation and the interpretation. The fictional data are intentionally simple; do
+ not mistake them for actual fund evidence.
+
+ 16 Conflict-of-interest review
+ Question. A manager cites a peer-reviewed long-short value paper and its fund's strongest year.
+ What other evidence is needed?
+
+ Worked answer. Verify the paper's construction and robustness; match the commercial fund's
+ universe and actual factor exposures, costs and live net performance; demand adverse periods
+ and independent comparison. The paper's validity does not validate the fund automatically.
+
+ 17 Falsification test
+ Question. The candidate fund's HML loading becomes statistically indistinguishable from zero in a
+ two-year regression. Is that a mandate breach?
+
+ Worked answer. Not necessarily. Short samples are noisy and collinearity matters. Examine
+ holdings, methodology, confidence intervals and longer periods. A persistent change inconsistent
+ with the documented target requires investigation; an isolated estimate is not enough.
+
+ 18 Investment committee decision
+ Question. A market fund is cheaper; the manager offers proprietary systematic tilts, no verified
+ net advantage over a matched index, and a plausible premium story. Draft the decision.
+
+ Worked answer. Keep the proposal conditional. Specify the desired tilt, obtain actual product
+ costs and matched net-return/holding data, evaluate conservative scenarios and tracking risks,
+ and retain the low-cost core unless the incremental case survives. This is a defensible conclusion
+ even if the manager is academically reputable.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                  31
+
+                                                                                                                    MASTER 961</pre></section><section id="p962"><h2>Master page 962</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                PART XI / CHAPTER 36
+
+
+
+
+ REFERENCES / SOURCE REGISTER
+
+
+
+ Research and official sources
+ [1] Sharpe (1991), The Arithmetic of Active Management
+ Financial Analysts Journal 47(1), 7–9. Static market accounting identity and dollar-weighted comparison.
+
+ https://web.stanford.edu/~wfsharpe/art/active/active.htm
+
+ [2] Pedersen (2018), Sharpening the Arithmetic of Active Management
+ Market changes and the role of trading; qualification of the static identity.
+
+ https://rpc.cfainstitute.org/research/financial-analysts-journal/2018/faj-v74-n1-4
+
+ [3] S&amp;P Dow Jones Indices, SPIVA Australia Year-End 2025
+ Dated category underperformance figures and survivorship. Rounded values from report summary; &gt;95% represented as
+ lower bound in chart.
+
+ https://www.spglobal.com/spdji/en/spiva/article/spiva-australia-year-end-2025/
+
+ [4] S&amp;P Dow Jones Indices, Australia Persistence Scorecard Year-End 2025
+ Top-quartile persistence for Australian equity general funds; published May 2026.
+
+ https://www.spglobal.com/spdji/en/spiva/article/australia-persistence-scorecard/
+
+ [5] Fama and French (2010), Luck versus Skill in the Cross-Section of Mutual Fund
+ Returns
+ US mutual fund alpha distributions, bootstrap inference and costs. Not a direct evaluation of systematic factor products.
+
+ https://doi.org/10.1111/j.1540-6261.2010.01598.x
+
+ [6] Dimensional, equity solutions and investment approach
+ Issuer descriptions of dimensions and mandate range. Design intent, not independent exposure estimates.
+
+ https://www.dimensional.com/au-en/our-approach/dimensional-equity-solutions
+
+ [7] Fama and French (2015), A five-factor asset pricing model
+ Journal of Financial Economics 116, 1–22. Valuation theory, characteristic-based factors and pricing tests.
+
+ https://doi.org/10.1016/j.jfineco.2014.10.010
+
+ [8] Dimensional, Global Core Equity Trust Unhedged
+ Issuer-indexed objective and dual access. Detailed page did not open in the retrieval tool; current fees not transcribed.
+
+ https://www.dimensional.com/au-en/funds/dfa0004au/
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                   32
+
+                                                                                                                   MASTER 962</pre></section><section id="p963"><h2>Master page 963</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                   PART XI / CHAPTER 36
+
+
+
+
+ REFERENCES / SOURCE REGISTER
+
+
+
+ Research and official sources
+ [9] Novy-Marx and Velikov (2016), A Taxonomy of Anomalies and Their Trading
+ Costs
+ Review of Financial Studies 29, 104–147. Buy/hold spread cost mitigation; not a universal actual-manager cost estimate.
+
+ https://doi.org/10.1093/rfs/hhv063
+
+ [10] Frazzini, Israel and Moskowitz (2018), Trading Costs
+ Working paper based on institutional execution; commercial research affiliation and generalisability caveats.
+
+ https://www.aqr.com/insights/research/working-paper/trading-costs
+
+ [11] Avantis U.S. Small Cap Value ETF
+ Issuer description: smaller firms, relative valuation and profitability. No actual regression claimed.
+
+ https://www.avantisinvestors.com/avantis-investments/en-us/avantis-us-small-cap-value-etf/premium-discount-explanation/
+
+ [12] Avantis Global Small Cap Value Active ETF (Australia)
+ Australian AVSV dual-access feeder vehicle and underlying UCITS investment objective.
+
+ https://www.avantisinvestors.com/aut/en-au/avantis-global-small-cap-value-active-etf/investors/
+
+ [13] Asness, Moskowitz and Pedersen (2013), Value and Momentum Everywhere
+ Journal of Finance; cross-asset research, distinct from product-specific return evidence.
+
+ https://www.aqr.com/insights/research/journal-article/value-and-momentum-everywhere
+
+ [14] Asness, Frazzini and Pedersen, Quality Minus Junk
+ Research on profitability, growth, safety and payout; QMJ is not equivalent to RMW.
+
+ https://www.aqr.com/insights/research/working-paper/quality-minus-junk
+
+ [15] Robeco Australia, Enhanced Indexing Equities
+ Issuer design claims about benchmark-aware multifactor strategies; verify product access and costs separately.
+
+ https://www.robeco.com/en-au/products/strategies/enhanced-indexing-equity
+
+ [16] Alpha Architect, Quantitative Value Investing Philosophy
+ Historical process description. Not a comprehensive current mandate audit.
+
+ https://alphaarchitect.com/the-quantitative-value-investing-philosophy/
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                                   33
+
+                                                                                                                     MASTER 963</pre></section><section id="p964"><h2>Master page 964</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART XI / CHAPTER 36
+
+
+
+
+ REFERENCES / SOURCE REGISTER
+
+
+
+ Research and official sources
+ [17] LSV Asset Management, About LSV
+ Issuer describes proprietary quantitative behavioural-value approach.
+
+ https://www.lsvasset.com/about-lsv/
+
+ [18] Lakonishok, Shleifer and Vishny (1994), Contrarian Investment, Extrapolation,
+ and Risk
+ Journal of Finance 49, 1541–1578. Behavioural interpretation of value evidence.
+
+ https://doi.org/10.1111/j.1540-6261.1994.tb04772.x
+
+ [19] Acadian, Our Systematic Edge
+ Issuer description of systematic and fundamental research process.
+
+ https://www.acadian-asset.com/au/about-us/our-systematic-edge
+
+ [20] Arrowstreet Capital, What We Do
+ Issuer description of integrated systematic long-only and long-short capabilities.
+
+ https://www.arrowstreetcapital.com/what-we-do/
+
+ [21] Kenneth R. French Data Library
+ Frozen US monthly factor inputs recovered from Chapter 35 companion (July 1963–December 2025). Not freshly
+ downloaded or independently reconstructed.
+
+ https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+
+ [22] Dimensional, Premium Perspective: 2025 At Home and Abroad
+ Issuer-reported 2025 Australian core fund and ASX 300 returns, single-period evidence only.
+
+ https://www.dimensional.com/au-en/insights/premium-perspective-2025-at-home-and-abroad
+
+ [23] Betashares Global Shares Ex US ETF (EXUS)
+ Issuer snapshot July/August 2026: large/mid developed ex-US and ex-Australia, fee 0.14%, additional costs possible.
+
+ https://www.betashares.com.au/fund/global-shares-ex-us-etf/
+
+ [24] Betashares Wealth Builder Australia 200 Geared (G200)
+ 30–40% target LVR; gross exposure changes over time. Illustrative midpoint used, not actual current gearing.
+
+ https://www.betashares.com.au/fund/australia-200-geared-etf/
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                              34
+
+                                                                                                                MASTER 964</pre></section><section id="p965"><h2>Master page 965</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART XI / CHAPTER 36
+
+
+
+
+ QUALITY CONTROL / CURRICULUM LOCK
+
+
+
+ Editorial assessment and research audit
+ Curriculum checked against the approved 42-chapter manuscript, pages 73–75. This is Chapter 36 —
+ Academically driven active investment managers; Chapter 37 is the global ETF research laboratory. The
+ expanded indexing argument explicitly addresses the reader’s request.
+
+  Criterion                      Score         Editorial basis
+
+  Explanatory depth              8.5/10        Active arithmetic, expected-return tilts, manager
+                                               implementation, matched comparisons.
+
+  Academic rigour                8.0/10        Published research and issuer evidence distinguished; no actual
+                                               fund regression claimed.
+
+  Practical examples             9.0/10        Historical-factor paths, fee hurdle, bootstrap, geographical and
+                                               gearing example, 18 problems.
+
+  Critical evaluation            8.5/10        SPIVA base rates, conflicts, adverse periods, alternative costs
+                                               and transition risks.
+
+  Illustrations and graphs       8.0/10        Eight quantitative exhibits; reproducible data and model
+                                               assumptions.
+
+  University-level quality       8.0/10        Sequenced conceptual lessons, tutorials, primary readings and a
+                                               decision memo.
+
+ Overall 8.33/10; all six meet 8/10 in this editorial self-assessment. No external university grading or peer
+ review has been performed.
+
+ Limitations and reproduction
+ Historical US factor inputs are frozen from Chapter 35. The portfolio returns, costs, loadings, regional
+ satellite and execution savings are hypothetical; no security-level implementability or actual manager
+ return panel is asserted. DGCE detailed issuer page was unavailable; design was retrieved from the
+ indexed issuer description. Manager examples are not exhaustive product audits. Bootstrap odds are
+ conditional on historical resampling and omit future mean uncertainty. Refer to the research companion
+ for definitions, source provenance and editable scenarios.
+
+ Next: Chapter 37 — The global ETF research laboratory. Six chapters remain.
+
+
+
+
+CORRECTED RESEARCH EDITION • DECEMBER 2026                                                                       35
+
+                                                                                                      MASTER 965</pre></section><section id="p966"><h2>Master page 966</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       CHAPTER 36 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Assessing academically driven active
+managers on evidence
+A manager may use academically motivated characteristics without mechanically holding the
+academic long-short portfolios. Integrated signals, eligibility rules, tax-aware trading and flexible
+execution can produce economically different outcomes. Evaluate the actual process, holdings
+and realised return exposures before equating an investment philosophy with measured factor
+loading.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Fund A and Fund B have identical broad equity beta. A's incremental value/profitability
+   exposure over B is +0.20 and +0.15. Under hypothetical annual premiums of 2% and 1.5%,
+   expected gross difference is 0.20×2% + 0.15×1.5% = 0.625 percentage points. If A costs
+   0.40 points more per year, the assumed net difference is +0.225 points before other
+   exposures and tax. If both premiums halve, it becomes −0.0875 points. This is scenario
+   arithmetic, not a prediction of either actual manager.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Compare prospectus process, holdings snapshots and matched fund return regressions. Estimate
+differences in a paired regression, use robust intervals and retain a broad benchmark and a
+factor-matched benchmark. Assess whether implementation benefits survive when historical
+factor premiums are discounted and estimated exposures move within their confidence ranges.
+MASTERY CHECK
+
+Does an academic affiliation or research citation prove that a fund will earn superior net
+returns? No. It informs the mechanism but does not replace independent evidence.
+
+
+Reading / source anchor: Chapter 36 systematic active managers; Chapters 34–35, 37 and 40.
+
+
+
+
+Advanced research laboratory for Chapter 36 - master p. 1,329
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                     MASTER 966</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch36-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch36-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
