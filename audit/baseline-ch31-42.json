@@ -1,0 +1,149 @@
+{
+  "scope": "Static pre-correction baseline only",
+  "records": [
+    {
+      "path": "chapter-31.html",
+      "sha": "db39d3da3a1b27fcedba1473afdcf1ec6da958a6",
+      "modes": 3,
+      "pages": 29,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch31-bookmark"
+    },
+    {
+      "path": "chapter-32.html",
+      "sha": "9b8c9d80819ecaad45497b6346ff6a8e46680f73",
+      "modes": 3,
+      "pages": 30,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch32-bookmark"
+    },
+    {
+      "path": "chapter-33.html",
+      "sha": "68c55fd8ef3c4c2108b59ed23c3aaa6355cfe12b",
+      "modes": 3,
+      "pages": 33,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch33-bookmark"
+    },
+    {
+      "path": "chapter-34.html",
+      "sha": "4da5017d1fb45d42938e507d40012b3430a29928",
+      "modes": 3,
+      "pages": 35,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch34-bookmark"
+    },
+    {
+      "path": "chapter-35.html",
+      "sha": "2a4d3fb0aa350bae86a2d805f20b5a2f52405426",
+      "modes": 3,
+      "pages": 36,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch35-bookmark"
+    },
+    {
+      "path": "chapter-36.html",
+      "sha": "2d8f7e0463489d772a6bc042ad5ee7191286da1f",
+      "modes": 3,
+      "pages": 36,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch36-bookmark"
+    },
+    {
+      "path": "chapter-37.html",
+      "sha": "76ded2e3db2c237bf475f1a4ca1c6583b47c6f11",
+      "modes": 3,
+      "pages": 42,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch37-bookmark"
+    },
+    {
+      "path": "chapter-38.html",
+      "sha": "f59cd1db1684c2d0046c9a560110417ad29e98d6",
+      "modes": 3,
+      "pages": 38,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch38-bookmark"
+    },
+    {
+      "path": "chapter-39.html",
+      "sha": "440fdad7417f7b1a2e0a9b4dea0d377b44aecb10",
+      "modes": 3,
+      "pages": 36,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch39-bookmark"
+    },
+    {
+      "path": "chapter-40.html",
+      "sha": "9043dfc8ec49fe8a6039e257ed7a04593364845a",
+      "modes": 3,
+      "pages": 40,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch40-bookmark"
+    },
+    {
+      "path": "chapter-41.html",
+      "sha": "36bfafe2614084575779d8dbd627e7c02c1925f5",
+      "modes": 3,
+      "pages": 39,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch41-bookmark"
+    },
+    {
+      "path": "chapter-42.html",
+      "sha": "2815a3abda18818774829ea65e6e6ffade4f3b9d",
+      "modes": 3,
+      "pages": 110,
+      "missing": [],
+      "extra": [],
+      "optionMismatch": false,
+      "restored": true,
+      "outside": true,
+      "bookmark": "ebi-ch42-bookmark"
+    }
+  ]
+}
