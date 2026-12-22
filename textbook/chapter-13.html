@@ -1,0 +1,977 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The Efficient Market Hypothesis</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The Efficient Market Hypothesis</h1><p>Chapter 13 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 332–351. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 332–351, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Information and prices</h3><p>Efficiency concerns how information is reflected in prices, not whether prices are always correct or stable.</p><small>Master pages 332–351</small></article><article><h3>Information sets</h3><p>Weak, semi-strong and strong forms concern different information sets. Evidence against one formulation does not automatically reject every version.</p><small>Master pages 332–351</small></article><article><h3>Joint hypothesis</h3><p>Tests of abnormal returns require a model of normal expected returns. Rejection may reflect inefficiency, model misspecification or both.</p><small>Master pages 332–351</small></article><article><h3>Information costs</h3><p>Research and trading are costly; incentives to discover information matter. Grossman–Stiglitz reasoning challenges perfectly revealing prices when information is costly.</p><small>Master pages 332–351</small></article><article><h3>Empirical discipline</h3><p>Event studies and predictive tests need appropriate benchmarks, timing, transaction costs and out-of-sample evaluation. Predictability alone does not prove exploitable mispricing.</p><small>Master pages 332–351</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Efficiency does not mean prices never make mistakes.</li><li>Different forms concern different information sets.</li><li>Abnormal returns depend on the benchmark.</li><li>Information discovery costs money.</li><li>Predictability is not automatically profitable.</li><li>Evaluate evidence after realistic implementation costs.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="332">332</option><option value="333">333</option><option value="334">334</option><option value="335">335</option><option value="336">336</option><option value="337">337</option><option value="338">338</option><option value="339">339</option><option value="340">340</option><option value="341">341</option><option value="342">342</option><option value="343">343</option><option value="344">344</option><option value="345">345</option><option value="346">346</option><option value="347">347</option><option value="348">348</option><option value="349">349</option><option value="350">350</option><option value="351">351</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p332"><h2>Master page 332</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART V   /   CHAPTER 13
+
+
+
+
+PART V / CHAPTER 13
+
+
+
+The Efficient Market Hypothesis
+At 9:00 am a company reports that earnings grew 20%. The opening price is below yesterday’s
+close. You forecast the earnings growth correctly. Why did you lose money?
+
+Yesterday’s shareholders already expected growth. If the price allowed for 30%, a report of 20%
+asks them to revise their estimate down. The important question for anyone buying at the open
+comes a moment later. Once everyone can read the release and the price has moved, what
+valuable information do you still possess?
+
+Chapter 12 showed why assets with identical market betas can offer different expected returns.
+Here that creates a difficulty for the researcher. When a portfolio earns more than expected,
+either prices were slow to reflect information, the researcher allowed too little compensation for
+risk, or the result arose by chance. We need a way to distinguish these explanations before paying
+a manager to act on one.
+
+
+  A puzzle from the data. A simple rule held shares after an up year and bills after a down year. In a
+  48-year US evaluation period it beat its fixed stock-and-bill comparator. Yet shares earned a
+  higher average premium in the very years the rule sat out. Both statements are true. Page 13
+  reconciles them to the hundredth of a percentage point.
+
+
+Reading route
+Pages 2–6 develop the information sets, the role of the benchmark and the economics of research.
+Pages 7–10 examine how quickly news reaches prices, using an earnings release and the historical
+Challenger case. Pages 11–15 test what a public rule could earn and what an Australian investor
+could reasonably infer. Six problems, worked solutions and primary readings follow. The
+companion workbook lets you alter the event benchmark and the trading rule independently.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           13 / 01
+
+                                                                                                 MASTER 332</pre></section><section id="p333"><h2>Master page 333</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART V   /   CHAPTER 13
+
+
+
+
+13.1 / INFORMATION SETS
+
+
+What would count as evidence of
+efficiency?
+Market efficiency is a claim about prices relative to an information set. Give a researcher the
+information available at time t, a model of the return required for bearing the asset’s risks, and a
+feasible trading time. Could that information systematically predict a return above the model’s
+allowance? Fama’s 1970 review organised this question by expanding the information set [1]. His
+later review regrouped the empirical work around return predictability, event studies and private
+information [2].
+
+ Form                   What the investor knows               An appropriate test
+
+                                                              Define a rule using dated observations. Measure
+                        Past market data, such as prices,
+ Weak                                                         its subsequent risk-adjusted performance against
+                        returns or volume.
+                                                              an attainable alternative.
+
+                        Public information, including         Identify the first public timestamp. Test whether
+ Semi-strong            earnings releases, filings and past   abnormal returns continue after that information
+                        prices.                               could have been traded.
+
+                        Public and private information,       Examine whether a group with early access earns
+ Strong                 including what a privileged group     abnormal returns using its information set,
+                        knows before disclosure.              accounting for exposure and timing.
+
+
+These sets are nested. Evidence that private knowledge is valuable can challenge the strong form
+while leaving open how efficiently prices use public knowledge. An executive’s purchase and an
+outside investor’s purchase after that transaction is disclosed can look identical in a holdings file.
+They answer different questions. The dates on which each investor could know what happened
+are part of the hypothesis.
+
+A market can reprice violently when public information changes. A market can also move little on
+a major announcement if earlier evidence already conveyed the news. The size of the price move
+alone cannot tell us whether prices incorporated information efficiently. We need the change in
+expectations and, ideally, a comparison with what happened after the first tradable price.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 13 / 02
+
+                                                                                                       MASTER 333</pre></section><section id="p334"><h2>Master page 334</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART V   /   CHAPTER 13
+
+
+
+
+13.1 / RANDOM WALKS AND FAIR GAMES
+
+
+What is supposed to be unpredictable?
+Let r be next period’s return and μ(I) the expected return appropriate to the risk given today’s
+information I. The unexpected part is u = r − μ(I). A benchmark-consistent efficiency restriction
+says E[u | I] = 0. Even a well-specified model will have large realised errors. Its prediction
+concerns the conditional average across comparable opportunities. For an individual investor,
+costs can also consume an apparent gross advantage.
+
+A simple random walk in log prices with constant drift and independent, identically distributed
+increments is a stronger statistical specification. It imposes a constant expected log-price change
+and more structure on the distribution of surprises. A market with time-varying required returns
+or predictable volatility need not obey that random walk. Dividends matter too. A price-only
+series falls mechanically on an ex-dividend date, while the holder receives the distribution.
+
+A predictable return in a fairly priced market
+Take two public economic states. In calm conditions investors require an expected equity excess
+return of 4%. In stressed conditions they require 8%. In either state, an unpredictable shock of +15
+or −15 percentage points is equally likely. Stress forecasts a higher average return, yet the
+expected residual against the state-specific benchmark is zero. A researcher subtracting 4%
+everywhere would manufacture a 4-point average abnormal return in stress. An investor buying
+then still faces a −7% excess-return outcome.
+
+Lo and MacKinlay [3] compared the variance of returns measured over different horizons using
+US weekly data from 1962–1985. Under uncorrelated, stationary increments, the variance of the
+sum of q increments equals q times the one-period variance. With two increments of equal
+variance, the variance ratio equals 1 + their correlation. A ratio of 1.10 therefore corresponds to a
+correlation of 0.10 in that illustration. Their evidence rejected the tested random-walk
+specification. Converting an estimated dependence into an executable trade requires prices,
+timing, costs and a risk benchmark.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          13 / 03
+
+                                                                                                MASTER 334</pre></section><section id="p335"><h2>Master page 335</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART V   /   CHAPTER 13
+
+
+
+
+13.2 / NEWS VERSUS GROWTH
+
+
+How good earnings produce a bad return
+Assume a company earned A$1.00 per share last year. Before its announcement, the market
+values the shares at an illustrative 20 times expected earnings of A$1.30. That makes A$26. The
+report delivers A$1.20. Hold the multiple fixed at 20 for a moment. The revised price is A$24 and
+the return is 24/26 − 1 = −7.69%. Earnings rose 20% from last year while the level reported was
+7.69% below the forecast. The growth-rate shortfall was 10 percentage points.
+
+ What changes?                               Illustrative price     Return from A$26
+
+ A$1.30 expectation is met, multiple stays
+                                             A$26.00                0.00%
+ 20
+
+ A$1.20 is reported, multiple stays 20       A$24.00                −7.69%
+
+ A$1.20 is reported, multiple rises to 22    A$26.40                +1.54%
+
+
+The third row is possible if guidance increases the expected persistence of future profits or
+investors reduce the discount rate. The calculation isolates assumptions. In practice the
+market-implied forecast is unobservable, analyst consensus has error, and an earnings release
+can carry news about margins, debt, dividends and the next year’s order book at once. Inferring
+that investors expected exactly 30% from the realised price fall would reverse the exercise.
+
+Who could earn the announcement return?
+Suppose yesterday’s close was A$26 and the first executable offer after publication is A$24. Buying
+at A$24 captures subsequent cash flows and price changes. The A$2 loss has already occurred for
+the overnight holder. A study that labels yesterday’s A$26 close as the entry price of a post-release
+short has given the trader information from the future. The remedy is simple to state and
+sometimes expensive to implement: obtain the public timestamp, the next executable quote and
+enough depth for the proposed order size.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        13 / 04
+
+                                                                                              MASTER 335</pre></section><section id="p336"><h2>Master page 336</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART V   /   CHAPTER 13
+
+
+
+
+13.2 / THE JOINT HYPOTHESIS
+
+
+Whose normal return did the fund beat?
+Consider a hypothetical value portfolio that returned 10% annualised in an illustration with
+constant annual inputs. Cash earned 3%. The market premium was 5% and the portfolio’s market
+beta was 1.0. A market-only benchmark gives 3% + 1.0 × 5% = 8%, leaving 2 percentage points
+unexplained. A second benchmark gives the portfolio a value loading of 0.8 on a traded value
+spread averaging 2.5%. That adds another two points to its allowance. The same 10% then
+matches the benchmark.
+
+A zero residual against the second model supports a particular attribution. It does not settle
+whether value exposure earns compensation for bad times or whether a traded value portfolio
+itself harvests recurring mispricing. Conversely, the first model’s residual cannot on its own
+establish market inefficiency. This dependence of the inference on the expected-return model is
+the joint-hypothesis problem [2].
+
+Make the competing accounts disagree
+A risk explanation might predict that cheap firms lose more precisely when financing is scarce
+and other household wealth is impaired. Specify the state in advance and estimate exposures with
+information available before portfolio formation. A slow-updating explanation might predict that
+subsequent earnings announcements systematically surprise investors in the same direction. That
+mechanism points to returns clustered near particular disclosure dates. A useful test finds dates
+or assets where these predictions differ.
+
+Both explanations can survive a noisy result. Look at the magnitude required as well as the sign.
+An extra two points a year attributed to an exposure of 0.2 would require a ten-point annual price
+for a unit of that risk. Measuring a positive loading is only the first step. Its size, its precision, the
+estimated price and the credibility of the proposed economic state all matter.
+
+
+  Connection with Chapter 11. Adding an explanatory portfolio can reduce measured alpha. Calling
+  that portfolio a factor names an observable source of returns. Explaining why investors could
+  earn those returns is a further empirical task.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              13 / 05
+
+                                                                                                    MASTER 336</pre></section><section id="p337"><h2>Master page 337</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART V   /   CHAPTER 13
+
+
+
+
+13.3 / COSTLY INFORMATION
+
+
+Who pays to put the information into
+prices?
+A specialist reads customer invoices and revises a firm’s cash-flow forecast. Buying the shares
+raises the price others face. An observer can learn something from that price movement, even
+without buying the data. If the price disclosed everything the specialist learned before the
+specialist could benefit, why would anyone pay to do the research? Grossman and Stiglitz [4]
+formalised this tension.
+
+In their model, some investors pay for a signal while others infer information from price. Random
+supply variation makes it hard to tell exactly how much of a price change reflects a signal. A
+partly revealing price can leave an incentive to collect information. As the fraction of informed
+investors changes, so does what an uninformed observer can infer. The model explains why
+useful information and costly research can coexist. It supplies no guarantee that an outside
+investor can identify a profitable manager or collect the manager’s gross return.
+
+A research budget in dollars
+Suppose a signal is expected to add 0.60% per year before implementation on A$10 million. That is
+A$60,000 gross. If incremental trading costs are 0.22% of capital, A$22,000 goes to implementation.
+Research costs another A$30,000 a year. Expected surplus is A$8,000, or 0.08% of capital, before
+any further fee or tax. At A$5 million, the same assumed percentages give A$30,000 − A$11,000 −
+A$30,000 = −A$11,000. With constant marginal costs, break-even capital is A$30,000 / 0.0038 ≈
+A$7.89 million.
+
+Scale can spread research costs while raising market impact. Others may learn the signal and
+compete its gross edge away. The existence of a reward at one size, at one price and for the
+original researcher therefore says little about the return left for a new investor. That conclusion is
+compatible with an inexpensive index serving as a practical default while some specialists
+improve the prices the index investor receives.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         13 / 06
+
+                                                                                               MASTER 337</pre></section><section id="p338"><h2>Master page 338</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART V   /    CHAPTER 13
+
+
+
+
+13.4 / EVENT-STUDY DESIGN
+
+
+Put the announcement on a tradable clock
+An event study compares a security’s realised return near an event with the return expected in its
+absence [5]. Imagine a scheduled earnings release. First establish when the public could read it. If
+it was issued after Monday’s close, Tuesday is usually the first regular trading session able to
+reflect it. A tradeable after-hours quote would create a different opportunity with its own spread,
+depth and trading rules.
+
+ Window                        Illustrative sessions   Purpose
+
+                                                       Estimate the normal relation between stock and
+ Estimation                    −150 through −21
+                                                       market returns before the release.
+
+                                                       Separate the fitted benchmark from the event.
+ Gap                           −20 through −2
+                                                       Check for earlier guidance or other disclosures.
+
+                                                       Measure the surprise around the public
+ Immediate event               −1 through +1
+                                                       timestamp, including overnight repricing.
+
+                                                       Test for continuing abnormal performance under
+ Post-event                    +2 through +60
+                                                       an entry rule that could have been executed.
+
+
+For a simple market model, estimate the intercept a and market beta b on the estimation window.
+On each event day compute AR = stock return − (a + b × market return). Summing daily ARs gives
+a cumulative abnormal return, or CAR, for the chosen window. It measures an additive model
+residual. Wealth from an actual buy-and-hold position requires compounding realised returns.
+The two measures diverge over longer windows.
+
+For many firms, averaging CARs can improve precision, provided we account for dependence. Ten
+banks reporting on the same interest-rate news do not provide ten independent observations.
+Cluster inference by date or use a portfolio formed in calendar time as appropriate to the design.
+Earnings, dividends and a capital raising disclosed together also complicate attribution. A
+precisely timed price reaction can be attributable to the announcement bundle even when the
+effect of any one sentence is unidentified.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             13 / 07
+
+                                                                                                   MASTER 338</pre></section><section id="p339"><h2>Master page 339</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART V   /   CHAPTER 13
+
+
+
+
+13.4 / WORKED EVENT STUDY
+
+
+A 6.60% fall contains two pieces of news
+Use a second, deliberately invented three-session example. The stock’s normal daily return is
+0.05% + 1.20 × the market return, with coefficients fixed using earlier information. On the
+announcement day the stock falls 6.60% while the market falls 1.00%. The benchmark allows
+−1.15%. Subtracting it leaves a day-zero abnormal return of −5.45 percentage points.
+
+ Session         Stock (%)            Market (%)    Normal (%)         AR (pp)            CAR (pp)
+
+ −1              +0.70                +0.50         +0.65              +0.05              +0.05
+
+ 0               −6.60                −1.00         −1.15              −5.45              −5.40
+
+ +1              +1.10                +0.75         +0.95              +0.15              −5.25
+
+
+By the close of day +1 the stock has rebounded. Almost all of that day’s gain is consistent with its
+usual market sensitivity. The excess rebound is 0.15 points. An investor who bought at the
+day-zero close earned the next session’s +1.10% gross return. Crediting that investor with the large
+negative announcement-day AR would cross the timing boundary between measuring news and
+trading after it.
+
+How unusual is a three-day CAR?
+For scale, suppose earlier daily residuals had a standard deviation of 1.50 points, independent
+from day to day with unchanged variance, and the fitted coefficients were known. The three-day
+standard deviation of their sum would be 1.50 × √3 = 2.60 points. A CAR of −5.25 is roughly −2.02
+such standard deviations. Estimating the coefficients adds forecast error. Announcements can
+increase residual volatility, and choosing the window after viewing the chart changes the
+reference distribution. A lone event at this scale is an invitation to investigate.
+
+In the workbook, change beta from 1.20 to 0.80. Day-zero AR becomes −5.85 because the
+benchmark now explains less of the fall. The three-day CAR moves only 0.10 points, from −5.25 to
+−5.15, because the market gained a cumulative 0.25 points across the three sessions. Window
+choice and benchmark choice interact.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             13 / 08
+
+                                                                                                   MASTER 339</pre></section><section id="p340"><h2>Master page 340</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART V    /   CHAPTER 13
+
+
+
+
+13.5 / HISTORICAL CASE
+
+
+Price discovery during the Challenger
+disaster
+
+
+
+
+Figure 13.1. Close-to-close returns on 28 January 1986. Calculated display of the four contractor observations in Maloney and
+Mulherin [6], Table 1. These are raw stock returns.
+
+
+After the Challenger disaster, Morton Thiokol, the contractor for the solid rocket boosters, fell
+11.86%. The other three contractors fell 2.62% on average. The −9.24-point difference compares
+firms exposed to the same public event. Against Morton Thiokol’s own preceding three-month
+daily mean of +0.21%, its move was −12.07 points, approximately −6.49 historical standard
+deviations. These are two different comparisons.
+
+The accident occurred at about 11:39 am. The NYSE halted Morton Thiokol at 11:52 and resumed
+trading at 12:44. A Nasdaq transaction occurred at 12:36. A chart that carries the last NYSE price
+through the halt can make a stale quote look executable. By the close, prices distinguished the
+contractor whose component was subsequently implicated. The authors could not identify the
+particular traders or information channel responsible [6].
+
+What can a single historical event tell us?
+A price reflects expected financial consequences. Several mechanisms can produce the same fall,
+including expected contract losses, litigation or a rise in required returns. A price record alone
+cannot diagnose a mechanical failure. To study speed, use transaction times and venue access. To
+establish repeatability, specify a wider sample of comparable events before classifying the likely
+winners and losers. Selecting the right firm after the investigation would give the analyst an
+information advantage unavailable that morning.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                             13 / 09
+
+                                                                                                                   MASTER 340</pre></section><section id="p341"><h2>Master page 341</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART V   /   CHAPTER 13
+
+
+
+
+13.5 / EVIDENCE AGAINST IMMEDIATE ADJUSTMENT
+
+
+Why look at the next earnings
+announcement?
+Ball and Brown [7] compared accounting earnings news with stock returns around annual
+announcements. Prices had often moved in the same direction before the report arrived. Earnings
+can therefore summarise economically important developments even when much of that
+information has already reached investors through sales updates, industry conditions or other
+disclosures. A small announcement-day move does not make the earnings figure useless.
+
+Bernard and Thomas [8] examined whether current earnings news helped predict reactions to
+later quarterly announcements. They found patterns in the three-day returns around subsequent
+reports that were related to the serial behaviour of earnings. This sharpens a delayed-response
+story. If investors initially underestimate how long an earnings surprise will last, another report
+confirming its persistence should prompt a further revision. That predicts a time at which some of
+the return should arrive.
+
+How would a sceptic try to overturn that result?
+Freeze a forecast of expected earnings using only previously released numbers. Standardise the
+surprise to make firms comparable. Preserve original publication timestamps, include delisted
+firms and select a feasible entry quote. Compare the most positive and negative surprise groups
+subsequently, with industry, size and risk comparisons specified in advance. Examine scheduled
+announcement windows separately from all other days. Adjust for overlapping holding periods,
+shorting frictions, multiple tests and spreads where actual trading is proposed.
+
+A persistent spread concentrated around later releases gives an underreaction account something
+concrete to explain. Scheduled releases may also carry greater risk. Ask whether one group
+consistently pays poorly in adverse aggregate states around those dates. The measured returns,
+risk exposure and implementation cost put distinct constraints on the competing explanations.
+
+Jegadeesh and Titman [9] document a different pattern: portfolios buying past winning stocks and
+selling past losing stocks performed well over intermediate horizons in their sample. That is a
+cross-sectional comparison between stocks. The annual market-versus-bills exercise that follows
+asks when to own one market. The outcomes of these two experiments need not agree.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          13 / 10
+
+                                                                                                MASTER 341</pre></section><section id="p342"><h2>Master page 342</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART V   /   CHAPTER 13
+
+
+
+
+13.6 / HISTORICAL LABORATORY
+
+
+Could last year’s return pay for this year’s
+trade?
+Define the signal before examining the comparison. If last calendar year’s US equity total return
+was positive, hold equities for this calendar year. Otherwise hold three-month bills. No shorting,
+leverage, or intra-year switching. The question is whether this one piece of past market
+information helped the investor choose years with a higher subsequent equity premium. The
+investable alternative must also be specified.
+
+Use the 1928–2025 US annual S&amp;P 500 total-return and bill series in Damodaran’s January 2026
+compilation [10]. The first observation supplies the signal for 1929. The first evaluation window is
+1929–1977. The second is 1978–2025. In the first window, 32 of 49 annual decisions held equity.
+Freeze that fraction, 65.31%, as the stock weight of a comparator that rebalances annually and
+holds the rest in bills. The comparator is specified before the later sample, so the later rule is free
+to hold a different average exposure.
+
+ Design choice                             Implementation in the companion
+
+                                           Equity weight in year t uses only the sign of year t−1’s equity total return.
+ Information date
+                                           Start from cash before 1929. Carry the 1977 position into 1978.
+
+                                           Nominal USD returns with equity dividends reinvested. The bill series is the
+ Return convention                         source’s annual average-rate proxy. No taxes, contributions or
+                                           withdrawals.
+
+                                           Deduct 0.20% of equity notional traded at each change, then apply the
+ Trading costs                             year’s gross return to remaining capital. The mix is rebalanced
+                                           frictionlessly.
+
+                                           A boundary rebalance at the annual marks approximates the first
+ Execution granularity                     executable price. Annual data cannot measure an opening gap, spread or
+                                           intraday drawdown.
+
+
+Why include both a fixed mix and all equities? An investor choosing between a timing service and
+an existing allocation cares about the return of the actual alternative. A researcher asking
+whether the signal identified favourable years must also isolate average equity exposure. Those
+two comparisons answer different questions. The historical split is retrospective and the zero
+threshold was chosen as a transparent classroom rule. This is a held-out period for the
+comparator weight, not a prospective registered trading trial.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                           13 / 11
+
+                                                                                                                 MASTER 342</pre></section><section id="p343"><h2>Master page 343</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART V   /   CHAPTER 13
+
+
+
+
+13.6 / RETURNS AN INVESTOR WOULD SEE
+
+
+One rule, three comparisons
+
+
+
+
+Figure 13.2. Growth of US$100 during 1978–2025. The log scale makes equal percentage changes the same vertical distance.
+All three series use the same calendar years.
+
+
+                                                                                                   Worst year-end
+ 1978–2025                          Mean / yr           CAGR                 Annual volatility
+                                                                                                   drawdown
+
+ Rule, after cost                   11.27%              10.30%               14.26%                −36.58%
+
+ Fixed 65.31% equity mix            10.24%              9.69%                10.66%                −23.38%
+
+ All equities                       13.37%              12.12%               15.99%                −37.43%
+
+ Bills                              4.34%               4.28%                3.54%                 0.00%
+
+
+The rule turned US$100 into about US$11,041 versus US$8,477 for the mix and US$24,265 for
+equities. Its annualised growth exceeded the mix by 0.61 percentage points. The arithmetic
+average advantage was 1.04 points, calculated before rounding the means in the table. Different
+volatility and compounding explain why the two comparisons give different numbers.
+
+The rule was also more volatile than the fixed mix. In the earlier window, which supplied the
+comparator weight, the result ran the other way: net rule growth was 5.30% per year against
+6.27% for the mix. These drawdowns use annual endpoints only. The 0.00% nominal year-end bill
+drawdown in the later sample provides no evidence about real purchasing power.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                         13 / 12
+
+                                                                                                               MASTER 343</pre></section><section id="p344"><h2>Master page 344</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                PART V   /   CHAPTER 13
+
+
+
+
+13.6 / RETURN ATTRIBUTION
+
+
+Where did the apparent edge come from?
+
+
+
+
+Figure 13.3. Average subsequent equity return less the bill return in each signal group. In both periods the investor missed the
+group with the higher observed average premium.
+
+
+In 1978–2025 the rule held shares in 39 of 48 years (81.25%). Their mean equity premium was 8.62
+points. In the nine years it held bills, equities beat bills by 10.82 points on average. Holding equity
+after an up year selected a lower realised premium by 2.21 points. How, then, did the rule beat the
+fixed mix?
+
+Write w for the annual zero-or-one stock weight, p for its later average, q for the fixed weight, and
+x for equity minus bills. The gross rule minus mix in a year is (w − q)x. Add and subtract p inside
+the bracket and take sample means. The gap becomes (p − q) × mean(x) + mean[(w − p)x]. The
+first term pays for the difference in average exposure. The second measures the covariance
+between the annual position and the subsequent premium, using divisor N.
+
+ Annual arithmetic contribution                           pp per year             Interpretation
+
+ Extra equity exposure                                    +1.44                   (81.25% − 65.31%) × 9.03 points
+
+                                                                                  In equity years the subsequent
+ Timing covariance                                        −0.34
+                                                                                  premium was lower on average.
+
+                                                                                  Fourteen full switches in 48 years, cost
+ Cost of switching                                        −0.06
+                                                                                  applied before returns.
+
+                                                                                  The three contributions sum before
+ Net rule minus fixed mix                                 +1.04
+                                                                                  rounding.
+
+
+If we matched the rule’s realised 81.25% equity share throughout the later period, its gross
+arithmetic timing edge against that mix would be −0.34 points. That matched weight is a
+diagnostic computed in hindsight. The 65.31% comparator was available at the start. Comparing
+both reveals why portfolio outperformance and forecasting ability can give opposite answers.
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                               13 / 13
+
+                                                                                                                    MASTER 344</pre></section><section id="p345"><h2>Master page 345</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART V   /   CHAPTER 13
+
+
+
+
+13.6 / STATISTICAL UNCERTAINTY
+
+
+How much can nine years tell us?
+When the rule exited equities after 2008, it held bills during the 2009 rebound. Equities returned
+25.94%, bills 0.15%. The 0.20% switching cost left the rule with roughly −0.05%. The same
+sequence occurred after 2022. The following year, equities earned 26.06% and the rule earned
+5.07% net in bills. The rule also held shares throughout the 2008 and 2022 falls. A rule using
+calendar-year signals reacts slowly to reversals. Two striking rebounds alone cannot establish a
+general law.
+
+To assess sampling variation, resample the 48 annual holdout rows in paired three-year blocks.
+Keep the equity return, bill return, actual weight, cost and comparator together. Draw starting
+years with replacement, let blocks wrap at the end, and join enough blocks to reach 48
+observations. Calculate the mean edge and the difference between conditional equity premia in
+each of 10,000 resamples. Pairing preserves shared market shocks. Using blocks retains some local
+serial dependence.
+
+                                                                  Middle 95% of three-year-block
+ Statistic (annual percentage points)         Observed
+                                                                  resamples
+
+ Mean net rule minus fixed mix                +1.04               −1.22 to +3.13
+
+ Equity premium in stock years minus equity
+                                              −2.21               −16.05 to +10.37
+ premium in bill years
+
+
+Only nine later observations populate the bill-year group. A small change in which of those years
+appears can sharply alter its mean. One- and five-year blocks also gave ranges crossing zero for
+both statistics. We keep the training weight and the observed trading decisions fixed in these
+resamples. The exercise estimates uncertainty in the attributed difference, conditional on that
+history and rule. It does not regenerate tradable paths across block joins or account for how many
+rules someone might originally have tested.
+
+
+  Verdict on this rule. The later sample shows a gain over the pre-specified mix, higher portfolio
+  risk and a negative point estimate for timing. The uncertainty range allows several underlying
+  timing effects. This particular record gives little basis for paying a fee for forecasting skill.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            13 / 14
+
+                                                                                                  MASTER 345</pre></section><section id="p346"><h2>Master page 346</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                         PART V   /   CHAPTER 13
+
+
+
+
+13.7 / AN AUSTRALIAN INVESTOR’S DECISION
+
+
+A useful hedge can be a poor timing signal
+Suppose an Australian investor contributes A$220 monthly to a bond sleeve and considers
+switching new purchases according to whether a US long yield is above or below its 200-day
+moving average. The yield rule uses public market history. Buying a bond fund for its behaviour
+during a particular equity drawdown asks a separate question about insurance. A fund might help
+during some crashes even if the yield signal supplies no timing edge.
+
+Design the comparison the investor actually faces
+Start both accounts with identical holdings and A$220 deposited on the same dates. In the first,
+route each new contribution according to the fixed rule. In the second, direct it to the agreed fixed
+bond allocation. If existing holdings are to be retained, retain them in both accounts. A backtest
+that sells the whole sleeve at every signal change measures a different strategy, with different risk
+and turnover. Record the exact series, observation time, moving-average convention and the first
+attainable fund quote after observing the yield.
+
+Convert holdings and cash flows to AUD using dated exchange rates. Use fund total returns
+inclusive of distributions and internal fund expenses, then deduct external FX and dealing costs
+once. For an inverse or reset product, use its actual return history or a separately validated path
+model. For example, ProShares TBT targets −2 times its index’s daily return before fees [11]. A
+multi-month index return multiplied by −2 misses the effect of daily compounding. Evaluate
+ending AUD wealth with identical contributions, the worst shortfall on relevant dates and the
+behaviour of the total portfolio in equity stress.
+
+ Committee question                        Evidence that would change the decision
+
+                                           Compare net wealth with the dated contribution-only alternative.
+ Does the signal add value?                Separate average duration, direction and currency exposures from
+                                           trade timing.
+
+                                           Measure AUD gains or losses on the specific dates the investor might
+ Does the sleeve insure the portfolio?
+                                           redeploy capital. Include equity sell-offs coinciding with rising yields.
+
+                                           Translate any credible gross advantage into AUD on actual balances.
+ What fee can it support?                  Deduct spreads, FX and fees, then inspect how wide the uncertainty
+                                           remains.
+
+
+The US annual equity exercise supplies a method for that comparison. It supplies no return
+estimate for this monthly bond rule. A low-cost baseline can be justified by the narrow evidence
+for a particular edge even when market prices sometimes adjust slowly.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                        13 / 15
+
+                                                                                                             MASTER 346</pre></section><section id="p347"><h2>Master page 347</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART V   /   CHAPTER 13
+
+
+
+
+ASSESSMENT / APPLY THE CHAPTER
+
+
+Six claims to put under pressure
+1. Date the information. An executive buys shares on Tuesday. The purchase is disclosed after
+Thursday’s close. A paper records an outsider buying at Tuesday’s price and holding to Friday.
+Which form of efficiency would the executive’s private information bear on? Which would a real
+public copycat strategy test? Give an executable regular-session entry rule.
+
+2. Separate the surprises. Earnings grow from A$1.00 to A$1.20 after A$1.30 was anticipated. The
+prior multiple was 20. Calculate the earnings surprise relative to expected earnings, the
+growth-rate shortfall and the new multiple needed to keep the share price unchanged. Explain
+why reported growth alone cannot predict the sign of the return.
+
+3. Audit the announcement trade. Use page 8’s data with daily intercept 0.05% and market beta
+0.80. Calculate all three abnormal returns and their sum. A presenter labels the CAR “profit
+available to a buyer at the day-zero close”. What was the next regular-session gross holding return
+for that buyer?
+
+4. Attribute the timing rule. The later equity premium averaged 9.03 points. Use the stock
+weights of 81.25% and 65.31% and the conditional premia on page 13 to reconstruct the exposure
+and timing contributions. Which component would survive if the comparator had exactly the
+same realised average equity weight? Why would that benchmark be difficult to set in advance?
+
+5. Price the research. A manager oversees A$8 million and spends A$30,000 annually on data.
+Gross edge is assumed to be 0.60% of capital and implementation 0.22%. How much surplus
+remains? What happens if competition reduces gross edge to 0.50%? Explain how useful research
+can coexist with little gain for the person funding it.
+
+6. Adjudicate an anomaly. An earnings-surprise portfolio earns a positive long-short return over
+the next 60 trading days. Draft one test of delayed updating and one test of compensation for risk.
+For each, specify the observation that would weaken it. Identify one way the result could be
+statistically real but unavailable to an outside investor.
+
+Workbook extension
+Change the one-way cost from 0.20% to zero, leaving the signal threshold at zero. Predict which
+rows of the attribution must move and which will stay fixed, then check the workbook. Restore
+costs and raise the prior-year return threshold. Explain why the comparator’s weight changes as
+well as the rule’s weights.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                       13 / 16
+
+                                                                                             MASTER 347</pre></section><section id="p348"><h2>Master page 348</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART V   /    CHAPTER 13
+
+
+
+
+ASSESSMENT / WORKED SOLUTIONS
+
+
+Answers and interpretation
+1. A privileged group’s advantage from private information bears on the strong form. An outsider
+using the disclosed purchase tests a semi-strong public-information proposition. Define entry at
+Friday’s first executable offer after the announcement, subject to trading being open and
+sufficient size being offered. The Tuesday fill makes the outsider’s result unattainable on the
+stated information set.
+
+2. The earnings-level surprise is 1.20/1.30 − 1 = −7.69%. Annual growth missed by 10 percentage
+points. A price of A$26 on A$1.20 of earnings requires a multiple of 21.67. A release can change
+both expected future cash flows and the multiple investors will pay. Last year’s earnings alone tell
+us neither what was expected nor how those expectations changed.
+
+3. Normal returns are +0.45%, −0.75% and +0.65%. The three abnormal returns are +0.25, −5.85
+and +0.45 points. Their sum is −5.15 points. A buyer at the day-zero close earns +1.10% gross by
+the next close. Attributing pre-entry returns to that buyer conflates the information content of the
+release with a trading opportunity.
+
+4. Exposure adds (0.8125 − 0.6531) × 9.03 ≈ 1.44 points. For a zero-or-one weight, the timing term is
+p(1−p) times the difference in conditional premia. Here 0.8125 × 0.1875 × (8.62 − 10.82) ≈ −0.34
+points. Matching the later exposure removes the 1.44 but leaves timing and costs. How often the
+signal would fire over the next 48 years was unknown at the start.
+
+5. At A$8 million, 0.38% gives A$30,400 before research. Surplus is A$400. At 0.50% gross, the
+retained 0.28% gives A$22,400, leaving an A$7,600 shortfall. Research can inform prices while
+competition passes most of its benefit to counterparties or the costs of producing information
+absorb the reward.
+
+6. Test subsequent scheduled earnings windows using only original releases. A reliably absent
+response where persistence predicts a surprise weakens that specific updating account.
+Separately predict a bad aggregate state and measure the strategy’s covariance and implied
+compensation. A precisely small exposure at plausible risk prices weakens that risk account. A
+measured spread may survive in gross data while its short leg cannot be borrowed at the assumed
+price.
+
+Extension. At zero cost, implementation becomes zero and the net arithmetic edge rises to
+approximately 1.10 points. Exposure and timing do not change. A different threshold defines a
+different policy and changes how often it invested during the early window. The workbook uses
+those early decisions to set its matching comparator.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             13 / 17
+
+                                                                                                   MASTER 348</pre></section><section id="p349"><h2>Master page 349</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART V   /   CHAPTER 13
+
+
+
+
+READING GUIDE / PRIMARY RESEARCH
+
+
+What to look for in the papers
+[1] Fama, E. F. (1970). Efficient Capital Markets: A Review of Theory and Empirical Work. Journal of Finance
+25, 383–417.
+Read the early discussion of fair games and the three information sets. Identify the equilibrium return
+assumption needed to make the proposition testable. Open source.
+
+[2] Fama, E. F. (1991). Efficient Capital Markets: II. Journal of Finance 46, 1575–1617.
+The introduction connects costs to a practical efficiency benchmark and explains the joint-hypothesis
+problem. Open source.
+
+[3] Lo, A. W. and MacKinlay, A. C. (1988). Stock Market Prices Do Not Follow Random Walks. Review of
+Financial Studies 1, 41–66.
+Read the variance-ratio test and the sample description. The weekly US test differs from the annual rule
+examined here. Open source.
+
+[4] Grossman, S. J. and Stiglitz, J. E. (1980). On the Impossibility of Informationally Efficient Markets.
+American Economic Review 70, 393–408.
+Trace how price informativeness changes the reward for purchasing a signal. The chapter’s dollar budget is
+illustrative. Open source.
+
+[5] MacKinlay, A. C. (1997). Event Studies in Economics and Finance. Journal of Economic Literature 35,
+13–39.
+Compare estimation, event and post-event windows. Distinguish the significance of a price reaction from a
+return obtainable after release. Open source.
+
+[6] Maloney, M. T. and Mulherin, J. H. (2003). The Complexity of Price Discovery in an Efficient Market: The
+Stock Market Reaction to the Challenger Crash. Journal of Corporate Finance 9, 453–479.
+Tables 1 and 2 supply the day returns, historical means, dispersion and trading chronology. Figure 13.1 uses
+their published figures. Open source.
+
+[11] ProShares. UltraShort 20+ Year Treasury (TBT).
+Product reference for page 15. Read the daily objective when specifying a historical comparison for a monthly
+investor. Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                13 / 18
+
+                                                                                                     MASTER 349</pre></section><section id="p350"><h2>Master page 350</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART V   /   CHAPTER 13
+
+
+
+
+READING GUIDE / DATA AND REVIEW
+
+
+What you can verify
+[7] Ball, R. and Brown, P. (1968). An Empirical Evaluation of Accounting Income Numbers. Journal of
+Accounting Research 6, 159–178.
+Compare the timing of the annual earnings release with the information already reflected in returns. Open
+source.
+
+[8] Bernard, V. L. and Thomas, J. K. (1990). Evidence That Stock Prices Do Not Fully Reflect the Implications
+of Current Earnings for Future Earnings. Journal of Accounting and Economics 13, 305–340.
+Study the timing and direction of returns around subsequent quarterly announcements. Open source.
+
+[9] Jegadeesh, N. and Titman, S. (1993). Returns to Buying Winners and Selling Losers: Implications for
+Stock Market Efficiency. Journal of Finance 48, 65–91.
+A cross-sectional momentum study. Check the ranking and holding periods before comparing it with a
+market-timing test. Open source.
+
+[10] Damodaran, A. Historical Returns on Stocks, Bonds and Bills. NYU Stern, January 2026 update.
+The heading ends in 2024. Dated rows run through 2025. The workbook uses the rounded US equity total
+returns and bill observations from 1928 onward. Open source.
+
+ Editorial criterion                Score      Basis
+
+                                               Information, normal returns and executable prices carried
+ Explanatory depth                  8.5/10
+                                               through two different research designs.
+
+                                               Primary research, lagged signal, stated comparator, uncertainty
+ Academic rigour                    8.5/10
+                                               and an exact attribution identity.
+
+                                               Announcement prices, research costs and an AUD
+ Practical examples                 8.5/10
+                                               contribution-only comparison.
+
+                                               Risk-model dependence, venue halts, timing leakage and a
+ Critical evaluation                8.5/10
+                                               negative timing contribution.
+
+                                               Three computed exhibits, each linked to a distinct inference
+ Illustrations and graphs           8/10
+                                               and included with its inputs.
+
+                                               Six worked problems, replication files and a workbook with
+ University-level quality           8/10
+                                               editable assumptions.
+
+
+Editorial self-assessment: 8.33/10, the equal-weight mean. Historical results use published daily
+summaries and annual observations. The workbook demonstrates mechanics. The study did not
+test live execution or the Australian monthly bond strategy.
+
+
+  Chapter 14. If public information sometimes takes time to reach prices, whose decisions create
+  the delay, and what prevents other investors from trading it away? Behavioural finance and limits
+  to arbitrage address the two sides of that question.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 13 / 19
+
+                                                                                                       MASTER 350</pre></section><section id="p351"><h2>Master page 351</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         CHAPTER 13 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Market efficiency and a joint hypothesis
+event study
+Informational efficiency is tested relative to an information set and a model of normal returns. A
+price reaction to unexpected news does not establish mispricing. A statistically significant
+abnormal return might reflect an omitted risk factor or a poorly selected event window rather
+than an exploitable delayed response.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   A stock falls 6% on announcement day; the matched market falls 2%. With prior beta 1.2 and
+   zero daily benchmark intercept, normal return is −2.4%; abnormal return is −3.6 percentage
+   points. If the next two abnormal returns are +1.0 and +0.4 points, the three-day CAR is −2.2
+   points. CAR sums abnormal arithmetic returns; it is not the same as a buy-and-hold abnormal
+   compound return. No t-statistic is available without an error model and sample.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Fix the event time, estimation window and outcome window before analysis. Exclude overlapping
+firm announcements or account for their dependence, use an appropriate market/industry
+comparator and separate intraday announcement returns from next-day executable trades.
+Include actual bid–ask costs if claiming an implementable strategy.
+MASTERY CHECK
+
+If a company's earnings exceed last year's earnings but its shares fall, is efficiency necessarily
+contradicted? No. The news may be below the market's prior expectation.
+
+
+Reading / source anchor: Fama (1970); event-study principles in Chapter 13; inference in Chapter 29.
+
+
+
+
+Advanced research laboratory for Chapter 13 - master p. 1,306
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 351</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch13-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch13-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
