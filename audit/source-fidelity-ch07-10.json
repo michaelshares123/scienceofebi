@@ -1,0 +1,969 @@
+{
+  "method": "Exact decoded HTML pre text versus parsed PDF page text; visual fidelity not tested",
+  "records": [
+    {
+      "chapter": 7,
+      "sha": "f31f51bb3d88e9c486ee0dd886b080af0bcce48f",
+      "records": [
+        {
+          "page": 189,
+          "exact": true,
+          "sourceChars": 1490,
+          "webChars": 1490,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 190,
+          "exact": true,
+          "sourceChars": 1975,
+          "webChars": 1975,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 191,
+          "exact": true,
+          "sourceChars": 2896,
+          "webChars": 2896,
+          "figureTableMentions": [
+            "Figure 7.1"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 192,
+          "exact": true,
+          "sourceChars": 3399,
+          "webChars": 3399,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 193,
+          "exact": true,
+          "sourceChars": 1955,
+          "webChars": 1955,
+          "figureTableMentions": [
+            "Figure 7.2",
+            "Figure 7.3"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 194,
+          "exact": true,
+          "sourceChars": 2902,
+          "webChars": 2902,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 195,
+          "exact": true,
+          "sourceChars": 2415,
+          "webChars": 2415,
+          "figureTableMentions": [
+            "Figure 7.4",
+            "Figure 6"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 196,
+          "exact": true,
+          "sourceChars": 2774,
+          "webChars": 2774,
+          "figureTableMentions": [
+            "Figure 7.5",
+            "Figure 6"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 197,
+          "exact": true,
+          "sourceChars": 2758,
+          "webChars": 2758,
+          "figureTableMentions": [
+            "Figure 7.6"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 198,
+          "exact": true,
+          "sourceChars": 2831,
+          "webChars": 2831,
+          "figureTableMentions": [
+            "Figure 7.7"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 199,
+          "exact": true,
+          "sourceChars": 2993,
+          "webChars": 2993,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 200,
+          "exact": true,
+          "sourceChars": 2905,
+          "webChars": 2905,
+          "figureTableMentions": [
+            "Figure 7.8"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 201,
+          "exact": true,
+          "sourceChars": 2685,
+          "webChars": 2685,
+          "figureTableMentions": [
+            "Figure 7.9"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 202,
+          "exact": true,
+          "sourceChars": 2256,
+          "webChars": 2256,
+          "figureTableMentions": [
+            "Figure 7.10"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 203,
+          "exact": true,
+          "sourceChars": 3096,
+          "webChars": 3096,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 204,
+          "exact": true,
+          "sourceChars": 2754,
+          "webChars": 2754,
+          "figureTableMentions": [
+            "Figure 7.11"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 205,
+          "exact": true,
+          "sourceChars": 2627,
+          "webChars": 2627,
+          "figureTableMentions": [
+            "Figure 7.12"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 206,
+          "exact": true,
+          "sourceChars": 2656,
+          "webChars": 2656,
+          "figureTableMentions": [
+            "Figure 7.13"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 207,
+          "exact": true,
+          "sourceChars": 3204,
+          "webChars": 3204,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 208,
+          "exact": true,
+          "sourceChars": 2590,
+          "webChars": 2590,
+          "figureTableMentions": [
+            "Figure 7.14"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 209,
+          "exact": true,
+          "sourceChars": 2075,
+          "webChars": 2075,
+          "figureTableMentions": [
+            "Figure 7.15"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 210,
+          "exact": true,
+          "sourceChars": 2603,
+          "webChars": 2603,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 211,
+          "exact": true,
+          "sourceChars": 2277,
+          "webChars": 2277,
+          "figureTableMentions": [
+            "Figure 7.16"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 212,
+          "exact": true,
+          "sourceChars": 2591,
+          "webChars": 2591,
+          "figureTableMentions": [
+            "Figure 7.17"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 213,
+          "exact": true,
+          "sourceChars": 2611,
+          "webChars": 2611,
+          "figureTableMentions": [
+            "Figure 7.18"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 214,
+          "exact": true,
+          "sourceChars": 3249,
+          "webChars": 3249,
+          "figureTableMentions": [
+            "Figure 7.19"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 215,
+          "exact": true,
+          "sourceChars": 2467,
+          "webChars": 2467,
+          "figureTableMentions": [
+            "Figure 7.20"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 216,
+          "exact": true,
+          "sourceChars": 3194,
+          "webChars": 3194,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 217,
+          "exact": true,
+          "sourceChars": 3263,
+          "webChars": 3263,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 218,
+          "exact": true,
+          "sourceChars": 3103,
+          "webChars": 3103,
+          "figureTableMentions": [
+            "Figure 6"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 219,
+          "exact": true,
+          "sourceChars": 2769,
+          "webChars": 2769,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 220,
+          "exact": true,
+          "sourceChars": 1264,
+          "webChars": 1264,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 221,
+          "exact": true,
+          "sourceChars": 1814,
+          "webChars": 1814,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sha": "931cc340545998860be5a4d2aca2edd03d1253be",
+      "records": [
+        {
+          "page": 222,
+          "exact": true,
+          "sourceChars": 1179,
+          "webChars": 1179,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 223,
+          "exact": true,
+          "sourceChars": 1074,
+          "webChars": 1074,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 224,
+          "exact": true,
+          "sourceChars": 4068,
+          "webChars": 4068,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 225,
+          "exact": true,
+          "sourceChars": 4106,
+          "webChars": 4106,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 226,
+          "exact": true,
+          "sourceChars": 4186,
+          "webChars": 4186,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 227,
+          "exact": true,
+          "sourceChars": 3012,
+          "webChars": 3012,
+          "figureTableMentions": [
+            "Figure 1"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 228,
+          "exact": true,
+          "sourceChars": 2475,
+          "webChars": 2475,
+          "figureTableMentions": [
+            "Figure 2"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 229,
+          "exact": true,
+          "sourceChars": 2741,
+          "webChars": 2741,
+          "figureTableMentions": [
+            "Figure 3"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 230,
+          "exact": true,
+          "sourceChars": 3030,
+          "webChars": 3030,
+          "figureTableMentions": [
+            "Figure 4"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 231,
+          "exact": true,
+          "sourceChars": 3065,
+          "webChars": 3065,
+          "figureTableMentions": [
+            "Figure 5"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 232,
+          "exact": true,
+          "sourceChars": 2824,
+          "webChars": 2824,
+          "figureTableMentions": [
+            "Figure 6"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 233,
+          "exact": true,
+          "sourceChars": 4271,
+          "webChars": 4271,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 234,
+          "exact": true,
+          "sourceChars": 2296,
+          "webChars": 2296,
+          "figureTableMentions": [
+            "Figure 7"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 235,
+          "exact": true,
+          "sourceChars": 3526,
+          "webChars": 3526,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 236,
+          "exact": true,
+          "sourceChars": 1277,
+          "webChars": 1277,
+          "figureTableMentions": [
+            "Figure 8",
+            "Figure 9"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 237,
+          "exact": true,
+          "sourceChars": 2852,
+          "webChars": 2852,
+          "figureTableMentions": [
+            "Figure 10",
+            "Table 3"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 238,
+          "exact": true,
+          "sourceChars": 4327,
+          "webChars": 4327,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 239,
+          "exact": true,
+          "sourceChars": 2243,
+          "webChars": 2243,
+          "figureTableMentions": [
+            "Figure 11"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 240,
+          "exact": true,
+          "sourceChars": 3849,
+          "webChars": 3849,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 241,
+          "exact": true,
+          "sourceChars": 3027,
+          "webChars": 3027,
+          "figureTableMentions": [
+            "Figure 12"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 242,
+          "exact": true,
+          "sourceChars": 3319,
+          "webChars": 3319,
+          "figureTableMentions": [
+            "Figure 5"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 243,
+          "exact": true,
+          "sourceChars": 2848,
+          "webChars": 2848,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 244,
+          "exact": true,
+          "sourceChars": 2531,
+          "webChars": 2531,
+          "figureTableMentions": [
+            "Figure 13"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 245,
+          "exact": true,
+          "sourceChars": 2788,
+          "webChars": 2788,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 246,
+          "exact": true,
+          "sourceChars": 2018,
+          "webChars": 2018,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 247,
+          "exact": true,
+          "sourceChars": 1575,
+          "webChars": 1575,
+          "figureTableMentions": [
+            "Figure 14",
+            "Figure 15"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 248,
+          "exact": true,
+          "sourceChars": 3834,
+          "webChars": 3834,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 249,
+          "exact": true,
+          "sourceChars": 3068,
+          "webChars": 3068,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 250,
+          "exact": true,
+          "sourceChars": 2012,
+          "webChars": 2012,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sha": "a0d690d8472526984ed8f11debb74def79e58a7c",
+      "records": [
+        {
+          "page": 251,
+          "exact": true,
+          "sourceChars": 2524,
+          "webChars": 2524,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 252,
+          "exact": true,
+          "sourceChars": 3079,
+          "webChars": 3079,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 253,
+          "exact": true,
+          "sourceChars": 2751,
+          "webChars": 2751,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 254,
+          "exact": true,
+          "sourceChars": 2330,
+          "webChars": 2330,
+          "figureTableMentions": [
+            "Figure 9.1"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 255,
+          "exact": true,
+          "sourceChars": 3210,
+          "webChars": 3210,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 256,
+          "exact": true,
+          "sourceChars": 3095,
+          "webChars": 3095,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 257,
+          "exact": true,
+          "sourceChars": 2938,
+          "webChars": 2938,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 258,
+          "exact": true,
+          "sourceChars": 3173,
+          "webChars": 3173,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 259,
+          "exact": true,
+          "sourceChars": 3252,
+          "webChars": 3252,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 260,
+          "exact": true,
+          "sourceChars": 3080,
+          "webChars": 3080,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 261,
+          "exact": true,
+          "sourceChars": 2720,
+          "webChars": 2720,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 262,
+          "exact": true,
+          "sourceChars": 2500,
+          "webChars": 2500,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 263,
+          "exact": true,
+          "sourceChars": 2885,
+          "webChars": 2885,
+          "figureTableMentions": [
+            "Table 1",
+            "Figure 1"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 264,
+          "exact": true,
+          "sourceChars": 2967,
+          "webChars": 2967,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 265,
+          "exact": true,
+          "sourceChars": 2487,
+          "webChars": 2487,
+          "figureTableMentions": [
+            "Figure 9.2"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 266,
+          "exact": true,
+          "sourceChars": 2445,
+          "webChars": 2445,
+          "figureTableMentions": [
+            "Figure 9.3"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 267,
+          "exact": true,
+          "sourceChars": 2594,
+          "webChars": 2594,
+          "figureTableMentions": [
+            "Figure 9.4"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 268,
+          "exact": true,
+          "sourceChars": 3026,
+          "webChars": 3026,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 269,
+          "exact": true,
+          "sourceChars": 3048,
+          "webChars": 3048,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 270,
+          "exact": true,
+          "sourceChars": 2736,
+          "webChars": 2736,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 271,
+          "exact": true,
+          "sourceChars": 2731,
+          "webChars": 2731,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 272,
+          "exact": true,
+          "sourceChars": 3286,
+          "webChars": 3286,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 273,
+          "exact": true,
+          "sourceChars": 2477,
+          "webChars": 2477,
+          "figureTableMentions": [
+            "Table 5",
+            "Table 1",
+            "Figure 1"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 274,
+          "exact": true,
+          "sourceChars": 2460,
+          "webChars": 2460,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 275,
+          "exact": true,
+          "sourceChars": 3429,
+          "webChars": 3429,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 276,
+          "exact": true,
+          "sourceChars": 1826,
+          "webChars": 1826,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sha": "9430ead86cceffb0bdbd8e3df759abac4b985cc6",
+      "records": [
+        {
+          "page": 277,
+          "exact": true,
+          "sourceChars": 2596,
+          "webChars": 2596,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 278,
+          "exact": true,
+          "sourceChars": 4058,
+          "webChars": 4058,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 279,
+          "exact": true,
+          "sourceChars": 3231,
+          "webChars": 3231,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 280,
+          "exact": true,
+          "sourceChars": 2435,
+          "webChars": 2435,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 281,
+          "exact": true,
+          "sourceChars": 2284,
+          "webChars": 2284,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 282,
+          "exact": true,
+          "sourceChars": 2475,
+          "webChars": 2475,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 283,
+          "exact": true,
+          "sourceChars": 3457,
+          "webChars": 3457,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 284,
+          "exact": true,
+          "sourceChars": 3335,
+          "webChars": 3335,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 285,
+          "exact": true,
+          "sourceChars": 3282,
+          "webChars": 3282,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 286,
+          "exact": true,
+          "sourceChars": 3208,
+          "webChars": 3208,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 287,
+          "exact": true,
+          "sourceChars": 2222,
+          "webChars": 2222,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 288,
+          "exact": true,
+          "sourceChars": 2669,
+          "webChars": 2669,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 289,
+          "exact": true,
+          "sourceChars": 1698,
+          "webChars": 1698,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 290,
+          "exact": true,
+          "sourceChars": 3271,
+          "webChars": 3271,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 291,
+          "exact": true,
+          "sourceChars": 3663,
+          "webChars": 3663,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 292,
+          "exact": true,
+          "sourceChars": 2818,
+          "webChars": 2818,
+          "figureTableMentions": [
+            "Table 4",
+            "Figure 2"
+          ],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 293,
+          "exact": true,
+          "sourceChars": 779,
+          "webChars": 779,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        },
+        {
+          "page": 294,
+          "exact": true,
+          "sourceChars": 1980,
+          "webChars": 1980,
+          "figureTableMentions": [],
+          "visualStatus": "Not visually verified; source text only"
+        }
+      ]
+    }
+  ]
+}
