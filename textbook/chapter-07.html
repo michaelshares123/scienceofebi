@@ -1342,4 +1342,161 @@ design.
 Advanced research laboratory for Chapter 07 - master p. 1,300
 
 
-TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 221</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch07-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch07-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 221</pre></section></div><section id="restored-lab"><h2>Advanced research laboratory — master page 1300</h2><p>Hypothetical original inputs. Chart redrawn from published values, not an extracted original figure.</p><p><strong>Equation:</strong> σₚ² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂σ₁σ₂ρ</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><caption>Original numerical exhibit</caption><thead><tr><th style="padding:8px;border:1px solid #94a3b8">Correlation</th><th style="padding:8px;border:1px solid #94a3b8">Portfolio volatility (%)</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-0.8</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">8.65</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-0.4</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">11</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">12.92</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0.4</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">14.6</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0.8</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">16.1</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">1</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">16.8</td></tr></tbody></table></div><figure><svg viewBox="0 0 400 220" role="img" aria-label="Portfolio volatility (%) by Correlation" style="width:100%;max-width:600px"><line x1="40" x2="370" y1="175" y2="175" stroke="currentColor" opacity=".5"/><polyline points="65,97.76785714285714 119,76.78571428571429 173,59.642857142857146 227,44.64285714285715 281,31.249999999999993 335,25" fill="none" stroke="#0d9488" stroke-width="2"/><circle cx="65" cy="97.76785714285714" r="4" fill="#0d9488"/><text x="65" y="88.76785714285714" text-anchor="middle" font-size="11" fill="currentColor">8.65</text><text x="65" y="198" text-anchor="middle" font-size="11" fill="currentColor">-0.8</text><circle cx="119" cy="76.78571428571429" r="4" fill="#0d9488"/><text x="119" y="67.78571428571429" text-anchor="middle" font-size="11" fill="currentColor">11</text><text x="119" y="198" text-anchor="middle" font-size="11" fill="currentColor">-0.4</text><circle cx="173" cy="59.642857142857146" r="4" fill="#0d9488"/><text x="173" y="50.642857142857146" text-anchor="middle" font-size="11" fill="currentColor">12.92</text><text x="173" y="198" text-anchor="middle" font-size="11" fill="currentColor">0</text><circle cx="227" cy="44.64285714285715" r="4" fill="#0d9488"/><text x="227" y="35.64285714285715" text-anchor="middle" font-size="11" fill="currentColor">14.6</text><text x="227" y="198" text-anchor="middle" font-size="11" fill="currentColor">0.4</text><circle cx="281" cy="31.249999999999993" r="4" fill="#0d9488"/><text x="281" y="22.249999999999993" text-anchor="middle" font-size="11" fill="currentColor">16.1</text><text x="281" y="198" text-anchor="middle" font-size="11" fill="currentColor">0.8</text><circle cx="335" cy="25" r="4" fill="#0d9488"/><text x="335" y="16" text-anchor="middle" font-size="11" fill="currentColor">16.8</text><text x="335" y="198" text-anchor="middle" font-size="11" fill="currentColor">1</text><text x="200" y="216" text-anchor="middle" font-size="11" fill="currentColor">Correlation</text></svg><figcaption>Portfolio volatility (%); source values.</figcaption></figure><details><summary>Original laboratory text</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    CHAPTER 07 / ADVANCED RESEARCH LAB
+
+
+
+
+Stress-testing diversification across
+correlation regimes
+Test the same portfolio under alternative joint return conditions.
+METHOD AND INPUTS
+
+Hold 60% in an asset with 20% volatility and 40% in one with 12% volatility. Portfolio variance =
+w₁²σ₁²+w₂²σ₂²+2w₁w₂σ₁σ₂ρ. Correlation changes, but the individual volatilities and capital weights
+do not.
+
+ Correlation                                                       Portfolio volatility
+
+ -0.8                                                              8.65%
+
+ -0.4                                                              11.00%
+
+ +0.0                                                              12.92%
+
+ +0.4                                                              14.60%
+
+ +0.8                                                              16.10%
+
+ +1.0                                                              16.80%
+
+Portfolio volatility (%)
+
+
+                                                                                              16.10            16.80
+                                                                            14.60
+                                                       12.92
+                                   11.00
+               8.65
+
+
+
+
+     0
+               -0.8                -0.4                +0.0                 +0.4              +0.8             +1.0
+
+
+INTERPRETATION AND CRITICAL LIMITS
+
+Correlation is not a permanent property. The rise in aggregate volatility does not require either
+asset to become individually more volatile. A robust portfolio analysis should test simultaneous
+changes in covariance, volatility, means and liquidity, not just replace one correlation estimate.
+MASTERY CHALLENGE AND WORKED ANSWER
+
+What is volatility when the assets are perfectly positively correlated?
+0.6×20%+0.4×12%=16.8%. The covariance benefit vanishes.
+
+Evidence basis: Hypothetical inputs; calculations generated for this edition. Not historical performance.
+Reading anchor: Chapter 7; Markowitz (1952), Portfolio Selection.
+Return to original chapter: master p. 189 | Prior technical note: p. 221.
+
+
+
+
+ LATEST PORTFOLIO-THEORY REVIEW • Master p. 1,395
+
+
+
+
+ACADEMIC EVIDENCE &amp; MASTERY EDITION / DECEMBER 2026                                                             MASTER 1,300</pre></details><details><summary>Original supplementary research — master page 1388</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         CHAPTER 07 / EMPIRICAL DIVERSIFICATION
+
+
+
+
+07 | Diversification depends on the joint distribution
+Use the 98 matched annual equity and 10-year Treasury total-return observations in the same
+archived file. Calculate sample correlations and standard deviations for the full sample, two time
+splits and two equity-return-conditioned groups. Form a 60/40 portfolio at the start of each
+observation. For every row the calculated portfolio variance agrees with the covariance identity to
+machine precision.
+
+ Group                               n         Correlation        Equity SD         Treasury SD        60/40 SD
+
+ Full 1928–2025                      98        0.018              19.40%            7.90%              12.12%
+
+ 1928–1972                           45        -0.098             21.92%            3.99%              13.09%
+
+ 1973–2025                           53        0.063              17.18%            9.87%              11.27%
+
+ Equity down years                   26        0.007              11.42%            7.19%              7.45%
+
+ Equity up years                     72        -0.035             12.18%            8.18%              7.90%
+
+
+Do not confuse conditional correlation with a causal mechanism
+Selection on a realised equity loss changes the distribution of observations and can itself change
+measured correlation. Forbes and Rigobon (2002) show that changes in volatility can affect
+conventional correlation-based contagion tests; Longin and Solnik (2001) study extreme
+equity-market dependence using a different tail methodology. Neither paper establishes the
+conditional equity–Treasury correlations here. The table is a descriptive US asset-class example, not
+an international contagion replication.
+
+Research assignment and model answer
+Would splitting by future equity outcomes produce a tradable signal? No. The split uses outcomes
+not known at the beginning of each year. To test whether a forecast can improve diversification,
+specify the predictors and decision dates in advance, estimate with past-only observations, and
+measure after-cost results on later common test dates. A useful robustness check changes the
+sample split without selecting the one that best supports a preferred allocation.
+
+Forbes and Rigobon (2002), volatility and contagion
+Longin and Solnik (2001), extreme dependence
+New empirical analysis completed. Historical 8.17 rating retained until the complete six-criterion review is supported.
+The added case strengthens the application of covariance and the distinction between correlation and causality.
+
+
+
+
+FOUNDATIONS-REVIEWED EDITION / DECEMBER 2026                                                                MASTER 1,388</pre></details><details><summary>Original supplementary research — master page 1395</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                   CHAPTER 07 / VOLATILITY ATTRIBUTION
+
+
+
+
+07 | Capital weights are not risk weights
+Use 60% US equity, 25% ten-year Treasuries and 15% Baa corporate bonds, annually rebalanced.
+The archived Chapter 12 return sample supplies common calendar-year observations. For
+covariance matrix Σ and weights w, volatility is σ = √(wᵀΣw). The contribution from asset i is
+wᵢ(Σw)ᵢ/σ. Dividing each by σ expresses its share of portfolio volatility. Contributions add to 100%; a
+hedging contribution can be negative.
+
+ Sample                             Portfolio SD        Equity share   Treasury share     Credit share
+
+ 1928–2025                          12.47%              90.97%         3.74%              5.28%
+
+ 1928–1972                          13.54%              96.36%         0.10%              3.54%
+
+ 1973–2025                          11.52%              85.56%         7.43%              7.01%
+
+
+
+
+What is and is not established
+The portfolio volatility agrees with the sample standard deviation of directly calculated portfolio
+returns. Euler contributions sum to total volatility in each sample. Corporate bonds carry credit and
+duration exposure, so counting an equity fund and two bond funds does not count three
+independent risks. Splitting at 1973 is a descriptive comparison chosen in this teaching edition, not
+a preregistered structural-break test.
+
+Research interpretation
+Campbell et al. (2001) found changing firm-level volatility and diversification requirements; their
+2023 follow-up documents reversals and crisis spikes. Neither paper establishes a permanent
+optimal holding count. A useful portfolio audit measures issuer concentration and shared economic
+exposures separately. Question: if a contribution is negative, is the asset riskless? No; its covariance
+with the portfolio is negative, not necessarily its standalone variance.
+
+Campbell et al. (2001), original working-paper record
+Campbell et al. (2023), follow-up
+
+
+
+
+PORTFOLIO-THEORY REVIEWED EDITION / DECEMBER 2026                                                 MASTER 1,395</pre></details><p><a href="references.html">Original academic source register</a></p></section></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch07-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch07-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
