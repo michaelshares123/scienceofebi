@@ -974,4 +974,147 @@ Reading / source anchor: Fama (1970); event-study principles in Chapter 13; infe
 Advanced research laboratory for Chapter 13 - master p. 1,306
 
 
-TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 351</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch13-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch13-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 351</pre></section></div><section id="restored-lab"><h2>Advanced research laboratory — master page 1306</h2><p>Hypothetical original inputs. Chart redrawn from published values, not an extracted original figure.</p><p><strong>Equation:</strong> CAR = Σ(actual − normal); BHAR = Π(1+actual) − Π(1+normal)</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><caption>Original numerical exhibit</caption><thead><tr><th style="padding:8px;border:1px solid #94a3b8">Event day</th><th style="padding:8px;border:1px solid #94a3b8">Actual (%)</th><th style="padding:8px;border:1px solid #94a3b8">Normal (%)</th><th style="padding:8px;border:1px solid #94a3b8">CAR (pp)</th><th style="padding:8px;border:1px solid #94a3b8">BHAR (pp)</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-6</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-2.4</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-3.6</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-3.6</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">1</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">2</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">1</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-2.6</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-2.7</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8;text-align:right">2</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">1</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">0.6</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-2.2</td><td style="padding:8px;border:1px solid #94a3b8;text-align:right">-2.33</td></tr></tbody></table></div><figure><svg viewBox="0 0 400 220" role="img" aria-label="CAR (pp)" style="width:100%;max-width:600px"><line x1="40" x2="370" y1="25" y2="25" stroke="currentColor" opacity=".5"/><polyline points="65,175 200,133.33333333333331 335,116.66666666666667" fill="none" stroke="#0d9488" stroke-width="2"/><circle cx="65" cy="175" r="4" fill="#0d9488"/><text x="65" y="166" text-anchor="middle" font-size="11" fill="currentColor">-3.6</text><text x="65" y="198" text-anchor="middle" font-size="10" fill="currentColor">0</text><circle cx="200" cy="133.33333333333331" r="4" fill="#0d9488"/><text x="200" y="124.33333333333331" text-anchor="middle" font-size="11" fill="currentColor">-2.6</text><text x="200" y="198" text-anchor="middle" font-size="10" fill="currentColor">1</text><circle cx="335" cy="116.66666666666667" r="4" fill="#0d9488"/><text x="335" y="107.66666666666667" text-anchor="middle" font-size="11" fill="currentColor">-2.2</text><text x="335" y="198" text-anchor="middle" font-size="10" fill="currentColor">2</text><text x="200" y="216" text-anchor="middle" font-size="11" fill="currentColor">Event day</text></svg><figcaption>CAR (pp); source values.</figcaption></figure><p>Numerical audit: 6/6 checks agree to displayed precision.</p><details><summary>Original laboratory text</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    CHAPTER 13 / ADVANCED RESEARCH LAB
+
+
+
+
+Event studies: cumulative versus
+compounded abnormal returns
+Calculate two different abnormal-return estimands from identical observations.
+METHOD AND INPUTS
+
+Use a pre-estimated benchmark model for three event-window days. Abnormal return is actual less
+normal return. CAR is the arithmetic sum of those daily gaps. BHAR here is the difference between
+the two compounded wealth returns (not their wealth ratio).
+
+ Event day                       Actual                  Normal                  CAR to date                BHAR to date
+
+ 0                               -6.00%                  -2.40%                  -3.60                      -3.60
+
+ 1                               2.00%                   1.00%                   -2.60                      -2.70
+
+ 2                               1.00%                   0.60%                   -2.20                      -2.33
+
+Cumulative abnormal return (pp)
+
+
+     0
+
+
+
+
+                                                                                                        -2.20
+                                                                  -2.60
+
+                         -3.60
+                          0                                        1                                        2
+
+
+INTERPRETATION AND CRITICAL LIMITS
+
+The two estimands differ because compounding includes cross-products. The event study must avoid
+overlapping announcements, data leakage and hindsight-driven window selection. Benchmark error
+and event clustering affect inference; three daily observations do not establish market inefficiency.
+MASTERY CHALLENGE AND WORKED ANSWER
+
+Can a negative CAR prove a market is inefficient?
+No. An efficient market can fall on genuinely adverse news. Identify a defensible surprise and test
+delayed adjustment using a pre-specified benchmark.
+
+Evidence basis: Hypothetical inputs; calculations generated for this edition. Not historical performance.
+Reading anchor: Chapter 13; Fama (1970); event-study design, MacKinlay (1997).
+Return to original chapter: master p. 332 | Prior technical note: p. 351.
+
+
+
+
+ LATEST MARKET-EVIDENCE REVIEW • Master p. 1,410
+
+
+
+
+ACADEMIC EVIDENCE &amp; MASTERY EDITION / DECEMBER 2026                                                                 MASTER 1,306</pre></details><details><summary>Original supplementary research — master page 1410</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            CHAPTER 13 / EVENT STUDY
+
+
+
+
+Chapter 13 — verify an event-study benchmark
+Maloney and Mulherin (2003), Table 1 panel A, compares four contractors’ event-day returns with
+each company’s own preceding three-month daily mean and standard deviation. All 12 stored
+return inputs match the published scan. Recalculation from the rounded inputs gives the following
+signed standardized differences (the paper prints magnitudes).
+
+ Company                                   Actual %         Prior mean %   Prior SD %      Signed z
+
+ Morton Thiokol                            -11.86           0.21           1.86            -6.489
+
+ Lockheed                                  -2.14            0.07           1.36            -1.625
+
+ Martin Marietta                           -3.25            0.14           1.79            -1.894
+
+ Rockwell                                  -2.48            0.06           1.79            -1.419
+
+
+What is being tested?
+This is a return standardization against a historical individual-company mean, not a market-model
+abnormal return. A common market shock can induce correlated moves. The authors report
+evidence consistent with fast price discovery but cannot establish the precise informed-trading
+mechanism. One unusual event is not proof of global efficiency or a feasible trading profit.
+
+Alternative benchmark exercise
+Suppose the market falls 2% and a stock with a known beta of 1.2 has zero daily intercept. A
+−11.86% stock return has a −9.46 pp market-model abnormal return. That is a hypothetical
+illustration; it is not a new historical market observation. Its standardized significance requires the
+market-model residual variance, not the raw prior stock volatility.
+
+Maloney and Mulherin (2003), Journal of Corporate Finance 9, 453–479
+Fama (1991), market efficiency and the joint-hypothesis problem
+
+
+
+
+MARKET-EVIDENCE REVIEWED EDITION / DECEMBER 2026                                              MASTER 1,410</pre></details><details><summary>Original supplementary research — master page 1411</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                    CHAPTER 13 / RULE SENSITIVITY
+
+
+
+
+Chapter 13 — transaction costs and threshold choice
+Reproduce all 97 archived annual decisions from the prior-year equity return and the original 0.20%
+one-way cost. Test thresholds −5%, 0%, +5%, +10% with four costs. The comparator is rebalanced
+annually at the signal’s average equity exposure from 1929–1977 only; evaluate 1978–2025. A
+switch pays cost on the previous-to-current change in binary equity weight. Comparator trading
+costs are omitted, deliberately making the comparison conservative for the active rule.
+
+
+
+
+ Threshold      Cost         Train equity wt.   Test equity wt.   Mean edge (pp)    CAGR gap (pp)
+
+ -5%            0.20%        71.4%              87.5%             +1.83             +1.43
+
+ -5%            1.00%        71.4%              87.5%             +1.68             +1.28
+
+ +0%            0.20%        65.3%              81.2%             +1.04             +0.61
+
+ +0%            1.00%        65.3%              81.2%             +0.78             +0.35
+
+ +5%            0.20%        61.2%              72.9%             -0.08             -0.52
+
+ +5%            1.00%        61.2%              72.9%             -0.49             -0.93
+
+ +10%           0.20%        55.1%              60.4%             +0.30             +0.10
+
+ +10%           1.00%        55.1%              60.4%             -0.19             -0.38
+
+
+Critical evaluation
+This sensitivity grid is retrospective; selecting its best result would create a new specification
+search. A fair prospective test fixes the rule, benchmark, signal timing and costs before obtaining
+new returns. Annual observations hide intrayear losses and liquidity. The comparator’s lower or
+higher beta may explain some return differences; this is not evidence of risk-adjusted alpha.
+
+
+
+
+MARKET-EVIDENCE REVIEWED EDITION / DECEMBER 2026                                            MASTER 1,411</pre></details><p><a href="references.html">Original academic source register</a></p></section></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch13-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch13-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
