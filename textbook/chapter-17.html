@@ -1,0 +1,865 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The Fama–French three-factor model</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The Fama–French three-factor model</h1><p>Chapter 17 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 411–428. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 411–428, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Why three factors?</h3><p>Market beta alone missed historical size and value patterns. In the original study small-value monthly alpha fell from 0.54 points to zero at reported precision when SMB and HML were added.</p><small>Master pages 411–412,417</small></article><article><h3>Construction</h3><p>US size and book-to-market sorts form six value-weighted cells. SMB averages small minus big; HML averages value minus growth across sizes.</p><small>Master pages 413–414</small></article><article><h3>Correlation</h3><p>Balanced signed weights do not guarantee uncorrelated returns; covariance depends on the underlying cell return covariance matrix.</p><small>Master pages 415</small></article><article><h3>Attribution</h3><p>Fund excess return is alpha plus market, SMB and HML contributions and residual. Do not subtract cash again from spread factors.</p><small>Master pages 416</small></article><article><h3>Testing</h3><p>R-squared measures variation explained, not pricing success. Freeze estimated coefficients for evaluation; omitted correlated factors can distort beta.</p><small>Master pages 418–420,427–428</small></article><article><h3>Implementation</h3><p>Compare compatible geography, currency and financing conventions. Hypothetical satellite exposures are not measured fund betas.</p><small>Master pages 421–424</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>FF3 adds size and value to market excess return.</li><li>SMB means small minus big.</li><li>HML means high minus low book-to-market.</li><li>Factor contributions equal loading times realised factor return.</li><li>More variables can improve in-sample fit mechanically.</li><li>Use compatible benchmarks and out-of-sample tests.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="411">411</option><option value="412">412</option><option value="413">413</option><option value="414">414</option><option value="415">415</option><option value="416">416</option><option value="417">417</option><option value="418">418</option><option value="419">419</option><option value="420">420</option><option value="421">421</option><option value="422">422</option><option value="423">423</option><option value="424">424</option><option value="425">425</option><option value="426">426</option><option value="427">427</option><option value="428">428</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p411"><h2>Master page 411</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VI   /   CHAPTER 17
+
+
+
+
+PART VI / THE EMERGENCE OF FACTOR INVESTING
+
+
+
+The Fama–French three-factor
+model
+In the original US study, the portfolio of the smallest, highest-book-to-market companies earned
+about 0.54 percentage points a month more than its market exposure could explain. Add size and
+value to the benchmark and its estimated alpha falls to 0.00 at the paper’s published precision. Try
+the same exercise for the smallest growth companies and the puzzle gets bigger. Their alpha goes
+from −0.22 to −0.34 points [3].
+
+Why should adding the same two factors erase one apparent return advantage and make another
+portfolio look worse? Chapter 16 established what a factor is. Here we build the benchmark, use it
+to give an account of a portfolio’s return, and test where that account breaks down. The practical
+question for a fund buyer is what they received for their fee once ordinary exposure to market,
+size and value has been recognised.
+
+
+  Keep two questions in view. How much of the fund’s movement from month to month can the
+  model explain? How much of its average excess return does it leave unexplained? A model can do
+  well on the first question and miss an economically important amount on the second.
+
+
+Reading route. Pages 2–5 trace the empirical puzzle and construct the factors. Pages 6–10
+interpret the equation, the historical evidence and a fresh-sample experiment. Pages 11–12 apply
+the model to your proposed Australian portfolio. Problems and worked answers follow on pages
+13–14.
+
+Companion. Start in the workbook’s Six portfolios sheet. Raise the small-neutral return by three
+points and watch which factor changes. Then use the Attribution sheet to see how a fund can beat
+cash, trail its equity benchmark and still have a positive one-month residual.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         17 / 01
+
+                                                                                               MASTER 411</pre></section><section id="p412"><h2>Master page 412</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VI   /   CHAPTER 17
+
+
+
+
+17.1 / THE EMPIRICAL PROBLEM
+
+
+Why market beta needed a challenger
+Market beta measures how strongly a portfolio moves with the market. The CAPM makes an
+additional claim: expected return above cash is proportional to that beta. If two portfolios have
+the same beta, a one-factor pricing model predicts the same expected excess return for both.
+Finding a group of companies with high average returns is a challenge to that claim only after
+allowing for its market exposure.
+
+Banz (1981) documented a relation between the market value of NYSE firms and their returns,
+particularly among the smallest firms [1]. Earlier work by Basu examined returns associated with
+share prices relative to earnings [2]. Earnings yield and book-to-market use different accounting
+measures, but each asks whether the price paid for a claim contains information beyond market
+beta. A low share price in dollars, by itself, says nothing about either measure.
+
+Fama and French (1992) examined how beta, size, leverage, earnings-to-price and book-to-market
+related to average US stock returns over 1963–1990 [4]. Together, size and book-to-market
+captured much of the cross-sectional pattern in that study. The relation between average return
+and market beta was weak once the design allowed size and beta to vary separately. This was a
+finding about a specific cross-section and period. It leaves open why investors paid different
+prices and whether the pattern was compensation for risk.
+
+The move from 1992 to 1993
+A characteristic regression can tell us that two groups differed in average return. A factor
+regression asks whether stocks in those groups also respond to common return movements. In
+1993, Fama and French constructed traded spreads to capture size- and valuation-related
+variation [3]. If an asset loads on those spreads and the spreads have positive average returns, the
+loadings can account for some of the asset’s average excess return.
+
+The original paper examines both stocks and bonds. Alongside its three equity factors, it includes
+term and default bond-market factors. In this chapter FF3 means the equity model with market
+excess return, SMB and HML. The later five-factor equity model adds profitability and investment.
+Those two uses of “five” describe different models.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            17 / 02
+
+                                                                                                  MASTER 412</pre></section><section id="p413"><h2>Master page 413</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART VI   /   CHAPTER 17
+
+
+
+
+17.2 / BUILDING THE INPUTS
+
+
+Six portfolios built before the returns
+arrive
+Take US stocks at the end of June. Use the NYSE median market equity to divide eligible companies
+into small and big groups. Independently compare book-to-market against the NYSE 30th and 70th
+percentiles to form growth, neutral and value groups. Intersect the two classifications. A small
+stock can enter any valuation group. Eligible stocks include names from other exchanges, so the
+NYSE breakpoints do not force exactly half the entire universe into the small group [5, 6].
+
+For a June formation in year t, the book-equity input comes from the last fiscal year ending in
+calendar year t−1. The denominator for book-to-market is December t−1 market equity. June t
+market equity determines size. Use the specified eligibility rules, including positive book equity
+for the book-to-market portfolios. Measure subsequent returns from July through the following
+June; value-weight the stocks inside each cell. A fund created in July cannot earn a return using
+information first published the following December.
+
+ Illustrative return                 High B/M (value)    Middle (neutral)          Low B/M (growth)
+
+ Small                               13%                 9%                        6%
+
+ Big                                 10%                 8%                        7%
+
+
+These are the roadmap’s fictional annualised inputs for practising the arithmetic. Treat them as
+comparable, single-period rates for this exercise. Official factors use same-month portfolio
+returns. Taking differences of six multi-year compound growth rates would generally give a
+different answer from forming the spreads each month.
+
+Size means market capitalisation, not price per share. A two-for-one split halves the price and
+doubles the share count, leaving company size unchanged. Similarly, high book-to-market
+describes a price relative to recorded equity. It says little by itself about financial distress,
+accounting quality or the future return to an individual name.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             17 / 03
+
+                                                                                                   MASTER 413</pre></section><section id="p414"><h2>Master page 414</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                               PART VI   /   CHAPTER 17
+
+
+
+
+17.2 / TWO TRADED SPREADS
+
+
+Rebuild SMB and HML from the same six
+returns
+
+
+
+
+Figure 17.1. Signed cell weights in the US three-factor construction [5]. S and B denote small and big. Each row buys one unit
+of long exposure and sells one unit of short exposure, before implementation costs.
+
+
+SMB averages the small portfolios and subtracts the average of the big portfolios. The small leg is
+(13 + 9 + 6)/3 = 9.33%. The big leg is (10 + 8 + 7)/3 = 8.33%. The size spread is +1.00 percentage
+point. Equivalently, take small minus big within each valuation group: +3, +1 and −1 points. Their
+average is +1. Small companies lagged among growth stocks even though SMB was positive.
+
+HML averages the two value portfolios and subtracts the average of the two growth portfolios.
+The legs are (13 + 10)/2 = 11.50% and (6 + 7)/2 = 6.50%. The value spread is +5.00 points. Splitting
+by size gives a seven-point spread among small stocks and a three-point spread among big stocks.
+Their equal-weighted average is five.
+
+Make just one edit. Raise small neutral from 9% to 12%. The small average rises one point, lifting
+SMB to +2.00. HML stays at +5.00 because the neutral cells have zero weight there. If every cell
+rose three points together, both spreads would stay unchanged. Each row’s long and short weights
+sum to zero.
+
+Equal weight across research cells differs from equal weight across companies. Each cell is
+already a value-weighted stock portfolio. The broad market excess return requires separate
+market and cash data. These six rates alone do not supply the market return.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                               17 / 04
+
+                                                                                                                    MASTER 414</pre></section><section id="p415"><h2>Master page 415</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VI   /   CHAPTER 17
+
+
+
+
+17.2 / WHAT THE SPREAD CAN CARRY
+
+
+Balanced construction still allows
+correlated risks
+The signed weight rows in Figure 17.1 have a dot product of zero. It is tempting to infer that SMB
+and HML must be uncorrelated. For portfolio weights u and v and a covariance matrix of the six
+cell returns Σ, their covariance is u′Σv. A simple dot product counts shared weights. The
+covariance calculation also asks how much the underlying cells move and how they move
+together.
+
+A one-cell experiment makes this tangible. Suppose only the small-value cell fluctuates, with all
+other cell returns fixed. SMB moves by one-third of each surprise in that cell and HML moves by
+one-half. The two factor returns move perfectly together despite the balanced weights. Now
+suppose all six cells receive the same shock in equal measure. The two spreads each cancel that
+shock. Real cells share shocks in unequal amounts, leaving correlations to be measured.
+
+The same reasoning applies to market neutrality. Write the market beta of HML as the average
+beta of the two value cells less the average beta of the two growth cells. If those averages are 1.15
+and 0.95, HML has market beta +0.20. A dollar-neutral spread can retain market exposure, sector
+exposure and sensitivity to financing or liquidity. A joint regression lets the data allocate common
+variation among its explanatory variables.
+
+Two series both called SMB
+In the US three-factor data, SMB comes from the six size/book-to-market portfolios. In the
+five-factor data, the published SMB averages three size spreads computed across book-to-market,
+operating profitability and investment sorts [7]. Replacing just the market file or SMB column
+mid-study can change estimated slopes and intercepts. Record the factor family, region,
+frequency, units and data vintage with every result.
+
+The long–short returns also use a specific capital convention. A five-point HML result is five cents
+of spread profit for one dollar long and one dollar short, before trading or shorting costs. An
+investor who holds only the value leg receives its long-only return. A margin account holding the
+spread has a return on posted capital that depends on collateral and financing.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          17 / 05
+
+                                                                                                MASTER 415</pre></section><section id="p416"><h2>Master page 416</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VI   /   CHAPTER 17
+
+
+
+
+17.3 / RETURN ATTRIBUTION
+
+
+Read the regression one month at a time
+  Fund excess return = α + b × market excess return + s × SMB + h × HML + residual. The left side
+  is fund total return minus the same-period cash return. The market term already excludes cash.
+  SMB and HML are spreads, so subtracting cash again from each would change the model.
+
+
+The intercept α is a constant estimated across observations. The residual varies from month to
+month. A model estimated by ordinary least squares with an intercept has zero average in-sample
+residual, apart from rounding. Its estimated alpha can nevertheless be positive or negative. That
+intercept is the fund’s average excess return less the average attributed to the factors at the
+estimated slopes.
+
+ Hypothetical monthly observation               Calculation                   Contribution
+
+ Market excess return                           1.10 × 2.00%                  +2.20 pp
+
+ Size spread                                    0.40 × (−1.50%)               −0.60 pp
+
+ Value spread                                   0.60 × (−2.00%)               −1.20 pp
+
+ Total factor contribution                      2.20 − 0.60 − 1.20            +0.40 pp
+
+ Fitted excess return incl. intercept           0.40 + 0.05                   +0.45 pp
+
+ Observed fund excess return                    1.00% total − 0.30% cash      +0.70 pp
+
+ One-month residual                             0.70 − 0.45                   +0.25 pp
+
+
+The fund made money, trailed the market’s total return of 2.30% and exceeded its fitted total
+return of 0.75%. A 1.30-point shortfall versus the market and a +0.25-point residual describe
+different comparisons. Calling either observation “this month’s estimated alpha” would obscure
+that the intercept is +0.05 points in this scenario and is ordinarily estimated from a sequence of
+months.
+
+Holding the realised market return fixed, changing HML from −2% to +2% raises the fitted return
+by 0.60 × 4 = 2.40 points. The realised fund return might differ for reasons such as security-specific
+news. A loading identifies a conditional sensitivity. It does not oblige the fund to follow the fitted
+line in any individual month.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           17 / 06
+
+                                                                                                 MASTER 416</pre></section><section id="p417"><h2>Master page 417</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART VI   /   CHAPTER 17
+
+
+
+
+17.3 / THE ORIGINAL TEST
+
+
+Where the market-only benchmark missed
+
+
+
+
+Figure 17.2. Published monthly intercepts for the four extreme size and book-to-market portfolios, July 1963–December 1991
+(342 months). Derived from Fama and French (1993), Table 9a, specifications (ii) and (iv) [3]. Units are percentage points per
+month.
+
+
+For small value, the market-only alpha of +0.54 points fell to approximately zero. A buyer
+retrospectively comparing that basket only with market beta would have credited it with a return
+advantage that the size and value exposures together accounted for in this sample. The rounded
+FF3 intercept of 0.00 had a reported t-statistic of +0.14. Rounding a coefficient for display does not
+make its underlying estimate exactly zero.
+
+Small growth gives the other side of the result. The intercept was −0.22 under the market-only
+specification and −0.34 under FF3, with a reported FF3 t-statistic of −3.16. Big growth’s FF3
+intercept was positive at +0.21, with t = +3.27. A single account of “growth stocks” would conceal
+opposing errors at opposite ends of the size distribution.
+
+A descriptive check is to average the absolute intercepts of the four corners. Market-only gives
+(0.22 + 0.54 + 0.04 + 0.21)/4 = 0.2525 points a month. FF3 gives (0.34 + 0.00 + 0.21 + 0.16)/4 = 0.1775.
+The summary improves by about 30%, despite two of the four absolute errors growing. These are
+deliberately chosen corners. The number does not describe the full set of 25, and monthly
+intercepts are arithmetic quantities rather than realised compound gains.
+
+These 25 test portfolios used five size groups crossed with five book-to-market groups. The factors
+used six construction portfolios. Both designs sort on related characteristics and share a stock
+universe. Success on these test assets deserves comparison with assets formed on different
+criteria.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                              17 / 07
+
+                                                                                                                   MASTER 417</pre></section><section id="p418"><h2>Master page 418</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VI   /   CHAPTER 17
+
+
+
+
+17.3 / TESTING THE MODEL
+
+
+High explanatory power and a failed
+pricing test can coexist
+A portfolio earns the market excess return plus 0.30 points every month. A regression on the
+market with an intercept explains 100% of the variation in its excess returns. Its alpha is still +0.30
+points. R-squared measures variation around the portfolio’s own mean. A pricing restriction
+concerns the level of that mean. The historical authors found very high fits for most of their 25
+three-factor stock regressions even as some individual intercepts remained economically
+meaningful [3].
+
+A t-statistic compares the estimated alpha with its standard error. For the small-growth portfolio,
+dividing 0.34 by 3.16 gives an approximate standard error of 0.108 points a month. A rough 95%
+interval using twice that value runs from about −0.56 to −0.12 points. It is approximate because
+the published inputs are rounded. Robust inference also depends on the sampling behaviour of
+the residuals and on which portfolios were chosen for attention.
+
+What a joint test adds
+The hypothesis that all 25 population intercepts are zero is stronger than the hypothesis that one
+named intercept is zero. Residuals across portfolios often move together. Counting how many
+individual t-statistics cross a threshold ignores that dependence. The Gibbons–Ross–Shanken test
+evaluates the vector of intercepts jointly using residual covariance and the factor mean and
+covariance structure, under its maintained assumptions [8]. A table of separately rounded alphas
+and t-statistics is insufficient to reconstruct it.
+
+A joint rejection tells us some combination of the test assets presents a pricing error relative to
+this benchmark and test design. It leaves several explanations open: missing common risks,
+behavioural mispricing, exposure changes and measurement problems. A failure to reject also
+needs context. A noisy sample with little independent variation may have weak power.
+
+Try varying the test portfolios before interpreting success. Industry portfolios, portfolios
+independently formed on momentum, and portfolios outside the original market pose different
+challenges. Preserve the original specification and disclose how many alternatives were tried.
+Choosing whichever test assets flatter the model would turn validation into an exercise in
+selection.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          17 / 08
+
+                                                                                                MASTER 418</pre></section><section id="p419"><h2>Master page 419</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VI   /   CHAPTER 17
+
+
+
+
+17.4 / RESEARCH LABORATORY
+
+
+Freeze the coefficients before the
+evaluation period
+A model with more explanatory variables can always match or raise ordinary in-sample
+R-squared on the same observations. To ask whether the extra factors carry information beyond
+sample fit, estimate the slopes once, hold them fixed, and measure the errors over new dates. The
+companion provides a 240-month constructed market with a known generating process so you
+can distinguish estimation error from omitted exposure.
+
+The true portfolio has market loading 1.05, size loading 0.60, value loading 0.45 and zero alpha.
+The three factors have correlated, normally distributed monthly shocks. The portfolio also has
+independent noise with standard deviation 1.20 points per month. The first 120 months train both
+models. The last 120 use the fixed training coefficients with the realised factors from each
+evaluation month. This tests future attribution after observing factor returns. It does not forecast
+next month’s market, size or value return.
+
+ First 120 months                          Market only                    FF3
+
+ Monthly intercept, pp                     +0.343                         +0.134
+
+ Market loading                            1.110                          1.028
+
+ Size / value loadings                     Omitted                        0.674 / 0.426
+
+ In-sample R-squared                       84.54%                         95.19%
+
+ 95% interval for intercept, pp            −0.025 to +0.711               −0.074 to +0.343
+
+
+Why is the market-only slope above the generating value of 1.05? The market factor shares shocks
+with both style factors, so its univariate slope absorbs part of their effect. Finite-sample
+randomness affects both estimates. The full model knows which factors enter the data-generating
+process, but must still estimate their slopes from noisy observations. Its positive alpha estimate is
+compatible with the known true value of zero.
+
+The workbook reproduces the holdout calculation from the training coefficients and the 120 new
+observations. The script fits both models from scratch. To see why an intercept can move without
+any change in skill, add a fixed 0.10 points to every training dependent return and rerun the fit:
+the training intercept rises by 0.10, while the slopes remain the same.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            17 / 09
+
+                                                                                                  MASTER 419</pre></section><section id="p420"><h2>Master page 420</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART VI   /   CHAPTER 17
+
+
+
+
+17.4 / OUT-OF-SAMPLE EVIDENCE
+
+
+Two reasonable scores can rank the models
+differently
+
+
+
+
+Figure 17.3. Rolling 12-month root-mean-square errors on the constructed evaluation period. The training slopes and
+intercepts stay fixed. Adjacent plotted points share 11 observations and cannot be counted as independent experiments.
+
+
+For each evaluation month compute observed fund excess return minus the model’s fitted excess
+return. Root-mean-square error (RMSE) squares these differences, averages them, and takes a
+square root. Squaring makes a two-point miss count four times as heavily as a one-point miss. The
+square root restores monthly percentage-point units.
+
+Across the full 120-month evaluation period, RMSE falls from 1.994 points with the market to
+1.257 with FF3. That is a reduction of 0.737 points, or about 37%. Yet the mean signed errors are
+−0.170 and −0.176 respectively. Both models slightly overestimated the average return, and FF3
+had the larger absolute mean error by about 0.006 points. The pronounced improvement is in
+tracking month-to-month outcomes. An average signed error can hide large positive and negative
+misses.
+
+The full model’s RMSE is close to the generating noise of 1.20 points. Even an oracle given the true
+loadings cannot remove idiosyncratic noise. Giving FF3 a fixed exposure structure and including
+its exact factors in the generating process favours it by design. This is a controlled demonstration,
+not an independent discovery about equity markets.
+
+
+  Design the harder test. For persistent alpha, estimate the mean zero-alpha benchmark
+  gap and its uncertainty in new periods. For hedging, track monthly misses and the worst
+  periods. For beating an investable alternative, track net investor wealth. One regression
+  statistic cannot answer all three questions.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                          17 / 10
+
+                                                                                                                MASTER 420</pre></section><section id="p421"><h2>Master page 421</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VI   /   CHAPTER 17
+
+
+
+
+17.5 / AUSTRALIAN APPLICATION
+
+
+Benchmarking a geared domestic sleeve
+and an ex-US sleeve
+Your proposed core is 70% EXUS and 30% G200 by investor capital. EXUS targets developed large
+and mid caps outside Australia and the US. G200 combines investor equity with borrowing to hold
+Australian shares, with a target loan-to-value range of 30–40% [9, 10]. Running this portfolio solely
+against US FF3 would leave regional allocation, currency and financing bundled into the residual.
+A precise US coefficient could still be a poor account of your portfolio.
+
+Start with the decision. To evaluate the geographic allocation, use an investable broad reference
+portfolio with a predeclared currency policy. To measure style exposure inside each sleeve, use its
+eligible regional universe, total returns and a consistent cash leg. For the geared sleeve, record
+changing exposure and financing. For the unhedged foreign sleeve, retain the FX component
+relevant to the Australian investor. A comparison with an AUD-hedged index changes the
+economic question.
+
+Suppose a domestic share portfolio has local-market beta 1.00, with no intended size or value
+exposure. At an illustrative 35% loan-to-value ratio, A$65 of investor equity supports A$100 of
+shares and A$35 of debt. If shares gain 4% in one period and borrowing costs 0.5% for that period,
+equity gains (4 − 35 × 0.005)/65 = 5.885% before fund expenses. This is an exposure and financing
+calculation. A market-only study against an unlevered index could mistake gearing for
+managerial outperformance.
+
+Now consider a foreign equity basket rising 3% in USD while one US dollar gains 2% in AUD terms.
+Its unhedged AUD return is 1.03 × 1.02 − 1 = 5.06%. If two fully invested USD baskets both face that
+FX move, their unhedged AUD return spread equals 1.02 times the USD spread. Adding 2 points to
+a long–short factor would double-count the currency move that cancels between the legs.
+Currency conversion, cash subtraction and any hedge overlay each require a stated convention.
+
+For a live fund attribution, line up distribution-adjusted monthly returns, fees, index history and
+fund inception. A backfilled index may extend the model design’s history. It cannot supply a live
+fund’s realised tracking costs before launch. No live coefficients for EXUS or G200 are assumed in
+the historical evidence.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         17 / 11
+
+                                                                                               MASTER 421</pre></section><section id="p422"><h2>Master page 422</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VI   /   CHAPTER 17
+
+
+
+
+17.5 / PORTFOLIO DECISION
+
+
+What would a small-value satellite actually
+change?
+Suppose a 20% satellite displaces your core pro rata, taking capital weights to 56% EXUS, 24%
+G200 and 20% satellite. To isolate the arithmetic, assume constant loadings against one common
+AUD model. The inputs below are fictional and deliberately include a reduction in market
+exposure. A live analysis would estimate each sleeve against appropriate factors and then
+reconcile the exposures onto a common basis.
+
+ Portfolio or change                       Market b        Size s                 Value h
+
+ Existing core (assumed)                   1.15            −0.10                  0.10
+
+ Satellite (assumed)                       1.00            0.70                   0.55
+
+ New 80/20 blend                           1.12            0.06                   0.19
+
+ Change versus original                    −0.03           +0.16                  +0.09
+
+
+Assume annual premia of 5% for market excess, 1% for SMB and 2% for HML. On the entire
+portfolio the expected change is (−0.03 × 5%) + (0.16 × 1%) + (0.09 × 2%) = +0.19 points a year gross.
+If the satellite costs 0.35 percentage points more per dollar switched than the displaced core, the
+whole portfolio pays another 0.07 points. The expected net gain under these assumptions is just
+0.12 percentage points a year.
+
+The value and size terms contribute 0.34 points together. Ignoring the market-beta change would
+overstate the net gain by 0.15 points. Holding the market and size premia fixed, the break-even
+value premium solves −0.15 + 0.16 + 0.09 × premium − 0.07 = 0, with returns in percentage points.
+The answer is about 0.67% a year. If the size premium is zero instead, the hurdle rises to about
+2.44%.
+
+The decision depends on the exposures displaced, the premium assumptions, costs and
+uncertainty. A style map alone supplies none of those slopes. A genuinely different tilt can still
+produce too little incremental expected return for the extra fee. Conversely, an investor may
+value the changed risk profile even if the model-implied expected gain is small. Specify the
+portfolio objective before comparing results.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           17 / 12
+
+                                                                                                 MASTER 422</pre></section><section id="p423"><h2>Master page 423</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VI   /   CHAPTER 17
+
+
+
+
+17.6 / PROBLEMS
+
+
+Six problems for a factor analyst
+1. Trace the sort. Company X is smaller than the NYSE median at June formation. Its
+book-to-market ratio is above the NYSE 70th percentile. Which cell does it enter? Which weights
+does that cell receive in SMB and HML? Explain why an individual stock does not automatically
+receive those same weights.
+
+2. Shock a cell. Begin with the roadmap’s six returns on page 3. Lower big growth from 7% to 1%.
+Calculate new SMB and HML. If the entire big row subsequently gains two points relative to those
+revised returns, calculate the two spreads again.
+
+3. Reconcile a return. Use the slopes and intercept on page 6. Keep cash at 0.30% and market
+excess at 2%, but set SMB to +1% and HML to +0.50%. The fund earns 3.00% total. Calculate fitted
+excess return, fitted total return, the residual and the performance difference versus the broad
+market.
+
+4. Read a published test. A manager says that, since the small-value alpha became zero after
+adding SMB and HML, all value returns reflect distress risk. Explain what the historical result
+establishes. Use the small-growth result to give one counterexample to the broader claim that FF3
+prices every size/value portfolio accurately.
+
+5. Separate fit from forecasting. From the experiment, calculate the proportional reduction in
+120-month holdout RMSE. Which model is closer to zero on holdout mean error? Could either set
+of fitted coefficients alone have told you the fund’s total return at the start of evaluation month
+121? Identify the missing information.
+
+6. Price the satellite in an adverse case. Keep page 12’s capital weights, exposure changes, 5%
+market premium and incremental fee. Set the size premium to zero and value premium to 1%.
+Calculate the revised expected net gain or loss and the value premium needed to break even.
+Identify one way a short sample of US factor returns could mislead the decision for an Australian
+investor.
+
+
+  Optional lab. In the Holdout sheet, set both FF3 style slopes to zero and match its market slope
+  and intercept to the market-only column. Before you read the outputs, predict what must happen
+  to every pair of error estimates, including RMSE.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          17 / 13
+
+                                                                                                MASTER 423</pre></section><section id="p424"><h2>Master page 424</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VI   /   CHAPTER 17
+
+
+
+
+17.6 / WORKED ANSWERS
+
+
+Check the calculation against the question
+1. X belongs to small value, assuming it meets the eligibility requirements. SMB assigns the cell
++⅓, HML +½. Within the cell a firm’s start-of-period market weight determines its share. If X is 2%
+of that cell, its effective long weight via that leg is 0.02/3 or about 0.67% for SMB and 1% for HML,
+on the one-dollar long-notional convention.
+
+2. Cutting big growth six points lowers the big average by two and the growth average by three.
+SMB rises from 1 to 3 points; HML rises from 5 to 8. Raising every big cell two points increases the
+big average by two, so SMB falls to 1. The value and growth legs each gain one point from their big
+component, so HML remains 8.
+
+3. Fitted excess = 0.05 + 1.10 × 2 + 0.40 × 1 + 0.60 × 0.50 = 2.95 points. Fitted total = 3.25%. Observed
+excess = 2.70%, giving residual −0.25 points. Market total = 2.30%, so the fund beat the market by
+0.70 points while falling short of its factor-based comparison. The fitted intercept still equals 0.05.
+
+4. For the small-value portfolio the two added exposures absorb virtually all its market-only
+average pricing error in that historical sample. No distress variable or decisive test of competing
+economic mechanisms appears in that arithmetic. For small growth, FF3 gives −0.34 points a
+month with a t-statistic of −3.16. Its error is larger in magnitude than the market-only estimate of
+−0.22. A general claim of perfect pricing conflicts with the evidence.
+
+5. (1.9941 − 1.2568)/1.9941 = 36.97% using the rounded CSV values. On average signed error the
+market-only model is slightly closer to zero (−0.1701 versus −0.1761). You would need month 121’s
+future factor realisations, cash return and portfolio-specific residual to know its realised total
+return beforehand. Forecasts for those quantities would introduce an additional forecasting
+problem.
+
+6. Net change = −0.03 × 5% + 0.16 × 0% + 0.09 × 1% − 0.07% = −0.13 percentage points. The value
+premium must cover 0.22 points via a 0.09 incremental loading, requiring 2.44% a year.
+Geographic composition, currency, gearing or sampling variation can all distort an inference from
+a short US-only regression.
+
+Optional lab. The two models now supply identical fitted returns and identical residuals in every
+evaluation month. Their mean errors and RMSE coincide to numerical precision. Restore the
+original coefficients to reproduce Figure 17.3.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            17 / 14
+
+                                                                                                  MASTER 424</pre></section><section id="p425"><h2>Master page 425</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VI   /   CHAPTER 17
+
+
+
+
+READING GUIDE / RESEARCH
+
+
+Primary sources for the model and the test
+[1] Banz, R. W. (1981). The Relationship between Return and Market Value of Common Stocks. Journal of
+Financial Economics 9, 3–18.
+Examine the nonlinear relationship with firm size and the role of the smallest firms. Open source.
+
+[2] Basu, S. (1977). Investment Performance of Common Stocks in Relation to Their Price-Earnings Ratios.
+Journal of Finance 32, 663–682.
+Compare the earnings-based valuation measure with the book-equity measure later used for HML. Open
+source.
+
+[3] Fama, E. F. and French, K. R. (1993). Common Risk Factors in the Returns on Stocks and Bonds. Journal
+of Financial Economics 33, 3–56.
+Tables 4 and 6 give market-only and three-factor time-series fits. Table 9a gives the intercepts. Read across
+the same size and valuation cell before comparing specifications. Open source.
+
+[4] Fama, E. F. and French, K. R. (1992). The Cross-Section of Expected Stock Returns. Journal of Finance 47,
+427–465.
+Follow the cross-sectional evidence on size, valuation and beta before reading the 1993 time-series model.
+Open source.
+
+[5] Kenneth R. French Data Library. Description of Fama/French Factors, US.
+Check which side is subtracted in each factor and which portfolio supplies the market excess return. Open
+source.
+
+[6] Kenneth R. French Data Library. Six Portfolios Formed on Size and Book-to-Market.
+Use the formation, accounting and eligibility instructions when reconstructing the factors. Open source.
+
+[7] Kenneth R. French Data Library. Description of Fama/French Five Factors, US.
+Compare the construction of SMB across the three-factor and five-factor datasets. Open source.
+
+[8] Gibbons, M. R., Ross, S. A. and Shanken, J. (1989). A Test of the Efficiency of a Given Portfolio.
+Econometrica 57, 1121–1152.
+Read the joint test and its distributional assumptions before interpreting a set of individual alpha t-statistics.
+Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    17 / 15
+
+                                                                                                          MASTER 425</pre></section><section id="p426"><h2>Master page 426</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART VI   /   CHAPTER 17
+
+
+
+
+READING GUIDE / APPLICATION
+
+
+Evidence, workbook and review
+[9] Betashares. Global Shares Ex US ETF (EXUS), fund factsheet.
+Verify the eligible geography and size universe before choosing an international return benchmark. Open
+source.
+
+[10] Betashares. Wealth Builder Australia 200 Geared (30–40% LVR) Complex ETF (G200), fund factsheet.
+Read the borrowing policy before interpreting the equity beta and the difference from an unlevered
+benchmark. Open source.
+
+The companion includes an editable workbook, the rounded historical inputs, all 240 constructed
+monthly observations and a script that estimates both regressions and rebuilds the figures. The
+original US study and the constructed experiment have different samples and purposes. The
+historical comparison uses published estimates; it does not reconstruct the constituent stock data
+from the 1993 paper.
+
+ Editorial criterion               Score     Basis
+
+                                             Builds each factor, explains its signed weights and reconciles
+ Explanatory depth                 8.5/10
+                                             total return, excess return, intercept and residual.
+
+                                             Uses identified historical table cells, confidence intervals,
+ Academic rigour                   8.5/10
+                                             joint-test logic and a fixed-coefficient holdout.
+
+                                             Works through borrowing, currency conversion and the cost of
+ Practical examples                8.5/10
+                                             displacing a geared domestic and foreign core.
+
+                                             Examines the portfolios whose pricing errors grow, shared
+ Critical evaluation               8.5/10    construction inputs and the distinction between attribution and
+                                             forecasting.
+
+                                             Three quantitative exhibits display weights, signed historical
+ Illustrations and graphs          8/10
+                                             pricing errors and rolling holdout error.
+
+                                             Six worked problems, ten primary readings and an editable lab
+ University-level quality          8/10
+                                             with independently reproducible estimates.
+
+
+Editorial self-assessment: 8.33/10 across six equally weighted criteria. The portfolio application
+uses illustrative coefficients. The historical evidence concerns US research portfolios rather than
+live ETF returns.
+
+
+  Chapter 18. The economic foundations of the five-factor model start with a valuation question. If
+  two firms have the same price relative to book equity, how might differences in expected
+  profitability and reinvestment change the return implied by that price?
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     17 / 16
+
+                                                                                                         MASTER 426</pre></section><section id="p427"><h2>Master page 427</h2><pre>  CHAPTER 17 / NEW RESEARCH SUPPLEMENT
+
+
+  The Fama–French three-factor model
+  Distinguishing return attribution from pricing
+  The three-factor model uses traded excess-return series to describe an asset’s sensitivity to broad
+  market, size and value portfolios. A factor is a return series; a characteristic is a measured feature
+  of a company; a loading is an estimated regression coefficient. Those are not interchangeable. In
+  particular a positive SMB loading does not establish that most holdings are small companies. The
+  fund could co-move with small firms because of sectors, leverage, liquidity or other exposures.
+
+  R(i,t) − RF(t) = α + βM MKT(t) + βS SMB(t) + βH HML(t) + ε(t)
+
+  The intercept equals the sample mean excess return minus the sum of each estimated loading
+  times its sample mean factor return. This is an arithmetic decomposition, not a decomposition of
+  compound wealth. OLS with an intercept makes residuals average to zero and orthogonal to
+  included regressors in sample. A high R² indicates fit in variation, not a large fraction of average
+  return explained by the market.
+
+  Controlled experiment: identical months, different model specifications
+    Model          Market β      SMB β         HML β         Alpha (monthly %)       R²             Adj. R²
+
+    1 factor       1.011         —             —             0.129                   0.715          0.714
+
+    3 factor       0.991         0.304         0.587         -0.009                  0.844          0.842
+
+    5 factor       0.999         0.310         0.461         -0.068                  0.859          0.856
+
+  All regressions use 240 simulated monthly observations; the actual generating alpha is zero. The
+  three-factor regression omits profitability and investment, and HML is correlated with both in the
+  generating process. Changing models can change the meaning of the intercept and the loading
+  estimates. See Chapter 39 supplement for reproducible inputs.
+
+  Worked attribution
+  If the monthly excess return is 1.2%, MKT = 1.0%, SMB = −0.5%, HML = 0.4% and loadings are 1.0,
+  0.4, 0.3, the factor contribution is 1.0 − 0.2 + 0.12 = 0.92%. The remaining 0.28% is the intercept
+  plus that month’s residual, not necessarily skill.
+
+  Research anchors
+  Fama &amp; French (1993), Common risk factors in the returns on stocks and bonds, JFE 33, 3–56. DOI:
+  10.1016/0304-405X(93)90023-5. Fama &amp; French (1992), The cross-section of expected stock returns, JF 47,
+  427–465.
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / WORKING SUPPLEMENT                                                        4
+
+
+                                                                                                            MASTER 427</pre></section><section id="p428"><h2>Master page 428</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          CHAPTER 17 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Omitted-variable bias in CAPM versus FF3
+Suppose the true return equation contains market and HML exposures but a researcher omits
+HML. In a simple one-regressor population fit, the estimated market slope becomes βM + βH
+Cov(M,H)/Var(M). The fitted intercept also changes by βH times the intercept from projecting H
+on M. It is not enough to say the omitted factor's full mean becomes alpha; some can migrate
+into the market slope.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   True βM = 1, βH = 0.5, true alpha = 0. Let Cov(M,H)/Var(M) = 0.3, mean M = 0.50% per
+   month and mean H = 0.30%. The market-only slope is 1.15. Projected H intercept is 0.30% −
+   0.3×0.50% = 0.15%; market-only alpha = 0.5×0.15% = 0.075% monthly. Adding HML
+   recovers the true parameters in the population under the assumed linear model. In a finite
+   sample estimates remain uncertain.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Use a common date window and cash rate; compare nested CAPM and FF3 models with the
+same market series. Report the change in alpha, beta, adjusted R² and residual variance;
+compare in a reserved sample. Adding factors can improve in-sample fit even if their prospective
+value is weak.
+MASTERY CHECK
+
+Can FF3 reveal a more negative alpha than CAPM? Yes, if the added factors explain positive
+compensation previously left in the intercept.
+
+
+Reading / source anchor: Fama &amp; French (1993); French Data Library 3-factor construction
+(https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library/f-f_factors.html); Chapter 29.
+
+
+
+
+Advanced research laboratory for Chapter 17 - master p. 1,310
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                          MASTER 428</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch17-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch17-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
