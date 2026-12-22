@@ -1,0 +1,90 @@
+{
+  "scope": "Exact decoded source lab text presence; not complete supplement reconciliation",
+  "records": [
+    {
+      "chapter": 1,
+      "sourcePage": 1294,
+      "sourceChars": 2227,
+      "verbatimLabPresent": true,
+      "labOutsideFullMode": true,
+      "latestResearchPointer": 1383
+    },
+    {
+      "chapter": 2,
+      "sourcePage": 1295,
+      "sourceChars": 2406,
+      "verbatimLabPresent": true,
+      "labOutsideFullMode": true,
+      "latestResearchPointer": 1384
+    },
+    {
+      "chapter": 3,
+      "sourcePage": 1296,
+      "sourceChars": 2474,
+      "verbatimLabPresent": true,
+      "labOutsideFullMode": false,
+      "latestResearchPointer": 1385
+    },
+    {
+      "chapter": 4,
+      "sourcePage": 1297,
+      "sourceChars": 2375,
+      "verbatimLabPresent": true,
+      "labOutsideFullMode": true,
+      "latestResearchPointer": null
+    },
+    {
+      "chapter": 5,
+      "sourcePage": 1298,
+      "sourceChars": 2368,
+      "verbatimLabPresent": true,
+      "labOutsideFullMode": true,
+      "latestResearchPointer": 1386
+    },
+    {
+      "chapter": 6,
+      "sourcePage": 1299,
+      "sourceChars": 2306,
+      "verbatimLabPresent": true,
+      "labOutsideFullMode": true,
+      "latestResearchPointer": 1387
+    },
+    {
+      "chapter": 7,
+      "sourcePage": 1300,
+      "sourceChars": 2419,
+      "verbatimLabPresent": true,
+      "labOutsideFullMode": true,
+      "latestResearchPointer": 1388
+    },
+    {
+      "chapter": 8,
+      "sourcePage": 1301,
+      "sourceChars": 2560,
+      "verbatimLabPresent": true,
+      "labOutsideFullMode": true,
+      "latestResearchPointer": 1389
+    },
+    {
+      "chapter": 9,
+      "sourcePage": 1302,
+      "sourceChars": 2450,
+      "verbatimLabPresent": true,
+      "labOutsideFullMode": true,
+      "latestResearchPointer": null
+    },
+    {
+      "chapter": 10,
+      "sourcePage": 1303,
+      "sourceChars": 2599,
+      "verbatimLabPresent": true,
+      "labOutsideFullMode": true,
+      "latestResearchPointer": null
+    }
+  ],
+  "outstanding": [
+    "Compare all later editorial supplements",
+    "Verify original artwork and mathematical layout",
+    "Verify external citation destinations"
+  ]
+}
