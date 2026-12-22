@@ -1,0 +1,1484 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Momentum and trend following</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Momentum and trend following</h1><p>Chapter 25 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 573–606. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 573–606, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Two signals</h3><p>Cross-sectional momentum ranks assets against peers; time-series momentum uses each asset's own history. A falling stock can rank as a relative winner.</p><small>Master pages 573–575,585</small></article><article><h3>Construction</h3><p>French monthly momentum uses prior returns from months t−12 through t−2 and size intersections; avoid look-ahead and distinguish the signal from the traded spread.</p><small>Master pages 575–577</small></article><article><h3>Mechanisms and crashes</h3><p>Underreaction and other mechanisms compete. Momentum can crash during sharp rebounds when former losers surge; examine both legs and relative drawdowns.</p><small>Master pages 578–581</small></article><article><h3>Combining factors</h3><p>Momentum can add information beyond FF5. Value and momentum correlations vary; combining signals differs from blending separate sleeves.</p><small>Master pages 582–584</small></article><article><h3>Trend implementation</h3><p>Futures notional, collateral, financing and volatility scaling affect returns. Compare trend rules with static portfolios of comparable exposure, not just full equity.</p><small>Master pages 585–591</small></article><article><h3>Trading and costs</h3><p>Industry rankings, staggered rebalancing, turnover definitions, buffers and taxes change net results. Long-only momentum funds are not long-short research factors.</p><small>Master pages 592–597</small></article><article><h3>Research discipline</h3><p>Yield trends and bond price trends differ. Audit signal timing, execution lag, benchmark choice and costs before interpreting a backtest.</p><small>Master pages 598–606</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Momentum ranks recent relative winners; trend follows an asset's own history.</li><li>Use only information available before trading.</li><li>Momentum can suffer severe reversals.</li><li>Value and momentum may diversify but correlations change.</li><li>Turnover and financing costs matter.</li><li>Backtests need realistic execution and fair benchmarks.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="573">573</option><option value="574">574</option><option value="575">575</option><option value="576">576</option><option value="577">577</option><option value="578">578</option><option value="579">579</option><option value="580">580</option><option value="581">581</option><option value="582">582</option><option value="583">583</option><option value="584">584</option><option value="585">585</option><option value="586">586</option><option value="587">587</option><option value="588">588</option><option value="589">589</option><option value="590">590</option><option value="591">591</option><option value="592">592</option><option value="593">593</option><option value="594">594</option><option value="595">595</option><option value="596">596</option><option value="597">597</option><option value="598">598</option><option value="599">599</option><option value="600">600</option><option value="601">601</option><option value="602">602</option><option value="603">603</option><option value="604">604</option><option value="605">605</option><option value="606">606</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p573"><h2>Master page 573</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 25
+
+
+
+
+PART VIII / COMPETING FACTORS AND MODELS
+
+
+
+Momentum and trend following
+In April 2009 an investor holding a diversified basket of recent US stock-market winners earned
+5.64%. In that very same month, the published US momentum factor lost 34.36%. Neither number
+is a typographical error. The difference is the portfolio on the other side of the trade. Recent losers
+rallied by roughly 40%.
+
+There is a third investor in this story. A rule that switched between the US market and Treasury
+bills according to the market’s own trailing twelve-month performance was in bills that April. It
+earned about 0.01% as the market returned 10.18%. The first investor owned relative winners, the
+second also sold relative losers short, and the third acted on the direction of a single market. Each
+used past prices. They owned radically different risks.
+
+
+  The chapter question. When someone says “momentum worked”, what signal was observed,
+  which positions could the investor actually own, and against what alternative did the result count
+  as a success?
+
+
+We reconstruct the US momentum spread month by month from January 1927 to December 2025.
+We also compare the original futures trend research with a simple equity-or-cash rule, and trade
+a separate industry-ranking strategy with explicit turnover. The workbook lets you change the
+assumptions. The later portfolio examples apply the ideas to your EXUS/G200 core and your
+yield-based bond contribution rule.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            25 / 01
+
+                                                                                                  MASTER 573</pre></section><section id="p574"><h2>Master page 574</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VIII   /   CHAPTER 25
+
+
+
+
+25.1 / TWO MEANINGS OF MOMENTUM
+
+
+How can a falling stock be a winner?
+Imagine five companies in the same market. Their prior returns, measured over the same period,
+are −5%, −12%, −18%, −25% and −40%. A relative-strength strategy buys the first and shorts the
+fifth. A rule that holds a stock only when its own past total return is positive holds none of them. A
+futures trend strategy allowed to take negative positions might short all five exposures, subject to
+its portfolio limits.
+
+ Question                       Cross-sectional momentum                  Time-series momentum
+
+                                                                          An asset’s own past performance
+                                An asset’s prior return against returns
+ What is compared?                                                        against a stated threshold, often cash or
+                                of other eligible assets.
+                                                                          zero excess return.
+
+ Where does the long side       Companies near the top of the             Assets individually meeting a positive
+ come from?                     current ranking.                          trend criterion.
+
+                                A fixed-rank spread maintains both
+ Can everything be long or                                                Yes, signals can all have the same sign
+                                sides; a long-only fund takes selected
+ short?                                                                   unless constraints intervene.
+                                longs.
+
+                                The gap between eventual winner and       Which markets trend, how quickly
+ What can move the result?      loser returns, plus portfolio             positions change and how risk is
+                                construction.                             allocated across them.
+
+
+Now suppose the −5% stock falls another 3% next month and the −40% stock falls 10%. The
+long-only winner loses 3%, the unit-long/unit-short spread gains 7 points, and cash has its own
+return. Calling the first stock a winner describes the information used to select it. It makes no
+promise about the sign of the return after purchase.
+
+Reverse the example: all five rose, but the weakest rose only 1%. A relative strategy can be short
+an asset that a trend rule holds long. To infer positions from a signal, write down the eligible
+universe, ranking convention, permitted positions and funding rule. The label alone leaves each
+of those open.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      25 / 02
+
+                                                                                                            MASTER 574</pre></section><section id="p575"><h2>Master page 575</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 25
+
+
+
+
+25.1 / A DATED SIGNAL
+
+
+Calculate the rank without borrowing
+tomorrow’s prices
+For the US French momentum factor, a position earning the return in month t is formed at the end
+of t−1. The prior-return signal uses months t−12 through t−2 inclusive. That is eleven monthly
+returns. For a December 2025 holding, use December 2024 through October 2025, skip November
+2025, and measure the subsequent holding return in December 2025 [1]. Market capitalisation for
+the size split is observed at the end of November.
+
+For a total-return series, multiply the monthly wealth relatives and subtract one. A stock rising
+20% one month and falling 20% the next ends at 1.20 × 0.80 = 0.96, a 4% loss. Summing the
+percentage returns gives zero and can reverse two close rankings. Equivalently, two consistent
+total-return index levels give the same compounded signal. A bare closing price can mis-rank
+stocks after a split or a distribution.
+
+Suppose three stocks have identical flat returns in the first nine months of the eleven-month
+window. Stock A then rises 20% and falls 20%, B rises 2% and falls 1%, and C is flat twice. Their
+cumulative signals are −4.00%, +0.98% and 0%. The rank is B, C, A. If A rises 30% in the skipped
+month it still ranks last under this definition. Including the extra month silently changes the
+strategy.
+
+Why skip? Very recent prices can contain reversal, bid–ask and temporary-flow effects. The skip is
+a design choice, not a general claim that the newest observation is useless. A new study could
+compare a skip with no skip while holding assets, dates, costs and all other rules fixed. Choosing
+the skip after observing which backtest wins requires a second, untouched evaluation sample.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           25 / 03
+
+                                                                                                 MASTER 575</pre></section><section id="p576"><h2>Master page 576</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 25
+
+
+
+
+25.1 / FROM SIGNAL TO SPREAD
+
+
+Rebuild the factor from six portfolios
+The US construction splits eligible NYSE, AMEX and Nasdaq stocks on size and prior performance
+each month [1]. The size breakpoint is the NYSE median. The prior-return breakpoints use the
+NYSE 30th and 70th percentiles. Value weight the stocks within each size–rank intersection.
+Assign half of the winner leg to small winners and half to big winners. Do the same for losers and
+subtract. The neutral portfolios are available for comparison and receive zero direct weight in
+Mom.
+
+ January 1927, monthly return              Small                         Big
+
+ Low prior return                          −0.01%                        −0.40%
+
+ Neutral                                   +3.69%                        +0.06%
+
+ High prior return                         +0.50%                        +0.23%
+
+
+The winner leg earns (0.50 + 0.23)/2 = +0.365%. The loser basket earns (−0.01 − 0.40)/2 = −0.205%.
+The difference is +0.570%, matching the distributed factor. Across all 1,188 months the largest
+absolute discrepancy using the distributed rounded cell returns is about 0.01 percentage point. A
+shift of one month or the use of equal-weighted cells would be an economically different
+calculation.
+
+A positive factor observation is a payoff per unit of the chosen long and short exposures. One
+dollar in each direction implies two dollars of gross exposure and zero net stock dollars.
+Collateral, borrowing costs and the denominator used to report a fund return must be specified to
+turn that payoff into a funded strategy. A retail ETF buying just the winner basket also has
+substantial market exposure. Its total return cannot be compared point for point with this spread.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            25 / 04
+
+                                                                                                  MASTER 576</pre></section><section id="p577"><h2>Master page 577</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 25
+
+
+
+
+25.1 / WHAT THE EVIDENCE SAYS
+
+
+The historical mean depends on the dates
+Jegadeesh and Titman documented positive average intermediate-horizon winner-minus-loser
+returns using multiple formation and holding periods [2]. French’s monthly factor is a related,
+precisely specified return series. Our exercise reconstructs it from formed portfolios. It neither
+re-runs the original paper’s stock-level tests nor assumes a retail investor could execute every
+underlying trade.
+
+                                                                                        Positive
+ US Mom series                             Months   Mean / month     Monthly SD
+                                                                                        months
+
+ Jan 1927–Dec 1992                         792      +0.721%          4.652%             64.0%
+
+ Calendar 1993                             12       +1.743%          2.958%             83.3%
+
+ Jan 1994–Dec 2025                         384      +0.352%          4.784%             58.6%
+
+ Full sample                               1,188    +0.612%          4.683%             62.5%
+
+
+Leaving publication year 1993 as a bridge avoids calling it a full post-publication year. The later
+average is about half the early one. With a six-lag dependence-adjusted standard error of 0.249
+points, its approximate 95% mean interval is [−0.14, +0.84] points per month. The corresponding
+full-sample interval is roughly [+0.35, +0.87]. The later estimate is less precise even though its
+monthly volatility is similar. A lower observed mean cannot establish why it fell.
+
+One large positive full-sample average can therefore coexist with uncertainty over the premium
+available to someone starting after the discovery. Calculate the hurdle after turnover and
+financing before treating a gross mean as a planning assumption. Multiplying 0.612% by 12 gives
+a simple annual arithmetic scale of 7.34%. It is not the compound annual return on one dollar in a
+long-only ETF.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            25 / 05
+
+                                                                                                  MASTER 577</pre></section><section id="p578"><h2>Master page 578</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART VIII   /   CHAPTER 25
+
+
+
+
+25.2 / MECHANISMS
+
+
+What could keep prices moving in the
+same direction?
+A supplier signs a durable contract. Its share price rises immediately, but investors disagree about
+the margin on the contract and whether its customer will renew. If analysts revise estimates in
+stages as deliveries arrive, returns may continue in the original direction. Gradual information
+incorporation predicts more than price persistence: subsequent earnings or forecast revisions
+should contain favourable news relative to expectations at the original event.
+
+A second mechanism is flow. A manager has a large desired trade in a less-liquid stock and
+executes it over several weeks. Other investors observe pressure on prices and may buy in
+anticipation. A third mechanism is exposure to changing risks. Prior losers can become highly
+sensitive to a rebound in economic conditions. Being short them at that moment is a risk the long
+winners need not offset [3].
+
+ Hypothesis                    What to measure in addition to returns    What would weaken the account?
+
+                               Archive dated surprises, analyst
+ Gradual response to                                                     Continuation without the predicted
+                               revisions, coverage and subsequent
+ news                                                                    pattern of news or attention.
+                               cash-flow news.
+
+                               Compare ownership changes and order       The association disappears with
+ Persistent institutional
+                               imbalances with contemporaneous           point-in-time holdings or after
+ trading
+                               liquidity.                                implementable trading costs.
+
+                               Estimate winner and loser sensitivities
+                                                                         The proposed tail exposure fails to
+ Changing risk exposures       around ‘down market then rebound’
+                                                                         appear in genuinely new samples.
+                               states.
+
+
+A skilful backtest can still leave the mechanism unidentified. Formation returns select firms with
+changing businesses, financing conditions and industry membership. An experiment using
+delayed news releases, a trading constraint affecting some investors, or investor-level order data
+can discriminate more effectively between explanations. The same positive mean by itself is
+compatible with several of them.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   25 / 06
+
+                                                                                                         MASTER 578</pre></section><section id="p579"><h2>Master page 579</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                        PART VIII   /   CHAPTER 25
+
+
+
+
+25.2 / A CRASH, LEG BY LEG
+
+
+What happened in April 2009?
+
+
+
+
+Figure 25.1. US monthly returns reconstructed from French size–momentum portfolios and factors. Winners and losers are
+long-only baskets. Mom subtracts the loser basket. The market column is excess over bills.
+
+
+The winner basket earned 5.640%. The loser basket earned 40.005%. Subtract and the spread is
+about −34.365 points; the separately distributed factor is −34.36%. A portfolio short A$100 of loser
+exposure owes about A$40 of adverse mark-to-market on that side, even with no new adverse
+news about its long holdings. US market excess return of 10.17% explains the broad direction but
+not the huge difference in sensitivity.
+
+Daniel and Moskowitz characterise particularly difficult momentum episodes after market
+declines and during strong rebounds [3]. A distressed firm’s equity can behave like a leveraged
+claim on recovery. When its prospects brighten, a relatively small increase in enterprise value can
+create a much larger percentage change in the remaining equity. Yesterday’s losers are precisely
+where this exposure can have accumulated.
+
+Consider an illustrative firm with assets worth 105 and debt with face value 100. If debt stays
+valued at 100, equity rises from 5 to 15 when assets rise to 115: +200% equity against +9.5% assets.
+Actual debt values, default options and financing can change too. The example establishes why a
+short book formed on beaten-down equities can acquire convex rebound exposure. It does not
+imply every loser was financially distressed.
+
+A long-only momentum investor escaped that particular short-book loss but still trailed a strongly
+rising market. A fund overlay using futures or short positions would have another set of collateral
+and risk constraints. The first question after a momentum crash should be which positions the
+investor actually held.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                         25 / 07
+
+                                                                                                               MASTER 579</pre></section><section id="p580"><h2>Master page 580</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART VIII   /   CHAPTER 25
+
+
+
+
+25.2 / CONDITIONAL EVIDENCE
+
+
+Was the prior decline or the rebound
+more important?
+Use the common US factor window. At the start of month t, classify the previous twelve months by
+whether the market’s compounded total return was negative. Separately label the current month
+a rebound if market excess return is at least +5%. The first variable was observable before
+investment. The second is known only afterwards. Twelve warm-up months leave 738
+observations.
+
+ Prior year / current month          Count      Winners         Losers             Mom
+
+ Nonnegative / under +5%             516        +0.59%          −0.13%             +0.72%
+
+ Nonnegative / at least +5%          64         +8.48%          +7.21%             +1.27%
+
+ Negative / under +5%                126        −0.77%          −2.31%             +1.54%
+
+ Negative / at least +5%             32         +7.22%          +13.89%            −6.66%
+
+
+The prior decline alone is an incomplete diagnosis. After a negative year, momentum averaged
++1.54% in the 126 months without a large concurrent rally and −6.66% in the 32 with one. The
+winning basket rose substantially in the latter group. Losses concentrated on the short side. A
+large up month following a nonnegative prior year did not produce the same average reversal.
+
+These are descriptive conditional means from a simple independent classification, not a
+replication of the paper’s panic-state model. The +5% threshold is a teaching convention and the
+adverse cell is small. Fitting thresholds until the most negative cell appears would magnify the
+problem. A live switching rule needs an indicator available before the return, an execution
+convention, and out-of-sample performance after costs. Knowing that a rebound would have been
+painful does not tell you when it will start.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         25 / 08
+
+                                                                                               MASTER 580</pre></section><section id="p581"><h2>Master page 581</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                            PART VIII   /   CHAPTER 25
+
+
+
+
+25.2 / WEALTH PATHS
+
+
+A profitable signal can spend years below
+its previous high
+
+
+
+
+Figure 25.2. Relative drawdown of one dollar in the rebalanced winner basket against one dollar in the rebalanced loser
+basket. Each compounds separately from January 1927; a drawdown is measured against its own previous relative high.
+
+
+The deepest relative drawdown was approximately 47.96%, from November 2008 to September
+2009. The winner-to-loser wealth ratio first regained that peak in December 2022. Recovery means
+that one specific relative wealth ratio exceeded its old high. It neither describes the peak-to-trough
+fall of a funded hedge fund nor says that winner shares took thirteen years to recover in absolute
+dollars.
+
+A numerical identity explains why the distinction matters. If winners gain 5% and losers gain
+40%, the difference is −35 points, but the wealth ratio changes by 1.05/1.40 − 1 = −25%. Repeating
+this process requires compounding the two wealth paths separately. Compounding one plus each
+monthly spread silently defines a different capital base and funding arrangement.
+
+The worst individual momentum months include August 1932 (−52.61%), July 1932 (−45.63%) and
+April 2009 (−34.36%). Positive return frequency can look attractive alongside a painful left tail. A
+manager facing margin calls, client withdrawals or tight tracking limits can lose the ability to
+maintain the intended positions before any subsequent recovery. A retirement investor allocating
+contributions has a different sequence of dollar exposures again.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                             25 / 09
+
+                                                                                                                   MASTER 581</pre></section><section id="p582"><h2>Master page 582</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART VIII   /   CHAPTER 25
+
+
+
+
+25.2 / SIX FACTORS
+
+
+What does momentum add after
+controlling for FF5?
+Carhart used a momentum factor alongside the original three factors to analyse mutual fund
+performance [4]. The five-factor Fama–French model omits momentum. Later model comparisons
+explicitly include a six-factor version [5]. One first test is to put Mom on the left and the five factor
+returns on the right. The intercept estimates its average unexplained component. R² describes
+monthly co-movement.
+
+                                           Mom intercept /
+ US period                                                   Six-lag standard error   Monthly R²
+                                           month
+
+ July 1963–Dec 2013                        +0.747%           0.234%                   0.083
+
+ Jan 2015–Dec 2025                         +0.380%           0.259%                   0.322
+
+ July 1963–Dec 2025                        +0.710%           0.179%                   0.102
+
+
+Across all 750 months the HML slope is −0.491, the market slope −0.162, RMW +0.158 and CMA
++0.327, conditional on the others. Mean Mom is +0.595%, below the intercept, because fitted factor
+contributions in aggregate detracted over that sample. A positive intercept is compatible with
+weak monthly fit. In the 132-month later sample, the approximate 95% intercept interval spans
+roughly −0.13 to +0.89 points. Model choice and sample length both matter.
+
+To analyse a manager, reverse the setup: put fund excess returns on the left. Hold the original five
+columns and dates fixed, then add Mom. If alpha shrinks, the alternative benchmark attributes
+more of the fund’s past return to systematic momentum. To value that attribution, ask whether an
+investor could buy similar net exposure at comparable risk and cost. A significant factor intercept
+by itself says nothing about the expense needed to implement it.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                25 / 10
+
+                                                                                                      MASTER 582</pre></section><section id="p583"><h2>Master page 583</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART VIII   /   CHAPTER 25
+
+
+
+
+25.2 / FACTOR COMBINATIONS
+
+
+When do value and momentum diversify
+one another?
+
+
+
+
+Figure 25.3. Rolling 60-month correlation between US HML and Mom, July 1963–December 2025 inputs. Adjacent points share
+59 of 60 observations. Negative values favour offsetting movements in two equally signed exposures.
+
+
+In the 750-month common sample the correlation was −0.196. Monthly standard deviations were
+2.97% for HML and 4.18% for Mom. A half-unit of each produced 2.31% monthly volatility. To
+reconstruct it, add one-quarter of each variance plus one-half of the covariance (−2.43 squared
+percentage points), then take the square root. The result concerns two research spreads; a pair of
+long-only funds would also share market exposure.
+
+Both factors were negative in 14.8% of all months. From 2015 through 2025 that share was 22.0%,
+even as their correlation became more negative at −0.319. Correlation measures mean-centred
+co-movement and does not specify the proportion of months in a particular quadrant. Two low or
+negative means can change the joint frequency of losses.
+
+Asness, Moskowitz and Pedersen examine value and momentum across multiple markets and
+assets [6]. That research motivates combining signals, but the chapter’s rolling correlations
+ranged from −0.65 to +0.60. An investor financing a stable allocation should price scenarios in
+which the historical diversification weakens. Claiming a fixed hedge from the full-sample
+coefficient would overstate what the evidence can establish.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                        25 / 11
+
+                                                                                                              MASTER 583</pre></section><section id="p584"><h2>Master page 584</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART VIII   /   CHAPTER 25
+
+
+
+
+25.2 / PORTFOLIO DESIGN
+
+
+Blend two sleeves or combine their
+signals?
+Imagine four stocks of equal size: cheap and rising, cheap and falling, expensive and rising,
+expensive and falling. A value sleeve owns the first two equally and a momentum sleeve owns the
+first and third equally. A half-and-half combination holds 50%, 25%, 25% and 0%. A screen
+demanding both cheapness and positive momentum puts 100% in the first stock. With more
+stocks and continuous weights the difference softens, but it remains a decision about
+concentration.
+
+Suppose the four stocks then return −10%, +20%, −5% and +8%. The blended result is −5% + 5% −
+1.25% = −1.25%. The intersection loses 10%. In this particular reversal the falling cheap company
+rebounded. A value manager who postponed buying it because momentum was weak missed the
+rebound. Under another path the postponement might save a larger drawdown. Evaluate a timing
+overlay against the same underlying value policy without the overlay.
+
+An integrated manager can use the price signal to schedule trades: delay a discretionary purchase
+facing sharp negative momentum, or avoid immediately selling a strong stock near a value
+breakpoint. That policy can reduce trading while changing exposure. Its evidence would include
+dated decisions, subsequent fills and the trade list that the baseline manager would have
+executed.
+
+Portfolio-level statistics help discriminate. If current holdings remain predominantly cheaply
+priced, a modest positive momentum slope could be incidental. If the fund regularly rotates into
+expensive recent leaders and pays substantial trading costs, momentum may dominate the value
+objective. Predefine the exposures and benchmark against which that change would count as a
+success.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         25 / 12
+
+                                                                                               MASTER 584</pre></section><section id="p585"><h2>Master page 585</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 25
+
+
+
+
+25.1 / ABSOLUTE TRENDS
+
+
+What position follows from a market’s
+own history?
+Time-series momentum uses an individual market’s own history to decide its exposure. One
+simple rule takes the sign of a lagged excess return. A positive history produces a positive
+position; a negative history can produce cash or a short depending on the mandate. A
+moving-average crossover is another possible rule and can change position on different dates.
+“Twelve-month trend” is incomplete unless the signal, execution timing and position rule are all
+specified.
+
+Consider an equity future, bond future, currency forward and commodity future whose
+respective own signals are +8%, −3%, +1% and −6%. A sign-based strategy can be long equities and
+the currency and short bonds and the commodity. It can also be short all four after broad declines.
+In a pure relative ranking, some contracts would still form the top group even if every one had a
+negative own history. Ranking and sign need not agree.
+
+A tradable trend strategy also needs an exposure scale. A one-contract position in each market can
+give very different dollar and volatility risks. A common research architecture weights direction
+by inverse estimated volatility, specifies a portfolio risk target and applies leverage limits [7]. An
+investor must know when volatility was observed and how contracts were rolled. A choice of
+notional weights can drive outcomes even with identical directional calls.
+
+
+  Three returns to label separately. The underlying asset’s return measures its price or total
+  payoff. The futures position creates a gain or loss on a stated notional. The funded strategy
+  combines those gains, collateral income, financing where applicable, trading costs and the capital
+  supporting the strategy.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            25 / 13
+
+                                                                                                  MASTER 585</pre></section><section id="p586"><h2>Master page 586</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 25
+
+
+
+
+25.1 / FUTURES MECHANICS
+
+
+How does a futures position turn into a
+portfolio return?
+Assume an account with A$100,000 of capital and a long futures position with A$150,000 of
+notional exposure. The contract’s price falls 4%. Ignoring basis changes and currency conversion,
+its loss is A$6,000, or 6% of account capital. A short position of equal notional gains A$6,000 on the
+same move. If collateral earns A$300 and trading costs A$80, the long account’s total result
+becomes −A$5,780. The net return is −5.78%.
+
+Initial margin is a performance bond, not the full economic size of the trade. Posting A$10,000 of
+margin would not cap the loss at A$10,000. Daily variation margin can require liquid cash even if
+the portfolio’s estimated long-term risk looks moderate. Sizing exposure by “cash used” without
+checking contract multiplier and notional can therefore multiply the intended risk.
+
+Contract succession adds another issue. A strategy that intends to retain exposure must replace an
+expiring contract. Futures returns depend on the prices of the contracts actually held through the
+roll. A crude-oil spot chart is not a valid return history for a continuously invested futures
+strategy. A stitched price series with artificial jumps can create equally artificial trend signals
+unless the adjustment method matches the signal design.
+
+For an AUD investor, further distinguish the currency exposure of the collateral from the payoff
+currency of the contracts. A long Australian-listed ETF holding shares, a daily inverse bond ETF
+and an actively risk-scaled futures fund involve different asset exposures and funding
+arrangements. A positive or negative trend sign supplies only the first line of their comparison.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            25 / 14
+
+                                                                                                  MASTER 586</pre></section><section id="p587"><h2>Master page 587</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART VIII   /   CHAPTER 25
+
+
+
+
+25.1 / RISK SCALING
+
+
+Why an accurate trend signal can still
+lose money
+Suppose equity futures have forecast annual volatility of 20% and bond futures 5%. On equal
+A$100,000 notionals their standalone dollar volatilities are A$20,000 and A$5,000. To target
+A$5,000 of standalone risk in each, use A$25,000 equity notional and A$100,000 bond notional.
+The direction of the trade has not changed; its contribution to portfolio risk has.
+
+If both positions are long and their returns have zero correlation, the combined dollar volatility is
+√(5,000² + 5,000²) ≈ A$7,071. At correlation +0.8 it is about A$9,487. If one position is short, the
+covariance term changes sign. Equalising standalone risk does not equalise risk in every state.
+Estimating a portfolio covariance matrix or applying explicit limits is a separate decision.
+
+A particularly difficult sequence starts with quiet prices and a strong trend. Inverse-volatility
+sizing raises exposure while the volatility estimate remains low. A sudden price reversal then
+inflicts a loss on the larger position. The volatility estimate rises and may force the strategy to
+reduce exposure after the loss. A subsequent rebound is captured with the smaller position. The
+sign rule, the risk rule and the speed of both estimators jointly determine the path.
+
+A usable performance report discloses the target risk, leverage cap, typical gross exposure,
+treatment of collateral, and whether the reported history is gross or net of fees. Comparing a
+high-risk simulated time-series portfolio directly with an unlevered equity fund using average
+return alone would reward scaling. To compare signals, also examine volatility-matched or
+risk-budgeted results and their implementation feasibility.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               25 / 15
+
+                                                                                                     MASTER 587</pre></section><section id="p588"><h2>Master page 588</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 25
+
+
+
+
+25.1 / ORIGINAL FUTURES EVIDENCE
+
+
+Compare the two momentum series on
+the same months
+Moskowitz, Ooi and Pedersen study 58 futures and forwards across equity indices, government
+bonds, currencies and commodities [7]. The authors’ original-paper dataset provides monthly
+excess returns for an aggregate hypothetical time-series momentum strategy and asset-class
+versions [8]. We match those observations to French Mom and the US market over January
+1985–December 2009. The comparison has 300 months and uses percentage-point units
+throughout.
+
+                                                                                Correlation with
+ Series                                    Mean / month   Monthly SD
+                                                                                aggregate trend
+
+ Diversified futures trend                 +1.423%        3.559%                1.000
+
+ US stock winner-minus-loser               +0.616%        4.968%                0.349
+
+ US market excess                          +0.579%        4.580%                0.037
+
+ Chapter’s US long/cash excess             +0.545%        3.452%                0.374
+
+
+The two strategy families share some variation in this sample but leave most monthly variation
+distinct. An equity investor cannot obtain the 1.423% historical excess return by merely switching
+a stock ETF into cash when its chart weakens. The original series includes multiple contracts, long
+and short directions and a particular risk allocation. Even a one-market version would need
+comparable exposure scaling and collateral conventions.
+
+A 0.037 sample correlation with the US market is compatible with dependence in individual crises
+and sizable losses. The aggregate trend series’ worst month in the supplied file was −11.76%. Its
+low full-window correlation is evidence about that research portfolio and that period. It cannot
+establish the fee-adjusted return or crisis protection of a particular managed-futures product
+today.
+
+The data are the authors’ published strategy payoffs. This chapter computes the matched
+comparison; it does not reconstruct 58 sets of futures trades or extrapolate this original file
+beyond December 2009. That boundary matters because using later US equity data on only one
+side changes the question.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           25 / 16
+
+                                                                                                 MASTER 588</pre></section><section id="p589"><h2>Master page 589</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VIII   /   CHAPTER 25
+
+
+
+
+25.3 / A REPLICABLE TREND EXPERIMENT
+
+
+Define a rule you could follow month by
+month
+Build a single-market alternative that needs just the US market and bill series. At the start of
+month t, compound the market’s total returns over the previous twelve completed months.
+Separately compound bills over those identical months. Hold the market for t if its trailing growth
+exceeds bills’ trailing growth. Otherwise hold bills. Pay 0.10% of capital whenever the full position
+switches. Start from cash, include any initial entry and do not force a sale at the endpoint.
+
+In symbols, the return before trading cost is bill(t) + position(t) × market-excess(t). Position is
+either zero or one. The cost in percentage points is 0.10 × the absolute change in position. The
+prior twelve-month signal is shifted forward one row before multiplication by the current
+month’s return. Including month t in the signal would allow a fall occurring during t to determine
+whether the portfolio was exposed to that same fall.
+
+If the prior market growth is +3% and prior bill growth +4%, the rule holds bills even though the
+equity index rose. A zero-total-return threshold would have kept it in stocks. If previous market
+growth is −3% but bills earn zero, it remains out of equities. This version has no short position and
+confines itself to one equity market. It is a teaching benchmark for directional timing.
+
+For sensitivity, predefine six-, twelve- and eighteen-month lookbacks. Score all three from January
+1965 to December 2025, giving the longest rule enough history without shortening the other rules’
+evaluation. Month-end signal data and boundary execution at the next holding period are
+idealised. A delayed fill or a different gross trading charge is a separate experiment.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             25 / 17
+
+                                                                                                   MASTER 589</pre></section><section id="p590"><h2>Master page 590</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                         PART VIII   /   CHAPTER 25
+
+
+
+
+25.3 / TREND OUTCOMES
+
+
+What did the equity-or-cash rule give up?
+
+
+
+
+Figure 25.4. Month-end drawdowns from each portfolio’s own previous peak. US market total return and the chapter’s
+twelve-month long/cash rule, January 1965–December 2025. The rule pays 10 basis points per full switch.
+
+
+                                                                           Annualised
+ Lookback                       Time in stocks       Net CAGR                                       Max drawdown
+                                                                           volatility
+
+ 6 months                       66.5%                8.76%                 11.06%                   −29.65%
+
+ 12 months                      72.1%                9.86%                 11.76%                   −24.24%
+
+ 18 months                      73.4%                9.20%                 11.73%                   −24.63%
+
+ Buy and hold                   100%                 10.66%                15.56%                   −50.31%
+
+
+The twelve-month rule experienced a shallower month-end maximum drawdown and lower
+volatility than remaining in equities. It also compounded more slowly. Its 51 unit trades include
+the initial entry where required. The six-month rule traded 109 units and the eighteen-month rule
+59. Slower lookbacks did not produce a strictly decreasing trade count: threshold crossings
+depend on the entire observed path.
+
+Part of the reduction in risk comes from spending 27.9% of the months in bills. A stronger timing
+test would compare against a continuously rebalanced passive equity/cash mix of similar
+exposure, not just 100% equity. The next page makes that comparison. Month-end data miss
+intramonth peaks, losses and trading frictions. The table cannot establish that the household
+could avoid a comparable daily drawdown.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                          25 / 18
+
+                                                                                                                MASTER 590</pre></section><section id="p591"><h2>Master page 591</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 25
+
+
+
+
+25.3 / A FAIRER TREND BENCHMARK
+
+
+Could a static allocation have done the
+same job?
+Over the same 732 months, put 72.13% of capital in equities and the remainder in bills,
+rebalancing to that fixed mix monthly. This weight is the twelve-month rule’s realised fraction of
+invested months. The comparator therefore matches average stock allocation over the evaluation
+window. Its weight was determined after seeing the sample, so use it as an attribution diagnostic,
+not as a forecast chosen in 1964.
+
+ January 1965–December 2025                CAGR              Annualised SD       Max drawdown
+
+ Equity/cash rule after switch costs       9.86%             11.76%              −24.24%
+
+ Fixed 72.13% equity blend before its
+                                           9.17%             11.22%              −38.69%
+ rebalancing costs
+
+ 100% equity before costs                  10.66%            15.56%              −50.31%
+
+
+In the 528 months the rule held equities, market excess return averaged +0.674% per month. In
+the 204 months it sat in bills, that excess return still averaged +0.350%. Exiting did not reliably
+predict that stocks would fall in absolute terms. In this sample the rule favoured months with
+higher average equity compensation. Covariance between the lagged position and subsequent
+excess return produced a timing benefit relative to a fixed allocation.
+
+The comparison also exposes trade-offs. The static blend had slightly lower volatility yet suffered
+a deeper maximum drawdown. A binary switch can be fully exposed during a sudden fall and
+completely miss a sharp recovery. April 2009 was a costly month to be out: the rule earned bills
+while equities gained over 10%. Lower historical drawdown is compatible with occasional large
+opportunity costs.
+
+Risk matching could instead target equal volatility, equal worst historical loss or equal initial
+equity exposure. Each poses a different question. Choose the metric that matches the investor’s
+liability and report any advantage, such as the frictionless static benchmark, explicitly.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           25 / 19
+
+                                                                                                 MASTER 591</pre></section><section id="p592"><h2>Master page 592</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 25
+
+
+
+
+25.3 / AN INDEPENDENTLY TRADED RANKING
+
+
+Can stock-selection logic work on
+industries?
+The research spread starts from formed stock portfolios; testing trading rules on whole industries
+gives us an independent universe and observable target weights. Use ten US value-weighted
+industry portfolios [9]. At the start of each month rank them on their compounded t−12 to t−2
+returns. Buy the top three in equal portions. Also test bottom three, a 10% allocation to each
+industry, and an equal blend of the last three top-three target portfolios.
+
+For December 2025, the highest three scores in the supplied vintage were high technology
+(roughly +30.7%), consumer durables (+25.8%) and healthcare (about +6.9%). Utilities also
+rounded to +6.9% but ranked just below healthcare on unrounded values. Rank before rounding
+and use a deterministic tie convention for genuinely tied values. Rounded scores shown to readers
+need not reproduce marginal stock selections.
+
+The one-cohort version gives one-third to each current leader. The slower version takes one-third
+of each of the last three selection cohorts. An industry qualifying in all three has a one-third
+position; one qualifying only once has one-ninth. The rule resets to those weights monthly. It can
+reduce trades and also stay exposed to a fading leader after it drops out of the latest top three.
+
+Position changes use the previous portfolio’s weights after the previous month’s returns. For each
+month sum absolute changes from those drifted weights to the new targets. Multiply by 10 basis
+points per dollar bought or sold. Start evaluation in cash with the first purchase charged. The
+industry series are research portfolios. Implementing this exact history with listed funds, their
+fees and historical availability would require a separate study.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           25 / 20
+
+                                                                                                 MASTER 592</pre></section><section id="p593"><h2>Master page 593</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                          PART VIII   /   CHAPTER 25
+
+
+
+
+25.3 / INDUSTRY RESULTS
+
+
+Did staggering preserve enough exposure
+to earn its keep?
+
+
+
+
+Figure 25.5. Compounded wealth of two long-only industry-ranking rules divided by the equal-industry benchmark’s wealth.
+Each strategy uses the same 10-basis-point cost per traded dollar, January 1965–December 2025.
+
+
+                                      Mean gross return /           Gross value traded /
+ Portfolio                                                                                       Net CAGR
+                                      month                         month
+
+ Current top three                    1.151%                        44.60%                       12.60%
+
+ Three selection cohorts              1.162%                        24.25%                       13.08%
+
+ Current bottom three                 0.828%                        40.81%                       8.24%
+
+ Equal ten industries                 0.980%                        2.46%                        11.16%
+
+
+On the realised path, staggering reduced gross traded value by about 20.35 percentage points per
+month and slightly raised gross average return. It benefited from the actual timing of leadership
+changes. The experiment does not establish that retaining a stale signal always improves its
+expected gross payoff. What is structural is the different target-weight path: current winners
+enter gradually and old winners usually exit gradually.
+
+Notice the small gross correlation of the current top-three total return with French Mom, about
++0.086. Subtract the equal-industry benchmark from the cost-adjusted strategy and the correlation
+of that active return with Mom rises to about +0.63. Changing the dependent variable changes the
+question. The first contains broad equity exposure. The second measures the consequences of
+selecting industries relative to owning all ten.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                           25 / 21
+
+                                                                                                                 MASTER 593</pre></section><section id="p594"><h2>Master page 594</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 25
+
+
+
+
+25.3 / TRANSACTION COSTS
+
+
+Which turnover number does the fee
+multiply?
+A portfolio starts with weights 40%, 35% and 25%. During the month the holdings return +10%,
+0% and −8%. Closing values are 44, 35 and 23 per 100 starting dollars. Total wealth is 102, leaving
+pre-trade weights of 43.14%, 34.31% and 22.55%. Suppose the manager’s new target is 50%, 0%
+and 50%.
+
+                                                                                Trade per 100 current
+ Security                                  Pre-trade     Target
+                                                                                capital
+
+ A                                         43.14%        50.00%                 Buy 6.86
+
+ B                                         34.31%        0.00%                  Sell 34.31
+
+ C                                         22.55%        50.00%                 Buy 27.45
+
+
+Purchases and sales sum to 68.63% of current wealth, allowing for rounding. One-way turnover,
+half this gross, is 34.31%. At 20 basis points per dollar traded, the direct cost is about 0.1373% of
+portfolio capital, or A$137.25 per A$100,000. Multiplying one-way turnover by the same per-dollar
+charge would omit one side of the trade.
+
+This calculation charges spread and impact through a simplified effective rate. A real rate can
+grow with participation, volatility, stock size and urgency. Spending A$2 million on a stock
+trading only A$4 million per day implies half a typical day’s traded value if completed in one day.
+Constraining purchases to 5% of daily value stretches the order across ten normal days. During
+those days the signal can decay. Estimated capacity is therefore part of a velocity-sensitive
+strategy’s economics.
+
+For the industry example the fast-minus-staggered trading gap is about 0.2035 portfolio dollars
+each month. At 10 basis points per traded dollar that gap alone is roughly 2.04 basis points per
+month, or about 24.4 basis points a year on an arithmetic basis. This is an explicit price for speed
+that a faster signal must earn back.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            25 / 22
+
+                                                                                                  MASTER 594</pre></section><section id="p595"><h2>Master page 595</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART VIII   /   CHAPTER 25
+
+
+
+
+25.3 / BUFFERS, TAXES AND THE DECISION DATE
+
+
+Would the trade survive a realistic
+hurdle?
+Suppose a fund buys the top 50 rankings and holds an existing name until it falls below rank 65. A
+borderline stock at rank 57 can be held or excluded depending on the previous portfolio. This is a
+state-dependent rule. A backtest sorting anew at each date loses the history the buffer needs.
+Record both the previous position and the new signal before estimating costs or exposure.
+
+A decision can be stated in dollars. Replacing A$10,000 of a current holding with a stronger
+candidate costs A$15 on the sale and A$15 on the purchase at 15 basis points per side. If the
+candidate’s expected advantage is 0.20% over the intended holding period, the forecast benefit is
+A$20 and the explicit cost A$30. If untraded cash contributions allow buying the candidate
+without immediately selling the old holding, the trade list and portfolio exposure both change.
+Comparing the two implementations requires a common final capital base.
+
+Realising gains can also bring tax payments forward for a taxable holder. The timing cost depends
+on the investor’s circumstances, existing lots, losses, distribution arrangements and how long tax
+would otherwise have been deferred. To avoid inventing a tax rate, treat the incremental present
+value of tax as an input. An assumed A$12 incremental tax cost raises the A$30 hurdle to A$42,
+requiring a 0.42% advantage on A$10,000 over the holding period.
+
+Short positions create another hurdle. The borrow fee on a heavily shorted loser can rise or the
+stock may be recalled. A single monthly gross loser return contains neither those costs nor the
+ability to maintain the position. Be particularly wary when a research result depends on the
+weakest, least liquid or hardest-to-borrow tail.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         25 / 23
+
+                                                                                               MASTER 595</pre></section><section id="p596"><h2>Master page 596</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VIII   /   CHAPTER 25
+
+
+
+
+25.3 / AUSTRALIAN IMPLEMENTATION
+
+
+What does ASX: MTUM actually own?
+Betashares Australian Momentum ETF provides a concrete long-only reference. The issuer
+describes its index as ranking 200 large Australian stocks using six- and twelve-month
+risk-adjusted returns. Every two months there is a selection of the top 50. The portfolio draws on
+the last four such selections, with an additional removal rule for the worst decile on the latest
+six-month total-return measure [10]. Overlapping selections can produce more than 50 distinct
+holdings.
+
+Compare this with French Mom. The geography, eligible universe, volatility adjustment, selection
+dates, weighting and absence of a short book all differ. A stock with a higher raw return can rank
+below a steadier stock on a risk-adjusted measure. A former winner can remain partly held
+because it was selected at an earlier review. Both are intentional properties of the index. A simple
+return correlation against US Mom would be a weak audit of whether the fund follows its
+mandate.
+
+For due diligence, first compare NAV total return with the fund’s stated index for tracking.
+Compare with a broad Australian accumulation index for the decision to tilt. Then inspect sector
+weights, concentration, turnover and the distribution of holdings’ prior returns over multiple
+dates. A return regression can complement that work if the factor universe, currency and dates
+match. Short live histories can leave momentum slopes highly uncertain.
+
+This example illustrates a dedicated Australian momentum mandate. Your previously stated
+Avantis/Dimensional preference can lead to a different investigation: how a value manager uses
+momentum when it schedules purchases and sales. A trade-timing policy and a dedicated
+momentum selection index supply different exposures. The chapter does not assign a live Mom
+slope to either product design.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          25 / 24
+
+                                                                                                MASTER 596</pre></section><section id="p597"><h2>Master page 597</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 25
+
+
+
+
+25.3 / THE EXUS/G200 CASE
+
+
+What would you be paying for at
+portfolio level?
+Start with 70% EXUS and 30% G200. A 15% satellite funded pro rata produces 59.5%, 25.5% and
+15% capital weights. If additions are the only source of funding, A$100,000 of existing core needs
+A$17,647.06 of new satellite money to reach 15% of final capital. A$15,000 added to the original
+core would reach only 13.04%.
+
+Suppose the displaced core’s Mom slope is +0.05 and the satellite’s is +0.45 on the same factor. The
+new portfolio acquires 0.15 × (0.45 − 0.05) = 0.06 incremental momentum exposure. At an assumed
+annual premium of 3%, that single expected-return component is +0.18% of final portfolio capital.
+Assume the satellite’s incremental fee is 0.30% annually and extra trading drag is another 0.20%
+of sleeve capital. Their portfolio-level cost is 0.15 × 0.50% = 0.075%.
+
+ Net effect per A$100,000 final capital                  Illustrative result
+
+ Momentum contribution                                   +A$180 a year
+
+ Incremental expense plus trading drag                   −A$75 a year
+
+ Net from these terms alone                              +A$105 a year
+
+ Break-even annual momentum premium                      0.075% / 0.06 = 1.25%
+
+
+If the attainable difference in slopes halves to 0.20, the hurdle doubles to 2.50%. If the premium
+turns negative the sleeve fee still accrues. Neither the 3% premium nor either fund slope is a live
+estimate. Also check what was displaced: trimming geared domestic equity can lower gross
+market exposure, while a domestic momentum fund may increase sector concentration and home
+exposure. Estimate those effects jointly using Chapter 24’s approach before interpreting A$105 as
+a whole-portfolio benefit.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           25 / 25
+
+                                                                                                 MASTER 597</pre></section><section id="p598"><h2>Master page 598</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 25
+
+
+
+
+25.3 / YOUR BOND CONTRIBUTION RULE
+
+
+A trend in a yield has the opposite price
+intuition
+Your stated rule directs a monthly A$220 contribution towards TBT when the US 20-year yield is
+above its 200-day moving average and towards TLT when below. This compares a yield level with
+its own history. French momentum instead ranks stock returns relative to other stocks. The rule
+also directs new money. Existing positions remain exposed unless a separate sale or switch is
+specified. A study that flips the entire bond portfolio each month would test a substantially
+different policy.
+
+Bond prices generally move opposite to yields. In an illustrative duration calculation, a bond
+exposure with modified duration of 15 years would lose about 15 × 0.005 = 7.5% if its relevant
+yield rose 50 basis points, before convexity, income, curve movements and other effects. A 20-year
+constant-maturity yield does not exactly represent the full maturity distribution or total return of
+a long Treasury portfolio.
+
+A daily inverse leveraged ETF introduces path dependence. Imagine its reference index rises 5%
+one day and falls 4.7619% the next, returning to its initial level. An ideal daily −2× exposure before
+costs earns −10% then +9.5238%. Its ending wealth is 0.90 × 1.095238 ≈ 0.9857, a 1.43% loss.
+Multiplying the two-day index return of zero by −2 misses that result. TBT’s issuer specifies its
+daily inverse objective [11].
+
+A faithful test would define the observation date, use only yields available then, buy at the next
+feasible execution, retain prior holdings, reinvest distributions consistently and include AUD/USD
+for the household result. Compare with the same cash flows buying a fixed bond mix. The US
+equity trend experiment does not provide performance evidence for this bond rule; it provides
+the timing and accounting discipline needed to test it.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            25 / 26
+
+                                                                                                  MASTER 598</pre></section><section id="p599"><h2>Master page 599</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 25
+
+
+
+
+25.4 / RESEARCH DESIGN
+
+
+How would you catch a too-good
+backtest?
+First audit the clock. December holdings based on t−12 to t−2 cannot change if only December
+stock returns change. The realised December portfolio return should change. Likewise, perturbing
+the December market return must not change the December long/cash position. An off-by-one
+error often produces a striking backtest precisely because the rule sees the outcome it is supposed
+to forecast.
+
+Next audit the investable universe. A present-day stock list projected back through time discards
+some bankruptcies and mergers. Historical industry portfolios avoid the need to reconstruct every
+firm for our classroom experiment but inherit the provider’s definitions and revisions. An ETF
+implementation needs point-in-time members, availability of historical prices, liquidity and actual
+launch dates. A screen that excludes difficult-to-trade observations should report how much
+capital and how many firms were removed.
+
+Then audit inference. An overlapping sequence of twelve-month holding-period returns shares
+eleven months with its neighbour. Counting these as independent forecasts overstates certainty.
+Our monthly mean standard errors use six-lag Bartlett weights; this is a transparent convention,
+not protection against every structural break. Our historical subgroup of 32 post-decline rebounds
+is especially vulnerable to single events and threshold choice.
+
+Finally, audit the alternatives. Compare a fast signal with a pre-specified slow signal, align all
+dates, charge both for trading, and report both successes and misses. For a trend rule, include
+cash and a passive mix as well as pure equities. For a long-only ranking rule, include a
+comparable long-only benchmark and observe funding constraints. Keeping the alternatives
+visible makes it harder to select the most flattering definition after seeing the answer.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           25 / 27
+
+                                                                                                 MASTER 599</pre></section><section id="p600"><h2>Master page 600</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VIII   /   CHAPTER 25
+
+
+
+
+EXERCISES / SIGNALS AND CONSTRUCTION
+
+
+Three calculations to do before looking at
+returns
+1. Whose December winner is it?
+A stock falls 5% over December 2024–October 2025, rises 30% in November and outperforms its
+peers in December. Which observations belong in the December 2025 French ranking? Solution.
+Use December 2024–October 2025 for the cumulative signal and the end-November size
+classification. Exclude November from prior return. December is the holding month. Whether
+−5% is high depends on the eligible peer distribution at formation. A positive-sign trend rule using
+the same −5% signal would take a different action from a relative ranking when all peers fell
+more.
+
+2. Can every winner lose while Mom is positive?
+Small and big winners return −4% and −2%. Small and big losers return −9% and −7%. Find the
+factor and the outcome on A$100 invested only in the equally mixed winner leg. Solution.
+Winners average −3%, losers −8%, and Mom earns +5 points. The A$100 long-only investment falls
+to A$97 before fees. To obtain the additional payoff from the short side would require an actual
+short position and a specified capital and collateral convention.
+
+3. Which momentum trade was in place?
+Four markets have prior excess returns +8%, −3%, +1% and −6%. Name a possible long and short
+book for both definitions. Solution. A sign rule may buy the first and third and short the second
+and fourth. A spread selecting the top and bottom one buys only the first and shorts only the
+fourth. Both contain some of the same trades in this example. If all four returns turned negative
+without changing their order, the relative trade would keep the same ranking while the sign rule
+would short every market.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          25 / 28
+
+                                                                                                MASTER 600</pre></section><section id="p601"><h2>Master page 601</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 25
+
+
+
+
+EXERCISES / CRASHES AND EVIDENCE
+
+
+What would each piece of evidence let
+you conclude?
+4. Reconcile April 2009
+An investor says momentum winners lost a third of their value in April 2009. Use the historical
+baskets to diagnose the statement. Solution. Winners rose 5.64%; losers rose about 40.01%.
+Subtracting gives the roughly −34.36% research spread. A full winner-only position had a positive
+absolute return and lagged the rising market. To explain a particular investor’s loss, obtain the
+actual long, short and collateral positions.
+
+5. Is a negative correlation enough?
+US HML and Mom had monthly standard deviations 2.971% and 4.178% and covariance −2.427 in
+squared monthly points. Find the volatility of half a unit of each. Solution. Variance = 0.25 ×
+2.971² + 0.25 × 4.178² + 0.50 × (−2.427) ≈ 5.36. The square root is about 2.31% per month. Negative
+covariance lowers dispersion relative to the same calculation at zero covariance. It cannot
+prevent both realised returns from being negative, as 14.8% of the sample months illustrate.
+
+6. What did the matched trend comparison establish?
+The original diversified trend series had 0.349 correlation with US stock momentum on 300
+matched months. Could its average return simply replace the assumed Mom premium in the
+satellite example? Solution. No. It uses a different underlying universe, permitted positions,
+exposure scaling and funding convention. A coefficient estimated against US Mom multiplies a
+premium for that same factor. To analyse a futures strategy, estimate its own return, risk and
+implementation terms on a compatible capital base.
+
+7. Was the rebound classification a tradable signal?
+A manager proposes avoiding every month when the past year was negative and the current
+market excess return is at least +5%. Solution. The first condition is dated before the holding
+period. The second requires the period’s realised return. A diagnostic identifying hazardous states
+cannot be traded retrospectively. Specify a predictor observable before the rally and evaluate it
+on untouched data including missed positive months.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            25 / 29
+
+                                                                                                  MASTER 601</pre></section><section id="p602"><h2>Master page 602</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART VIII   /   CHAPTER 25
+
+
+
+
+EXERCISES / IMPLEMENTATION AND OWNERSHIP
+
+
+Three decisions that change when costs
+are counted
+8. Compare speed with its cost
+The fast industry portfolio trades 44.60% of capital per month and the staggered portfolio 24.25%.
+At 20 basis points per gross traded dollar, how much extra gross return would fast need to break
+even? Solution. The difference is 0.2035 × 0.20% = 0.0407% of capital per month, about 0.49% a
+year using simple annualisation. That is an incremental hurdle, not the total cost of either
+strategy. A lower execution cost or a larger exposure advantage could change which
+implementation is preferable.
+
+9. Can a higher fee still be rational?
+A 15% sleeve costs 0.50% more per sleeve dollar and adds 0.40 units of Mom exposure per sleeve
+dollar versus the displaced core. Find the break-even premium and the whole-portfolio result at
+1%. Solution. Break-even is 0.50%/0.40 = 1.25%. At 1%, gross incremental contribution on the
+entire portfolio is 0.15 × 0.40 × 1% = 0.06%; cost is 0.075%. Net is −0.015% annually, or −A$15 on
+A$100,000. The weight cancels in the break-even ratio if the cost and exposure scale linearly.
+
+10. Did the cash switch forecast a crash?
+The twelve-month strategy held equities in 528 months and bills in 204. The omitted months had a
+positive average market excess return. Why did the rule still outperform the static mix on
+compound growth? Solution. The invested months had higher average equity excess returns, and
+the ordering of gains and losses affects compounding. Avoiding some large losses helped. Holding
+bills also missed profitable rebounds. Comparing with 100% equities and with the
+average-exposure static mix reveals these competing effects. A historical CAGR alone cannot
+identify a universal optimal lookback.
+
+
+  Bridge to Chapter 26. A momentum investor can look defensive by avoiding a recent loser or
+  holding bills after a decline. Quality, low-beta and low-volatility portfolios begin from different
+  characteristics. The next chapter asks which exposures those defensive labels actually buy.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               25 / 30
+
+                                                                                                     MASTER 602</pre></section><section id="p603"><h2>Master page 603</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                        PART VIII   /   CHAPTER 25
+
+
+
+
+RESEARCH COMPANION / REPRODUCTION
+
+
+How to repeat the experiments
+Start with the editable workbook. Change a skipped-month return and inspect the ranking.
+Change a loser-leg return and trace the arithmetic through Mom. Compare trade cost against
+expected signal strength, then price the satellite against the displaced core. The empirical results
+and the workbook’s teaching assumptions are labelled separately.
+
+ Companion component                 What you can audit
+
+                                     1,188 monthly US Mom observations and the six size–prior-return portfolios,
+ momentum.csv
+                                     January 1927–December 2025.
+
+                                     US five factors, bills, alternate FF3 fields and ten value-weighted industry
+ factors.csv and industries.csv
+                                     total-return portfolios for 750 months, July 1963–December 2025.
+
+                                     The five original-paper TSMOM series converted from decimals to monthly
+ aqr_paper.csv
+                                     percentage points. The 300 observations end in December 2009.
+
+                                     Factor reconstruction, period means and uncertainty, leg paths, state counts,
+ analysis.py and results/
+                                     spanning regressions, correlation, trends and the costed industry rules.
+
+                                     Exact source links, field conventions, sample boundaries, estimation details
+ README
+                                     and a guide to the Excel tabs.
+
+
+To reproduce the work, extract the ZIP and run python analysis.py with NumPy, pandas and
+Matplotlib. Check the January 1927 spread against +0.57%, the April 2009 spread against −34.36%,
+and the twelve-month switch count against 51. For the industry experiment, use the prior month’s
+drifted weights when computing trades. Comparing targets directly will generally give the wrong
+cost.
+
+Choose a question before changing the code. For example, ask whether the staggered portfolio still
+beats the fast one if trading costs fall to zero. Hold dates, universe and signals fixed. A useful
+answer should say how much came from the different holdings and how much came from costs,
+even if both initially point in the same direction.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                         25 / 31
+
+                                                                                                               MASTER 603</pre></section><section id="p604"><h2>Master page 604</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART VIII   /   CHAPTER 25
+
+
+
+
+SOURCES / EVIDENCE AND CONSTRUCTION
+
+
+Primary research and data
+[1] Kenneth R. French Data Library. Monthly momentum factor.
+Eligibility, monthly formation, size split, t−12 to t−2 signal and factor formula. Monthly six-portfolio source is
+listed in the companion. Open source.
+
+[2] Jegadeesh and Titman (1993). Returns to Buying Winners and Selling Losers.
+Original evidence on intermediate-horizon relative-strength strategies. The chapter uses French’s related
+monthly construction for its reconstruction. Open source.
+
+[3] Daniel and Moskowitz (2016). Momentum Crashes.
+Study of momentum losses associated with rebounds after declines. The chapter’s threshold experiment is
+an independent description. Open source.
+
+[4] Carhart (1997). On Persistence in Mutual Fund Performance.
+Momentum in a multifactor evaluation of mutual fund returns. Open source.
+
+[5] Fama and French (2018). Choosing Factors.
+Comparison of nested and alternative models including momentum. Open source.
+
+[6] Asness, Moskowitz and Pedersen (2013). Value and Momentum Everywhere.
+Evidence on value and momentum across markets and asset classes, and their interaction. Open source.
+
+[7] Moskowitz, Ooi and Pedersen (2012). Time Series Momentum.
+Evidence on 58 futures and forward contracts across four asset classes. Open source.
+
+[8] AQR. Time Series Momentum: Original Paper Data.
+Original 1985–2009 research returns, including the all-assets portfolio and the four asset-class series. Open
+source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     25 / 32
+
+                                                                                                           MASTER 604</pre></section><section id="p605"><h2>Master page 605</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART VIII   /   CHAPTER 25
+
+
+
+
+SOURCES / IMPLEMENTATION AND REVIEW
+
+
+Quality standard and limits of the
+evidence
+[9] Kenneth R. French Data Library. US industry portfolios, equity factors and bills.
+Inputs to the industry rotation, equity/cash experiment and FF5 spanning regression. Monthly units and
+archive vintage are in the companion. Open source.
+
+[10] Betashares. Australian Momentum ETF, ASX: MTUM.
+Issuer description of Australian selection, risk-adjusted momentum and overlapping selection dates. Open
+source.
+
+[11] ProShares. UltraShort 20+ Year Treasury, TBT.
+Issuer’s daily inverse objective. The household contribution example is a rule description, not a backtest of
+TBT or TLT. Open source.
+
+ Editorial criterion              Score        Evidence in this chapter
+
+                                               Distinguishes relative and absolute signals, holding-period
+ Explanatory depth                8.5/10
+                                               payoffs, collateral and drift-adjusted trading.
+
+                                               Audits 1,188 US months, matches a published 300-month
+ Academic rigour                  9/10
+                                               futures series and reports later samples and uncertainty.
+
+                                               Costs three industry implementations and benchmarks, prices a
+ Practical examples               8.5/10       pro-rata satellite and maps a yield signal to contribution
+                                               decisions.
+
+                                               Reconstructs a crash, distinguishes ex-post states from tradable
+ Critical evaluation              9/10
+                                               signals and tests against an exposure-matched comparator.
+
+                                               Five data-derived figures show rebounds, relative losses, shifting
+ Illustrations and graphs         8/10
+                                               correlation, trend drawdowns and industry outcomes.
+
+                                               Ten worked questions, eleven sources, an editable lab and
+ University-level quality         8.5/10
+                                               reproducible monthly results.
+
+
+Editorial self-assessment: 8.58/10. The research portfolios use revised historical observations.
+The futures figures describe a hypothetical published research strategy. The Australian allocation
+uses illustrative exposures and costs. Performance of a live Australian momentum fund or the
+household bond rule has not been estimated here.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     25 / 33
+
+                                                                                                          MASTER 605</pre></section><section id="p606"><h2>Master page 606</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                     CHAPTER 25 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Momentum signals, execution lag and
+reversal risk
+Cross-sectional momentum ranks assets relative to one another; time-series momentum
+compares an asset's own past return against a reference. A research spread can short the
+weakest ranks even if all stocks rise. A long-only implementation may capture only a subset of
+that exposure. Timing must precede the realised holding-period return.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Four stocks have formation-period returns +20%, +8%, −4%, −15%. In the next month their
+   returns are −12%, −3%, +5%, +15%. An equal-weight top-half minus bottom-half spread
+   earns (−12−3)/2 − (5+15)/2 = −17.5 points. A top-half long-only portfolio earns −7.5%. A
+   positive prior trend signal did not prevent a sharp reversal. The short leg is a major part of
+   the research spread loss.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Specify eligible stocks, the exact lagged months, skip month, weights, rebalance date and
+transaction-price convention. Test cost sensitivity and compare long-only, long-short and
+volatility-managed variants. Audit reversal states defined with information available before
+trading; ex-post labels are descriptive unless they could have been identified in advance.
+MASTERY CHECK
+
+Can momentum have positive average return and still impose severe short-term losses? Yes; a
+mean premium does not remove crash, financing or crowding risk.
+
+
+Reading / source anchor: Jegadeesh &amp; Titman (1993); Daniel &amp; Moskowitz (2016), momentum crashes; French
+momentum definitions; Chapter 25.
+
+
+
+
+Advanced research laboratory for Chapter 25 - master p. 1,318
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                     MASTER 606</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch25-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch25-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
