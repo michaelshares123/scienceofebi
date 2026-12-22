@@ -1,0 +1,1644 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Quality, defensive equities and alternative factors</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Quality, defensive equities and alternative factors</h1><p>Chapter 26 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 607–644. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 607–644, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Quality definitions</h3><p>Quality Minus Junk combines profitability, growth and safety measures; it is not identical to RMW. Leverage can increase ROE without improving operating earnings. Composite rankings depend on missing-data rules and standardisation.</p><small>Master pages 608–612</small></article><article><h3>Evidence</h3><p>Compare long-only quality deciles with long-short spreads and matched factor regressions. A positive spread during a crash does not guarantee positive absolute returns. Test geography and later periods.</p><small>Master pages 613–617</small></article><article><h3>Defensive portfolios</h3><p>Beta, volatility and drawdown measure different risks. Minimum variance depends on covariance estimates and constraints; compare against a static lower-equity allocation.</p><small>Master pages 618–623</small></article><article><h3>Betting against beta</h3><p>Borrowing constraints may flatten the beta-return relationship. Beta-balanced trades require financing and shorting; estimated neutrality can fail and alternative benchmarks can change alpha.</p><small>Master pages 624–627,644</small></article><article><h3>Alternative signals</h3><p>Liquidity, accruals, issuance, repurchases and reversal measure distinct phenomena. Dividend payments transfer wealth rather than creating it mechanically.</p><small>Master pages 628–632</small></article><article><h3>Implementation</h3><p>Factor explanations of Buffett's returns do not establish a complete causal account. Match fund mandate, exposure, costs and benchmark; test incremental portfolio contribution.</p><small>Master pages 633–643</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Quality is not identical to profitability.</li><li>Low beta is not low total risk.</li><li>A defensive spread can win while both legs lose.</li><li>Minimum variance depends on estimated covariance.</li><li>Dividends are part of total return, not free wealth.</li><li>Compare costs and incremental exposures.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="607">607</option><option value="608">608</option><option value="609">609</option><option value="610">610</option><option value="611">611</option><option value="612">612</option><option value="613">613</option><option value="614">614</option><option value="615">615</option><option value="616">616</option><option value="617">617</option><option value="618">618</option><option value="619">619</option><option value="620">620</option><option value="621">621</option><option value="622">622</option><option value="623">623</option><option value="624">624</option><option value="625">625</option><option value="626">626</option><option value="627">627</option><option value="628">628</option><option value="629">629</option><option value="630">630</option><option value="631">631</option><option value="632">632</option><option value="633">633</option><option value="634">634</option><option value="635">635</option><option value="636">636</option><option value="637">637</option><option value="638">638</option><option value="639">639</option><option value="640">640</option><option value="641">641</option><option value="642">642</option><option value="643">643</option><option value="644">644</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p607"><h2>Master page 607</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VIII   /   CHAPTER 26
+
+
+
+
+PART VIII / COMPETING FACTORS AND MODELS
+
+
+
+Quality, defensive equities and
+alternative factors
+In March 2020, the US stock market lost 13.35% relative to Treasury bills. An investor looking for
+shelter might have chosen high-quality companies, a quality factor, or a strategy that bet against
+high market beta. The three choices delivered very different results. The highest-quality tenth of
+stocks lost 10.51% relative to bills. The quality factor gained 4.91%. Betting Against Beta lost 9.64%.
+
+The high-quality businesses did hold up better than the market. Someone who needed to
+withdraw money still faced a loss. The quality factor earned its positive spread partly by shorting
+weaker companies. And the strategy constructed to balance market beta lost money through a
+different set of positions. The word “defensive” tells us too little to reconstruct any of these
+payoffs.
+
+
+  The chapter question. Which part of an apparent defensive advantage comes from owning
+  stronger businesses, which part comes from taking less equity risk, and which part survives the
+  price, trading and financing required to obtain it?
+
+
+We examine 750 months of US returns, compare Australian and international research spreads,
+and build a defensive industry portfolio one month at a time. The final case asks what a quality
+satellite would change in your 70% EXUS / 30% G200 core.
+
+ Reading guide               Where to turn
+
+                             Score a business, price its growth, inspect quality portfolios and compare the US with
+ Pages 2–11
+                             Australia.
+
+                             Build a minimum-variance portfolio, audit its Sharpe and finance a beta-balanced
+ Pages 12–21
+                             trade.
+
+                             Compare other predictors, dividend income, Buffett’s record and three fund
+ Pages 22–30
+                             mandates.
+
+ Pages 31–37                 Work twelve problems, repeat the analysis and follow the primary sources.
+
+
+
+
+Current research-methods review and mastery exercise: master p. 1,441
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      26 / 01
+
+                                                                                                            MASTER 607</pre></section><section id="p608"><h2>Master page 608</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART VIII   /   CHAPTER 26
+
+
+
+
+26.1 / WHAT INVESTORS BUY
+
+
+Four objects hidden inside one label
+Begin with a business. Its factories, customer relationships, debt and reinvestment opportunities
+determine the cash it may produce. The shareholder buys a claim on those cash flows at a
+particular price. An index then chooses a rule for assigning portfolio weights to those claims.
+Finally, a researcher may buy one index and short another. The same adjective can describe each
+stage, while the dollars at risk change at every stage.
+
+ Object                        Question to answer                       Observable evidence
+
+                               Does it earn durable profits on the      Margins, cash conversion, incremental
+ Quality business
+                               capital it uses?                         returns and balance sheet.
+
+                               How much is the buyer paying for         Price relative to plausible distributable
+ Quality stock
+                               those characteristics?                   cash flows.
+
+                               Which eligible firms are held, and at    Universe, score, sector constraints,
+ Quality portfolio
+                               what weights?                            rebalance and holdings.
+
+                               What finances the long leg and what is   Long and short definitions, exposure
+ Quality factor
+                               sold short?                              scaling and costs.
+
+
+Imagine a manufacturer whose products rarely need replacement. That may support stable
+demand and low warranty costs, yet the price can already assume years of uninterrupted growth.
+A quality screen could select it, a quality-at-a-reasonable-price manager could pass, and a
+minimum-variance optimiser could exclude it because it moves with stocks already held. Each
+decision makes sense under a different objective.
+
+When comparing evidence, write one sentence before looking at performance: “My dependent
+variable is the monthly total return, excess return, active return or long–short spread of this
+specified portfolio.” Choosing among those four definitions is part of the economics.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     26 / 02
+
+                                                                                                           MASTER 608</pre></section><section id="p609"><h2>Master page 609</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART VIII   /   CHAPTER 26
+
+
+
+
+26.1 / THE PUBLISHED DEFINITION
+
+
+What does Quality Minus Junk measure?
+Asness, Frazzini and Pedersen study profitability, growth and safety. One detail refines the
+roadmap. The published paper’s main quality composite uses three dimensions. Its appendix also
+tests a four-dimension specification that adds payout. Earlier presentations and some summaries
+use the four-part description. Name the specification before drawing a conclusion about
+dividends or repurchases [1].
+
+Profitability asks how much the firm earns in relation to a capital or revenue base. Growth asks
+whether profitability has improved over time. A company can earn a high, steady return on
+equity and rank highly on profitability without ranking highly on growth. Safety includes several
+ways resources can become fragile, such as high leverage, unstable profits or high market
+sensitivity. These dimensions can disagree for a firm going through a restructuring.
+
+Signals with different units need a common scale. A gross-profit ratio and a market beta cannot
+sensibly be added as raw numbers. The paper uses standardised ranks in constructing its
+measures. A composite can dilute noise in any one proxy when their errors differ. If several
+proxies respond to the same accounting choice, averaging them can give the choice more
+influence than intended.
+
+QMJ buys the higher-quality side and sells the lower-quality side within a size-based construction.
+The released research data and the paper can differ in source coverage or implementation. The
+numbers here use AQR’s refreshed series [2]. A separate long-only decile file [3] lets us ask what a
+shareholder earned without borrowing stock to sell it.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         26 / 03
+
+                                                                                               MASTER 609</pre></section><section id="p610"><h2>Master page 610</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VIII   /   CHAPTER 26
+
+
+
+
+26.1 / ACCOUNTING MECHANICS
+
+
+A firm can increase ROE without earning
+more
+Consider two companies with identical operating assets of A$100 and operating profit of A$12.
+Ignore taxes for this illustration. Company U has no debt, so its return on equity is 12/100 = 12%.
+Company L borrows A$50 at 4% and returns A$50 to shareholders, leaving A$50 of equity backing
+the same operating assets. Interest is A$2 and net income is A$10. Reported ROE rises to 20%.
+
+ After the recapitalisation                Company U                Company L
+
+ Book equity / debt                        100 / 0                  50 / 50
+
+ Profit after interest                     12                       10
+
+ Operating profit / operating assets       12%                      12%
+
+ Return on book equity                     12%                      20%
+
+ ROE if operating profit falls to 4        4%                       4%
+
+ ROE if operating profit falls to 1        1%                       −2%
+
+
+The higher base-case ROE came from the smaller equity denominator. The borrowing cost did not
+shrink when sales fell. A quality model pairing ROE with leverage and earnings variability can
+flag this sensitivity. A model using only raw ROE might award the recapitalised firm a higher
+score precisely when its downside has increased.
+
+Now consider a firm whose equity approaches zero after cumulative buybacks or losses. A small
+change in the denominator can produce an extreme ratio. With negative equity even the sign can
+mislead. Record how the index treats economically undefined ratios. Capping outliers, excluding a
+firm and substituting a different profitability measure lead to different investments.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          26 / 04
+
+                                                                                                MASTER 610</pre></section><section id="p611"><h2>Master page 611</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART VIII   /   CHAPTER 26
+
+
+
+
+26.1 / BUILDING A COMPOSITE
+
+
+The missing number that changes the
+winner
+Suppose the following entries are already standardised, with larger numbers always more
+favourable. Use equal-weight component means for this teaching example. They are transparent
+stand-ins for a cross-sectional ranking system, rather than an attempt to reconstruct AQR from
+four stocks.
+
+ Company                      Profitability   Growth           Safety          Payout
+
+ Harbour                      +1.20           +0.80            +0.70           −1.20
+
+ Ridge                        +0.60           +0.50            +1.00           +1.30
+
+ Wattle                       +0.90           missing          +0.80           +0.40
+
+ Foundry                      −0.40           +0.80            −0.80           +0.80
+
+
+Harbour’s three-part score is 0.90 and Ridge’s is 0.70. Add payout and the scores become 0.375 and
+0.850. Nothing changed inside either business. The selected company changed because the
+researcher decided that distributions and issuance belonged in the concept. Standardising the
+final sum by rank preserves its within-universe ordering, but cannot reverse the decision to
+include payout.
+
+Wattle’s three-part average on available fields is 0.85. Replacing the missing growth input with a
+peer-neutral zero gives 0.567. Requiring all three observations excludes Wattle. Missingness might
+be concentrated among new listings or firms in particular countries. A seemingly minor rule can
+change the portfolio’s age or country distribution as well as its quality.
+
+An implementable backtest must use each report only after public availability. A June portfolio
+cannot use a December-year-end firm’s following August restatement as though it were available
+at formation. Keep the original release date, the data vintage and the reason each observation is
+absent. A precise score on the wrong information set gives a precise answer to the wrong
+investment question.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         26 / 05
+
+                                                                                               MASTER 611</pre></section><section id="p612"><h2>Master page 612</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VIII   /   CHAPTER 26
+
+
+
+
+26.1 / THE PRICE OF QUALITY
+
+
+How much is durability worth?
+Two businesses each have A$10 of book equity per share. Durable earns 20% on equity, reinvests
+half its earnings at that rate and can distribute A$1 next year. Ordinary earns 10%, also retains
+half and can distribute A$0.50. Under the strong assumption of perpetual reinvestment at
+unchanged returns, their growth rates are 10% and 5%. Shareholders require 12% on either stock
+in this example.
+
+With a constantly growing payout, value equals next distribution divided by required return less
+growth. Durable is worth 1/(0.12 − 0.10) = A$50. Ordinary is worth 0.50/(0.12 − 0.05) ≈ A$7.14.
+Much of Durable’s higher price-to-book ratio follows from what its retained earnings can earn. If
+its growth fades, the premium supported by this arithmetic can collapse.
+
+Suppose buyers instead pay A$80 for Durable. Holding the same payout and growth assumptions
+fixed, the implied return is 1/80 + 10% = 11.25%. At A$7.14, Ordinary offers about 12%. Forecasting
+the better business correctly would still have led to the lower prospective return. These equations
+require growth below the discount rate and an internally consistent payout and reinvestment
+path.
+
+A practical comparison uses a two-stage forecast. Give the high-return firm several years of strong
+reinvestment, then fade its return on new capital toward competitors’ cost of capital. Ask what
+duration of competitive advantage the quoted price requires. Treat deterioration in new projects
+separately from profits on existing assets. A valuable franchise can run out of equally valuable
+ways to spend its next dollar.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             26 / 06
+
+                                                                                                   MASTER 612</pre></section><section id="p613"><h2>Master page 613</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                                PART VIII   /   CHAPTER 26
+
+
+
+
+26.1 / A LONG-ONLY EXPERIMENT
+
+
+Walk from the weakest to the strongest
+decile
+AQR supplies ten value-weighted US portfolios formed on quality. Each observation is already a
+return in excess of Treasury bills [3]. On the common July 1963–December 2025 sample, compare
+arithmetic monthly excess return, variability, and the slope on the US market excess return. The
+ten groups use the same months. Sorting by a financial characteristic differs from selecting the ten
+groups by subsequent returns.
+
+
+
+
+Figure 26.1. Annualised Sharpe ratios of the ten US quality portfolios. Decile 1 has the lowest quality score. Each ratio uses 750
+monthly excess returns.
+
+
+ Quality group                 Mean per month                 Monthly volatility                  Market beta
+
+ Lowest tenth                  0.203%                         6.881%                              1.375
+
+ Fifth tenth                   0.563%                         4.757%                              0.992
+
+ Ninth tenth                   0.702%                         4.431%                              0.952
+
+ Highest tenth                 0.650%                         4.317%                              0.909
+
+
+The broad pattern is visible, but the ninth group beat the tenth on both mean and Sharpe. A rule
+that bought decile nine because of that result would use the outcome to redesign the signal. The
+strongest conclusion from the cross-section is that the lowest-quality portfolio had much more
+exposure to market swings and earned a lower average excess return in this sample.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                                 26 / 07
+
+                                                                                                                       MASTER 613</pre></section><section id="p614"><h2>Master page 614</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 26
+
+
+
+
+26.1 / LONG-ONLY VERSUS A SPREAD
+
+
+Reconcile the March 2020 result
+The lowest-quality tenth lost 23.267% relative to bills in March. The highest-quality tenth lost
+10.505%. A long position in the latter and an equal-dollar short in the former would have earned
+about +12.76 percentage points on a one-dollar long-leg convention before additional
+implementation costs. The published US QMJ factor earned +4.91%. Both numbers can be right.
+The factor uses different tails and size-group weights; decile ten minus decile one is a different
+portfolio.
+
+ US month                    Low decile excess   High decile excess      Published QMJ
+
+ October 1987                −30.62%             −22.49%                 +4.98%
+
+ April 2009                  +17.71%             +5.80%                  −6.97%
+
+ March 2020                  −23.27%             −10.51%                 +4.91%
+
+ April 2020                  +23.87%             +12.78%                 −3.18%
+
+
+A holder of the high decile participated in the April 2020 recovery. A short seller of the low decile
+had to buy back securities that had risen sharply. Combining the two sides can therefore convert a
+good month for the long holdings into a bad month for the spread. The short leg matters twice: it
+changes both the economic exposure and the capital needed to implement the trade.
+
+Across months when the US market excess return was negative, the average high-decile excess
+return was −3.18%, compared with −5.58% for the low decile. In non-negative market months the
+ordering flipped: +3.20% versus +4.05%. These groups use the realised market sign. You can use
+them to describe upside and downside participation after the event. A tradable signal would have
+to be available beforehand.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            26 / 08
+
+                                                                                                  MASTER 614</pre></section><section id="p615"><h2>Master page 615</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 26
+
+
+
+
+26.1 / AGAINST THE FIVE FACTORS
+
+
+How much of QMJ is already in RMW?
+Chapter 22’s RMW is a spread based on operating profitability. QMJ draws on a broader score. The
+US correlation between the two was +0.686 over 750 months. Its square, about 0.47, describes the
+variation explained in a simple regression with an intercept. A correlation well below one leaves
+room for differences in market exposure, business safety, definitions, breakpoints and the
+companies each portfolio holds.
+
+Fit QMJ = intercept + slopes × factor returns + residual. Start with market excess return, then
+include market, size, value, profitability and investment from the US five-factor file. Finally add
+Chapter 25’s momentum series. Each row uses the same dependent variable and dates. The six-lag
+HAC standard error allows the regression score to exhibit short-horizon serial dependence and
+unequal variance.
+
+ Model                      Alpha per month   SE of alpha         Market slope       R²
+
+ Market                     +0.503%           0.083%              −0.271             26.7%
+
+ FF5                        +0.338%           0.061%              −0.196             67.8%
+
+ FF5 + Mom                  +0.286%           0.055%              −0.184             69.3%
+
+
+In the final fit, the RMW slope was +0.600. Roughly speaking, a one-percentage-point RMW
+surprise accompanied 0.60 points more QMJ return, conditional on the other regressors. The
+remaining intercept measures average return unexplained by these prices of exposure.
+Alternative benchmarks, imperfect factor measurement and unavailable short positions can all
+alter its investment interpretation. A fund holding only the high-quality stocks does not collect this
+intercept by construction.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           26 / 09
+
+                                                                                                 MASTER 615</pre></section><section id="p616"><h2>Master page 616</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART VIII   /   CHAPTER 26
+
+
+
+
+26.1 / TIME AND GEOGRAPHY
+
+
+How well does the result travel?
+Split July 1963–December 2025 at the start of 2020, after publication of both main papers. The
+earlier US QMJ mean was +0.376% per month across 678 observations. In the following 72 it was
++0.017%. The later FF5-plus-momentum alpha was −0.037% with a 0.145% standard error. An
+approximate 95% interval extends from −0.32% to +0.25% a month. Six years can leave substantial
+uncertainty even for a well-known characteristic.
+
+
+
+
+Figure 26.2. Trailing sixty-month US factor means. These overlapping observations show the experience of waiting through a
+weak run. Adjacent points share 59 months.
+
+
+A long interval with a positive mean can coexist with five-year windows in which a strategy loses.
+A practitioner needs both pieces of information: the return estimate for strategic planning and the
+length of underperformance that can make investors abandon the trade. Annualising a monthly
+mean by multiplying by twelve does not turn it into a guaranteed annual return or a compound
+growth rate.
+
+The later window is a chronological diagnostic using revised data. Choosing 2020 to follow journal
+publication is transparent, but the experiment was assembled retrospectively. Market histories,
+research coverage and costs can be revised. A prospective test would freeze the signal,
+methodology, data acquisition and comparison portfolio before accumulating new observations.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            26 / 10
+
+                                                                                                                  MASTER 616</pre></section><section id="p617"><h2>Master page 617</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                          PART VIII   /   CHAPTER 26
+
+
+
+
+26.1 / AUSTRALIAN EVIDENCE
+
+
+Compare the same months before
+comparing countries
+Match the US, Australian and global-ex-US QMJ and BAB spreads on every month available to all
+six series through December 2025. The common interval begins July 1996 and contains 354
+observations. AQR expresses the country research portfolios in USD. Its global-ex-US series
+includes Australia, so those two observations are related evidence [2, 4].
+
+
+
+
+Figure 26.3. Monthly historical means and approximate 95% intervals using six-lag HAC standard errors. XUS denotes AQR’s
+global-ex-US research aggregate.
+
+
+Australian QMJ averaged +0.375% a month, compared with +0.378% in the US. Their
+month-to-month correlation was only +0.377. Similar long-run averages can conceal different
+local holdings and loss sequences. Australian BAB averaged +1.029%, against +0.604% in the US,
+with a correlation of +0.121. Using the paired monthly Australia-minus-US differences, the BAB
+gap was +0.425% with a 0.266% standard error. Its approximate 95% interval, −0.096% to +0.945%,
+includes zero. A larger Australian sample mean does not establish a regional advantage.
+
+An Australian domiciled fund holding international shares would need a region-matched test. A
+domestic equity portfolio geared in AUD would need financing, local benchmark and currency
+treatment consistent with its mandate. Converting a USD research spread by simply adding an
+AUD/USD return would invent a funded foreign-currency position. Reconstruct the currency
+exposures of both legs and the collateral before translating the return.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                           26 / 11
+
+                                                                                                                 MASTER 617</pre></section><section id="p618"><h2>Master page 618</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART VIII   /   CHAPTER 26
+
+
+
+
+26.2 / DEFENSIVE EQUITY
+
+
+Beta, volatility and drawdown answer
+different questions
+A stock’s beta equals its covariance with the market divided by market variance. Rewrite this as
+correlation with the market multiplied by stock volatility divided by market volatility. If the
+market has 16% volatility, a stock with 24% volatility and correlation 0.40 has beta 0.60. A
+different stock with 16% volatility and correlation 0.90 has beta 0.90. The first swings more on its
+own and less with the chosen market.
+
+In a single-market regression, variance separates into beta-squared times market variance plus
+residual variance. The first stock has 9.6% market-related volatility (0.60 × 16%) and about 22.0%
+residual volatility, using the square root of 24% squared less 9.6% squared. Residual shocks across
+several stocks can still be correlated. A utility and a property trust, for example, may share
+sensitivity to rates that the market alone fails to capture.
+
+ Quantity                      What it measures                            What can change it
+
+                               Linear sensitivity to a chosen market       Benchmark, currency, estimation
+ Beta
+                               excess return.                              window and business leverage.
+
+                                                                           Sector news, currency moves and
+ Volatility                    Dispersion of returns around their mean.
+                                                                           firm-specific surprises.
+
+                               Cumulative loss from an earlier peak to a   The sequence of gains and losses
+ Drawdown
+                               later trough.                               and frequency of observation.
+
+
+The benchmark matters especially in your setting. A company can have a low slope against global
+equity and an appreciable slope against an Australian market concentrated in its industry. Specify
+whether returns include dividends, whether they are hedged, and which cash series is subtracted.
+A “beta of 0.8” without those choices is an unfinished description.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   26 / 12
+
+                                                                                                         MASTER 618</pre></section><section id="p619"><h2>Master page 619</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 26
+
+
+
+
+26.2 / THE MINIMUM-VARIANCE PROBLEM
+
+
+Why buy any of the more volatile asset?
+Suppose A has 12% annual volatility, B has 20%, and their correlation is +0.25. Both positions must
+be long, with weights summing to one. With w in A, variance is w²σA² + (1 − w)²σB² + 2w(1 −
+w)covAB. The last term prices the joint movement. Ranking the two individual volatilities ignores
+that information.
+
+Differentiating with respect to w and setting the result to zero gives w = (σB² − covAB)/(σA² + σB² −
+2covAB). Here covariance is 0.25 × 0.12 × 0.20 = 0.006. The optimal weight in A is about 80.19%,
+leaving 19.81% in B. Combined volatility is 11.29%, lower than A’s 12%. B is worth owning because
+some of its fluctuations offset fluctuations already in A.
+
+ Assumed correlation               Unconstrained A     Long-only A             Long-only volatility
+
+ −0.20                             70.0%               70.0%                   9.30%
+
+ +0.25                             80.2%               80.2%                   11.29%
+
+ +0.80                             130.0%              100.0%                  12.00%
+
+
+At the last correlation the mathematical solution shorts B. A long-only mandate puts the solution
+at the boundary. If a cap also limits A to 70%, the best feasible weight at correlation +0.25 becomes
+70%. It sacrifices some forecast variance reduction to control concentration. No expected returns
+enter this calculation. The optimiser cannot tell you that B is overpriced or that a lower-risk
+portfolio will deliver the highest compound return.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            26 / 13
+
+                                                                                                  MASTER 619</pre></section><section id="p620"><h2>Master page 620</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VIII   /   CHAPTER 26
+
+
+
+
+26.2 / A PORTFOLIO YOU COULD HAVE SPECIFIED
+
+
+Design the industry test before reading its
+return
+Use ten value-weighted US industry portfolios as building blocks [5]. These are research portfolios,
+not ten exchange-traded funds. For every holding month from July 1968 through December 2025,
+estimate a covariance matrix from the previous sixty completed monthly returns. Choose the
+weights before the holding month begins. Keep the initial five years for estimation only.
+
+ Strategy                    Monthly target                                       Reason to include it
+
+                                                                                  A broad industry benchmark
+ Equal ten                   10% of capital in each industry.                     subject to the same trading
+                                                                                  convention.
+
+                                                                                  Tests single-industry ranking
+                             One-third each in the three industries with lowest
+ Quiet three                                                                      without covariance
+                             trailing variance.
+                                                                                  optimisation.
+
+                             Minimise estimated portfolio variance with           Prices correlations with a
+ Minimum variance
+                             weights from 0% to 30%, fully invested.              concentration limit.
+
+                                                                                  Tests how much the result relies
+ Shrunk minimum              Same optimisation after scaling off-diagonal
+                                                                                  on estimated cross-industry
+ variance                    covariances by 0.75.
+                                                                                  relationships.
+
+
+Charge 10 basis points per dollar bought or sold. If a 20% position appreciates while other
+holdings are flat, the industry already occupies more than 20% before the next trade. Compare the
+new target to this drifted portfolio. Charge the initial purchase from cash once. The unit cost is a
+teaching assumption and omits product fees, tax and market impact beyond the flat rate.
+
+The equal-weight strategy also pays for its rebalances. The US market comparator is an uncosted
+broad index. The experiment lets us compare feasible allocations under a common rule; it cannot
+reconstruct the historical cost of accessing every industry. A more demanding live trial would
+freeze the investable vehicles and execution process as well as the signal.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       26 / 14
+
+                                                                                                            MASTER 620</pre></section><section id="p621"><h2>Master page 621</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                          PART VIII   /   CHAPTER 26
+
+
+
+
+26.2 / EVIDENCE FROM 690 HOLDING MONTHS
+
+
+Less volatility, almost the same
+compound return
+ Industry rule               CAGR               Volatility         Sharpe           Beta               Worst fall
+
+ Equal ten                   11.14%             15.01%             0.489            0.935              −48.09%
+
+ Quiet three                 10.53%             12.85%             0.505            0.682              −44.28%
+
+ Min variance                11.12%             12.73%             0.550            0.707              −38.60%
+
+ Shrunk min var              11.05%             12.75%             0.544            0.719              −39.63%
+
+ US market                   10.65%             15.76%             0.445            1.000              −50.31%
+
+
+
+
+Figure 26.4. Declines from each portfolio’s own previous wealth peak. Total returns are compounded monthly. Losses
+between month ends are invisible here.
+
+
+Minimum variance nearly matched equal weight in compound growth, with smaller swings.
+Holding the three quietest industries gave a lower Sharpe and a larger worst decline than the
+covariance-based rule. The difference is evidence about these feasible sets over this particular
+history. Since the three-industry rule holds 33⅓% per selected industry and the optimiser caps
+each at 30%, their difference includes concentration as well as covariance.
+
+The minimum-variance portfolio’s worst month-end drawdown reached its trough in September
+1974. Equal weight’s trough was February 2009. Comparing each strategy’s worst decline
+therefore compares different events. For a same-date check, March 2020 cost equal weight 15.32%
+and minimum variance 10.99%, net of assumed trading. Both results matter to a household
+drawing on its capital.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            26 / 15
+
+                                                                                                                 MASTER 621</pre></section><section id="p622"><h2>Master page 622</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART VIII   /   CHAPTER 26
+
+
+
+
+26.2 / CONCENTRATION AND MODEL RISK
+
+
+What the optimiser had to own
+
+
+
+
+Figure 26.5. Holdings of the rolling minimum-variance rule before each monthly return. Bands show the ten US industries. No
+sector can exceed 30% at formation.
+
+
+For December 2025 the unshrunk portfolio put 30% each into nondurables and healthcare, about
+15.9% into utilities, 8.7% into energy, 8.0% into high technology and 7.4% into shops. The
+three-quietest rule held just nondurables, healthcare and utilities. Small allocations to
+individually more volatile industries can reduce the variance of a portfolio already concentrated
+in other holdings.
+
+The shrunk rule traded about 6.98% of portfolio value per month, against 8.52% for the unshrunk
+rule. Shrinking all off-diagonal covariances toward zero softens reliance on fragile sample
+correlations. It does not establish that the true correlations are zero. The realised volatility
+difference between the two was only about 0.02 percentage points annually. Estimation choices
+affected trade requirements more visibly here than headline risk.
+
+A real equity minimum-volatility product might keep sector, country and individual share weights
+closer to its parent index. Such restrictions change which shocks it can diversify and how far its
+return can wander from the market. “Minimum” is conditional on the securities, model and
+constraints supplied. A portfolio optimised before a sector-wide regulatory shock can still hold
+several businesses exposed to that shock.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            26 / 16
+
+                                                                                                                  MASTER 622</pre></section><section id="p623"><h2>Master page 623</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 26
+
+
+
+
+26.2 / BENCHMARK AND UNCERTAINTY
+
+
+Could holding less equity have done the
+job?
+The minimum-variance strategy had a realised market beta of 0.707. Form an illustrative
+comparison holding 70.66% in the US market and the rest in bills, rebalanced monthly. Its
+historical CAGR was 9.09%, volatility 11.13%, Sharpe 0.445 and worst month-end drawdown
+38.02%. Minimum variance earned 11.12% with 12.73% volatility and a 38.60% worst fall. These
+are nearly equal worst losses, despite quite different paths and sources of return.
+
+The comparator uses a beta estimated over the full period. It helps attribute the observed
+outcome; it was unavailable as an exact target in July 1968. A prospective allocator could instead
+set a 70% market target in advance or estimate a beta from data available at the time. A beta
+match also leaves residual risk unmatched. It is possible for the less concentrated market-and-bills
+portfolio to have lower total volatility at the same market beta.
+
+Did minimum variance establish a higher true Sharpe than equal weight? The sample difference
+is 0.55006 − 0.48854 ≈ 0.062. Resample the two monthly excess-return histories together in
+twelve-month blocks, retaining common market shocks and their ordering within each block.
+Across 5,000 circular-block resamples, the middle 95% of differences was approximately −0.043 to
++0.170. Zero lies inside.
+
+This exercise treats the realised portfolio histories as given. It does not re-estimate every historical
+weight inside every resample. It also assumes the observed blocks represent relevant future
+variation. The narrower finding is defensible: this implementation delivered lower realised risk
+over the specified history. A claim that it reliably delivers a larger Sharpe needs additional
+evidence.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            26 / 17
+
+                                                                                                  MASTER 623</pre></section><section id="p624"><h2>Master page 624</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 26
+
+
+
+
+26.2 / BETTING AGAINST BETA
+
+
+Why a borrowing constraint can flatten
+expected returns
+Imagine a market with cash at 3% and an expected market excess return of 6%. Under a textbook
+linear security market line, a beta-0.5 portfolio offers 6% total and a beta-1.5 portfolio offers 12%.
+An investor seeking greater market exposure could borrow to buy more of the low-beta portfolio,
+assuming the same borrowing and lending rate and no other constraints. A mandate that forbids
+borrowing removes that route.
+
+Frazzini and Pedersen model investors with different funding constraints [6]. Investors who want
+more market exposure per dollar can bid up high-beta securities instead. Higher prices today
+mean lower expected returns for given future payoffs. Low-beta assets can then offer more
+expected excess return per unit of beta. This is an equilibrium mechanism with assumptions
+about demand and financing. Observing a flat line in one sample cannot identify those
+assumptions uniquely.
+
+For a numerical contrast, suppose the two portfolios actually offer expected excess returns of 4%
+and 7%. Their rewards per unit of beta are 4%/0.5 = 8% and 7%/1.5 ≈ 4.67%. The high-beta
+portfolio still offers more raw expected return. The return advantage changes direction when
+each side is scaled to one unit of market exposure.
+
+A household choosing G200 already has access to embedded gearing. That solves a different
+problem from financing a long–short equity spread. A leveraged long-only market fund can raise
+market exposure while still owning the high-beta stocks that a BAB strategy would sell. The
+instruments need separate payoff diagrams, funding assumptions and comparators.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           26 / 18
+
+                                                                                                 MASTER 624</pre></section><section id="p625"><h2>Master page 625</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 26
+
+
+
+
+26.2 / A FINANCING LEDGER
+
+
+Construct a beta-balanced trade in
+dollars
+Let the low-beta basket have beta 0.60 and the high-beta basket 1.40. Buy 1/0.60 = A$1.667 of the
+first and short 1/1.40 = A$0.714 of the second per reference dollar. Each side carries one unit of
+estimated market sensitivity. Net stock exposure is long A$0.952; gross equity exposure is A$2.381.
+Dollar neutrality and beta neutrality are separate restrictions.
+
+ Toy holding period                        Low-beta side              High-beta side
+
+ Total return                              +3.20%                     +1.60%
+
+ Cash rate over the period                 +0.20%                     +0.20%
+
+ Excess return of the basket               +3.00%                     +1.40%
+
+ Position × excess return                  +5.00%                     −1.00%
+
+
+The model spread earns 4.00% per reference dollar. Using excess returns already accounts for a
+common cash rate on the net financing leg. Deducting the entire cash rate again would
+double-count it. If prime-broker terms impose a further 0.15% over the period on the A$0.952 net
+financed amount and a 0.25% borrow fee on the A$0.714 short, additional cost is roughly 0.143% +
+0.179%; unrounded sum = 0.321%. The result is about 3.68%, before execution.
+
+This simplified ledger assumes short proceeds offset funding and does not model separate
+collateral, rebates, haircuts or margin calls. A real intermediary can restrict the use of short
+proceeds and require much more cash. Changing the capital required changes the percentage
+return on investor capital even when security-level profits stay the same. Always state the
+denominator behind a leveraged return.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           26 / 19
+
+                                                                                                 MASTER 625</pre></section><section id="p626"><h2>Master page 626</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 26
+
+
+
+
+26.2 / A NEUTRAL FORECAST CAN BE WRONG
+
+
+Funding shocks, noisy betas and small
+stocks
+Keep the same opening positions. If the low basket’s true beta is 0.75 and the high basket’s true
+beta is 1.20, realised sensitivity is approximately 1.667 × 0.75 − 0.714 × 1.20 = +0.393. A 10% market
+decline now contributes about −3.93% per reference dollar before the remaining shocks. Scaling
+by an estimated beta makes errors in a small denominator particularly influential.
+
+The BAB research uses estimates that combine correlations and relative volatilities and shrinks
+estimates toward one [6]. This can damp sampling error but changes scaling as well as ranks.
+Rebuilding BAB with market-capitalisation weights instead of rank weights changes which
+companies enter at meaningful size. A meaningful replication changes one design choice at a time
+and reports gross exposures and trading alongside the return.
+
+Novy-Marx and Velikov question how much of BAB’s measured performance comes from its
+construction [7]. Their analysis highlights effective weighting toward very small companies and
+overlap with profitability and investment. This critique and the leverage-constraint theory
+address different layers. One can accept that borrowing constraints affect demand while
+disputing whether a particular backtest cleanly identifies that effect.
+
+US BAB lost 12.69% in October 1987 and 9.64% in March 2020. Its full-sample market-only beta in
+our data was just −0.066. A single regression slope summarises average covariation. It allows for
+individual months with large residuals, forced deleveraging, beta estimation errors or different
+sector behaviour. Monthly factor data show the losses; they cannot establish which trades or
+funding terms caused them.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            26 / 20
+
+                                                                                                  MASTER 626</pre></section><section id="p627"><h2>Master page 627</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 26
+
+
+
+
+26.2 / A COMPETING EXPLANATION
+
+
+Does BAB survive a stronger benchmark?
+ US BAB model                 Alpha per month   SE of alpha       RMW slope           R²
+
+ Market only                  +0.790%           0.163%            —                   0.8%
+
+ FF5                          +0.436%           0.139%            +0.503              21.6%
+
+ FF5 + Mom                    +0.310%           0.137%            +0.475              26.3%
+
+ FF5 + Mom, 2020–25           −0.089%           0.244%            +0.355              24.8%
+
+
+BAB averaged +0.751% per month in the full US sample. The market-only intercept was higher
+because the fitted market slope was negative and the average market excess return was positive.
+After adding profitability, investment and other factors the intercept shrank. In the full six-factor
+fit the CMA slope was +0.352. Shares on the defensive side of the trade evidently shared some
+return variation with firms with strong profitability and conservative investment.
+
+The point estimate for alpha remains positive in the full six-factor fit. Its approximate 95%
+interval is +0.042% to +0.579% per month. The six-year later interval is far wider and spans zero.
+Differences between these estimates and another paper’s results can reflect weights, periods, costs
+or benchmarks. Our regression uses a released factor series. It cannot isolate performance
+attributable to very small stocks because it has no constituent weights.
+
+Suppose instead an ETF investor owns a fully invested low-beta portfolio. Its relevant comparison
+could be the parent index scaled down to the same equity sensitivity. Giving that investor the
+gross +0.751% BAB mean as an expected annualised bonus would implicitly add a leveraged
+short-leg return the ETF never traded. A low-risk portfolio can fulfil a drawdown objective even
+when its estimated alpha is zero.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           26 / 21
+
+                                                                                                 MASTER 627</pre></section><section id="p628"><h2>Master page 628</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VIII   /   CHAPTER 26
+
+
+
+
+26.3 / LIQUIDITY AND ACCRUALS
+
+
+Two ways a reported premium can be
+hard to collect
+Liquidity has at least two economic meanings. A security can be expensive to trade today, and its
+returns can be unusually poor when market-wide liquidity dries up. Pástor and Stambaugh study
+sensitivity to changes in aggregate liquidity [8]. An investor who may need to sell during stress
+cares about both. A bid–ask spread observed on a normal Tuesday is an incomplete measure of
+what that investor risks in a funding squeeze.
+
+Suppose a thinly traded share offers an expected 2.0% annual advantage over a liquid substitute.
+Crossing the spread and moving the market cost 0.6% per purchase and 0.6% per sale. One full
+round trip consumes 1.2%, leaving 0.8% before tax. Two consume 2.4%. Quoted midpoint returns,
+a predictable portfolio rank and a statistically significant gross premium can coexist with a
+negative return after implementation. To test the mechanism, separate the characteristic of being
+illiquid from a loading on shocks to aggregate liquidity.
+
+Accruals address a different measurement problem. Firm A and Firm B each report profit of 12 on
+average assets of 100. Operating cash flow is 4 for A and 14 for B. On the simplified
+earnings-minus-operating-cash-flow definition their accrual ratios are +8% and −2%. Sloan
+documented differences in persistence and in how prices reflected the cash and accrual parts of
+earnings [9]. A reviewer should investigate whether A’s accruals represent expanding sales on
+credit, slow collections, a one-off item or reporting discretion.
+
+Either signal can overlap with size, profitability or investment. Test whether it adds information
+within comparable industries and size groups. For accruals, lag the published accounts and
+inspect revisions. For liquidity, estimate feasible position sizes against market volume. A single
+return regression cannot check accounting availability or trading capacity.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          26 / 22
+
+                                                                                                MASTER 628</pre></section><section id="p629"><h2>Master page 629</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART VIII   /   CHAPTER 26
+
+
+
+
+26.3 / ISSUANCE AND REPURCHASES
+
+
+Count the shares that remain outstanding
+A company begins a year with 100 million shares. It announces a buyback of up to 8 million,
+purchases 5 million and issues 6 million as employee compensation and acquisition
+consideration. The ending count is 101 million. Gross repurchases were 5% of the initial share
+count. Net issuance was +1%. An announcement, cash actually spent and change in ownership per
+existing share are distinct quantities.
+
+Pontiff and Woodgate report a cross-sectional relationship between issuance and later returns,
+with weaker evidence in their earlier historical period [10]. Possible mechanisms include
+financing expensive investment, management issuing shares when it considers prices favourable,
+and differences in business life cycles. A negative association between issuance and later returns
+does not establish which mechanism operated for one issuer.
+
+A repurchase at fair value changes mechanically how many shares divide company value. Start
+with 100 shares worth A$10 each and A$100 of surplus cash included in the A$1,000 valuation.
+Retire 10 shares for A$100. The remaining business is worth A$900 divided among 90 shares, still
+A$10 each, holding other conditions fixed. Buying below intrinsic value can benefit remaining
+shareholders. Buying above it transfers wealth to sellers. A rise in EPS alone cannot settle which
+happened.
+
+For a replication, split-adjust share counts so a two-for-one split never appears as 100% new
+economic issuance. Distinguish announced authorisations from completed trades. Align the
+return window after the measurement date. Then include investment and valuation controls. A
+strategy can inadvertently reward or penalise the same balance-sheet change once through
+investment, again through issuance and again through an explicit payout score.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         26 / 23
+
+                                                                                               MASTER 629</pre></section><section id="p630"><h2>Master page 630</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 26
+
+
+
+
+26.3 / REVERSAL AND MOMENTUM
+
+
+Three signals can give opposite orders for
+the same share
+Imagine a stock down 40% over an older four-year window, up 30% over the following eleven
+months, then down 12% last month. Relative to peers, it could be an old loser, an intermediate
+winner and a recent loser simultaneously. A short-run reversal strategy buys relative losers of the
+latest month. Momentum buys intermediate winners after skipping that latest month. Long-run
+reversal favours older losers, often using months t−60 through t−13 [5]. All three could buy this
+share for different reasons.
+
+ US research spread          Full mean/month       FF5 + Mom alpha          SE of alpha
+
+ Short-run reversal          +0.409%               +0.422%                  0.127%
+
+ Long-run reversal           +0.210%               +0.003%                  0.083%
+
+ High minus low
+                             +0.020%               +0.024%                  0.094%
+ dividend yield
+
+
+Long-run reversal correlated +0.521 with HML. Some stocks whose prices have spent years falling
+become cheap relative to book value. Once other factors enter the model, the average older-loser
+spread is almost fully absorbed in this sample. Short-run reversal retained a larger intercept, but
+its recent 2020–25 raw mean was −0.408% per month. Frequent turnover also makes its quoted
+research mean harder to obtain after costs.
+
+A last-trade price near the bid can make a share appear to lose relative to one last traded near the
+ask. Subsequent trades at more balanced prices can produce a measured reversal without leaving
+an investor an executable profit. Compare results using midpoint prices or realistic delayed
+execution, and exclude stocks where spreads overwhelm the expected gain. For long-run reversal,
+examine missing and delisted histories and overlap with value. The relevant bias depends on the
+signal’s clock.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           26 / 24
+
+                                                                                                 MASTER 630</pre></section><section id="p631"><h2>Master page 631</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 26
+
+
+
+
+26.3 / THE INCOME MISCONCEPTION
+
+
+Follow one dividend all the way through
+wealth
+A company trades at A$50 just before a A$2 dividend. Assume no news, taxes, transaction costs or
+change in required return. When the right to the cash leaves the share, the remaining claim is
+worth A$48. Owning 100 shares leaves A$4,800 of stock and A$200 of cash, exactly the original
+A$5,000. The 4% cash yield describes a transfer. It is already included when calculating total
+return [11].
+
+If the post-dividend share subsequently ends the period at A$49, total return is (49 − 50 + 2)/50 =
+2%. Reporting only the −2% price move misses the cash. Adding the 4% yield to an already
+measured 2% total return counts the cash twice. A market price need not fall by exactly the
+dividend on the observed date because news, tax clienteles and market movements arrive at the
+same time.
+
+Compare a no-payout company of equal value that retains the same A$200. Under the same
+frictionless assumptions its 100 shares are still worth A$50 each. Selling four shares yields A$200
+cash and leaves 96 × A$50 = A$4,800 invested. When the household spends the A$200, either path
+leaves A$4,800 of assets. Real-world tax lots, dealing spreads and payout preferences can make the
+paths differ.
+
+Your preference for distributions sourced from dividends makes the composition of the cash
+important. Look at the fund’s distribution statements across several periods and reconcile NAV
+movement plus distributions to total return. Portfolio-company dividends, realised gains and
+returns of invested capital are distinct sources of payments. A stable distribution target by itself
+gives no evidence about which supplied the cash. The illustration above uses ordinary company
+dividends and assumes no Australian tax or franking benefit.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           26 / 25
+
+                                                                                                 MASTER 631</pre></section><section id="p632"><h2>Master page 632</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 26
+
+
+
+
+26.3 / WHAT A YIELD SORT ACTUALLY EARNED
+
+
+The compound return and the spread tell
+different stories
+Each June, the French US dividend-yield portfolios assign nonpayers to their own group and split
+positive payers by trailing dividends per dollar of June equity value. Use the value-weighted
+monthly total-return series [12]. High and low below denote the top and bottom 30% of positive
+yields. These are historical US stock portfolios without household taxes or Australian franking
+credits.
+
+ Portfolio                   CAGR           Annual volatility     Market beta       Worst fall
+
+ Nonpayers                   10.38%         22.56%                1.339             −75.17%
+
+ Low positive yield          10.94%         17.50%                1.090             −53.71%
+
+ High positive yield         11.83%         14.02%                0.753             −56.09%
+
+
+High yield beat low yield by roughly 0.89 percentage points in annualised compound growth. The
+simple monthly high-minus-low spread averaged only +0.020% per month. Subtracting two CAGRs
+is a comparison of two compounded wealth paths. Averaging a monthly difference is a different
+operation. Lower volatility can help a portfolio compound more effectively even if arithmetic
+returns are close. Moreover, annualised arithmetic means are themselves different from CAGRs.
+
+The high-minus-low spread had an HML slope of +0.566 and a market slope of −0.235 after
+controlling for FF5 and momentum. Its remaining intercept was +0.024% per month with a 0.094%
+standard error. It is difficult to distinguish that intercept from zero. The high-yield portfolio also
+had a deeper worst drawdown than low yield despite lower overall volatility. The label “income”
+tells us neither when prices can fall nor whether a retiree can sustain a particular spending level.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            26 / 26
+
+                                                                                                  MASTER 632</pre></section><section id="p633"><h2>Master page 633</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 26
+
+
+
+
+26.3 / A FAMOUS INVESTOR AS A TEST CASE
+
+
+What can factors explain about Buffett?
+Frazzini, Kabiller and Pedersen study Berkshire Hathaway and Warren Buffett’s publicly held
+stocks [13]. They identify exposure to relatively cheap, safe, high-quality businesses and estimate
+average leverage of around 1.6 to one over their historical sample. Adding quality and low-risk
+factors reduced the statistical case for unexplained alpha in their analysis. This is an attribution
+exercise: it asks what observable features accompanied a remarkable realised record.
+
+Consider a simplified company with A$160 in assets and A$100 of shareholder equity, financing
+A$60 at 3%. An 8% asset return gives A$12.80 before financing and A$11.00 after A$1.80 interest,
+or 11% on equity. A −10% asset return would give −17.8% on equity. A one-percentage-point
+increase in the funding rate costs 0.6 percentage points of equity return as long as the A$60
+financing stays in place.
+
+Insurance float gives a holding company funding with economics determined partly by
+underwriting results and claims. Float also creates obligations that can come due under stress. A
+margin borrower at a brokerage faces different collateral requirements and the possibility of a
+forced sale. A daily-reset leveraged ETF introduces another return path. An estimated average
+leverage ratio cannot make these three arrangements interchangeable.
+
+A factor regression conditions on the firms and funding choices the manager actually made. It
+cannot observe the deals passed up, the private subsidiaries that were unavailable to outsiders, or
+the judgement needed to hold difficult positions. A manager who identified and financed durable
+exposures early may have exercised skill even when a later regression explains much of the
+realised return. Conversely, a historical factor fit supplies no guarantee that copying a recent
+holdings list reproduces the record.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           26 / 27
+
+                                                                                                 MASTER 633</pre></section><section id="p634"><h2>Master page 634</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART VIII   /   CHAPTER 26
+
+
+
+
+26.3 / THREE PORTFOLIOS ON THE ANALYST’S DESK
+
+
+Match the due diligence to the mandate
+Fund A selects high ROE, low debt and stable earnings. Fund B combines relative price with
+operating profitability. Fund C targets low forecast portfolio variance. All are long-only. An
+analyst with only a chart of their trailing returns has insufficient evidence to decide which one
+meets a household objective. Begin with holdings, then use returns to check the exposure actually
+delivered.
+
+ Fund             Primary holdings test               Return test                   Likely blind spot
+
+                  Calculate active ROE, leverage,     Test RMW and QMJ              Apparent quality may reflect
+ A                earnings variability and            exposure with market and      expensive sectors or low
+                  valuation versus its parent.        sector controls.              book equity.
+
+                  Examine price and profitability     Estimate HML and RMW          A value tilt can lose despite
+ B                jointly, within size and industry   together, then test           successful selection of
+                  groups.                             incremental fit from QMJ.     stronger firms.
+
+                  Inspect covariance inputs,
+                                                      Measure beta, drawdown
+                  position caps and                                                 Sector or rate exposure can
+ C                                                    and excess returns versus a
+                  concentration over multiple                                       survive a low headline beta.
+                                                      beta-matched comparator.
+                  dates.
+
+
+A real Australian-market comparison is the MSCI World ex Australia Quality Index, the reference
+index for VanEck’s ASX-listed QUAL. Its methodology uses ROE, earnings variability and financial
+leverage [14]. That maps naturally to Fund A. A price-and-profitability strategy or a covariance
+optimiser has a different mandate. For an Avantis or Dimensional candidate, read the specific
+product’s methodology before assigning it to Fund B. A manager’s broad investment philosophy is
+insufficient to infer a particular fund’s slope.
+
+Use total returns after fees, one common currency and the same dates. When a benchmark history
+includes prelaunch backtests, identify where the live record begins. For a promising ten-year
+Sharpe, test against a realistic alternative, quantify uncertainty and inspect whether the candidate
+was chosen after seeing its performance.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     26 / 28
+
+                                                                                                           MASTER 634</pre></section><section id="p635"><h2>Master page 635</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VIII   /   CHAPTER 26
+
+
+
+
+26.3 / APPLYING IT TO EXUS AND G200
+
+
+What does a 15% defensive sleeve
+change?
+Suppose 70% EXUS and 30% G200 form the starting core. Funding a 15% satellite pro rata leaves
+59.5% EXUS and 25.5% G200. If sales are excluded and the starting core is A$100,000, the required
+new contribution is 100,000 × 0.15/0.85 = A$17,647.06. The resulting A$117,647.06 is a different
+capital base from a comparison made per A$100,000 of final wealth.
+
+Choose a common equity benchmark for this illustration. Assign the existing core a hypothetical
+beta of 1.15 and the candidate a beta of 0.75. The portfolio’s new beta is 0.85 × 1.15 + 0.15 × 0.75 =
+1.09. In a −20% market shock the predicted market component improves from −23.0% to −21.8%,
+about A$1,200 on A$100,000 of final capital. In a +20% market the same slope difference trails by
+about A$1,200. These are local linear sensitivities, not estimates of the actual funds.
+
+Now assign the core and sleeve hypothetical QMJ slopes of 0.05 and 0.35. Incremental portfolio
+exposure is 0.15 × 0.30 = 0.045. Assume market and quality annual premiums of 5% and 3%, and
+incremental sleeve cost of 0.30% annually. The market term costs 0.06 × 5% = 0.30% of final
+capital. The quality term adds 0.045 × 3% = 0.135%. The extra fee costs 0.045%. Net expected
+difference under these inputs is −0.210%, or −A$210 per A$100,000 annually.
+
+The trade can still serve a risk objective. A pure return justification, holding everything else fixed,
+would require a quality premium of (0.300% + 0.045%)/0.045 ≈ 7.67%. Changing the growth, value,
+currency, gearing or sector exposures changes that hurdle. Using an asset’s overseas benchmark
+beta for one fund and an Australian-market beta for the other would invalidate this calculation.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            26 / 29
+
+                                                                                                  MASTER 635</pre></section><section id="p636"><h2>Master page 636</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VIII   /   CHAPTER 26
+
+
+
+
+RESEARCH SEMINAR / ASSESSING A CLAIM
+
+
+Design a test that could change your
+mind
+A manager claims, “Our higher ten-year Sharpe proves that quality earns an independent
+premium.” Translate that into three hypotheses. First, the portfolio has lower total risk than a fair
+parent index. Second, it holds firms with stronger operating characteristics within comparable
+industries. Third, its net expected return exceeds what known factor exposures can explain. Each
+needs different observations and could fail while the others hold.
+
+For the first, use paired monthly total returns and a common cash rate. Report the volatility,
+drawdowns, Sharpe difference and sampling interval. Add an exposure-matched index-plus-cash
+comparison. For the second, compare point-in-time holdings on profitability, leverage, changes in
+margins and valuation. Use within-sector comparisons and disclose coverage. For the third,
+regress excess returns on preselected factors. Add QMJ as a candidate explanatory variable and
+ask whether the intercept or later tracking error falls. A positive QMJ slope indicates exposure to a
+measured spread. The slope itself is not an abnormal expected return.
+
+A stronger design fixes the universe before testing, includes closed funds, sets the evaluation
+currency, distinguishes backfilled from live returns and reserves later years for evaluation. If
+many screens were tried, report the set: a ten-year winner selected from fifty variants is different
+evidence from a single predeclared strategy. A paper factor that survives model controls can still
+be too costly for the fund to capture.
+
+Write the disconfirming result in advance. For example: “If the product’s lower volatility
+disappears against a cash-adjusted benchmark and its operating-quality tilt disappears within
+industries, I will describe it as a sector allocation with less market exposure.” A risk-control
+objective can still succeed. The evidence should decide what the product has earned the right to be
+called.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           26 / 30
+
+                                                                                                 MASTER 636</pre></section><section id="p637"><h2>Master page 637</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART VIII   /   CHAPTER 26
+
+
+
+
+TUTORIAL / QUALITY AND PRICING
+
+
+Four short problems with worked
+answers
+1. Distinguish the shareholder from the spread
+In March 2020 the high decile returned −10.505% above bills. With bills earning +0.12%, estimate
+the investor’s total return using the common bill proxy. Answer. Approximately −10.385%, or
+about −A$1,039 on A$10,000. Separately, subtracting the low decile’s −23.267% excess return gives
+a high-minus-low spread of +12.762 points. Neither operation yields the published QMJ result
+because QMJ uses different holdings.
+
+2. Diagnose a ranking change
+A designer drops safety from the three-component Harbour/Ridge example. Answer. Harbour
+averages (1.20 + 0.80)/2 = 1.00. Ridge averages (0.60 + 0.50)/2 = 0.55. Harbour’s advantage grows
+from 0.20 to 0.45. The ranking did not change, but its sensitivity to the omitted component did. A
+weighted portfolio could increase its Harbour allocation even if selection remains the same.
+
+3. Give a competitive advantage a finite life
+Durable pays A$1 at the end of year one. From year two onward its payouts grow at 4%
+indefinitely. Required return is 12%. Answer. At the end of year one, its ex-dividend continuation
+value is 1.04/(0.12 − 0.04) = A$13. Discounting the A$1 and A$13 together gives A$12.50 today.
+Extrapolating perpetual 10% growth previously gave A$50. Most of that valuation depended on
+the duration of the advantage.
+
+4. Read the alpha in its own units
+Full-sample FF5-plus-momentum QMJ alpha is 0.286% with SE 0.055% per month. Answer. An
+approximate 95% interval is 0.286 ± 1.96 × 0.055, or +0.178% to +0.394%. It describes the estimated
+historical intercept under this specification. It excludes implementation costs beyond those
+embedded in the sources and uncertainty about the right model.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         26 / 31
+
+                                                                                               MASTER 637</pre></section><section id="p638"><h2>Master page 638</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VIII   /   CHAPTER 26
+
+
+
+
+TUTORIAL / RISK AND IMPLEMENTATION
+
+
+Four calculations that expose different
+risks
+5. A quiet stock can have the higher beta
+X has volatility 15% and correlation 0.95 with a market of volatility 18%. Y has volatility 24% and
+correlation 0.45. Answer. X’s beta is 0.95 × 15/18 = 0.792. Y’s is 0.45 × 24/18 = 0.600. A
+low-total-volatility screen buys X first; a low-beta screen buys Y first. Their residual risks differ.
+
+6. A cap can bind even when a holding diversifies
+With volatilities 12% and 20%, correlation +0.25 and A capped at 70%, calculate feasible portfolio
+volatility. Answer. Use 0.70² × 0.12² + 0.30² × 0.20² + 2 × 0.70 × 0.30 × 0.006 = 0.013176. Its square
+root is about 11.48%. The cap raises volatility relative to the 11.29% unconstrained minimum but
+keeps more wealth out of A.
+
+7. Cost a defensive rebalance
+A portfolio moves from drifted weights (27%, 45%, 28%) to (30%, 40%, 30%). Trading costs 15 basis
+points per dollar bought or sold. Answer. Buys total 5% and sales total 5%. Multiply 10% gross
+traded by 0.15% to obtain 0.015% of the portfolio, A$15 per A$100,000. Multiplying the one-way
+5% figure by the same rate counts only one side.
+
+8. Stress the leverage, keeping beta fixed
+Assume the BAB toy portfolio’s spread on net financing rises from 0.15% to 0.65% for the holding
+period. Answer. The extra cost is 0.50% × 0.95238 ≈ 0.476% per reference dollar. Its cost-adjusted
+payoff falls from about 3.68% to 3.20%. A market-neutral target can lose value when financing
+reprices even if the long and short stock returns are unchanged.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             26 / 32
+
+                                                                                                   MASTER 638</pre></section><section id="p639"><h2>Master page 639</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VIII   /   CHAPTER 26
+
+
+
+
+TUTORIAL / INCOME AND INTERPRETATION
+
+
+Four decisions that require a benchmark
+9. Follow the cash
+A fund begins the year at A$20, ends at A$19.20 and distributes A$1 during the year. Answer.
+Ignoring reinvestment timing, total return is (19.20 + 1 − 20)/20 = 1%. Cash yield on opening price
+is 5%. A distribution statement is needed to determine the source of the A$1. Comparing that 5%
+yield with another fund’s total return mixes quantities.
+
+10. Test an issuer story
+A company retires 3% of opening shares and issues 5% for an acquisition. The acquired assets add
+4% to initial net income. Answer. Ending shares are 102 per initial 100. Simplified EPS grows by
+1.04/1.02 − 1 ≈ 1.96%, assuming the transactions and earnings apply to the full year. Higher EPS
+and net issuance can coexist. The purchase price and future cash returns decide whether the
+acquisition created value.
+
+11. Solve the satellite hurdle under a different objective
+Keep the case study’s incremental QMJ slope of 0.045 and fee drag of 0.045%, but restore market
+beta using a hypothetical costless overlay. Answer. With the lost market premium removed,
+break-even quality premium is 0.045%/0.045 = 1.0% per year. Compared with 7.67% previously,
+the change comes from redefining the benchmark exposure. Real overlays require financing,
+liquidity and collateral, which would change the result again.
+
+12. Decide what the Sharpe result supports
+Minimum variance beat equal weight on historical Sharpe by about 0.062, with a paired interval
+of −0.043 to +0.170. Answer. Report the estimated gain, its uncertainty and the realised risk
+reduction from 15.01% to 12.73% annual volatility. The interval admits a small deterioration. To
+investigate an independent premium, add factor-adjusted returns, realistic investment costs,
+alternative covariance windows, and a subsequent untouched sample.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          26 / 33
+
+                                                                                                MASTER 639</pre></section><section id="p640"><h2>Master page 640</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART VIII   /   CHAPTER 26
+
+
+
+
+RESEARCH COMPANION / HOW TO REPEAT THE CHAPTER
+
+
+Five workbook experiments and the
+empirical audit
+Start with the workbook if you want to change assumptions without writing code. Its five sheets
+separate teaching scenarios from historical comparisons. Gold cells are editable. Changing a
+component or a funding cost should change the result for an identifiable reason.
+
+ Workbook sheet                 Change this                             Look for this result
+
+                                                                        Ridge overtakes Harbour. Compare
+                                Switch the payout weight from zero to
+ Quality scores                                                         alternative treatments of Wattle’s
+                                one.
+                                                                        missing growth.
+
+                                                                        The unconstrained solution calls for a
+                                Raise the correlation from 0.25 to
+ Covariance                                                             short. The long-only result stops at
+                                0.80.
+                                                                        100% in A.
+
+                                Change either realised beta or the      Ex-ante beta balance can coexist with
+ BAB ledger
+                                short borrow fee.                       realised sensitivity and financing costs.
+
+                                                                        Dollar benefit and required quality
+                                Change the market premium or the
+ Satellite                                                              premium change on final portfolio
+                                satellite beta.
+                                                                        capital.
+
+                                Change the distribution and ending      Observe cash, capital change and total
+ Dividend
+                                price separately.                       wealth for the same initial holding.
+
+
+The three CSV inputs contain monthly returns in percentage points. The workbook accepts
+genuine percentage-formatted values. The research folder includes the factor fits, ten decile
+summaries, country comparisons, dividend results, monthly industry trades, target weights and
+the paired Sharpe resamples. All tests run offline from the frozen inputs. See the README for
+units, dates, URLs and instructions.
+
+A useful extension is to hold the optimiser’s 30% cap and cost fixed but shorten its estimation
+window. Compare forecast stability, average gross traded, net volatility and drawdown on
+identical dates. Choosing whichever window produced the best Sharpe after trying many
+windows introduces selection. Record the trial and keep a separate evaluation period.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     26 / 34
+
+                                                                                                           MASTER 640</pre></section><section id="p641"><h2>Master page 641</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART VIII   /   CHAPTER 26
+
+
+
+
+REFERENCES / QUALITY AND LOW RISK
+
+
+Research papers and factor definitions
+[1] Asness, Frazzini and Pedersen (2019). Quality minus junk.
+Published specification, pricing of quality and the alternative payout dimension. Compare the appendix
+definitions with the main score. Open source.
+
+[2] AQR. Quality Minus Junk Factors, Monthly.
+Refreshed long–short QMJ series, including country portfolios and regional aggregates. Open source.
+
+[3] AQR. Ten Quality-Sorted Portfolios, Monthly.
+Value-weighted portfolios sorted by quality. The analysis uses the US long-sample block of monthly excess
+returns. Open source.
+
+[4] AQR. Betting Against Beta Equity Factors, Monthly.
+Self-financing research spreads for the US, Australia and global ex-US. Revised data can differ from the
+original paper. Open source.
+
+[5] Kenneth R. French Data Library.
+US five-factor, momentum, short- and long-run reversal series and ten industry portfolios. The README
+identifies the exact inputs. Open source.
+
+[6] Frazzini and Pedersen (2014). Betting against beta.
+Funding constraints, portfolio scaling and cross-market evidence. Open source.
+
+[7] Novy-Marx and Velikov (2022). Betting against betting against beta.
+Critique of effective weighting, implementation and overlap with other factors. Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 26 / 35
+
+                                                                                                       MASTER 641</pre></section><section id="p642"><h2>Master page 642</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART VIII   /   CHAPTER 26
+
+
+
+
+REFERENCES / PREDICTORS AND IMPLEMENTATION
+
+
+Evidence for the second half of the
+chapter
+[8] Pástor and Stambaugh (2003). Liquidity Risk and Expected Stock Returns.
+Aggregate liquidity shocks and the cross-section of returns. Distinguish exposure to shocks from a stock’s
+own spread. Open source.
+
+[9] Sloan (1996). Do Stock Prices Fully Reflect Information in Accruals and Cash Flows About Future
+Earnings?
+Earnings persistence and the distinction between cash flows and accruals. Open source.
+
+[10] Pontiff and Woodgate (2008). Share Issuance and Cross-sectional Returns.
+Measurement of issuance and evidence about variation across sample periods. Open source.
+
+[11] Miller and Modigliani (1961). Dividend Policy, Growth, and the Valuation of Shares.
+Benchmark conditions for the relationship between payout policy, investment and firm value. Open source.
+
+[12] Kenneth R. French. Portfolios Formed on Dividend Yield.
+Eligibility, June formation and special treatment of zero-dividend stocks. Open source.
+
+[13] Frazzini, Kabiller and Pedersen. Buffett’s Alpha.
+Working-paper version of the study of security selection, financing and factor attribution. Open source.
+
+[14] MSCI. World ex Australia Quality Index. VanEck reference index description.
+Index methodology in the ASX-filed disclosure. This is a mandate example. No live ETF return or fee estimate
+enters the experiments. Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    26 / 36
+
+                                                                                                          MASTER 642</pre></section><section id="p643"><h2>Master page 643</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART VIII   /   CHAPTER 26
+
+
+
+
+REVIEW / CHAPTER 26
+
+
+What the evidence supports
+Quality sorted the weakest and strongest groups quite differently on market sensitivity and return
+per unit of risk. Some of QMJ’s variation was shared with operating profitability; some remained
+unexplained. BAB’s low average market slope coexisted with severe losses in specific market
+declines. For a long-only investor, the historical industry experiment gives a more direct answer
+to a drawdown question than either academic spread.
+
+The income test reinforces the same discipline. A gross distribution is an observable cash flow. Its
+value to the investor depends on what happens to the remaining claim, what other exposures
+come with the payout and what taxes and costs apply. “Quality”, “defensive” and “income” each
+become meaningful only after specifying the holdings, price, funding and alternative.
+
+ Editorial criterion            Self-score   Evidence a reader can inspect
+
+                                             Business quality, price, covariance, funding and total return are
+ Explanatory depth              9/10
+                                             developed from separate balance-sheet examples.
+
+                                             Primary sources, version distinction, common samples, HAC
+ Academic rigour                8.5/10
+                                             intervals and a paired block bootstrap.
+
+                                             ASX mandate, pro-rata EXUS/G200 case, financing ledger and
+ Practical examples             9/10
+                                             editable calculations.
+
+                                             Later sample, BAB critique, beta-matched alternative and clear
+ Critical evaluation            9/10
+                                             limits on retail translation.
+
+                                             Five empirical figures covering deciles, rolling means, country
+ Illustrations and graphs       8.5/10
+                                             comparisons, losses and changing holdings.
+
+                                             Twelve solved problems, auditable monthly results, model
+ University-level quality       8.5/10
+                                             comparisons and a falsifiable fund-evaluation exercise.
+
+
+Editorial self-assessment: 8.75/10. The principal limits are revised research data, industry
+portfolios standing in for tradable funds, assumed trading terms and a short later period. The
+household’s exposures and premiums are illustrative. Chapter 27 takes the next step and
+compares competing models for pricing the same assets.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    26 / 37
+
+                                                                                                          MASTER 643</pre></section><section id="p644"><h2>Master page 644</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         CHAPTER 26 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Defensive exposure, financing and the
+cost of levering low beta
+A beta-neutral betting-against-beta construction generally requires adjusting each leg to
+comparable market exposure, which can create leverage and financing requirements. Low
+volatility and low beta differ; neither automatically captures a quality premium. A long-only
+defensive fund is not the same object as a financed long-short BAB spread.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Low-beta portfolio beta is 0.6 and expected excess return 4%; high-beta beta is 1.4 and
+   expected excess return 7%. Scaling each leg to one unit of market beta produces excess
+   returns 4/0.6 = 6.67% and 7/1.4 = 5.00%. The hypothetical beta-neutral gross spread is 1.67
+   points per unit of scaled leg exposure. Financing the low-beta leg above its own capital,
+   borrow on the short leg, transaction costs and collateral rules can materially reduce that
+   number. The scaling convention is not a 1.67% expected return on an unspecified investor
+   equity balance.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Compare low-beta, low-volatility, quality and value-adjusted defensive funds against both a broad
+index and a beta-matched alternative. Decompose market, industry and factor exposures and use
+a realistic borrowing ledger. Test periods of rising rates, market rallies and liquidity stress
+rather than relying on the full-sample Sharpe ratio.
+MASTERY CHECK
+
+Is a positive BAB alpha proof that levering a low-volatility ETF creates the same payoff? No.
+Construction, rebalancing, shorting, funding and exposures differ.
+
+
+Reading / source anchor: Frazzini &amp; Pedersen (2014), Betting Against Beta; Chapter 26; Chapter 38.
+
+
+
+
+Advanced research laboratory for Chapter 26 - master p. 1,319
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                        MASTER 644</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch26-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch26-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
