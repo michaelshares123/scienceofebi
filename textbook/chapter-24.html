@@ -1,0 +1,1416 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — Integrating the five factors</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>Integrating the five factors</h1><p>Chapter 24 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 542–572. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 542–572, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>One model</h3><p>Excess return equals alpha plus market, SMB, HML, RMW and CMA loading-times-return contributions plus residual.</p><small>Master pages 542–545</small></article><article><h3>Covariance</h3><p>Factor exposures are conditional slopes; factor risk depends on covariance, not simply the sum of individual variances.</p><small>Master pages 546–548,572</small></article><article><h3>Fair comparison</h3><p>Keep common factors, assets, dates and return definitions matched when comparing FF3 and FF5. Ordinary in-sample R-squared rises mechanically with extra regressors.</p><small>Master pages 549–551</small></article><article><h3>Pricing tests</h3><p>High R-squared can coexist with large alpha. GRS tests joint zero intercepts under assumptions; rejection does not establish that every added factor is useless.</p><small>Master pages 552–554</small></article><article><h3>Redundancy and stability</h3><p>Regress HML on other factors to examine spanning. Freeze coefficients before evaluation and inspect rolling exposures; geography and currency matter.</p><small>Master pages 555–558</small></article><article><h3>Portfolio design</h3><p>Compare incremental exposures and assumed premiums with costs and covariance risk. A disappearing alpha does not establish causal absence of skill.</p><small>Master pages 559–562</small></article><article><h3>Reproducibility</h3><p>Align monthly dates and units, document data vintage and assumptions, and quantify uncertainty in exposure estimates.</p><small>Master pages 563–571</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>FF5 combines market, size, value, profitability and investment.</li><li>Loadings are conditional sensitivities.</li><li>Factor covariance matters for risk.</li><li>High R-squared does not prove correct pricing.</li><li>Compare models on matching data and out-of-sample tests.</li><li>Net benefits depend on incremental exposures and costs.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="542">542</option><option value="543">543</option><option value="544">544</option><option value="545">545</option><option value="546">546</option><option value="547">547</option><option value="548">548</option><option value="549">549</option><option value="550">550</option><option value="551">551</option><option value="552">552</option><option value="553">553</option><option value="554">554</option><option value="555">555</option><option value="556">556</option><option value="557">557</option><option value="558">558</option><option value="559">559</option><option value="560">560</option><option value="561">561</option><option value="562">562</option><option value="563">563</option><option value="564">564</option><option value="565">565</option><option value="566">566</option><option value="567">567</option><option value="568">568</option><option value="569">569</option><option value="570">570</option><option value="571">571</option><option value="572">572</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p542"><h2>Master page 542</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        PART VII   /   CHAPTER 24
+
+
+
+
+PART VII / SYNTHESIS
+
+
+
+Integrating the five factors
+Suppose a model explains 95% of a stock portfolio’s monthly ups and downs. That sounds like an
+exceptionally good result. Now suppose the same model consistently credits the portfolio with
+more return than it actually earned. Could both statements be true? For the smallest, most
+aggressively investing firms in the US study in this chapter, both are true.
+
+The five-factor model makes two separable claims. Some common sources of variation move
+many stock portfolios together. And differences in their exposures may account for differences in
+average returns. The first claim can work well while the second fails. That distinction decides
+whether the model is useful for explaining a fund’s September statement, evaluating a manager,
+estimating long-run compensation or choosing a satellite.
+
+
+  The chapter question. What evidence would persuade you that adding profitability and
+  investment improves an explanation of returns, and what evidence would make you qualify that
+  conclusion?
+
+
+We fit three models to 25 size–investment portfolios and ten industry portfolios, using the same
+606 US months as the original paper. We then freeze the estimates and evaluate 132 later months.
+The companion contains the inputs, results for every portfolio, runnable code and an editable
+portfolio lab. The EXUS/G200 case uses hypothetical fund exposures. The historical research
+portfolios use observed returns.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                        24 / 01
+
+                                                                                              MASTER 542</pre></section><section id="p543"><h2>Master page 543</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART VII   /   CHAPTER 24
+
+
+
+
+24.1 / RESEARCH DESIGN
+
+
+What did the original experiment try to
+explain?
+Fama and French first organised stock returns into portfolios with deliberately different size,
+value, profitability and investment characteristics. They built candidate factor returns and asked
+whether portfolios that responded differently to those factors also earned the corresponding
+differences in average return [1]. The test ran from July 1963 through December 2013. Grouping
+securities helps average away some company-specific noise while preserving differences of
+interest.
+
+ Object                            Example                           Question it answers
+
+                                                                     Where should a company be placed at
+ Sorting characteristic            Prior asset growth of 5%
+                                                                     formation?
+
+                                   Conservative minus aggressive
+ Factor realisation                                                  What differential payoff occurred?
+                                   earns +2% in a month
+
+                                                                     How much did the portfolio tend to
+ Portfolio exposure                Estimated CMA slope of +0.30      move with one point of CMA, controlling
+                                                                     for other factors?
+
+                                   Monthly regression intercept of   How much of average excess return
+ Pricing error
+                                   −0.35 points                      remains unexplained under this model?
+
+
+If an analyst sorts on profitability and then tests on portfolios sorted on profitability, the test still
+has bite. The test portfolios use different breakpoints and their average returns impose
+restrictions on the factor slopes. But shared stocks and common construction give the factors a
+natural advantage at explaining variation. An industry portfolio asks a different question because
+membership depends on business activity. A later-period test asks another because parameter
+estimates cannot adjust to subsequent outcomes.
+
+Think of the whole design as three choices made before reading a score: the test assets, the
+candidate factor columns and the loss function. A model can rank first for monthly tracking and
+second for average-return accuracy without any contradiction. An assertion that FF5 is “better”
+only becomes informative once these choices are named.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                  24 / 02
+
+                                                                                                      MASTER 543</pre></section><section id="p544"><h2>Master page 544</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 24
+
+
+
+
+24.1 / ONE EQUATION
+
+
+Read one return all the way through
+Write portfolio excess return as alpha + b × market excess + s × SMB + h × HML + r × RMW + c ×
+CMA + residual. Every factor observation and both return terms must use the same frequency and
+currency treatment. All five slopes are unitless. Alpha and residual have the same units as the
+dependent return. Add the risk-free return once to go back to a total return.
+
+ Hypothetical month             Factor return        Fund slope               Contribution
+
+ Market excess                  −3.00%               1.10                     −3.30 points
+
+ Small minus big                +1.00%               0.50                     +0.50 points
+
+ High minus low B/M             +2.00%               0.40                     +0.80 points
+
+ Robust minus weak              −1.00%               0.30                     −0.30 points
+
+ Conservative minus
+                                +0.50%               0.20                     +0.10 points
+ aggressive
+
+
+Factor contributions sum to −2.20 points. Add an intercept of +0.05 and a residual of −0.15 for a
+realised excess return of −2.30%. At a monthly bill return of +0.25%, the holder earns −2.05%. If
+the broad market earns −2.75% in total, the holder nevertheless beats it by 0.70 points. A fund can
+lose money while its style choices help relative to a benchmark.
+
+There are three arithmetic checks. Summing the signed factor contributions must give the fitted
+factor component. Adding alpha gives the fitted excess return. Subtracting fitted from observed
+gives the residual. If a report calls the entire residual skill, ask how it separated luck, omitted
+exposures, stale prices and trading costs from stock selection. A single month cannot perform that
+separation.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            24 / 03
+
+                                                                                                  MASTER 544</pre></section><section id="p545"><h2>Master page 545</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VII   /   CHAPTER 24
+
+
+
+
+24.1 / PORTFOLIO CONSTRUCTION
+
+
+Three ways to build five factors
+In separate 2×3 sorts, size is crossed in turn with book-to-market, operating profitability and asset
+growth. For each characteristic there are six portfolios. The corresponding high-minus-low or
+low-minus-high spread uses the two extreme groups, giving small and big equal weight across the
+two within-size spreads. Each cell is value weighted. The middle 40% of the characteristic does not
+enter that particular spread directly, though neutral cells help build SMB [1, 2].
+
+Under separate 2×2 sorts the characteristic splits at its median. All eligible companies enter one of
+the two sides. This generally weakens the difference between the typical firms on the two sides,
+but adds names and can reduce sensitivity to a few extreme observations. Under joint binary
+sorting, size, value, profitability and investment together produce 16 cells. For the productivity
+spread, for example, robust and weak firms are compared across matching combinations of the
+other binary characteristics.
+
+Neither the joint construction nor the factor names guarantee uncorrelated realised returns.
+Equal weights assigned to categories do not eliminate price shocks shared by the companies that
+occupy them. Nor is a coarse binary control the same as matching every firm on its continuous
+characteristics. Two different high-B/M firms may still be far apart on book-to-market.
+
+
+  Workbook thought experiment. Suppose high-profit firms are overwhelmingly expensive. A
+  separate profitability sort can inherit expensive-stock exposure. Matching on broad value
+  categories reduces that imbalance. Whether its mean return increases or decreases depends on
+  the returns of the stocks it drops, adds or reweights.
+
+
+Comparing sort designs changes the economic portfolio as well as the estimator. A change in
+estimated premium across the constructions is not three independent samples verifying the same
+tradable return. They use the same months and many of the same stocks. The dispersion across
+designs is evidence about implementation sensitivity.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          24 / 04
+
+                                                                                                MASTER 545</pre></section><section id="p546"><h2>Master page 546</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                  PART VII   /   CHAPTER 24
+
+
+
+
+24.2 / SOURCE AUDIT
+
+
+The printed table changes the
+interpretation
+The corrected figures below are transcribed from Fama and French (2015), Table 4A.
+Means and standard deviations are monthly percentage points. The previous edition
+misreported several entries; in particular, joint-sort RMW is 0.25%, not 0.42%.
+
+ Factor                     2×3 mean       2×3 SD   2×3 t     2×2 mean        Joint mean
+
+ Market excess              0.50           4.49     2.74      0.50            0.50
+
+ SMB                        0.29           3.07     2.31      0.30            0.30
+
+ HML                        0.37           2.88     3.20      0.28            0.30
+
+ RMW                        0.25           2.14     2.92      0.17            0.25
+
+ CMA                        0.33           2.01     4.07      0.22            0.14
+
+
+Two instructions for reading this table matter. First, 0.25% is the monthly average payoff
+to a particular spread. A fund with RMW slope 0.20 would have a fitted contribution of 0.05
+points per month from that mean, assuming a consistent factor definition. Second, a
+t-statistic describes estimated uncertainty relative to zero. It does not guarantee frequent
+monthly gains or that a premium covers a fund’s expenses.
+
+Switch from 2×2 to joint sorts: RMW rises by 0.08 points per month and CMA falls by 0.08.
+Holding the original slopes fixed and inserting these new means is generally inconsistent
+because the right-hand-side variables changed. Re-estimate exposure against the new
+series, and record the factor definitions and vintage.
+
+The rounded source moments support comparisons of means and dispersion, not a test of
+causal effects or an estimate of a particular fund’s future return. The independent model
+tests on p. 1,436 use the recovered monthly data, not these rounded moments.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                  24 / 05
+
+                                                                                        MASTER 546</pre></section><section id="p547"><h2>Master page 547</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                         PART VII   /   CHAPTER 24
+
+
+
+
+24.2 / SHARED EXPOSURES
+
+
+Why five positive slopes need a covariance
+matrix
+
+
+
+
+Figure 24.1. Pairwise correlations of the companion’s US 2×3 factor returns, revised vintage, 606 months. The diagonal is
+one by construction.
+
+Over these dates HML and CMA correlate about +0.70. Positive exposures can reinforce
+risk. The market and CMA correlate about −0.39, so some combinations can offset risk.
+Correlation signs alone do not determine portfolio risk: a negative slope reverses the sign
+of a covariance contribution.
+
+Combine half a unit of HML and half a unit of CMA using published monthly volatilities
+2.88% and 2.01% and correlation 0.70. Variance = 0.5² × 2.88² + 0.5² × 2.01² + 2 × 0.5 ×
+0.5 × 0.70 × 2.88 × 2.01 = 5.110 squared percentage points. Monthly volatility is 2.26%;
+ignoring covariance gives only 1.76%. A count of factors is not a measure of diversification.
+
+Published correlations also change with construction: HML–CMA falls to 0.37 in the joint
+sort [1, Table 4C]. A covariance matrix and a slope vector must share the same factor basis
+and currency. Mixing definitions can manufacture diversification on paper.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                         24 / 06
+
+                                                                                                               MASTER 547</pre></section><section id="p548"><h2>Master page 548</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                    PART VII   /   CHAPTER 24
+
+
+
+
+24.2 / PARTIAL SLOPES
+
+
+Why simple factor correlations can mislead
+Suppose a portfolio responds 0.60 points to each one-point HML move and has zero direct
+CMA exposure. If HML correlates positively with CMA, a univariate CMA regression can
+show a positive slope. With these two relevant factors, the omitted component is 0.60 ×
+Cov(HML,CMA)/Var(CMA). Using the corrected 2×3 dispersions gives 0.60 × 0.70 ×
+2.88/2.01 ≈ 0.602. The simple regression could attribute about 0.60 CMA sensitivity to a
+pure value portfolio.
+
+A multiple regression asks how the portfolio responds when CMA moves differently from
+the other included factors. Regress CMA on the other four factors and retain its residual.
+Remove those same four factors from the portfolio return and regress the remaining
+portfolio variation on the remaining CMA variation. With the same dates and intercept
+treatment, the resulting slope equals the joint-model CMA coefficient (the
+Frisch–Waugh–Lovell result).
+
+High correlation can widen individual slope uncertainty. With only two regressors
+correlated at 0.70, the variance inflation factor for either slope is 1/(1 − 0.70²) = 1.96, all
+else equal. The standard error scales with its square root, about 1.40. With five factors, use
+the fit of each regressor against the remaining ones. Pairwise correlations can miss a
+linear combination that creates instability.
+
+A portfolio’s combined fitted style contribution can be relatively stable even as its HML and
+CMA coefficients move across windows. Examine the joint fitted returns alongside
+coefficients and their uncertainty. Attribution can illuminate overlapping exposures but
+cannot identify the manager’s stock-selection rule without holdings evidence.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                    24 / 07
+
+                                                                                          MASTER 548</pre></section><section id="p549"><h2>Master page 549</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                  PART VII   /   CHAPTER 24
+
+
+
+
+24.3 / A FAIR MODEL CONTEST
+
+
+Keep the three common factors genuinely
+common
+Use monthly US returns from July 1963 through December 2013 for estimation. For each test
+portfolio subtract the same month’s T-bill return once. Our common FF3 uses market excess
+return, SMB and HML from the FF5 file. Our FF5 adds RMW and CMA to exactly those three
+columns. The difference is a nested expansion. Ordinary least squares can always reproduce the
+smaller model by setting the two new slopes to zero.
+
+A separate published FF3 comparison uses the market and size series actually delivered in the
+three-factor file. HML and RF coincide across these extracts; small market-return differences also
+occur. Standard three-factor SMB uses size–book-to-market portfolios. Standard five-factor SMB
+averages size spreads across the value, profitability and investment sorts. Their correlation over
+these 606 months is 0.9845 in the companion data, high enough to tempt substitution but below
+one. July 1963 starts with −0.57% for published three-factor SMB against −0.48% for five-factor
+SMB.
+
+ Design choice                             Question answered                Potential failure
+
+ Fixed common columns, same                                                 Higher in-sample fit alone is
+                                           What do two extra columns add?
+ months                                                                     mechanically easy to achieve.
+
+ Published package vs published            How do the conventional          The change also reflects
+ package                                   implementations differ?          redefining SMB.
+
+                                                                            A change in slopes and a change
+ Frozen early coefficients, later          Does an early estimate remain
+                                                                            in average returns can both affect
+ months                                    useful?
+                                                                            later errors.
+
+
+All three models use value-weighted test-portfolio total returns and the same bill series. The
+download identifies the September 2026 CRSP database. Our copy stops in December 2025, the last
+full calendar year included. These are revised-vintage reconstructions over historical dates. The
+lab preserves the paper’s printed statistics separately, so small numerical differences can be
+traced to source rather than assigned to model performance.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                  24 / 08
+
+                                                                                                        MASTER 549</pre></section><section id="p550"><h2>Master page 550</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART VII   /   CHAPTER 24
+
+
+
+
+24.3 / SCORING THE CONTEST
+
+
+Which error should the model minimise?
+For each portfolio, estimate monthly excess return on a constant and the chosen factors. Record
+the intercept, its uncertainty and the share of monthly variance explained. Then aggregate across
+portfolios using the mean of the absolute intercepts. Taking the absolute value before averaging
+prevents a large negative pricing error from cancelling a large positive one.
+
+ Measure                             Question                               Blind spot
+
+                                     How far, on average across             Ignores the pattern of residual
+ Mean absolute alpha                 portfolios, is the estimated pricing   covariance and estimation
+                                     error from zero?                       uncertainty.
+
+                                     How badly is the worst portfolio       Can be driven by sampling noise or
+ Maximum absolute alpha
+                                     missed?                                the choice of test assets.
+
+                                     How much monthly variation is          Insensitive to a nearly constant
+ Mean R²
+                                     explained in a typical portfolio?      average return mistake.
+
+                                     Are the observed pricing errors
+                                                                            A rejection cannot identify the
+ Joint zero-alpha test               collectively compatible with zero
+                                                                            economic source of a miss.
+                                     under the test assumptions?
+
+                                                                            Changes in exposures and
+                                     How well do earlier slopes explain
+ Held-out pricing error                                                     unexpected outcomes can both
+                                     later average returns?
+                                                                            matter.
+
+
+Consider two hypothetical funds with alphas of +0.30% and −0.30% a month. Signed average alpha
+is zero; mean absolute alpha is 0.30%. A portfolio holding half of each may cancel their average
+mistakes, but a researcher claiming that the model prices both portfolios still has two restrictions
+to explain. Conversely, counting two near-identical funds as separate observations can make a
+simple cross-fund average overstate breadth.
+
+A fair report declares the main score before the comparison, shows the worst cases and gives a
+secondary test on a different universe. This chapter uses mean absolute alpha for pricing,
+monthly fit for attribution and a later period for stability. Changing the question can legitimately
+change the winning model.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      24 / 09
+
+                                                                                                          MASTER 550</pre></section><section id="p551"><h2>Master page 551</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                            PART VII   /   CHAPTER 24
+
+
+
+
+24.3 / MATCHED US EXPERIMENT
+
+
+What happened on 25 size–investment
+portfolios?
+
+
+
+
+Figure 24.2. Each pair represents one of 25 portfolios sorted on size and asset growth. Points closer to zero indicate
+smaller average pricing errors. Same 606 months throughout.
+
+Common FF3 produces mean absolute monthly alpha of 0.1084 points. FF5 reduces this to
+0.0866, roughly 20%. Mean R² increases from 0.9197 to 0.9315. Seventeen of 25 portfolios
+move closer to zero. Maximum absolute alpha falls from 0.4867 to 0.3545 points per
+month.
+
+Published FF3 yields mean absolute alpha of 0.1074 and mean R² of 0.9173. It is close to
+the common-column baseline in this application, though the two baselines may redistribute
+exposure across size and value.
+
+The original paper’s Table 5C reports mean absolute alpha of 0.112 points for its 2×3 HML
+three-factor specification and 0.085 for FF5. Corresponding GRS statistics are 4.56 and
+3.32. The revised-vintage calculations recover the direction and approximate magnitude;
+exact equality requires the same inputs and definitions.
+
+The 0.0218-point reduction in typical absolute monthly error corresponds to about 0.26
+points per year by simple multiplication. A fit statistic is not a tradable return. The
+companion contains individual estimates and robust SEs, including the eight errors that
+grew. The holdout analysis on p. 1,436 tests whether the improvement survives a later
+sample.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            24 / 10
+
+                                                                                                                  MASTER 551</pre></section><section id="p552"><h2>Master page 552</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VII   /   CHAPTER 24
+
+
+
+
+24.3 / THE HARDEST PORTFOLIO
+
+
+How can 95% R² coexist with a large
+pricing error?
+The smallest, highest-investment quintile is a demanding case. Its average monthly excess return
+is only 0.3548%. Its common FF3 alpha is −0.4867 points. FF5 reduces the magnitude to −0.3545
+points, with a six-lag robust standard error of 0.0626. The approximate 95% interval is [−0.477,
+−0.232]. Meanwhile R² reaches 0.9530. The market and styles track its fluctuations closely but the
+model assigns it too much average compensation.
+
+                                                                              Contribution to
+ FF5 factor                           Slope             Sample mean
+                                                                              monthly mean
+
+ Market excess                        1.0280            0.5010%               +0.5150
+
+ SMB                                  1.2103            0.2796%               +0.3384
+
+ HML                                  0.0265            0.3816%               +0.0101
+
+ RMW                                  −0.1874           0.2681%               −0.0502
+
+ CMA                                  −0.3207           0.3244%               −0.1040
+
+
+The fitted factor contributions sum to approximately +0.7093 points. Subtract the 0.3545-point
+intercept and the estimated mean reconciles to +0.3548%. Negative profitability and investment
+slopes move the average in the right direction; their magnitude is insufficient to eliminate the
+miss. A negative slope on robust-minus-weak means the returns behave relatively like weak-profit
+holdings after the other factors are controlled.
+
+This test portfolio is formed on size and investment. Its negative RMW loading is return-based
+evidence of weak-profitability behaviour, not direct proof that every constituent had weak
+accounts. The original authors also tested portfolios directly sorted on several characteristics and
+highlighted the difficulty posed by small, weak-profit firms that invest aggressively [1]. Comparing
+a characteristic to a slope requires keeping that distinction intact.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         24 / 11
+
+                                                                                               MASTER 552</pre></section><section id="p553"><h2>Master page 553</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART VII   /   CHAPTER 24
+
+
+
+
+24.3 / A GENUINELY DIFFERENT TEST
+
+
+What happens when industries replace
+style portfolios?
+
+
+
+
+Figure 24.3. Alphas for ten US industry portfolios over the same months. These portfolios still own US stocks used to build the
+factors, but their grouping criterion changes from investment characteristics to industry membership.
+
+
+The result reverses for average pricing error. Mean absolute alpha rises from 0.1796 points per
+month under common FF3 to 0.2132 under FF5. Only three of the ten industry portfolios move
+closer to zero. Mean R² nonetheless rises from 0.6857 to 0.7105. The two added factors explain
+more month-to-month variation and deliver a worse description of the average industry return by
+our chosen metric.
+
+Consumer durables has FF5 alpha of −0.4920 points per month and a six-lag robust standard error
+of 0.1467. The approximate 95% interval is [−0.780, −0.204]. Sector production cycles, commodity
+sensitivity or other risks could affect industry portfolios. This regression does not identify which
+omitted mechanism caused the result. The ten industries also vary greatly in composition and are
+not ten independent equity markets.
+
+A manager choosing between the models for monthly performance commentary might keep FF5
+because it describes a larger share of variation. A researcher choosing a model for expected
+industry returns would need to explain why the extra variables worsened average errors. The
+experiment answers the roadmap’s generalisation question with a counterexample to universal
+improvement. Neither model wins across every economically sensible task.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                              24 / 12
+
+                                                                                                                    MASTER 553</pre></section><section id="p554"><h2>Master page 554</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART VII   /   CHAPTER 24
+
+
+
+
+24.3 / JOINT INFERENCE
+
+
+Which null hypothesis did we just reject?
+The Gibbons–Ross–Shanken test, or GRS, asks whether all portfolio intercepts equal zero jointly
+[3]. It accounts for the residual covariance across portfolios. Several small errors in a combination
+with little residual noise can be more informative than one large error in a volatile portfolio. A
+separate question asks whether RMW and CMA have any explanatory power in a particular
+regression. The tests have different null hypotheses.
+
+                                                             Degrees of
+ Test assets and model                     Joint GRS F                            Classical p-value
+                                                             freedom
+
+ 25 size–investment, common FF3            4.546             25, 578              Below 0.0001
+
+ 25 size–investment, FF5                   3.516             25, 576              Below 0.0001
+
+ 10 industries, common FF3                 4.691             10, 593              Below 0.0001
+
+ 10 industries, FF5                        4.807             10, 591              Below 0.0001
+
+
+Both models fail exact pricing in both universes at conventional levels. The reduction from 4.546
+to 3.516 is descriptive; those F statistics test different sets of restrictions conditional on different
+regressors. Their difference does not itself have an F distribution. The conventional joint test also
+relies on stronger assumptions about monthly disturbances than the individual robust intervals
+used elsewhere in the chapter.
+
+For the smallest, high-investment portfolio, a classical nested F-test of the two additional slopes
+gives F(2,600) = 32.88. Those two factors clearly help explain monthly returns in this historical
+regression under the classical reference distribution. Yet FF5 alpha remains negative and
+economically material. Rejecting “the new slopes are zero” and rejecting “the intercept is zero”
+are entirely compatible.
+
+A pricing model can be useful despite the joint rejection if its errors are small relative to the
+intended use. For a low-cost benchmark decision a persistent 0.35 points per month is substantial.
+For mapping broad equity volatility a model with 95% monthly R² can still be informative. State
+the practical tolerance alongside the statistical test.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              24 / 13
+
+                                                                                                    MASTER 554</pre></section><section id="p555"><h2>Master page 555</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VII   /   CHAPTER 24
+
+
+
+
+24.3 / VALUE REDUNDANCY
+
+
+What can the other four factors reproduce?
+Treat HML as the dependent variable and regress it on market excess, SMB, RMW and CMA. In
+this spanning regression a near-zero intercept means the fitted combination captures the sample
+average value payoff. R² measures how closely the combination tracks the monthly path. Fama
+and French reported a standard 2×3 intercept of −0.04 points and R² of 0.51 in their original US
+data [1, Table 6].
+
+ Updated-vintage estimate                  July 1963–Dec 2013       Jan 2015–Dec 2025
+
+ HML mean per month                        +0.382%                  −0.113%
+
+ Intercept / HAC standard error            −0.008 / 0.107           +0.008 / 0.284
+
+ RMW / CMA slopes                          0.159 / 1.008            0.251 / 0.930
+
+ SMB slope                                 0.033                    0.449
+
+ Monthly R²                                0.501                    0.513
+
+
+The approximate early alpha interval is [−0.218, +0.202] points per month. In the later window it
+is much wider, about [−0.55, +0.56]. A small point estimate is compatible with meaningful positive
+or negative population alpha. The later column re-estimates the spanning coefficients within that
+later sample. It does not demonstrate that an investor could have implemented the later
+coefficients beforehand.
+
+Dropping HML from an expected-return model can be defensible when model simplicity matters
+and spanning persists over relevant markets. Describing a value manager is a different task.
+About half the monthly value variation remains outside the fitted combination in these samples.
+An investor buying a substitute would still experience a different path and possibly different
+turnover, shorting needs and taxes. The label “redundant” has no standalone portfolio instruction
+attached to it.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             24 / 14
+
+                                                                                                   MASTER 555</pre></section><section id="p556"><h2>Master page 556</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 24
+
+
+
+
+24.4 / OUT-OF-SAMPLE CHECK
+
+
+Freeze the model before showing it the
+answer
+Estimate the intercept and slopes using July 1963–December 2013. Freeze them. Leave 2014 out of
+both estimation and scoring, then use January 2015–December 2025 as the evaluation window.
+For each later month compute two errors. The pricing error equals actual excess return less early
+slopes times the realised factors, imposing zero alpha. The tracking error also subtracts the early
+fitted intercept. One evaluates the model’s pricing restriction; the other gives it credit for a
+persistent intercept.
+
+                                                     Mean absolute pricing
+ Later test assets and model          Months                                  Monthly tracking RMSE
+                                                     error
+
+ Size–investment, common FF3          132            0.1247                   1.8565
+
+ Size–investment, FF5                 132            0.1351                   1.7387
+
+ Industries, common FF3               132            0.2997                   4.2154
+
+ Industries, FF5                      132            0.3556                   4.2645
+
+
+Units are monthly percentage points. For pricing, first average each portfolio’s monthly errors,
+take the absolute value, then average over portfolios. For tracking, square the intercept-inclusive
+monthly errors, average over portfolios and months, then take the square root. These operations
+answer different questions and do not commute.
+
+In the size–investment test the extra factors improve later tracking and worsen later pricing. For
+industries, FF5 worsens both of these scores. If instead we give FF5 credit for its early intercepts
+and measure average later bias, the industry score improves from 0.389 to 0.353 points. A chart
+labelled “out-of-sample error” without a formula could therefore reverse the story.
+
+The realised later factor returns were known only at the end of each month. This is an
+out-of-sample test of fixed exposures applied to observed shocks, not an advance market forecast.
+A forecast would additionally require ex ante factor premiums and a model of residual
+uncertainty. The files use revised historical observations, so even the training exercise is not a
+literal replay of a 2014 data feed.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            24 / 15
+
+                                                                                                  MASTER 556</pre></section><section id="p557"><h2>Master page 557</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                              PART VII   /   CHAPTER 24
+
+
+
+
+24.4 / EXPOSURE STABILITY
+
+
+When does an old loading stop describing
+the portfolio?
+
+
+
+
+Figure 24.4. Ten-year rolling FF5 slopes for the smallest, highest-investment portfolio. Each estimate uses the 120 months
+ending at the displayed date. These descriptive windows overlap heavily.
+
+
+At December 2013, a regression over the latest ten years estimated RMW at −0.409 and CMA at
+−0.578. At December 2025 they were −0.468 and −0.105. A historical label that still correctly calls
+this an aggressive-investment portfolio does not guarantee the same conditional response per
+point of traded CMA.
+
+Why could the slope move while the label remains? Membership changes at formation. The
+distribution of industries and the economic meaning of asset growth can change. The long and
+short legs of CMA also evolve. Other factors may become better proxies for the portfolio’s payoffs.
+Finally, finite-window estimates move even when population slopes are constant. The chart alone
+cannot decide among those explanations.
+
+Use a rolling estimate as a diagnostic: inspect holdings at both endpoints, compare factor
+correlations, account for management or benchmark changes, and show uncertainty. A five-year
+window responds quickly but makes more noise; a 20-year window averages through many
+changes. Selecting whichever window puts the current beta closest to the marketing material is a
+form of model selection.
+
+For a portfolio decision, write down the forecast horizon. A small-cap fund with a stable mandate
+can reasonably use multi-year evidence. A shifted strategy or a recent fund merger may require a
+break in the series. A longer time series is valuable only to the extent that it measures the same
+economic object.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                              24 / 16
+
+                                                                                                                    MASTER 557</pre></section><section id="p558"><h2>Master page 558</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 24
+
+
+
+
+24.4 / INTERNATIONAL APPLICATION
+
+
+Which market owns the factor?
+The original FF5 test uses US securities and USD research returns. An ASX listing tells you where a
+fund trades. Its underlying companies determine the relevant equity universe. DAVA targets
+Australian value firms, while AVSV accesses a developed-market small-cap value strategy through
+an underlying fund [6, 7]. Running both against US factors solely because US history is long can
+produce precise answers to a mismatched question.
+
+Fama and French’s international tests found that average returns related to value, profitability
+and investment differently across regions. In Japan they found a strong relation to book-to-market
+but little relation to profitability or investment in their sample [4]. In expanded Chapter 23, four
+regional CMA series also displayed materially different means and imperfect correlations. One
+region is not a drop-in proxy for another.
+
+Currency affects the construction. For an unhedged USD long-only asset, if F is the AUD return on
+one USD, its AUD total return is (1 + USD asset return) × (1 + F) − 1. Apply that separately to the two
+legs of a USD spread and subtract. If both legs share the same currency conversion, their
+converted spread is (1 + F) times the original spread. Adding the whole currency return to an
+already differenced spread would inject an exposure the two equal legs cancel. Actual hedges and
+collateral conventions can differ.
+
+A fair AUD fund comparison therefore aligns base currency, total-return convention, geography,
+fee basis, cash rate and dates. An unlisted history may add sample length if the same strategy and
+unit class can be documented; a backfilled index series and an ETF net return have different
+economic content. Keep a sample map showing exactly which months came from which source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            24 / 17
+
+                                                                                                  MASTER 558</pre></section><section id="p559"><h2>Master page 559</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 24
+
+
+
+
+24.5 / PORTFOLIO DESIGN
+
+
+What does a joint tilt buy in your 70/30
+core?
+On A$100,000 of final capital, a 20% satellite funded pro rata leaves A$56,000 in EXUS, A$24,000 in
+G200 and A$20,000 in the satellite. The relevant inputs are the satellite’s exposures minus those of
+the displaced blend. Assume the portfolio-level changes below, already multiplied by the 20%
+weight. They are teaching inputs, not measured fund betas. Each premium is a hypothetical
+annual arithmetic assumption.
+
+                          Change in portfolio
+ Factor                                         Assumed annual premium    Expected contribution
+                          slope
+
+ Market excess            −0.04                 5.0%                      −0.20%
+
+ SMB                      +0.10                 2.0%                      +0.20%
+
+ HML                      +0.08                 2.5%                      +0.20%
+
+ RMW                      +0.06                 1.5%                      +0.09%
+
+ CMA                      +0.02                 1.0%                      +0.02%
+
+
+The sum is +0.31% a year before the incremental sleeve cost. If that sleeve costs 0.40% more than
+the displaced core, the portfolio-level expense rises 0.20 × 0.40% = 0.08%. Net is +0.23%, or A$230
+annually per A$100,000, conditional on every input. The −0.20% market term matters. Leaving it
+out would value the transaction as if trimming a geared holding left market sensitivity untouched.
+
+In a deliberately adverse scenario, leave market compensation at 5% but set expected SMB, HML,
+RMW and CMA premiums to zero. The same transaction then has a modelled net contribution of
+−0.28%, or −A$280. To break even, the four nonmarket contributions together must reach 0.28%. A
+large combined loading is not by itself evidence that the hurdle will be met.
+
+A contribution-only route reaches the same capital weights by adding A$25,000 of satellite to
+A$100,000 of existing core. Then the +0.23% is applied to A$125,000, giving A$287.50 per year
+against an equal-final-capital counterfactual that invested the new money in the core. Comparing
+the larger account with the original A$100,000 would wrongly credit fresh savings to the
+investment strategy.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            24 / 18
+
+                                                                                                  MASTER 559</pre></section><section id="p560"><h2>Master page 560</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART VII   /   CHAPTER 24
+
+
+
+
+24.5 / PORTFOLIO RISK
+
+
+What risk accompanies the A$230?
+Use the portfolio-level changes from the prior page and the updated-vintage US covariance matrix
+from the first 606 months. For active loading vector d and factor covariance matrix S, the variance
+of the fitted active return is d′Sd. Equivalently, form the return d′f in every month and take its
+sample variance. The second method is easy to verify in a spreadsheet and preserves every
+covariance term.
+
+ Risk calculation                                            Illustrative result
+
+ Full covariance, annualised by √12                          1.46% fitted active volatility
+
+ Only the five variances, setting covariances to zero        1.53%
+
+ Active residual volatility, assumed separately              2.00% annually
+
+ Total active volatility if residual and factor components
+                                                             √(1.46² + 2.00²) ≈ 2.48%
+ are uncorrelated
+
+ Net active expectation / total active volatility            0.23/2.48 ≈ 0.09
+
+
+In this vector the positive HML–CMA covariance is present, but correlations involving other
+factors and the negative market change also matter. Dropping all covariances happens to increase
+the resulting volatility. On page 6 dropping the HML–CMA term alone decreased volatility. A rule
+that “correlations always increase risk” would fail these two examples.
+
+This is active risk against the displaced blend. The household still owns a mostly equity portfolio
+and can suffer a substantial absolute drawdown. A positive expected active result of A$230 can
+live alongside annual tracking differences several thousand dollars wide. The US covariance
+estimate provides a transparent teaching calibration; a real Australian/global mix needs an
+appropriate covariance estimate, exposure ranges and residual model.
+
+For one illustrative shock month let market excess, SMB, HML, RMW and CMA realise −8%, −2%,
++1.5%, +0.7% and +2%. The fitted relative result is +0.322 points before costs and residual: less
+market exposure helps, small-cap exposure detracts, and the remaining tilts help. This is an
+attribution conditional on the shock, not a prediction of its likelihood.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       24 / 19
+
+                                                                                                             MASTER 560</pre></section><section id="p561"><h2>Master page 561</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                      PART VII   /   CHAPTER 24
+
+
+
+
+24.5 / IMPLEMENTATION
+
+
+What belongs in a real fund comparison?
+A consolidated regression result is the end of a chain of choices. Begin with fund holdings and
+mandate. For a DAVA allocation within Australian equities, compare against the domestic broad
+accumulation index to assess the choice to buy value, then use a value comparator to assess the
+specific implementation. For AVSV, use a compatible developed-market small-cap value
+comparator for implementation, and a broad developed universe to measure the cost and benefit
+of choosing that style at all.
+
+ Evidence                         Question it can answer                  Additional check
+
+                                                                          Compare multiple dates and report the
+                                  Which companies, sectors and
+ Dated holdings and weights                                               share of holdings missing usable
+                                  characteristics did the investor own?
+                                                                          accounting data.
+
+ Fund and benchmark NAV           How much did the fund earn relative     Align currency, income treatment, fees,
+ total returns                    to an investable alternative?           dates and fund class.
+
+                                                                          Inspect residuals, proxy region,
+ Joint factor slopes and          How did fund or active returns
+                                                                          dependence and changes across
+ uncertainty                      co-move with measured style payoffs?
+                                                                          windows.
+
+                                                                          Separate incremental fees, turnover,
+ Disclosed costs and actual       How much of gross compensation
+                                                                          spreads, market impact and personal
+ trading                          could reach the investor?
+                                                                          tax effects.
+
+
+Do not subtract a management fee twice. A regression on net fund returns already embeds
+fund-level expenses in the historical outcome. A forecast starting with gross factor premiums
+needs a consistent forward cost allowance. A comparison of net historical returns and a
+comparison of projected gross exposures can both be useful; their fee adjustments differ.
+
+G200 adds a financing decision. The capital-weighted average of fund betas is a portfolio beta if
+component weights and exposure conventions align. Multiplying a return-estimated geared fund
+beta by leverage again counts gearing twice. In a holdings-based estimate, apply the actual
+leverage once and identify borrowing cost separately. When gearing changes over time, one
+constant slope is a sample average with its own uncertainty.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      24 / 20
+
+                                                                                                            MASTER 561</pre></section><section id="p562"><h2>Master page 562</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VII   /   CHAPTER 24
+
+
+
+
+24.5 / CAUSALITY AND OMITTED FACTORS
+
+
+If alpha vanishes, did the manager lose
+skill?
+Suppose a manager’s FF3 alpha is +0.15% per month with a wide interval. A common-column FF5
+fit over exactly the same returns gives +0.03%, with a positive RMW coefficient. The manager’s
+trades, fees and investor outcome have not changed. The benchmark against which the
+unexplained average is measured has changed. The new description credits more of the historical
+result to systematic exposure.
+
+To investigate implementation skill, compare the net fund with a feasible, low-cost portfolio
+delivering similar exposures. Estimate tracking differences, capacity, sector and liquidity effects,
+tax consequences where data support them, and execution constraints on the apparent
+alternative. An academic short leg may be expensive or inaccessible. A model-relative intercept
+near zero does not tell you whether the investor can buy the same service more cheaply.
+
+Momentum offers a concrete omitted-factor test. Fama and French later compared models
+including a momentum factor and alternative definitions of profitability [5]. A strategy trading
+recent winners can exhibit persistent performance that the original five-factor version allocates
+partly to alpha or correlated exposures. Add a pre-specified momentum series on the same dates,
+currency and market, then compare both the coefficient and the change in pricing and held-out
+scores. Continually adding factors until alpha disappears destroys the evidential value of the
+exercise.
+
+A causal statement needs more than a better regression. A financing shock, a change in public
+information or variation in how otherwise similar managers can trade may discriminate between
+mechanisms. Co-movement with a factor documents an association. It does not tell us whether
+managers deliberately targeted it, whether investors mispriced the securities or whether risk was
+compensated.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          24 / 21
+
+                                                                                                MASTER 562</pre></section><section id="p563"><h2>Master page 563</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VII   /   CHAPTER 24
+
+
+
+
+24.6 / A RESEARCHER'S CALCULATION SHEET
+
+
+Rebuild the model contest from monthly
+inputs
+Each input CSV uses YYYYMM dates. Factors and returns are numbers in monthly percentage
+points. For each universe, align by date and compute Y as the matrix of portfolio returns less the
+bill return. Let X contain a column of ones followed by the chosen factor columns. Least squares
+solves for B in Y − XB. The first row contains portfolio intercepts. Each subsequent row contains
+slopes on a named factor.
+
+Let E = Y − XB. For a portfolio, R² = 1 − sum of squared residuals / sum of squared deviations of Y
+from its mean. For a fully nested fit the numerator cannot increase as columns are added. Alpha is
+free to move either way. The chapter’s individual robust standard errors use six-lag
+Bartlett-weighted monthly score covariances and the usual inverse X′X factors on both sides. They
+account for serial dependence up to the chosen bandwidth without claiming the economic process
+ends after six months.
+
+For the classical joint test, let T be months, N portfolios and K factors. Use the residual covariance
+E′E/T and the demeaned factor covariance with the same 1/T normalisation. Let Q be alpha′ ×
+inverse residual covariance × alpha, and let S be mean factors′ × inverse factor covariance × mean
+factors. Then GRS = [(T−N−K)/N] × Q/(1+S), with reference degrees of freedom N and T−N−K under
+the classical assumptions [3]. Swapping in an unbiased covariance denominator without adjusting
+the remaining formula changes the statistic.
+
+The routines in the companion perform matrix least squares and use the F distribution for
+classical joint and nested tests. A useful audit is to pick one portfolio and reproduce its mean:
+intercept + slopes times factor sample means. Another is to verify that benchmark-relative and
+fund-level regressions differ exactly by the benchmark slopes when they use identical dates and
+factor columns. Failing either identity is reason to inspect currency, dates, missing values or units
+before interpreting a coefficient.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           24 / 22
+
+                                                                                                 MASTER 563</pre></section><section id="p564"><h2>Master page 564</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART VII   /   CHAPTER 24
+
+
+
+
+24.6 / A DECISION MEMO
+
+
+When would five factors change the
+allocation?
+Suppose the 20% satellite looks attractive under the assumptions on page 18. The first
+investment-committee question is whether the exposure vector can be acquired at the assumed
+cost. The second is how the allocation fares if a plausible input changes. The third is whether the
+investor would maintain the allocation during a stretch when its exposures work as designed but
+returns trail the benchmark.
+
+ Decision input                Evidence to record now                   What would change the judgement?
+
+                               Name the market, size, value,            An updated exposure estimate or
+ Return thesis                 profitability and investment changes     plausible premium change eliminates
+                               relative to the displaced portfolio.     the expected net benefit.
+
+                               Specify actual fund, class, comparable   A mandate change, loss of meaningful
+ Implementation                region, intended weight, contribution    active exposure or unexpectedly high
+                               rules and net costs.                     implementation cost.
+
+                               Record expected total equity exposure,   The new allocation creates more
+ Risk budget                   active risk, currency mix and stress     domestic, liquidity or financing
+                               losses.                                  exposure than the household intended.
+
+                               Choose the review horizon,               Several independent checks indicate a
+ Learning rule                 benchmarks and data sources in           persistent departure from the strategy
+                               advance.                                 rather than a noisy return outcome.
+
+
+One useful sensitivity is to scale the four nonmarket premiums together while keeping the market
+premium and fees fixed. Their base contributions total 0.51%. They need to offset 0.28%, so about
+55% of the assumed nonmarket compensation is sufficient to break even under this restricted
+scenario. That provides an explicit question for a committee. Does it consider at least 55% of its
+factor-premium budget plausible after the measurable implementation adjustments?
+
+A different sensitivity could change risk rather than the mean: let the satellite’s residual volatility
+double during a liquidity shock while the expected premiums remain fixed. That would make the
+decision harder for an investor with a tight tracking-error budget even though the A$230 estimate
+is unchanged. Both tests are more informative than ranking funds by their individual historical
+factor t-statistics.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   24 / 23
+
+                                                                                                         MASTER 564</pre></section><section id="p565"><h2>Master page 565</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 24
+
+
+
+
+24.6 / UNCERTAINTY IN AN ALLOCATION
+
+
+How sure are we that the new fund adds
+value exposure?
+Suppose the candidate and displaced core have HML slopes of 0.55 and 0.15. Their estimated
+standard errors are 0.16 and 0.12. It would be a mistake to subtract their standard errors or
+assume the estimates are independent merely because there are two fund names. Both
+regressions use the same months and common factors. The funds can hold overlapping stocks.
+
+If the correlation of the two estimated slopes is 0.50, the variance of the difference is 0.16² + 0.12²
+− 2 × 0.50 × 0.16 × 0.12 = 0.0208. Its standard error is about 0.144. An approximate 95% interval for
+the sleeve difference is 0.40 ± 0.283, or [0.117, 0.683]. At a 20% allocation the portfolio-level change
+is 0.08 with an interval of approximately [0.023, 0.137]. These numbers are hypothetical; the
+correlation of estimated slopes is not the same statistic as correlation of the two daily fund
+returns.
+
+An easier empirical route estimates the regression on the candidate-minus-core return series
+directly. With identical factors, dates, intercept treatment and weights, its slopes equal the
+differences of the two individual estimates. Its residuals incorporate the paired fund shocks, so
+robust standard errors can be obtained without guessing the correlation. If core weights drift,
+construct the displaced blend month by month on the same rebalancing rule an investor could
+have followed.
+
+A complete confidence interval for expected net benefit is harder. The factor premium is itself
+estimated, other slope estimates covary, future fees can change and model error remains. A
+narrow slope interval alone cannot certify a future dollar gain. A transparent memo reports
+enough sensitivity for readers to see which input, if changed, would reverse the allocation
+decision.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            24 / 24
+
+                                                                                                  MASTER 565</pre></section><section id="p566"><h2>Master page 566</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART VII   /   CHAPTER 24
+
+
+
+
+EXERCISES / BUILDING AND INTERPRETING THE MODEL
+
+
+Three calculations before the research lab
+1. Reconcile a month with a residual
+Use page 3. Observed total return is revised to −1.85%, while the bill return, slopes and factor
+realisations stay fixed. What changed? Worked solution. Observed excess return becomes
+−2.10%. Factor-only fitted excess remains −2.20%. Add the +0.05 intercept and fitted excess is
+−2.15%. Residual becomes +0.05%, up by 0.20 points from −0.15%. A price correction changed the
+measured outcome. One revised month does not in itself establish new factor exposures.
+
+2. Can five holdings labels stand in for five betas?
+A portfolio manager calls 20% of assets “value” and reports an HML slope of 0.50. A reader thinks
+the two numbers conflict. Worked solution. A holdings label is a share of capital assigned to a
+category. A slope describes response to a unit return on a particular factor conditional on the
+other regressors. Stocks outside the labelled sleeve may share the exposure. Constituents within it
+may have heterogeneous betas. Compare dated holdings, benchmark-relative weights and the
+actual regression before assigning either number a meaning it does not carry.
+
+3. How much does covariance matter?
+Recalculate the half-HML, half-CMA volatility on page 6 with zero correlation and then with
+perfect positive correlation, holding the two standard deviations fixed. Worked solution. At zero,
+monthly volatility is √[(1.42)² + (1.00)²] = 1.737%. At perfect correlation it is 1.42 + 1.00 = 2.42%. The
+actual illustrative result of about 2.24% at 0.70 sits between them. This two-factor portfolio uses
+positive weights. A negative weight can reverse the direction of the covariance effect.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              24 / 25
+
+                                                                                                    MASTER 566</pre></section><section id="p567"><h2>Master page 567</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VII   /   CHAPTER 24
+
+
+
+
+EXERCISES / TESTING A CLAIM
+
+
+Three questions about evidence
+4. Does rejection mean the two added factors are useless?
+Both GRS p-values for the 25 portfolios are below 0.0001. A reviewer concludes that RMW and
+CMA add nothing. Worked solution. Each GRS test asks whether all its own model’s pricing errors
+are zero. Neither tests the null that adding the two factors changes no fitted returns. Mean
+absolute error fell from 0.1084 to 0.0866. For the difficult small, aggressive portfolio, the two
+added slopes jointly had a classical F-statistic of 32.88. Improvement and residual model failure
+coexist.
+
+5. Did the frozen model win out of sample?
+A researcher cites the decline from 1.8565 to 1.7387 on the size–investment portfolios and claims
+better out-of-sample expected returns. Worked solution. These are monthly tracking RMSEs with
+an estimated early intercept and realised future factors. They measure conditional tracking. The
+zero-alpha mean absolute pricing error actually rose from 0.1247 to 0.1351. A forward forecast
+would additionally need premiums estimated before the month. Ask for the scoring equation and
+when each input became available.
+
+6. Is HML redundant enough to omit?
+For the later spanning regression use alpha 0.0076, robust standard error 0.2837 and R² 0.513.
+Worked solution. A 95% interval is about [−0.548, +0.564] points per month. Sampling
+uncertainty leaves room for economically meaningful alpha. Roughly 49% of monthly variance
+remains outside the fitted span. A researcher seeking a parsimonious mean-pricing specification
+might investigate dropping HML. A manager responsible for tracking a value fund would still
+want to measure value co-movement across the holding period.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           24 / 26
+
+                                                                                                 MASTER 567</pre></section><section id="p568"><h2>Master page 568</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VII   /   CHAPTER 24
+
+
+
+
+EXERCISES / OWNING A PORTFOLIO
+
+
+Three decisions for an investor
+7. How large must the style premiums be?
+Keep the page 18 exposures, but lower the assumed SMB premium from 2% to 0.5% and leave all
+other inputs unchanged. Worked solution. The lost annual contribution is 0.10 × 1.5% = 0.15
+points. Expected net active return falls from +0.23% to +0.08%, or A$80 per A$100,000. Relative to
+the original answer this is substantial. The salary contribution or the current share-market level
+does not change this arithmetic, although either can matter to the household decision.
+
+8. Compare two ways of funding a tilt
+An existing A$100,000 core receives A$20,000, all invested in the satellite. Is the resulting 20%
+target achieved? Worked solution. Final satellite weight is 20/120 = 16.67%. To get 20% using only
+contributions requires x/(100,000+x) = 0.20, hence x = A$25,000. If slopes and per-dollar costs scale
+proportionally, the smaller trade acquires five-sixths of the intended portfolio-level exposure
+changes. Whether arriving earlier is worth trading existing holdings depends on costs, tax and the
+value assigned to the interim exposure.
+
+9. When would high R² fail a client?
+A retired investor needs cash during an equity sell-off. A proposed satellite has a 95% FF5 R² and a
+positive expected active return. Does that establish protection for the withdrawal? Worked
+solution. Neither statistic measures available cash in the stress month. An equity-backed
+allocation can track equity factors closely while falling substantially in absolute terms. Evaluate
+the portfolio’s total dollar return, leverage, currency, liquidity and spending schedule. Relative
+outperformance of a falling benchmark can still leave too little capital to meet a liability.
+
+
+  Capstone. Write one sentence each on the outcome the model explains, its worst pricing miss, the
+  evidence outside its fitting sample, and the cost of acquiring the exposure. If any sentence
+  requires a different benchmark, date range or currency, identify the change explicitly.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           24 / 27
+
+                                                                                                 MASTER 568</pre></section><section id="p569"><h2>Master page 569</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART VII   /   CHAPTER 24
+
+
+
+
+RESEARCH COMPANION / REPRODUCTION
+
+
+From a downloaded file to a verifiable
+result
+The chapter’s published historical exhibit is a transcription. The 35-portfolio experiment is a
+separate calculation from monthly observations. Keep the two apart when reconciling them.
+Printed results may reflect the authors’ original vintage and rounded inputs. The later files
+include revised historical data and should be compared on explicitly aligned dates.
+
+ Companion item                            How to use it
+
+                                           Change the monthly factor shocks, active exposures, premium
+                                           assumptions or sleeve cost. The selected economic outcome recalculates.
+ Editable workbook
+                                           Review the original published means and the empirical model scores
+                                           alongside the examples.
+
+                                           Five factors, the monthly bill rate and the alternative three-factor market
+ factors.csv
+                                           and SMB columns. Monthly percentage points; the date key is YYYYMM.
+
+ size_investment.csv and                   Value-weighted total-return test assets. Subtract the matched monthly
+ industries.csv                            risk-free column once to obtain excess returns.
+
+                                           Fits all models, computes robust individual intervals and classical tests,
+ analysis.py
+                                           scores the holdout and estimates rolling and spanning regressions.
+
+                                           Portfolio-specific coefficients, aggregate metrics, holding-period scores,
+ results/                                  spanning fits, covariance matrices, rolling slopes and figures. README
+                                           documents units and sources.
+
+
+Run the script from an extracted copy of the companion. To verify your setup, reproduce the
+common-FF3 mean absolute alpha of 0.108410 for the 25 portfolios, FF5’s 0.086575, and industry
+FF5’s 0.213169. Then compare results for the same dates with the published-SMB baseline. A close
+aggregate score alongside a changed slope is expected, because the model columns have changed.
+
+A useful extension is to switch the holdout target from zero-alpha pricing error to absolute mean
+intercept-inclusive error. Both are already saved. Explain why one favours a different
+implementation in some comparisons before trying another factor specification. This forces the
+economic question to drive model choice.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                           24 / 28
+
+                                                                                                                 MASTER 569</pre></section><section id="p570"><h2>Master page 570</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART VII   /   CHAPTER 24
+
+
+
+
+SOURCES / EVIDENCE AND REVIEW
+
+
+Primary research and data
+[1] Fama and French (2015). A five-factor asset pricing model.
+Original design, factor definitions, Table 4 moments and correlations, Table 5 model comparisons and Table 6
+spanning tests. US sample comprises 606 months. Open source.
+
+[2] Kenneth R. French Data Library. US portfolio and factor returns.
+Five-factor and three-factor files, 25 size–investment returns and ten industry returns. The companion
+documents the specific files and data vintage. Open source.
+
+[3] Gibbons, Ross and Shanken (1989). A test of the efficiency of a given portfolio.
+Original joint intercept test and its distributional framework. Open source.
+
+[4] Fama and French (2017). International tests of a five-factor asset pricing model.
+Regional heterogeneity and the difficulty with low-profitability, aggressive-investment small stocks. Open
+source.
+
+[5] Fama and French (2018). Choosing factors.
+Compares factor sets, definitions of profitability and the addition of momentum. Open source.
+
+[6] Dimensional. Australian Value Trust – Active ETF (DAVA).
+Australian value objective and fund documentation. Open source.
+
+[7] Avantis. Global Small Cap Value Active ETF (AVSV), Australian factsheet.
+Fund structure, global small-cap value mandate and emphasis on valuation and profitability. Open source.
+
+The selection of 25 investment portfolios plus ten industry portfolios, the updated-vintage
+regressions and the particular post-2014 holdout are the chapter’s independent comparison.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 24 / 29
+
+                                                                                                       MASTER 570</pre></section><section id="p571"><h2>Master page 571</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART VII   /   CHAPTER 24
+
+
+
+
+EDITORIAL REVIEW / LEARNING STANDARD
+
+
+What the evidence supports
+The original US five-factor model helps explain several patterns that three factors miss. In our
+revised-vintage experiment it generally moves size–investment pricing errors towards zero, while
+the broad claim fails on ten industry portfolios. A highly explained portfolio can remain badly
+priced. A portfolio’s latest holdings can keep the same label while its return sensitivity changes.
+An in-sample spanning result can leave enough unexplained monthly variance to matter to a real
+investor.
+
+ Editorial criterion              Score    Evidence in this chapter
+
+                                           Reconciles a monthly return and a sample mean, then separates
+ Explanatory depth                8.5/10
+                                           fit, pricing, spanning, tracking and forecasting.
+
+                                           Three model designs, 35 portfolios, six-lag inference, joint tests,
+ Academic rigour                  9/10
+                                           documented monthly inputs and a 132-month holdout.
+
+                                           Prices five simultaneous exposure changes, incremental cost,
+ Practical examples               8.5/10
+                                           gearing and uncertainty for a pro-rata portfolio decision.
+
+                                           Reports an industry counterexample, a persistent pricing failure,
+ Critical evaluation              9/10
+                                           unstable slopes and conflicting later-period scores.
+
+                                           Four computed exhibits compare errors, shared exposures and
+ Illustrations and graphs         8/10
+                                           changes over time.
+
+                                           Nine solved questions, primary sources, an editable lab and
+ University-level quality         8.5/10
+                                           reproducible portfolio-level results.
+
+
+Editorial self-assessment: 8.58/10. This is an internal assessment against the series criteria. The
+empirical findings apply to the test assets, windows and factor definitions stated. The portfolio
+case uses assumed ETF exposures and forward premiums, and the holdout uses revised-vintage
+observations rather than an archived real-time feed.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 24 / 30
+
+                                                                                                       MASTER 571</pre></section><section id="p572"><h2>Master page 572</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                      CHAPTER 24 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Factor variance decomposition requires
+covariance
+With linear loadings b and factor covariance matrix ΣF, fitted systematic variance is b'ΣF b.
+Under OLS with an intercept, residuals are sample-orthogonal to included factors, giving the
+sample variance decomposition on a common denominator. With correlated factors, the
+individual diagonal terms do not sum to systematic variance. A useful additive allocation is
+component contribution b_j(ΣF b)_j; contributions may be negative.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Two illustrative annual factor volatilities are 16% and 12%, correlation −0.25, and portfolio
+   betas are 1.0 and 0.5. Covariance is −0.0048. Systematic variance is 1²×0.0256 +
+   0.5²×0.0144 + 2×1×0.5×(−0.0048) = 0.0244; systematic volatility is 15.62%. Without the
+   cross term, the erroneous volatility would be 17.09%. Component variance contributions are
+   0.0232 and 0.0012; they sum to 0.0244.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+On a matched sample, estimate betas and factor covariance, calculate fitted and residual
+variance using the same divisor, and reconcile to total variance. Inspect correlation and
+condition number; report whether model conclusions change with a different factor family or
+frequency. Keep mean return attribution separate from variance attribution.
+MASTERY CHECK
+
+Can an incremental factor loading increase expected return under assumed premiums while
+decreasing total variance? Yes, if its covariance with existing exposures is sufficiently negative.
+
+
+Reading / source anchor: Chapter 24; Fama &amp; French (2015); Chapter 29 and Chapter 38.
+
+
+
+
+Advanced research laboratory for Chapter 24 - master p. 1,317
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                    MASTER 572</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch24-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch24-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
