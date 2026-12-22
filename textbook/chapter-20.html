@@ -761,4 +761,154 @@ Chapter 39.
 Advanced research laboratory for Chapter 20 - master p. 1,313
 
 
-TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                         MASTER 478</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch20-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch20-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                         MASTER 478</pre></section></div><section id="restored-lab"><h2>Advanced research laboratory — master page 1313</h2><p>Reported historical results from recovered data; underlying archive not independently obtained or replicated. Chart redrawn from published values, not an extracted original figure.</p><p><strong>Equation:</strong> FF5 SMB = (SMB_BM + SMB_OP + SMB_INV)/3</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><caption>Original numerical exhibit</caption><thead><tr><th scope="col" style="padding:8px;border:1px solid #94a3b8">Series</th><th scope="col" style="padding:8px;border:1px solid #94a3b8">Mean (pp/month)</th><th scope="col" style="padding:8px;border:1px solid #94a3b8">Monthly SD</th><th scope="col" style="padding:8px;border:1px solid #94a3b8">Correlation with FF5 SMB</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #94a3b8">BM-sort SMB</td><td style="padding:8px;border:1px solid #94a3b8">0.145</td><td style="padding:8px;border:1px solid #94a3b8">3.022</td><td style="padding:8px;border:1px solid #94a3b8">0.981</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8">Investment SMB</td><td style="padding:8px;border:1px solid #94a3b8">0.169</td><td style="padding:8px;border:1px solid #94a3b8">3.18</td><td style="padding:8px;border:1px solid #94a3b8">0.992</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8">Two-sort mean</td><td style="padding:8px;border:1px solid #94a3b8">0.157</td><td style="padding:8px;border:1px solid #94a3b8">3.072</td><td style="padding:8px;border:1px solid #94a3b8">0.996</td></tr><tr><td style="padding:8px;border:1px solid #94a3b8">Published FF5 SMB</td><td style="padding:8px;border:1px solid #94a3b8">0.18</td><td style="padding:8px;border:1px solid #94a3b8">3.028</td><td style="padding:8px;border:1px solid #94a3b8">1</td></tr></tbody></table></div><figure><svg viewBox="0 0 400 230" role="img" aria-label="Mean (pp/month)" style="width:100%;max-width:600px"><line x1="35" x2="375" y1="170" y2="170" stroke="currentColor" opacity=".5"/><rect x="46" y="53.19444444444444" width="38" height="116.80555555555556" fill="#0d9488"/><text x="65" y="45.19444444444444" text-anchor="middle" font-size="11" fill="currentColor">0.145</text><text x="65" y="192" text-anchor="middle" font-size="11" fill="currentColor">1</text><rect x="136" y="33.8611111111111" width="38" height="136.1388888888889" fill="#0d9488"/><text x="155" y="25.8611111111111" text-anchor="middle" font-size="11" fill="currentColor">0.169</text><text x="155" y="192" text-anchor="middle" font-size="11" fill="currentColor">2</text><rect x="226" y="43.52777777777777" width="38" height="126.47222222222223" fill="#0d9488"/><text x="245" y="35.52777777777777" text-anchor="middle" font-size="11" fill="currentColor">0.157</text><text x="245" y="192" text-anchor="middle" font-size="11" fill="currentColor">3</text><rect x="316" y="25" width="38" height="145" fill="#0d9488"/><text x="335" y="17" text-anchor="middle" font-size="11" fill="currentColor">0.18</text><text x="335" y="192" text-anchor="middle" font-size="11" fill="currentColor">4</text></svg><ol><li>BM-sort SMB</li><li>Investment SMB</li><li>Two-sort mean</li><li>Published FF5 SMB</li></ol><figcaption>Mean (pp/month)</figcaption></figure><p>Numerical audit: 1/1 selected arithmetic checks agree within rounding tolerance.</p><details><summary>Original laboratory text</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     CHAPTER 20 / ADVANCED RESEARCH LAB
+
+
+
+
+SMB is a construction, not a generic size
+label
+Measure the difference between size-spread definitions on the same observations.
+METHOD AND INPUTS
+
+Construct the book-to-market and investment small-minus-big spreads from the mean of the three
+small and three big value-weighted cells. The two-sort average deliberately excludes operating
+profitability. Compare both with the archived FF5 SMB.
+
+                                                                                                  Correlation with FF5
+ Series                            Mean (pp/month)                  Monthly SD
+                                                                                                  SMB
+
+ BM-sort SMB                       +0.145                           3.022                         0.981
+
+ Investment SMB                    +0.169                           3.180                         0.992
+
+ Two-sort mean                     +0.157                           3.072                         0.996
+
+ Published FF5 SMB                 +0.180                           3.028                         1.000
+
+Mean return (pp)
+
+                                                                                                             0.18
+                                                  0.17
+                                                                                0.16
+                    0.14
+
+
+
+
+     0
+                 BM-sort SMB                 Investment SMB                 Two-sort mean              Published FF5 SMB
+
+
+INTERPRETATION AND CRITICAL LIMITS
+
+The official FF5 SMB averages three separate size spreads. A missing profitability sort cannot be
+replaced by treating a two-sort average as official SMB. Algebraically solving the omitted spread
+from published SMB would be circular, not independent replication. Correlation near one does not
+establish exact identity.
+MASTERY CHALLENGE AND WORKED ANSWER
+
+Which input is still missing for an independent three-sort SMB reconstruction?
+The six operating-profitability component portfolios from the same archive vintage.
+
+Evidence basis: Recovered Chapter 39 us_bm.csv (reported September 2026 vintage), July 1963–December 2025, monthly
+USD percentage points. Original archive bytes not independently obtained. Investment cells: recovered us_inv.csv, same
+reported vintage.
+Reading anchor: Fama &amp; French (2015), JFE 116, 1–22, doi:10.1016/j.jfineco.2014.10.010; official construction:
+https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5_factors_2x3.html
+Return to original chapter: master p. 463 | Prior technical note: p. 478.
+
+
+
+
+ LATEST FACTOR FOUNDATIONS REVIEW • Master p. 1,427
+
+
+
+
+ACADEMIC EVIDENCE &amp; MASTERY EDITION / DECEMBER 2026                                                                 MASTER 1,313</pre></details><details><summary>Original supplementary research — master page 1427</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          CHAPTER 20 / SIZE EVIDENCE
+
+
+
+
+Chapter 20 — size effects, quality and construction
+Reconcile the published evidence
+All 25 size/profitability mean excess returns match Fama and French (2015), Table 1 panel B. The
+five conditional size spreads are 0.17, 0.61, 0.47, 0.48 and 0.31 pp/month, averaging 0.408 pp. The
+Table 4 US 2×3 SMB mean, SD and t-statistic are 0.29, 3.07 and 2.31 respectively. The 10,000
+original seeded simulated paths reproduce the three reported negative-average frequencies and
+their quantiles.
+
+ US factor construction                            Mean pp/month   SD pp/month        Published t
+
+ 2×3                                               0.29            3.07               2.31
+
+ 2×2                                               0.30            3.13               2.33
+
+ Joint sorts                                       0.30            2.87               2.60
+
+
+Quality conditioning does not guarantee a premium
+Asness, Frazzini, Israel, Moskowitz and Pedersen (2018) provide evidence that conditioning on firm
+quality strengthens the historical size effect. This is not the same as the raw FF3 or FF5 SMB factor.
+A quality-conditioned portfolio may have different exposure, turnover, liquidity, and implementation
+costs. Compare equal information dates, universe, weighting and realistic execution when testing
+an investable net premium.
+
+A construction challenge
+If the three small-minus-big sub-spreads are +0.60, −0.30 and +0.15 pp, FF5 SMB = +0.15 pp.
+Using only the first two gives +0.15 pp coincidentally in this month. Even exact equality at one date
+cannot prove that the third spread is redundant. The OP constituents remain missing from the
+archived reconstruction in the earlier research lab; they must not be inferred algebraically from the
+published factor and described as independent evidence.
+
+Fama and French (2015), Tables 1B and 4A
+Asness et al. (2018), Size matters, if you control your junk
+Kenneth French — definition of three-sort FF5 SMB
+
+
+
+
+FACTOR FOUNDATIONS REVIEWED EDITION / DECEMBER 2026                                           MASTER 1,427</pre></details><details><summary>Original supplementary research — master page 1428</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                    CHAPTER 20 / ROBUSTNESS LAB
+
+
+
+
+How serial dependence changes the size-premium experiment
+Extend the original experiment analytically
+Take monthly SMB as a stationary Gaussian AR(1) with mean μ = 0.29 pp, marginal SD σ = 3.07 pp,
+and autocorrelation ρ^k at lag k. For n months the variance of the sample mean is σ²[n +
+2Σ(n−k)ρ^k]/n² for k = 1,…,n−1. Under the stated normal model, P(mean &lt; 0) = Φ(−μ/SE). For ρ =
+0 this is the exact independent normal calculation.
+
+
+
+
+ Months              ρ = −0.2             ρ=0                ρ = +0.2             ρ = +0.5
+
+ 12                  34.68%               37.17%             39.28%               42.06%
+
+ 60                  18.59%               23.22%             27.44%               33.46%
+
+ 120                 10.29%               15.04%             19.87%               27.40%
+
+
+Mastery problem and answer
+At 120 months with ρ = +0.5 the mean is substantially noisier than under independence. An
+investor may observe a negative average even if the model’s true premium is positive. The graph
+holds the marginal volatility and mean fixed; positive persistence changes the effective information
+content. No historical autocorrelation was estimated here. Changing the assumed true mean,
+modelling regime shifts or accounting for costs can further alter outcomes. The results are not
+forward probabilities for an actual small-cap fund.
+
+Editorial boundary
+This new analytic sensitivity addresses a limitation in the original independent-month simulation. It
+does not supply missing historical operating-profitability component portfolios or a tradable
+net-return track record. The source-vintage and implementation caveats in the original chapter and
+the advanced lab remain in force.
+
+
+
+
+FACTOR FOUNDATIONS REVIEWED EDITION / DECEMBER 2026                                        MASTER 1,428</pre></details><p><a href="references.html">Original academic source register</a> · <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5_factors_2x3.html">Official FF5 construction (source-listed)</a> · <a href="https://doi.org/10.1016/j.jfineco.2014.10.010">Fama and French (2015), source-listed DOI</a></p></section></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch20-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch20-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
