@@ -1,0 +1,809 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The value factor (HML)</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The value factor (HML)</h1><p>Chapter 21 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 479–494. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 479–494, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Cheapness</h3><p>Book-to-market compares accounting equity with market equity. Earnings-based rankings may differ; intangible accounting can change rankings.</p><small>Master pages 479–483</small></article><article><h3>Construction</h3><p>HML averages high book-to-market portfolios minus low book-to-market portfolios across size groups, using dated information.</p><small>Master pages 481</small></article><article><h3>Mechanisms</h3><p>Risk compensation and excessive pessimism are competing explanations. Specify tests before observing results.</p><small>Master pages 482</small></article><article><h3>Compounding</h3><p>Winning more calendar years need not mean greater compounded wealth; relative drawdowns can persist.</p><small>Master pages 484</small></article><article><h3>Redundancy</h3><p>HML can have a small conditional intercept against other factors without identical returns or zero portfolio relevance.</p><small>Master pages 485–486</small></article><article><h3>Implementation</h3><p>Long-only value funds differ from academic long-short spreads. Compare incremental exposures, fees, accounting definitions and benchmarks.</p><small>Master pages 487–494</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>Value means price relative to fundamentals, not simply a low share price.</li><li>HML means high minus low book-to-market.</li><li>Accounting choices affect rankings.</li><li>Risk and mispricing explanations compete.</li><li>Value can underperform for years.</li><li>A value ETF is not the academic HML spread.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="479">479</option><option value="480">480</option><option value="481">481</option><option value="482">482</option><option value="483">483</option><option value="484">484</option><option value="485">485</option><option value="486">486</option><option value="487">487</option><option value="488">488</option><option value="489">489</option><option value="490">490</option><option value="491">491</option><option value="492">492</option><option value="493">493</option><option value="494">494</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p479"><h2>Master page 479</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VII   /   CHAPTER 21
+
+
+
+
+PART VII / THE FIVE FACTORS IN DEPTH
+
+
+
+The value factor (HML)
+Which business would you call cheaper? Firm A costs A$50 million and owns A$100 million of
+recorded book equity. Firm B costs A$80 million and owns only A$50 million of book equity. So far
+A looks like the bargain. Now open the income statements: A earns A$2 million a year, B earns
+A$12 million. At today’s prices, a dollar invested buys almost four times as much current earnings
+at B.
+
+The choice matters for an investor comparing Dimensional’s Australian Value Trust (DAVA) with
+the ASX 300. A portfolio can be cheaper on book value, trail the broad market for years, and still
+deliver the value exposure its manager intended. Equally, an apparently cheap portfolio may
+simply own businesses whose cash flows are deteriorating. A price multiple, a realised factor
+return and an investor’s return after expenses answer different questions.
+
+
+  Chapter question. What evidence would justify paying for a value tilt if cheaper stocks can
+  deserve their discounts, accounting can change the rankings, and the historical HML payoff
+  overlaps with other factors?
+
+
+Pages 2–3 work from a balance sheet to the high-minus-low spread. Pages 4–8 test competing
+explanations, examine how research spending changes the sort, and trace what happens to value
+through a drought and in a five-factor model. Pages 9–10 apply the distinction to ASX-listed value
+strategies and your proposed EXUS/G200 core. Six worked problems follow. In the workbook, start
+by changing the earnings estimate for Firm B. Its book value ranking stays put while its earnings
+ranking can reverse.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          21 / 01
+
+                                                                                                MASTER 479</pre></section><section id="p480"><h2>Master page 480</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VII   /   CHAPTER 21
+
+
+
+
+21.1 / MEASUREMENT
+
+
+Two businesses, two value rankings
+ Quantity (A$ millions unless stated)      Firm A               Firm B
+
+ Market equity / book equity               50 / 100             80 / 50
+
+ Annual earnings                           2                    12
+
+ Book-to-market (B/P)                      2.00                 0.625
+
+ Earnings-to-price (E/P)                   4%                   15%
+
+ Earnings / book equity                    2%                   24%
+
+
+On internally consistent measures, E/P = (E/B) × (B/P). Firm A’s large book discount comes with
+low earnings on that book. B’s strong profitability more than offsets its lower B/P. The algebra
+explains the conflicting rankings without settling which firm is underpriced. If B’s A$12m
+earnings include a one-off gain and sustainable earnings are only A$3m, its forward earnings
+yield becomes 3.75%, below A’s 4%. At A$3.2m the two tie. The research task is to defend the
+earnings estimate available on the decision date.
+
+A share priced at A$5 and one priced at A$500 can represent identical claims on a dollar of
+company value: a split changes the number of shares without changing the business. Ratios also
+need consistent claimants. Earnings attributable to ordinary shareholders belong with equity
+market value. An enterprise measure ordinarily places the value of debt and equity claims, net of
+appropriate cash, against an operating measure available to those claimants. Mixing net income
+after interest with enterprise value can penalise debt twice.
+
+Cash flow from operations can differ from profit because inventories or receivables move
+temporarily. Sales avoid negative earnings but ignore margins: A$100 of sales at a 2% margin and
+A$100 at a 20% margin are very different economic claims. Negative book equity makes the usual
+high-versus-low positive B/P ranking hard to interpret. Document how a strategy treats
+loss-makers, negative book equity and missing accounts. Dropping a difficult company can alter
+the sector mix as much as changing the ratio.
+
+A conditional valuation argument is stronger than the slogan that cheap shares outperform. If two
+claims each pay A$110 in one year, prices of A$100 and A$90 imply returns of 10% and 22.22%. If
+the second claim instead pays only A$93, its return is 3.33%. Price differences can encode
+information about future cash flows as well as required returns.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         21 / 02
+
+                                                                                               MASTER 480</pre></section><section id="p481"><h2>Master page 481</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VII   /   CHAPTER 21
+
+
+
+
+21.2 / CONSTRUCTION
+
+
+From a dated book value to monthly HML
+In the standard US construction, form two size groups and three book-to-market groups at the end
+of June. Size uses June market equity and the NYSE median size breakpoint. For B/P, use positive
+eligible book equity for the prior fiscal year and prior December market equity, with NYSE 30th
+and 70th percentile breakpoints. Carry the assignments into the subsequent July–June holding
+period. Returns are value weighted inside each cell [1]. Price information must precede the
+measured returns; backfilling later accounting revisions can leak information into the sort.
+
+ One-month total returns             Low B/P (growth)   Neutral               High B/P (value)
+
+ Small                               −1%                +1%                   +3%
+
+ Big                                 +5%                +2%                   +1%
+
+
+The value leg earns (3 + 1)/2 = 2%. The growth leg earns (−1 + 5)/2 = 2%. HML is zero. Reading
+within size gives a small-stock value spread of +4 points and a big-stock spread of −4. Both long
+legs earned money. A zero HML observation can therefore conceal material and opposing style
+outcomes at different sizes. Raise only big growth from 5% to 9% and HML falls two points even
+though neither value cell changed.
+
+Fama and French’s 1992 cross-sectional evidence related average returns to firm size and
+book-to-market [2]. Constructing a factor adds a time dimension: now there is a dated monthly
+payoff with which a portfolio can covary. Its slope in a joint regression describes the response to
+one point of HML with the other factors held fixed. An ETF with a slope of 0.45 could have a
+−0.90-point fitted value contribution in the revised month and a positive total return once market
+exposure is included.
+
+HML’s one-dollar-long, one-dollar-short convention determines the scale of the spread. A
+long-only shareholder buys the value basket without selling the growth basket. If someone reports
+a “value premium”, ask which comparison was subtracted: high minus low, value minus the
+market, or the fund minus its investable benchmark. Only the first matches the academic return
+constructed here.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          21 / 03
+
+                                                                                                MASTER 481</pre></section><section id="p482"><h2>Master page 482</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART VII   /   CHAPTER 21
+
+
+
+
+21.3 / COMPETING EXPLANATIONS
+
+
+What evidence would distinguish risk from
+pessimism?
+Consider an unpopular industrial firm trading at half book value. One account says its plants
+cannot readily be redeployed. If demand collapses while households lose income, its dividend is
+particularly likely to disappear just when investors value cash most. Its low price could then
+compensate buyers for bad-state exposure. Another account says investors have extrapolated a
+temporary order slump too far. Even a modest recovery could exceed expectations and lift its
+price. Both accounts predict a high average return for some cheap firms.
+
+ Claim                         Test specified at formation                     Result that weakens it
+
+                               Measure returns and cash-flow surprises         The proposed bad-state sensitivity is
+ Priced distress or            during independently defined financing or       absent across fresh samples, or an
+ inflexible capital            consumption stress. Match industries and        existing inexpensive exposure
+                               examine exposure to that state.                 already captures it.
+
+                               Archive forecasts available at the selection    Cheap firms merely report poor
+                               date. Compare later earnings surprises          earnings already expected by
+ Extrapolation
+                               and announcement returns for cheap and          investors; forecast errors show no
+                               expensive groups [4, 5].                        systematic asymmetry.
+
+                               Repeat within sectors and with plausible
+                                                                               The effect remains economically
+ Measurement or                alternative ratios and lags. Include delisted
+                                                                               strong across clean, investable
+ composition                   firms and firms rejected by quality
+                                                                               samples and definitions.
+                               screens.
+
+
+Poor profits alone do not establish that investors were surprised. A business expected to earn
+A$1m that earns A$2m has disappointed relative to its old A$5m run rate and still delivered good
+news relative to the forecast. Without the dated expectation the sign of the surprise can be
+misread.
+
+A behavioural explanation also needs a reason for slow correction. A manager who buys cheap
+firms and shorts glamorous ones may be broadly right about long-run cash flows and still lose
+clients or face funding constraints before prices turn. Conversely, finding strong announcement
+returns does not identify every price movement as a belief error: news can revise risk and
+discount rates as well as expected earnings. Specify what each mechanism would predict beyond
+a positive backtest.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       21 / 04
+
+                                                                                                             MASTER 482</pre></section><section id="p483"><h2>Master page 483</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART VII   /   CHAPTER 21
+
+
+
+
+21.4 / INTANGIBLE CAPITAL
+
+
+When an accounting assumption flips the
+ranking
+Imagine a research firm with reported book equity of A$50m and market equity of A$80m. Its
+R&amp;D spending, newest year first, was A$12m, 10m, 8m, 6m and 4m. Assume all five amounts were
+expensed, none already capitalised, and ignore tax effects. A peer has B/P of 0.95 and no eligible
+adjustment. The researcher must choose how much spending created durable assets and for how
+long.
+
+
+
+
+Figure 21.1. Hypothetical book-to-market ratios. The newest R&amp;D cohort is added at full cost at year-end. Older cohorts lose
+an equal fraction of original cost each year until fully amortised. The peer’s ratio is held fixed.
+
+
+With a three-year life, the research stock is 12 + (2/3 × 10) + (1/3 × 8) = A$21.33m. Adjusted B/P is
+(50 + 21.33)/80 = 0.892. With a five-year life, the research stock is 12 + 8 + 4.8 + 2.4 + 0.8 = A$28m,
+giving B/P of 0.975. The research firm ranks below the peer under three years and above it under
+five. The observed share price and the underlying spending are identical across both tests.
+
+Adjusting earnings consistently would add back current eligible expensed R&amp;D and subtract
+amortisation of previously recognised cohorts. Adding an accumulated asset to book equity and
+also counting already capitalised expenditure would double count. A real replication needs
+vintage financial statements, rules for acquisitions and write-offs, and enough expenditure
+history to initialise the stock. Eisfeldt, Kim and Papanikolaou examine intangible-adjusted value
+measures [3].
+
+An adjusted signal is credible when its useful lives and capitalisation fractions are supported
+before testing, and results survive new periods and industries. If changing the useful life by a year
+repeatedly flips the buy list, report the resulting turnover and implementation cost. Choosing the
+best-performing life after seeing the returns turns an accounting judgement into a fitted
+parameter.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                             21 / 05
+
+                                                                                                                   MASTER 483</pre></section><section id="p484"><h2>Master page 484</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                           PART VII   /   CHAPTER 21
+
+
+
+
+21.5 / HOLDING PERIODS
+
+
+Five winning years can leave a value
+investor behind
+
+
+
+
+Figure 21.2. Constructed long-only baskets. Value earns 5% and growth 12% in each of years 1–5, then 14% and 8% in years
+6–10. The line compounds each leg separately and divides value wealth by growth wealth.
+
+
+At year five, the value investor has earned a positive 27.63% on initial capital. Yet value wealth
+divided by growth wealth is (1.05/1.12)⁵ = 0.7242. A relative loss of 27.58% requires a subsequent
+relative gain of 38.08% just to get back to parity. A rising account balance can coexist with a
+painful decision about whether to keep the mandate.
+
+During the second five years the value portfolio wins every year by six percentage points. Its
+annual relative growth is 1.14/1.08 − 1 = 5.56%. At year ten the wealth ratio is still only 0.9490. To
+regain parity by year ten while growth earns 8% annually, value would have to earn 15.20% each
+year: (1.12/1.05) × 1.08 − 1. Adding annual return differences misses the size of the original wealth
+deficit.
+
+Arnott and co-authors report a 55% drawdown by mid-2020 for the HML strategy they study
+during the post-2007 value drought. They attribute much of that period’s experience to changing
+relative valuations and examine the role of omitted intangibles [6]. Their drawdown concerns
+their specified strategy. It cannot be read as a 55% loss on an Australian long-only value ETF.
+Fama and French’s later subsample study uses value portfolios minus the market as its main
+premium definition [7]. They find a lower average premium in the second half of their July
+1963–June 2019 sample, but substantial monthly volatility prevents them from rejecting equal
+expected premiums in the two halves.
+
+A widening valuation gap might raise future expected returns, or it might reflect genuinely
+weaker cash-flow prospects or unreliable book values. The gap supplies no date for a recovery. A
+thesis dependent on a reversal within a particular client review period needs evidence about
+timing as well as valuation.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                           21 / 06
+
+                                                                                                                 MASTER 484</pre></section><section id="p485"><h2>Master page 485</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                               PART VII   /   CHAPTER 21
+
+
+
+
+21.6 / THE FIVE-FACTOR MODEL
+
+
+Can HML be redundant and still move
+differently?
+Fama and French regress monthly US HML on the market excess return, SMB, RMW (robust
+minus weak profitability) and CMA (conservative minus aggressive investment). A separate
+intercept measures the average HML return left after accounting for those exposures. Their July
+1963–December 2013 sample contains 606 months [8]. Table 6 of their paper asks whether the
+other factors span the average HML return.
+
+
+
+
+Figure 21.3. Selected slopes from the published HML regressions [8, Table 6]. Separate sorts pair size with one characteristic
+at a time. The joint sort groups stocks on all four characteristics. Changing the construction changes the attribution.
+
+
+For the separate 2×3 sorts, HML averaged 0.37% per month. Multiply the four slopes by their
+respective sample means, in percentage points: (0.01 × 0.50) + (0.02 × 0.29) + (0.23 × 0.25) + (1.04 ×
+0.33) = 0.4115. Add the intercept of −0.04 points and the reconstructed mean is 0.3715. The tiny
+rounding difference arises because the published inputs have two decimals.
+
+The intercept’s t-statistic is −0.47. An intercept near zero is compatible with a sizeable standalone
+HML premium. It says that the particular combination of other factor returns captured the
+average. The regression explains roughly 51% of monthly variation. Someone substituting that
+combination for HML would still experience substantial month-to-month differences.
+
+Construction matters. The reported HML–CMA correlation falls from 0.70 in the separate 2×3 sorts
+to 0.37 in the joint sort; HML–RMW rises from 0.08 to 0.63 [8, Table 4]. The joint-sort intercept
+remains small at +0.02 points. The US result is conditional on the factors, dates and test portfolios.
+An Australian manager’s value tilt still needs its own evidence.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                               21 / 07
+
+                                                                                                                     MASTER 485</pre></section><section id="p486"><h2>Master page 486</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VII   /   CHAPTER 21
+
+
+
+
+APPLIED ANALYSIS / RETURN ATTRIBUTION
+
+
+What happened while the cheap shares
+stayed cheap?
+Imagine holding a fixed basket for one year. Beginning book equity per share is A$10. Price equals
+book equity per share multiplied by price-to-book. For this deliberately simple example, the
+ending book values below already reflect the year’s distributions. There is no intervening
+reinvestment and no change to the share count.
+
+ Per-share measure                         Value basket                Growth basket
+
+ Starting price-to-book                    0.80×                       2.00×
+
+ Starting price                            A$8.00                      A$20.00
+
+ Ending book equity                        A$10.50                     A$10.80
+
+ Ending price-to-book                      0.70×                       2.10×
+
+ Ending price                              A$7.35                      A$22.68
+
+ Cash distribution at year-end             A$0.32                      A$0.20
+
+ One-year total return                     −4.125%                     +14.400%
+
+
+The value basket grew book equity by 5% and paid a 4% yield on starting price. Its multiple fell by
+12.5%. Those first two price components multiply: 1.05 × (0.70/0.80) − 1 = −8.125%. Adding the
+distribution brings the return to −4.125%. Growth returned 14.4%, leaving a high-minus-low
+spread of −18.525 percentage points. The two businesses grew. A larger discount and an
+expanding premium dominated the comparison.
+
+Now freeze both multiples at their opening values. Value earns 5% + 4% = 9%, and growth earns
+8% + 1% = 9%. In this counterfactual, the entire observed return spread disappears. It is an
+accounting explanation of the realised path. It supplies no evidence that investors made a mistake
+when they revised the multiples.
+
+A live HML portfolio changes membership. A recovering business can leave the cheap basket and
+a former growth company can enter it. An attribution based only on the aggregate book-to-market
+of the starting and ending holdings can confuse that change in membership with repricing of the
+same stocks. Track opening constituents through the holding period, account for delistings and
+corporate actions, then identify the effect of reconstitution. That is the bridge from this
+fixed-basket example to a traded strategy.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           21 / 08
+
+                                                                                                 MASTER 486</pre></section><section id="p487"><h2>Master page 487</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VII   /   CHAPTER 21
+
+
+
+
+21.7 / INVESTABLE STRATEGIES
+
+
+What would each fund comparison tell
+you?
+ Fund / listing             Mandate to examine                         Comparison that isolates the question
+
+                            Dimensional Australian Value Trust.        ASX 300 accumulation for the choice to tilt.
+ DAVA / ASX [9]             Australian equities with a value           Add a domestic value benchmark to
+                            emphasis.                                  examine implementation within style.
+
+                                                                       Compare with a developed-market
+                            Dimensional Global Value Trust. A global
+                                                                       benchmark matching the mandate’s
+ DGVA / ASX [10]            value mandate with a different
+                                                                       country coverage and AUD currency
+                            opportunity set from DAVA.
+                                                                       treatment.
+
+                            VanEck MSCI International Value ETF.
+                                                                       Compare with its own index for tracking,
+                            Tracks an enhanced-value index of
+ VLUE / ASX [11]                                                       then its broad parent universe for the
+                            developed-market shares outside
+                                                                       consequence of value selection.
+                            Australia.
+
+                                                                       Use a US small-cap value comparator and
+                            Avantis US Small Cap Value ETF. US
+                                                                       estimate SMB alongside HML. This US
+ AVUV / US [12]             small companies with value and
+                                                                       listing is a research comparator for your
+                            profitability considerations.
+                                                                       ASX-only shortlist.
+
+
+For DAVA versus the ASX 300, begin with monthly AUD total returns on the same dates. Measure
+the investor’s compound growth using reinvested distributions. Compare it with the accumulation
+index, which also includes distributions. Record the unit class, inception of that class, ASX
+quotation date and whether trust history predates quotation. Mixing exchange closes with NAV
+returns can introduce noise when the last trade is stale. Market-price returns answer a different
+execution question.
+
+Run an active-return check as well. Calculate fund minus benchmark each month, then annualise
+the standard deviation of the monthly differences by multiplying by √12. This measures tracking
+error. Next estimate exposure using a consistent regional factor series and currency convention,
+and report slope uncertainty. Broad market correlation can remain high even when the fund has
+a meaningful value tilt. A regression against US HML alone would leave a substantial geographical
+mismatch.
+
+Turnover needs its own evidence. Read the fund’s annual report or disclosure, recording the
+reporting period, denominator and treatment of flows. A distribution yield, tracking error or HML
+loading cannot identify how much the manager traded. Where a turnover statistic is unavailable,
+record it as unknown. This chapter compares mandates and does not assign live turnover or
+regression estimates to these products.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     21 / 09
+
+                                                                                                           MASTER 487</pre></section><section id="p488"><h2>Master page 488</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART VII    /   CHAPTER 21
+
+
+
+
+21.7 / PORTFOLIO APPLICATION
+
+
+What does a 20% satellite actually add?
+Your proposed core places 70% in EXUS and 30% in G200. Funding a 20% satellite pro rata leaves
+56% EXUS, 24% G200 and 20% satellite. The correct comparison is with the value exposure of the
+displaced core. All slopes, costs and premiums on this page are illustrative; the gearing example
+assumes a constant snapshot loan-to-value ratio of 35%.
+
+ Quantity                                              Calculation
+
+ Core HML slope 0.10, satellite slope 0.60             New slope = 0.80 × 0.10 + 0.20 × 0.60 = 0.20
+
+ Incremental HML slope                                 0.20 − 0.10 = 0.10
+
+ Assumed HML premium 2% a year                         Increment from HML = 0.10 × 2% = 0.20% a year
+
+ Satellite costs 0.40% more than the displaced core    Portfolio expense rises by 0.20 × 0.40% = 0.08% a year
+
+ Increment after that cost, other effects held fixed   0.20% − 0.08% = 0.12% a year, or A$120 on A$100,000
+
+ Break-even annual HML premium                         0.08% / 0.10 = 0.80% a year
+
+
+Suppose the satellite is unlevered and entirely Australian, as assumed here for the DAVA
+illustration. Each A$1 of G200 capital at this LVR corresponds to about A$1.538 of underlying
+equities. Australian equity exposure moves from 30/0.65 = 46.15 to 24/0.65 + 20 = 56.92 per A$100
+of portfolio capital, assuming EXUS holds no Australian equities. Domestic exposure rises by 10.77
+points while total gross share exposure falls from 116.15 to 112.92, assuming one-for-one equity
+exposure in EXUS.
+
+An entirely foreign, unlevered value satellite would produce the same reduction in gross equity
+exposure but leave domestic equity exposure at 36.92 per A$100. Two funds carrying a value label
+can push home exposure in opposite directions. Gearing can also vary over time, so measure the
+fund’s actual exposure at the evaluation date.
+
+The A$120 isolates one source of expected benefit and one cost. To estimate a whole-portfolio
+change, allow for market exposure lost through lower gearing, financing saved, SMB, RMW and
+CMA changes, currency, trading and tax. Regress the satellite minus displaced core on the same
+dated factors to estimate the exposures being purchased. Its residual risk matters even if the
+incremental HML slope is attractive.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    21 / 10
+
+                                                                                                          MASTER 488</pre></section><section id="p489"><h2>Master page 489</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART VII   /   CHAPTER 21
+
+
+
+
+PROBLEMS / MEASUREMENT AND EVIDENCE
+
+
+Work the first three before reading the
+answers
+1. Which earnings forecast reverses the ranking?
+Firm A costs A$50m and earns A$2m. Firm B costs A$80m. Determine the earnings at which B ties
+A on E/P. If B earns A$3m, which firm looks cheaper on earnings, and why can B still generate a
+higher return on book equity?
+
+Worked answer. A’s yield is 2/50 = 4%. B needs 0.04 × 80 = A$3.2m to tie. At A$3m B yields 3.75%,
+so A has the higher earnings yield. B still earns 3/50 = 6% on its book against A’s 2/100 = 2%. The
+market charges more for each dollar of B’s equity capital. A profitable business can be expensive
+relative to its profits.
+
+2. What drove the factor loss?
+Use the page 3 portfolios. Increase big growth from +5% to +9%. Calculate HML and the change in
+the fitted return of a portfolio with HML slope 0.45. Now increase small neutral by another four
+points. Which result changes?
+
+Worked answer. The long leg still earns 2%; the shorted growth basket earns (−1 + 9)/2 = 4%. HML
+is −2%. Relative to the original zero, the change in fitted return is 0.45 × (−2%) = −0.90 percentage
+points, all else equal. Small neutral carries weight zero in HML. Altering it leaves both results
+intact. A benchmark or fund that owns the neutral basket can still be affected.
+
+3. How much research capital changes a buy decision?
+The research firm has A$50m reported equity and an A$80m market price. Its peer has B/P of 0.95.
+Solve for the research capital K needed to outrank the peer. Then suppose only 80% of eligible
+outlays are capitalised using the five-year schedule. Does the ranking flip?
+
+Worked answer. (50 + K)/80 must exceed 0.95, hence K must exceed A$26m. A$26m gives a tie. At
+full capitalisation the five-year schedule gives A$28m. At 80%, K = 22.4 and B/P = 72.4/80 = 0.905,
+below the peer. With this useful life the capitalised fraction must exceed 26/28, about 92.86%.
+Observed expenditure remains fixed; two choices in the measurement model determine the
+outcome.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              21 / 11
+
+                                                                                                    MASTER 489</pre></section><section id="p490"><h2>Master page 490</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VII   /   CHAPTER 21
+
+
+
+
+PROBLEMS / INFERENCE AND OWNERSHIP
+
+
+Three decisions a value investor has to
+defend
+4. What can the historical intercept rule out?
+Use the published 2×3 HML intercept of −0.04 points a month and t-statistic of −0.47. Infer an
+approximate standard error and 95% interval. Could independent HML performance matter to an
+investor even with that intercept?
+
+Worked answer. Standard error ≈ 0.04/0.47 = 0.085 points per month. Using ±1.96 standard errors
+gives approximately [−0.207, +0.127] points per month. Rounding the published intercept and
+t-statistic affects this reconstruction. The sample provides little evidence of an intercept different
+from zero. With about half the monthly variation left unexplained, a replacement portfolio can
+still deviate materially in any particular holding period.
+
+5. Can you explain a drought without assuming a crash?
+Value earns 5% annually and growth earns 12% for five years. Growth then earns 8% for the next
+five. Find the annual value return required over those final five years to draw level, starting with
+equal amounts. What changes if both portfolios receive fresh contributions?
+
+Worked answer. At year five value has 72.42 cents for each dollar of growth wealth. Set
+(1.05/1.12)⁵ × [(1 + r)/1.08]⁵ = 1. The positive root gives r = 15.20%. A household contributing along
+the way places new money at different relative prices. Its terminal dollar comparison now
+depends on contribution dates and amounts, even though the time-weighted returns of each fund
+are unchanged.
+
+6. Is the satellite’s expected payoff enough?
+Repeat page 10 with a 1.0% assumed HML premium and a 0.60% incremental annual cost on the
+satellite sleeve. What premium breaks even? Would doubling the weight fix the economics if
+slopes and unit costs are constant?
+
+Worked answer. The 20% allocation adds 0.10 HML exposure, worth 0.10% per year. The cost
+rises by 0.20 × 0.60% = 0.12%, leaving −0.02% per year. Break-even is 0.12%/0.10 = 1.20%. Doubling
+the allocation doubles both incremental exposure and incremental expense and leaves the same
+hurdle. If displaced leverage, turnover or costs vary with scale, the simple proportional result can
+fail.
+
+
+   Bridge to Chapter 22. Firm B on page 2 looked expensive on book yet earned more on each dollar
+   of equity. The profitability factor, RMW, brings operating performance into the sort. The next
+   question is which profit measure should count, and when a high-profit company is already priced
+   for that advantage.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           21 / 12
+
+                                                                                                 MASTER 490</pre></section><section id="p491"><h2>Master page 491</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART VII   /   CHAPTER 21
+
+
+
+
+SOURCES / RESEARCH
+
+
+Read the factor definition alongside the
+evidence
+[1] Kenneth R. French Data Library. Fama/French factors.
+US portfolio eligibility, June breakpoints, lagged book equity and the high-minus-low return formula. Page 3
+follows the US convention. Open source.
+
+[2] Fama and French (1992). The Cross-Section of Expected Stock Returns.
+The evidence linking size and book-to-market to the cross-section of average stock returns precedes the
+traded-factor application. Open source.
+
+[3] Eisfeldt, Kim and Papanikolaou (2020). Intangible Value.
+Research on adjusting book value for intangible assets. Page 5 uses an independent numerical teaching
+example. Open source.
+
+[4] Lakonishok, Shleifer and Vishny (1994). Contrarian Investment, Extrapolation, and Risk.
+Competing accounts of contrarian returns and the role of extrapolating past growth. Open source.
+
+[5] La Porta, Lakonishok, Shleifer and Vishny (1997). Good News for Value Stocks.
+Uses stock-price reactions around earnings announcements to investigate expectations. Open source.
+
+[6] Arnott, Harvey, Kalesnik and Linnainmaa (2021). Reports of Value’s Death May Be Greatly Exaggerated.
+Historical HML drawdown, changing valuations and alternative measures of value. Open source.
+
+[7] Fama and French (2021). The Value Premium.
+Compares subsamples; its value-minus-market definition is important when comparing the size of reported
+premiums. Open source.
+
+[8] Fama and French (2015). A Five-Factor Asset Pricing Model.
+Table 4 gives factor means and correlations. Table 6 gives regressions of each factor on the other four. The
+companion transcribes the three HML rows and reproduces Figure 21.3. Open source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 21 / 13
+
+                                                                                                       MASTER 491</pre></section><section id="p492"><h2>Master page 492</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART VII   /   CHAPTER 21
+
+
+
+
+SOURCES / IMPLEMENTATION
+
+
+Fund documents and chapter review
+[9] Dimensional. Australian Value Trust – Active ETF (DAVA).
+Australian mandate. Consult the applicable unit class and period when evaluating costs, returns and
+turnover. Open source.
+
+[10] Australian Securities Exchange. Dimensional Global Value Trust – Active ETF (DGVA).
+ASX listing and access to product announcements. Open source.
+
+[11] VanEck Australia. MSCI International Value ETF (VLUE).
+Australian-listed index implementation. The issuer explains its benchmark and investment universe. Open
+source.
+
+[12] Avantis Investors. Avantis US Small Cap Value ETF (AVUV).
+US-listed small-value implementation. Fund domicile and opportunity set matter when comparing it with an
+ASX-listed product. Open source.
+
+ Editorial criterion               Score     Evidence in this chapter
+
+                                             Reconciles price, book, earnings, expected cash flows and
+ Explanatory depth                 8.5/10
+                                             realised portfolio return.
+
+                                             Reconstructs a published HML mean and interval and compares
+ Academic rigour                   8.5/10
+                                             three factor constructions.
+
+                                             Works a change in accounting rank and prices a pro-rata satellite
+ Practical examples                8.5/10
+                                             in a geared core.
+
+                                             Tests extrapolation against risk and separates mean spanning
+ Critical evaluation               8.5/10
+                                             from monthly replication.
+
+                                             Three figures show accounting sensitivity, a relative drawdown
+ Illustrations and graphs          8/10
+                                             and historical slopes.
+
+                                             Six solved exercises, linked primary sources and an editable
+ University-level quality          8/10
+                                             quantitative companion.
+
+
+Editorial self-assessment: 8.33/10. The historical exhibit uses published US summary statistics.
+The baskets, expenses, gearing and fund loadings used in worked examples are assumptions. A
+new regression on Australian ETF returns and an independently graded assessment are outside
+this chapter.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 21 / 14
+
+                                                                                                       MASTER 492</pre></section><section id="p493"><h2>Master page 493</h2><pre>  CHAPTER 21 / NEW RESEARCH SUPPLEMENT
+
+
+  The value factor (HML)
+  HML: separating cheapness, growth and economic distress
+  Book-to-market is accounting book equity divided by market equity. HML is constructed from high
+  minus low book-to-market portfolios, averaging across two size groups. A book-to-market ratio of
+  0.8 corresponds to price-to-book of 1.25; it is a different scale, not an independent valuation
+  signal. Book equity can be negative or unrepresentative of internally generated intangible assets,
+  and the standard positive-book eligibility condition changes the universe.
+
+  HML = (SV + BV)/2 − (SG + BG)/2
+
+  Using the six illustrative returns in Chapter 20, the high book-to-market portfolios average 2.15%,
+  and the low book-to-market portfolios average −0.15%; HML is +2.30%. This is a long–short return
+  difference, not the return of a long-only value ETF. The ETF can lose money while HML is positive
+  if both legs lose and the growth leg loses more.
+
+  Price and fundamentals are separate channels
+    Company                                    Book equity               Market equity   B/M
+
+    A                                          80                        100             0.80
+
+    B                                          80                        160             0.50
+
+    A after price fall                         80                        80              1.00
+
+    A after impairment                         40                        80              0.50
+
+  A price fall increases B/M if book equity is unchanged; an impairment can reverse the signal.
+  Investors must distinguish a high required return from a deterioration in expected cash flows. A
+  valuation multiple is not a forecast on its own.
+
+  Competing mechanisms and falsification
+  Risk explanations predict that value exposures are costly in economically relevant adverse states.
+  Behavioural explanations instead associate the premium with overly optimistic growth
+  expectations or pessimism about distressed firms. Both can operate together. Test competing
+  stories using state-dependent returns, forecast errors, changes in valuation spreads and
+  independent markets. The observation of a positive historical average alone cannot choose
+  between them. A strategy based on alternative valuation measures should be benchmarked against
+  conventional HML and tested for incremental information, turnover and industry effects.
+
+  Research anchors
+  Fama &amp; French (1992, 1993, 2015); Kenneth French Data Library [1–2].
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / WORKING SUPPLEMENT                                            8
+
+
+                                                                                                MASTER 493</pre></section><section id="p494"><h2>Master page 494</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       CHAPTER 21 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Value rankings, intangibles and
+implementation
+High book-to-market identifies a low price relative to measured accounting equity. Book values
+may omit internally created intangible assets, and different sector balance sheets may not be
+directly comparable. Adjusting a characteristic can alter rank membership, but an adjustment
+chosen after observing returns creates a new specification search.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Two companies each have market equity A$200. Firm A has recorded book equity A$80 and
+   an analytically capitalised intangible estimate of A$60. Firm B has book equity A$110 and no
+   adjustment. Unadjusted B/M is 0.40 versus 0.55; adjusted A B/M is 0.70, reversing their rank.
+   The A$60 estimate is hypothetical and depends on what investment is capitalised,
+   amortisation and historic data. The rank reversal does not itself imply higher future returns.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Compare traditional B/M, earnings-to-price and pre-specified intangible-adjusted B/M using
+identical formation dates, breakpoints and holding periods. Measure exposure, turnover and
+sector drift. Report results in an untouched sample and after conservative implementation costs.
+Include negative-equity eligibility rules rather than silently treating all ratios as meaningful.
+MASTERY CHECK
+
+Can HML return be positive even when both value and growth portfolios lose money? Yes, if
+value loses less than growth over the same period.
+
+
+Reading / source anchor: Fama &amp; French (1993, 2015); Chapter 3 accounting; Chapter 21 value evidence. See
+Chapter 30 for specification multiplicity.
+
+
+
+
+Advanced research laboratory for Chapter 21 - master p. 1,314
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                       MASTER 494</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch21-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch21-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
