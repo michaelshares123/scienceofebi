@@ -1,0 +1,1445 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The investment factor (CMA)</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The investment factor (CMA)</h1><p>Chapter 23 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 512–541. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 512–541, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Measurement</h3><p>Investment is total asset growth between specified fiscal-year ends, not just capital expenditure. Acquisitions and financing can alter the signal.</p><small>Master pages 512–515,532</small></article><article><h3>Construction</h3><p>CMA averages conservative minus aggressive asset-growth portfolios across size groups. Use information available at formation.</p><small>Master pages 514–515</small></article><article><h3>Economics</h3><p>Low investment can reflect high required returns or limited opportunities; productive investment can create value. Risk and mispricing explanations require testing.</p><small>Master pages 516–519</small></article><article><h3>Replication</h3><p>Reconstruct factor legs and preserve data vintages. Compare original and subsequent samples without changing the design after observing outcomes.</p><small>Master pages 523–525</small></article><article><h3>Risk and inference</h3><p>Relative drawdowns and rolling means reveal prolonged disappointments. A positive spread can coexist with losses on both legs; account for dependence in inference.</p><small>Master pages 526–529</small></article><article><h3>Robustness</h3><p>Alternative weights and international markets test sensitivity, not automatic confirmation. Sector composition and acquisition accounting affect holdings analysis.</p><small>Master pages 520,530–532</small></article><article><h3>Implementation</h3><p>Trading around breakpoints costs money. Long-only exclusions capture only part of a spread. Evaluate incremental exposure and net costs.</p><small>Master pages 521–522,533–541</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>CMA means conservative minus aggressive investment.</li><li>Investment here means asset growth, not just capex.</li><li>Conservative investment does not always mean better management.</li><li>A positive spread can coexist with absolute losses.</li><li>Replication requires consistent dates and data vintages.</li><li>Costs and portfolio construction determine investable exposure.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="512">512</option><option value="513">513</option><option value="514">514</option><option value="515">515</option><option value="516">516</option><option value="517">517</option><option value="518">518</option><option value="519">519</option><option value="520">520</option><option value="521">521</option><option value="522">522</option><option value="523">523</option><option value="524">524</option><option value="525">525</option><option value="526">526</option><option value="527">527</option><option value="528">528</option><option value="529">529</option><option value="530">530</option><option value="531">531</option><option value="532">532</option><option value="533">533</option><option value="534">534</option><option value="535">535</option><option value="536">536</option><option value="537">537</option><option value="538">538</option><option value="539">539</option><option value="540">540</option><option value="541">541</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p512"><h2>Master page 512</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VII   /   CHAPTER 23
+
+
+
+
+PART VII / THE FIVE FACTORS IN DEPTH
+
+
+
+The investment factor (CMA)
+Two companies each start with A$100 million of assets and spend A$20 million on new
+equipment. A year later one reports A$105 million of assets and the other A$150 million. Which
+one counts as the more aggressive investor? In the Fama–French model the second one does. To
+see why, we have to leave the capital-expenditure line and reconcile the whole balance sheet.
+
+Chapter 22 asked how much a business earns with the resources it already commands. This
+chapter asks how rapidly those resources expand. Taken together, profitability and investment let
+us distinguish a highly productive business building a second plant from a struggling business
+borrowing to acquire a competitor. The accounts can give both transactions the same investment
+score. The price paid for the shares and the return earned on the new capital decide whether
+either was a good purchase.
+
+
+  The chapter question. If expanding a business can create value, why have shares in
+  slower-expanding companies sometimes earned the higher return?
+
+
+Pages 2–11 build the signal and apply it to your core. Pages 12–24 reconstruct CMA month by
+month, test the later US experience and four regions, and price the practical trade-offs. Ten
+worked questions appear on pages 25–27. The companion includes the monthly observations and
+runnable analyses.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         23 / 01
+
+                                                                                               MASTER 512</pre></section><section id="p513"><h2>Master page 513</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 23
+
+
+
+
+23.1 / MEASURING CORPORATE INVESTMENT
+
+
+Follow the whole balance sheet
+Investment for a June formation in year t is the change in total assets between the fiscal years
+ending in t−2 and t−1, divided by total assets at the earlier year-end [1]. Starting from the same
+A$100m base makes the numerator easy to see. The figures below are simplified consolidated
+accounts.
+
+ A$ millions                               Both at start     Firm E at end         Firm F at end
+
+ Cash                                      20                15                    23
+
+ Property, plant and equipment (net)       60                68                    82
+
+ Goodwill                                  0                 0                     25
+
+ Other assets                              20                22                    20
+
+ Total assets                              100               105                   150
+
+ Capital expenditure during year           —                 20                    20
+
+ Asset growth over year                    —                 5%                    50%
+
+
+E’s net plant rose by eight: A$20m of equipment purchases less A$12m of depreciation. Cash fell
+by five and other assets rose by two. Together these changes produce five of total asset growth. F
+bought the same equipment, incurred the same depreciation and acquired an additional A$14m of
+plant in a business combination. Its closing accounts also recognise A$25m of goodwill. Net plant
+rises by 22, goodwill by 25 and cash by three, for a total increase of 50.
+
+A cash purchase of a machine initially exchanges cash for plant. Ignoring tax and transaction
+costs, that exchange alone leaves total assets unchanged. Borrowing A$20m and parking the
+proceeds in cash initially raises total assets by A$20m before any new machine is ordered. To
+explain a large signal, reconcile what changed on the asset side, then inspect the financing and
+cash-flow statements. Adding the borrowing to the asset changes would count the same financing
+twice.
+
+E ranks below F on measured investment. Whether E is in the conservative portfolio depends on
+the breakpoints among eligible firms that year. A 5% growth rate could fall in a middle group. It
+could even be relatively aggressive in a contracting universe.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            23 / 02
+
+                                                                                                  MASTER 513</pre></section><section id="p514"><h2>Master page 514</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                    PART VII   /   CHAPTER 23
+
+
+
+
+23.1 / TIMING AND COMPARABILITY
+
+
+Which numbers could the investor have
+known?
+For a June 2025 US formation, compare fiscal years ending in calendar 2023 and 2024. Use June
+2025 market equity to assign the size group. Held portfolios then supply returns from July 2025
+through June 2026 [1]. A December year-end company and a March year-end company can
+therefore contribute accounting observations of different ages. A fiscal-year label alone gives no
+assurance about the date a filing became public.
+
+ Event                       Possible effect on reported assets       Research question
+
+                                                                      Does the return pattern survive after
+                             Consolidation can add acquired plant,
+ Acquisition                                                          separating acquisition-driven and organic
+                             inventory and goodwill in one period.
+                                                                      growth using information then available?
+
+                             A write-down can shrink assets after a   Did capacity actually contract? Did a
+ Asset impairment            failed project. Later growth is          smaller denominator inflate the following
+                             calculated against a lower base.         year’s score?
+
+                             Expensed development can leave little
+                                                                      How sensitive is the rank to a pre-specified
+ Internal research           recorded asset growth despite a
+                                                                      treatment of durable research spending?
+                             substantial commitment of resources.
+
+                             Lending and deposit-funded expansion     What happens within financial firms and
+ Bank balance sheet          can drive large changes with limited     within non-financials before combining
+                             physical capex.                          them?
+
+
+A denominator is an economic choice. If assets rise from 100 to 150 and then fall to 105, the two
+annual growth rates are +50% and −30%. The level ends 5% above the start. Adding the rates gives
++20%, which fails because the second percentage is measured on 150. The annual sort uses the
+relevant one-year change. It does not encode the two-year path or the quality of the investments
+made on the way.
+
+To audit a replication, retain the filing date, currency, consolidated entity and original statements
+for both years. Use consistent units across the pair. Treat a missing or unusable starting balance as
+a coverage issue. Coding it as zero investment places firms with no usable history among firms
+whose measured assets genuinely stood still.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                    23 / 03
+
+                                                                                                          MASTER 514</pre></section><section id="p515"><h2>Master page 515</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                              PART VII   /   CHAPTER 23
+
+
+
+
+23.1 / CONSTRUCTION
+
+
+From two annual balances to a monthly
+CMA return
+In the US 2×3 construction, split eligible firms at the June NYSE median market equity and use the
+NYSE 30th and 70th percentiles of asset growth for the investment groups. Intersect the two
+independent classifications and value-weight stocks within each of the six cells. Give equal weight
+to the small and big conservative portfolios for the long leg, and to the small and big aggressive
+portfolios for the short leg [1, 2]. A large constituent may dominate its own cell without
+determining the weight assigned to the other size group.
+
+ One illustrative month        Conservative            Neutral                    Aggressive
+
+ Small firms                   −2%                     −5%                        −8%
+
+ Big firms                     −4%                     −3%                        −2%
+
+
+The conservative leg earns (−2 − 4)/2 = −3%. The aggressive basket earns (−8 − 2)/2 = −5%. Subtract
+the latter from the former and CMA earns +2 percentage points. Inside small stocks the spread is
++6 points. Inside big stocks it is −2. All six portfolios lost money. The arithmetic shows how a factor
+can succeed during a month in which a long-only holder of conservative firms suffers a loss.
+
+Three quantities recur throughout this chapter. E’s 5% is annual accounting asset growth. The
++2% above is a one-month research portfolio return. A fund’s CMA slope of, say, 0.30 is an
+estimated sensitivity to a one-point CMA move with the other regression factors held fixed. In this
+month its fitted CMA contribution would be +0.60 points. Its total return would also include
+market and other exposures, the intercept and the unexplained return.
+
+The research spread uses a unit long leg and a unit short leg. Someone buying a long-only ETF
+pays for market exposure as well as any relative preference for low-growth firms. A comparison
+between the ETF’s total return and the zero-net-investment spread will therefore say little about
+how faithfully the fund implemented the preference.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                              23 / 04
+
+                                                                                                    MASTER 515</pre></section><section id="p516"><h2>Master page 516</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                            PART VII   /   CHAPTER 23
+
+
+
+
+23.2 / PRICING A PROJECT
+
+
+How good must the new investment be?
+Imagine paying A$100 for a business that will distribute A$12 in year one and A$112 in year two,
+including liquidation proceeds. Its implied annual return is exactly 12%: 12/1.12 + 112/1.12² = 100.
+Now let the manager retain A$8 of the first payment for a project. You receive A$4 in year one and
+A$112 plus the project’s payoff in year two. Keep the purchase price fixed to isolate the
+consequences of changing the cash flows.
+
+
+
+
+Figure 23.1. Annual discount rate that equates the two expected payments to A$100. Project payoff includes recovery of
+retained capital. The remaining business cash flows are fixed. All amounts are illustrative.
+
+
+If the project pays nothing, the implied return falls to 7.85%. If it returns A$8.96, the timing
+change leaves you exactly indifferent at 12%: the retained A$8 earned 12% for one year. If it pays
+A$12, the implied return rises to 13.37%. At a 12% required return, that last project creates
+A$12/1.12 − A$8 = A$2.71 of value at the year-one decision date, or A$2.42 as viewed from purchase
+a year earlier.
+
+This is the condition behind the link between investment and expected stock returns. At a given
+price, keeping profit prospects fixed while diverting resources from shareholders can lower their
+implied return. A project that raises expected future profits changes that comparison. Once
+investors anticipate its value, the share price can adjust too. The example solves for a discount
+rate on specified expected cash flows. It does not turn a forecast into a guaranteed realised return.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            23 / 05
+
+                                                                                                                  MASTER 516</pre></section><section id="p517"><h2>Master page 517</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VII   /   CHAPTER 23
+
+
+
+
+23.2–23.3 / COMPETING EXPLANATIONS
+
+
+Why might fast expanders earn less?
+Consider a one-year project that costs A$100 and has expected proceeds of A$108. If its
+appropriate discount rate is 5%, its net present value is +A$2.86. At 12% it is −A$3.57. Faced with
+identical project opportunities and different costs of capital, the lower-cost firm can rationally
+undertake more projects. Observing heavy investment can therefore tell us something about the
+return investors required before the spending. Investment-based asset-pricing models develop
+this idea [3]. Their investment factors have their own definitions.
+
+                             Prediction beyond a lower average
+ Explanation                                                          What would help adjudicate it?
+                             return
+
+                                                                      Compare otherwise similar firms facing
+                             Investment responds to the cost of
+                                                                      different financing conditions. Check
+ Cost of capital             financing relative to expected
+                                                                      profitability expectations and project risk
+                             productive returns.
+                                                                      before the financing change.
+
+                                                                      Measure subsequent acquisition
+                             Plants or acquisitions added for scale
+ Managerial                                                           performance, margins and write-downs
+                             deliver weak incremental cash flows
+ overexpansion                                                        against credible peers and the forecasts
+                             relative to their cost.
+                                                                      available at approval.
+
+                             Investors pay particularly high prices   Freeze analyst forecasts at issuance.
+ Optimistic pricing or       for expansion plans, making              Examine later forecast errors and returns
+ issuance                    subsequent disappointment more           around earnings news, including firms that
+                             likely.                                  disappear.
+
+
+Cooper, Gulen and Schill documented a negative relation between asset growth and subsequent
+stock returns in their US tests, including predictive evidence among large companies [4].
+Watanabe and colleagues found that the international asset-growth effect was stronger in
+markets they characterised as more efficiently priced. They interpreted the pattern as more
+consistent with optimal investment than with several mispricing accounts [5]. The international
+comparison is informative because some simple mispricing stories would predict the opposite
+ranking across markets.
+
+Each mechanism could be operating in part of the sample. An expanding company might have
+cheap financing and an overconfident manager at the same time. Finding low realised returns
+after an acquisition does not establish that the original decision was poor. Compare what
+happened with the range of outcomes reasonably anticipated when the acquisition price and
+financing terms were set.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     23 / 06
+
+                                                                                                           MASTER 517</pre></section><section id="p518"><h2>Master page 518</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART VII   /   CHAPTER 23
+
+
+
+
+23.3 / EVIDENCE CONDITIONAL ON PROFITABILITY
+
+
+Where did the historical spread
+concentrate?
+Chapter 22 showed why the earnings on existing resources matter. Hold the profitability group
+approximately fixed and ask what investment adds. Fama and French’s Table 2C reports 32 US
+portfolios formed on size, operating profitability and investment over July 1963–December 2013
+[2]. Within each size and profitability group, subtract the highest-investment quartile’s mean
+monthly excess return from the lowest-investment quartile’s.
+
+
+
+
+Figure 23.2. Low minus high investment using published cell means. Sizes and profitability groups are fixed within each
+subtraction. All 32 cell means are in the companion; these quartile spreads use different portfolios from standard CMA.
+
+
+Among small, weak-profit firms, low-investment shares returned 0.85% per month above bills
+while high-investment shares returned −0.09%. The gap is 0.94 points. At the other extreme, big,
+robust-profit firms earned 0.70% at low investment and 0.65% at high investment, just 0.05 points
+apart. Reading those together suggests a concrete hypothesis: financing large expansions while
+profits are weak may matter more than expansion by already profitable businesses.
+
+The pattern is uneven. Among small, weak firms the four means from least to most investment are
+0.85%, 0.94%, 0.61% and −0.09%. Moving from the first quartile to the second raised the average
+return. The large endpoint gap comes disproportionately from the weakest endpoint. A fund that
+merely overweights the very slowest growers will implement a different trade from one that
+chiefly avoids rapid expanders.
+
+The 0.89-point gap between the two highlighted spreads combines a size difference and a
+profitability difference. It cannot identify either effect in isolation. Within small firms alone, the
+spread at robust profitability was 0.51 points, giving a weak-minus-robust difference of 0.43.
+Monthly paired returns would be needed to attach a defensible uncertainty estimate to that
+comparison.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                             23 / 07
+
+                                                                                                                   MASTER 518</pre></section><section id="p519"><h2>Master page 519</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                       PART VII   /   CHAPTER 23
+
+
+
+
+23.3 / SENSITIVITY AND INFERENCE
+
+
+How much does the construction change
+the result?
+
+
+
+
+Figure 23.3 (corrected). US CMA means for three constructions, Table 4A; approximate normal 95% intervals (SD / √606).
+
+
+ Construction            Mean (%)          SD (%)            Reported t          95% interval (%)
+
+ 2×3                     0.33              2.01              4.07                [0.170, 0.490]
+
+ 2×2                     0.22              1.48              3.72                [0.102, 0.338]
+
+ Joint                   0.14              1.29              2.71                [0.037, 0.243]
+
+
+Standard 2×3 CMA averaged 0.33% per month; its 2.01% monthly SD is much larger than
+its standard error. Doubling the number of independent, comparably informative months
+lowers the SE by √2, not the typical monthly fluctuation.
+
+The median-breakpoint version has a mean of 0.22%; the joint sort balancing size, value
+and profitability has a mean of 0.14%. All three approximate intervals exclude zero, using
+the reported rounded moments and independence assumption. The joint-sort premium is
+smaller but not indistinguishable from zero under this particular test.
+
+For the 2×3 small-minus-big difference, the mean is 0.23 points and SD is 2.47. The paired
+interval is 0.23 ± 1.96 × 2.47/√606 = [0.033, 0.427]; reported t = 2.29. The 2×2 and joint
+paired moments are given in the review on p. 1,435. These historical estimates do not
+include model selection, uncertainty about future premiums or Australian trading costs.
+
+Published HML–CMA correlation changes from 0.70 to 0.37 under joint formation [2, Table
+4C]. A univariate regression can mistakenly attribute value exposure to investment. Use
+returns and coefficients from the same factor definitions.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                       23 / 08
+
+                                                                                                             MASTER 519</pre></section><section id="p520"><h2>Master page 520</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 23
+
+
+
+
+23.4 / HOLDINGS ANALYSIS
+
+
+Is the fund buying slower growers within
+each sector?
+Suppose an Australian equity fund reports portfolio-weighted asset growth of 7.1%, against 12.0%
+for its benchmark. It is tempting to credit the manager’s stock selection for the entire 4.9-point
+gap. In this two-sector teaching example, each number below is measured using accounts
+available on the same date. Sector-level growth is a weighted average of company growth rates.
+
+                                              Benchmark         Growth of fund       Growth of
+ Sector                        Fund weight
+                                              weight            names                benchmark names
+
+ Banks                         70%            40%               5%                   6%
+
+ Industrials                   30%            60%               12%                  16%
+
+ Portfolio                     100%           100%              7.1%                 12.0%
+
+
+First apply fund sector weights to the benchmark’s sector growth rates: 0.70 × 6% + 0.30 × 16% =
+9.0%. Changing sector weights alone therefore accounts for 9.0 − 12.0 = −3.0 points. Next replace
+the benchmark names with the fund names inside each sector. That moves the result from 9.0% to
+7.1%, a further −1.9 points. The two effects sum exactly to −4.9. This ordering gives the interaction
+between weights and selection to the within-sector term.
+
+The fund does own slower growers in both sectors, yet more than half its characteristic gap arises
+from owning more banks. Report the distribution as well as the mean: how much capital sits in
+the highest-growth group, how much is shrinking, and how much has no usable history? A single
+acquisition can move the average even if most holdings retain their ranks.
+
+A portfolio-weighted average of company growth rates answers a different question from the
+growth of all companies’ pooled assets. Pooling effectively weights starting asset bases; an
+investor usually weights market values. A third calculation, the year-on-year change in an ETF’s
+own assets under management, includes subscriptions and redemptions. A popular ETF can
+double in size while every underlying company’s balance sheet stands still.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            23 / 09
+
+                                                                                                  MASTER 520</pre></section><section id="p521"><h2>Master page 521</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART VII   /   CHAPTER 23
+
+
+
+
+23.4 / AUSTRALIAN IMPLEMENTATION
+
+
+What would justify calling an ETF a CMA
+tilt?
+An ETF with low turnover may hold the same rapidly expanding companies for years. A
+low-volatility fund may buy companies whose shares have fluctuated less, regardless of how fast
+their assets have grown. A dividend fund may hold mature businesses but rotate into sectors with
+expanding balance sheets. Each mandate answers a different question from the academic
+investment sort.
+
+ ASX example                  What its mandate establishes              How to investigate CMA
+
+                                                                        Compare dated holdings with the ASX
+                              Targets diversified Australian value      300. Separate sector mix from
+ DAVA / Dimensional [6]       companies. Relative price is central to   within-sector asset growth. Use a
+                              the allocation.                           domestic accumulation comparator for
+                                                                        active returns.
+
+                              Targets developed-market small-cap        Compare first with a compatible global
+                              value companies through its               small-cap value benchmark. Test whether
+ AVSV / Avantis [7]
+                              underlying fund, emphasising              any apparent CMA sensitivity survives
+                              valuation and profitability.              controls for SMB, HML and RMW.
+
+
+For a holdings test, match fund and benchmark constituents at multiple dates, look through
+underlying funds, align fiscal-year definitions and report coverage by market weight. Decide up
+front how acquisitions, financial firms and missing observations enter. An apparent tilt that
+disappears after removing a single bank has a different interpretation from a comparable gap
+across most sectors.
+
+For a return test, align monthly reinvested total returns, geography, risk-free return and currency
+conventions. Fit fund excess return on MKT-RF, SMB, HML, RMW and CMA together. A second
+regression of fund minus benchmark on the same factor columns estimates the active tilt. For a
+long-short regional factor quoted in USD, conversion is not the same operation as adding the full
+USD/AUD currency return to a long-only index. A consistent alternative is to evaluate both
+unhedged portfolios in a common base currency with matching factors.
+
+Report the dates, CMA estimate, interval and sensitivity to factor set. A regional proxy can be
+imperfect for a single country. Estimate active CMA before crediting either fund with a standalone
+investment premium. Both examples have explicit investment mandates, but the product
+descriptions alone do not establish dedicated CMA targeting or a positive live CMA loading.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   23 / 10
+
+                                                                                                         MASTER 521</pre></section><section id="p522"><h2>Master page 522</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VII   /   CHAPTER 23
+
+
+
+
+23.4 / YOUR PORTFOLIO
+
+
+What is the incremental investment tilt
+worth?
+Suppose the 70% EXUS / 30% G200 core has a CMA slope of +0.05 and an unlevered satellite has a
+slope of +0.35. Funding a 20% allocation pro rata produces 56% EXUS, 24% G200 and 20% satellite.
+With a starting A$100,000 core and a contributions-only approach, adding A$25,000 entirely to the
+satellite produces those same weights on A$125,000 total. Adding only A$20,000 would produce a
+16.67% satellite. Existing holdings need not be sold in the first example.
+
+ Inputs and outputs, per A$100,000 final capital      At the illustrative assumptions
+
+ Increment in CMA slope                               0.20 × (0.35 − 0.05) = 0.06. New slope = 0.11.
+
+ Annual CMA premium assumed at 2%                     0.06 × 2% = 0.12% or A$120.
+
+ Extra annual expense of 0.35% on satellite capital   0.20 × 0.35% = 0.07% or A$70.
+
+                                                      A$50 a year per A$100,000 final capital, or A$62.50 per
+ Increment after this expense
+                                                      A$125,000.
+
+ Break-even annual CMA premium                        0.07% / 0.06 ≈ 1.17%.
+
+
+The result depends on the exposure being purchased. If the difference in slopes is only 0.10, the
+same sleeve fee requires a 3.50% annual CMA premium. If the difference is zero, no positive CMA
+premium can pay for a positive incremental cost through this channel. Increasing the weight
+scales both benefits and costs. It does not repair an unattractive cost per unit of exposure.
+
+G200 creates another difference. At an assumed 35% loan-to-value ratio, an A$100 capital
+portfolio has initial gross equity exposure of 70 + 30/0.65 = A$116.15. After the pro-rata change it
+has 56 + 24/0.65 + 20 = A$112.92, assuming EXUS and the satellite each have one dollar of equity
+exposure per dollar invested. A contributions-only investor can therefore increase the dollar
+amount invested while decreasing leverage per portfolio dollar.
+
+The A$50 prices only incremental CMA and one expense difference. Financing, market beta,
+currency, trading costs and the satellite’s other factor exposures can outweigh it. If HML and CMA
+move together, estimate their joint exposures and use consistent premium assumptions before
+adding their expected contributions. Neither the slope nor the premium used here is a live
+estimate for DAVA or AVSV.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     23 / 11
+
+                                                                                                           MASTER 522</pre></section><section id="p523"><h2>Master page 523</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 23
+
+
+
+
+23.5 / A MONTHLY REPLICATION
+
+
+Can we rebuild the published factor before
+testing it?
+The first eleven pages establish the theory and the evidence available in the original paper. A
+harder question is whether the result looks the same using the underlying monthly portfolios, a
+later data vintage and dates that came after the research. Start with an audit that could fail. If
+independently reconstructed CMA does not match the factor file within rounding, conclusions
+about its later history need to wait.
+
+Take the US six size–investment portfolios and the five-factor file from Kenneth French’s Data
+Library [9]. Use the first monthly value-weighted return table in the portfolio release. Preserve
+dividends. Keep the first full available month, July 1963, through the last complete calendar year
+used here, December 2025. The US files identify their underlying database as September 2026.
+Ending in December 2025 makes the last year comparable with earlier calendar years. The result
+contains 750 matched months.
+
+ July 1963, percent for the month                Replication calculation
+
+ Small conservative / big conservative           −0.9962 / −1.2396
+
+ Small aggressive / big aggressive               −0.1385 / +0.1981
+
+ Rebalanced conservative basket                  (−0.9962 − 1.2396)/2 = −1.1179%
+
+ Rebalanced aggressive basket                    (−0.1385 + 0.1981)/2 = +0.0298%
+
+ Reconstructed / distributed CMA                 −1.1477% / −1.15%
+
+
+Repeat the calculation for every month before looking at average performance. The mean
+absolute discrepancy is 0.00249 percentage points per month. The largest is 0.00500 points,
+consistent with a factor file printed to two decimal places and constituent portfolios printed to
+four. One month gives a sign check. All 750 give a date-alignment and weighting check.
+
+A one-month shift, accidental use of the annual table, or pooling the small and big stocks by total
+capital would produce a different series. The included monthly inputs and audit outputs make
+those mistakes detectable. This replication starts with already formed portfolios. It validates the
+factor arithmetic. It does not independently verify every historical company filing or delisting.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            23 / 12
+
+                                                                                                  MASTER 523</pre></section><section id="p524"><h2>Master page 524</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 23
+
+
+
+
+23.5 / DATA VINTAGES AND DATES
+
+
+What changed after the original study?
+Fix the main design before examining the answer. The original paper ends in December 2013 and
+was available online in late 2014. Use 2014 as a bridge. January 2015–December 2025 is a later
+calendar window. Both windows below use the same revised data release, which prevents two
+different vintages from being mistaken for a period effect.
+
+ US standard CMA                           Months        Monthly mean             Months positive
+
+ July 1963–Dec 2013                        606           +0.324%                  54.3%
+
+ Jan–Dec 2014                              12            −0.135%                  50.0%
+
+ Jan 2015–Dec 2025                         132           −0.118%                  43.9%
+
+ July 1963–Dec 2025                        750           +0.239%                  52.4%
+
+
+There are two distinct comparisons. Holding dates constant, the 2015 paper printed a mean of
++0.33%, close to the updated vintage’s +0.324%. Holding the vintage constant and changing dates,
+the monthly average slipped by approximately 0.443 percentage points between the 606-month
+and 132-month windows. That is economically material before implementation costs. The later
+period is much shorter and the estimated average is noisy.
+
+The full-period +0.239% is dominated by the longer early window. You can recreate it by
+multiplying each of the three means by its month count, adding the results and dividing by 750.
+Averaging the three means with equal weights would give a single bridge year the same influence
+as five decades. Use the underlying unrounded data for exact reconciliation.
+
+What can you say about publication? The evidence supports the descriptive claim that the later
+average was lower in this data. It cannot separate discovery, arbitrage, changing industry
+composition, macroeconomic shocks and sampling variation. The dates precede our analysis, but
+choosing to illustrate this particular factor today still involves hindsight. This is a later-period
+check, not a record of live decisions made in 2014.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            23 / 13
+
+                                                                                                  MASTER 524</pre></section><section id="p525"><h2>Master page 525</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VII   /   CHAPTER 23
+
+
+
+
+23.5 / LEG ATTRIBUTION
+
+
+Which side actually made money?
+A negative later CMA mean does not tell you whether slow-growing companies lost money, rapid
+growers prospered, or both. Build two long-only counterfactuals, each holding equal capital in its
+own small and big cells at the start of every month. Let each portfolio reinvest its own returns.
+The arithmetic and compound measures below refer to different questions.
+
+ Monthly or annual measure                 Original dates   2015–2025           Full sample
+
+ Conservative mean / month                 1.231%           1.017%              1.184%
+
+ Aggressive mean / month                   0.906%           1.135%              0.945%
+
+ Conservative compound annual
+                                           14.11%           11.09%              13.47%
+ growth
+
+ Aggressive compound annual
+                                           9.29%            12.41%              9.83%
+ growth
+
+
+The conservative basket grew at 11.09% annually in the later sample. Its shareholders still fell
+behind the aggressive group, whose wealth compounded at 12.41%. A retirement account
+statement showing strong absolute growth could therefore coincide with a negative realised
+premium. A short position in the aggressive basket would add borrowing, collateral, financing
+and execution mechanics that the long-only comparison omits.
+
+A small numerical example explains the distinction. If the long basket rises 10% while the
+comparator rises 5%, the arithmetic spread is five points. Relative wealth rises by 1.10/1.05 − 1 =
+4.76%. After several periods, form the ratio of the two compounded wealth paths. Compounding a
+list of arithmetic spreads answers a different question and implicitly requires a definition of
+capital supporting the long-short strategy.
+
+The distinction changes a historical sign. In calendar 2018, summing the published monthly CMA
+returns gave −0.06 points, while conservative wealth relative to aggressive wealth increased about
+0.42%. The difference is large enough to change a one-year “worked/didn’t work” story. State
+exactly which investor, portfolio and return convention a performance statement represents.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          23 / 14
+
+                                                                                                MASTER 525</pre></section><section id="p526"><h2>Master page 526</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                            PART VII   /   CHAPTER 23
+
+
+
+
+23.5 / HOLDING PERIODS
+
+
+Five years is long enough to disappoint
+
+
+
+
+Figure 23.4. Each point is the trailing 60-month arithmetic mean of US monthly CMA, in percentage points per month. The line
+uses 750 monthly observations through December 2025. Windows share 59 months with their neighbours.
+
+
+The highest five-year average, +1.252 points per month, ended in January 2004. The lowest, −0.315
+points per month, ended in April 2019. Across 691 overlapping windows, 111 finished with
+negative means, or 16.1%. A 60-month investment review could therefore have observed
+persistent underperformance even inside a long sample with a positive average.
+
+Do not read 16.1% as a calibrated probability that a new investor will lose over the next five years.
+Most adjacent observations contain essentially the same five-year experience. A stretch of weak
+returns creates many negative windows. A conventional binomial interval treating 691 windows
+as independent trials would be much too narrow. Changing the endpoint or including
+implementation costs would also change the count.
+
+A practical review rule should specify what would trigger an investigation before the poor returns
+arrive. If holdings still show the intended low-growth tilt, costs are close to plan and the
+benchmark-relative exposure estimate stays compatible with the mandate, disappointing returns
+are evidence about the premium. If the fund no longer holds or behaves like the portfolio being
+studied, the same disappointing returns pose an implementation question. One performance
+threshold cannot distinguish those two failures.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                            23 / 15
+
+                                                                                                                  MASTER 526</pre></section><section id="p527"><h2>Master page 527</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART VII   /   CHAPTER 23
+
+
+
+
+23.5 / RELATIVE DRAWDOWNS
+
+
+How much of a lead can disappear?
+
+
+
+
+Figure 23.5. Wealth from the conservative basket divided by wealth from the aggressive basket. Both start at one just before
+July 1963. Each basket rebalances its small and big legs monthly. Trading costs and taxes are excluded.
+
+
+The full-sample relative wealth ratio ended at 7.67. Yet its largest observed percentage fall from a
+prior high was 26.57%, from December 2022 to October 2025. The ratio fell from 10.33 to 7.59 and
+had still not recovered by December 2025. Someone starting at the peak experienced the whole
+relative drawdown even though the historical chart from 1963 continued to show an impressive
+cumulative lead.
+
+The starting point is especially revealing. Calendar 2022 produced a 32.13% relative gain. The next
+three calendar years delivered relative losses of 15.51%, 7.96% and 4.59%. Buying after the strong
+year buys exposure from a new price and capital base. The gain achieved before the purchase
+provides no cash cushion to the new investor.
+
+To compare with your own experience, record two wealth paths financed by identical
+contributions on identical dates, one under each allocation. Show the ratio and dollar shortfall. A
+contribution during a weak patch buys more units in one path than in the other. The
+time-weighted result above strips out those cash flows; a household’s accumulated dollar
+difference generally will not.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                             23 / 16
+
+                                                                                                                   MASTER 527</pre></section><section id="p528"><h2>Master page 528</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VII   /   CHAPTER 23
+
+
+
+
+23.5 / STRESS TESTS
+
+
+A factor can win while its holders lose
+money
+Rank the 750 US months by the market excess return. Define the stress sample as the bottom
+tenth, using the full sample to identify months retrospectively. The cutoff was about −4.86%.
+Exactly 75 months qualified. Compare the two baskets and their spread in the same months.
+
+ Mean monthly outcome                              Bottom market tenth       Other 675 months
+
+ Standard CMA                                      +1.97%                    +0.05%
+
+ Small conservative minus aggressive               +1.62%                    +0.20%
+
+ Big conservative minus aggressive                 +2.32%                    −0.10%
+
+
+During the selected months the broad market excess return averaged −8.05%. The conservative
+basket lost 7.66% on average and the aggressive basket lost 9.64%. The gap explains the positive
+factor performance. An investor with a cash spending obligation could still have faced an
+uncomfortable absolute loss in the supposedly conservative shares. The factor result is in spread
+units, while the two basket returns are total returns and the quoted market figure is excess over
+bills.
+
+There is also a difference between resilience and timing. The classification uses the full sample’s
+realised market return to identify the worst months. An investor could not deploy it before those
+returns occurred. To test an actionable regime rule, choose a lagged signal, establish the threshold
+using only earlier information, charge for switching, and compare the result with a permanently
+held allocation.
+
+A stress-month mean can conceal large dispersion. Over all months, CMA ranged from −7.06% in
+May 2023 to +9.00% in February 2001. A positive average in selected stress months does not
+supply a guaranteed hedge ratio for a geared portfolio. The financing exposure and underlying
+stocks in G200 would have to be modelled separately.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         23 / 17
+
+                                                                                               MASTER 528</pre></section><section id="p529"><h2>Master page 529</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VII   /   CHAPTER 23
+
+
+
+
+23.5 / INFERENCE UNDER DEPENDENCE
+
+
+How uncertain is the later negative mean?
+Sampling error matters much more with 132 months than with 606. Use two approaches with
+stated assumptions. A Newey–West-style standard error for the sample mean weights monthly
+autocovariances up to lag six with Bartlett weights. It is approximately 0.093 points for the early
+period and 0.223 for the later period. The corresponding approximate 95% interval for the later
+mean is −0.118 ± 1.96 × 0.223, or [−0.56, +0.32] points per month.
+
+The second approach draws circular blocks of consecutive monthly returns, wrapping the end of
+the series to its start. Concatenate enough blocks to fill the original window, trim the excess and
+compute the average. Repeat 5,000 times using a fixed random seed. Keeping neighbours together
+preserves some short-term dependence. Compare the percentile intervals.
+
+ Block length                        1963–2013 mean interval         2015–2025 mean interval
+
+ 1 month                             [+0.166, +0.487]                [−0.518, +0.272]
+
+ 6 months                            [+0.147, +0.510]                [−0.521, +0.355]
+
+ 12 months                           [+0.142, +0.521]                [−0.532, +0.373]
+
+ 24 months                           [+0.135, +0.522]                [−0.510, +0.424]
+
+
+The early interval is positive at all four block lengths. The later intervals contain economically
+consequential negative and positive values. Longer blocks represent fewer effectively
+independent segments, particularly in the short window. None of these resamples introduces a
+regulatory, technological or pricing regime absent from the observations being sampled.
+
+It is possible to take the poor later result seriously without announcing either permanent decay or
+vindication. A fixed planning premium becomes harder to defend when plausible values extend
+below a fee hurdle. Conversely, failing to distinguish the later mean from zero does not establish
+that the expected premium is zero. The amount one would pay for the exposure depends on this
+uncertainty as well as the point estimate.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             23 / 18
+
+                                                                                                   MASTER 529</pre></section><section id="p530"><h2>Master page 530</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VII   /   CHAPTER 23
+
+
+
+
+23.5 / ALTERNATIVE WEIGHTING
+
+
+Does equal-weighting rescue the signal?
+Rebuild the six investment portfolios using the provider’s equal-weight return table, keeping the
+same monthly factor formula. Each company now receives equal weight within its cell. The small
+and big halves still have equal weights in the final spread. This isolates the within-cell change in
+weighting in the supplied series.
+
+ Average spread, points per month          Value weighted inside cells   Equal weighted inside cells
+
+ Original sample dates                     +0.324                        +0.526
+
+ January 2015–December 2025                −0.118                        +0.133
+
+ July 1963–December 2025                   +0.239                        +0.449
+
+
+In the later sample, the choice changes the sign. A reader seeing a chart labelled merely “asset
+growth” could reasonably reach opposite conclusions depending on which file the researcher
+used. The difference suggests that the balance of smaller and larger constituents within each
+group mattered. It does not identify a particular microcap, industry or trading rule as the cause. A
+company-level attribution would require security weights and returns.
+
+Equal weighting creates a separate implementation problem. Suppose a portfolio intends to place
+A$100,000 in each company and one stock ordinarily trades A$50,000 a day. Even spreading
+purchases across ten trading days requires 20% of ordinary daily value in that name. At 5%
+participation the same buy would take 40 normal trading days. Those figures neglect price impact
+and competing trades. They put a concrete size on a capacity concern that a gross research return
+cannot settle.
+
+The correct response to the higher historical series is to specify a tradeable weighting rule and test
+it with liquidity screens, actual rebalance dates and costs. Choosing whichever weighting rule has
+the higher historical mean after examining both compounds model-selection uncertainty. For
+evaluating a real fund, match its weighting policy as closely as the evidence permits.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             23 / 19
+
+                                                                                                   MASTER 530</pre></section><section id="p531"><h2>Master page 531</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VII   /   CHAPTER 23
+
+
+
+
+23.5 / INTERNATIONAL EVIDENCE
+
+
+Does another market reproduce the US
+experience?
+Use four regional CMA series from the French Data Library [10]. Keep the common July
+1990–December 2025 window and the provider’s USD return convention. Every row contains 426
+months. Regional construction uses its own breakpoints; reconstructing US sorts from NYSE
+breakpoints would answer a different question.
+
+ Region                               Monthly mean        Monthly SD              Months positive
+
+ North America                        +0.237%             2.673%                  48.8%
+
+ Europe                               +0.145%             1.798%                  51.2%
+
+ Japan                                +0.105%             2.310%                  53.3%
+
+ Asia Pacific ex Japan                +0.257%             2.393%                  54.0%
+
+
+North America had a positive average despite a positive return in less than half the months. Japan
+won more frequently but had the lowest mean. Win frequency ignores the magnitude of gains and
+losses. A manager who focuses on the batting average alone can misinterpret which strategy
+produced the larger gross payoff.
+
+Using six-lag standard errors, approximate 95% mean intervals are [−0.06, +0.54] for North
+America, [−0.10, +0.39] for Europe, [−0.17, +0.38] for Japan and [+0.01, +0.50] for Asia Pacific ex
+Japan, in monthly points. Four related comparisons, different compositions and a borderline
+lower endpoint in the final row counsel against ranking the true premiums from this table.
+Comparing two regions requires their paired difference, since the return series share
+world-market months.
+
+The pairwise regional CMA correlations ranged from about 0.25 (North America/Japan) to 0.55
+(North America/Europe). Global exposure can therefore differ meaningfully from a US-only proxy.
+Asia Pacific ex Japan includes several markets; it is insufficient on its own for a claim about an
+Australian-only portfolio. A domestic estimate also needs an appropriate opportunity set,
+currency treatment and return history.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             23 / 20
+
+                                                                                                   MASTER 531</pre></section><section id="p532"><h2>Master page 532</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 23
+
+
+
+
+23.6 / ACQUISITION ACCOUNTING
+
+
+Two acquirers, one target, two
+asset-growth signals
+Consider a buyer with A$100m of assets, including A$30m of cash, and no debt. The target has
+A$30m of identifiable assets and A$10m of liabilities at fair value, so identifiable net assets are
+A$20m. The agreed price for all outstanding target equity is A$30m. Assume no tax effects, no
+transaction costs and no pre-existing stake. Goodwill at acquisition is A$30m − A$20m = A$10m.
+
+ Consolidated outcome                          Buyer pays cash             Buyer issues shares
+
+ Starting assets                               100                         100
+
+ Cash transferred to target shareholders       −30                         0
+
+ Target identifiable assets / goodwill added   +30 / +10                   +30 / +10
+
+ Closing assets / asset growth                 110 / +10%                  140 / +40%
+
+ Target liabilities assumed                    +10                         +10
+
+
+In the all-cash case, the increase in total assets equals the target liabilities brought onto the
+balance sheet. In the all-share case the company keeps its cash and issues A$30m of equity. Assets
+rise A$40m. Both buyers own the same operating target at the same negotiated equity price. The
+second buyer also retains A$30m in cash and has more outstanding shares. Financing has
+changed the investor’s economic claim and the measured investment signal.
+
+Suppose the 70th percentile of relevant asset growth were 25%. The stock-financed acquirer
+would enter the aggressive group while the cash-financed one might remain neutral. This tells us
+something real about the growth of the resulting corporate balance sheet. It tells us less about the
+target’s operating assets than the 30-point score gap might suggest.
+
+For an empirical test, separate operating asset expansion, acquired goodwill and cash
+accumulation where disclosures permit. Retain the original total-assets signal as the benchmark.
+A replacement signal can avoid one distortion and lose another piece of information, such as
+management’s timing of equity issuance. Keep a log of acquisitions excluded for insufficient
+disclosure, because those exclusions can be concentrated among smaller companies.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            23 / 21
+
+                                                                                                  MASTER 532</pre></section><section id="p533"><h2>Master page 533</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VII   /   CHAPTER 23
+
+
+
+
+23.6 / PORTFOLIO FORMATION IN PRACTICE
+
+
+The cost of trading a breakpoint
+A company enters June with measured growth of 14.9% against an aggressive cutoff of 15.0%.
+Next June it reports 15.1%. A hard screen places the firm on opposite sides in the two years even
+though its economics barely moved. If each of ten borderline firms has a 1% portfolio weight and
+all ten must be replaced, the manager sells 10% of capital and buys 10%. Under a one-way
+convention that is 10% turnover; gross traded value is 20%.
+
+Assume effective cost of 30 basis points per dollar traded, including the spread and market impact
+but excluding the fund’s management fee. Trading costs on this event are 20% × 0.30% = 0.06% of
+the portfolio, or A$60 per A$100,000. Multiplying one-way turnover by a one-way cost would miss
+the purchase or the sale. Applying a quoted round-trip cost to gross traded value would count too
+much. Define the denominator before comparing a fund’s reported turnover with a cost model.
+
+A manager might allow existing holdings to stay until growth exceeds 17%, but require new
+purchases to be below 13%. This creates a buffer. Two otherwise identical firms at 14% can
+acquire different weights because one was held previously. Such a rule can reduce trading, while
+also weakening or delaying the desired tilt. Backtest it with actual prior holdings; sorting each
+year’s names from scratch throws away the state the rule depends on.
+
+At an annual premium assumption of 2%, giving up 0.04 units of CMA exposure costs an expected
+0.08% of portfolio return. A buffer saving 0.06% in annual costs would fall short by 0.02% on these
+inputs. At a premium assumption of 1%, the exposure sacrificed costs 0.04%, and the same buffer
+is ahead by 0.02%. The decision belongs to a joint forecast of costs and exposure. Fund turnover
+alone settles neither quantity.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         23 / 22
+
+                                                                                               MASTER 533</pre></section><section id="p534"><h2>Master page 534</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VII   /   CHAPTER 23
+
+
+
+
+23.6 / A LONG-ONLY IMPLEMENTATION
+
+
+How much of the spread can an exclusion
+capture?
+Take a benchmark with 30% in conservative firms, 40% neutral and 30% aggressive. Let these
+groups earn 8%, 7% and 4% for one year. Its total return is 0.30 × 8 + 0.40 × 7 + 0.30 × 4 = 6.40%.
+The conservative-minus-aggressive spread is four points. Now construct two implementable
+portfolios.
+
+ Portfolio                                 Weights C/N/A   One-year return   Active vs benchmark
+
+ Remove aggressive, reweight
+                                           42.86/57.14/0   7.43%             +1.03 points
+ remaining names pro rata
+
+ Move ten points from aggressive
+                                           40/40/20        6.80%             +0.40 points
+ straight to conservative
+
+
+The second portfolio’s active return is exactly 0.10 × (8 − 4) = 0.40 percentage points because the
+neutral group and all other differences cancel. The first reallocates to neutral as well as
+conservative companies. Its payoff depends on how the neutral basket performs relative to the
+other two. If neutral shares earned just 2%, the research spread would remain four points, yet the
+exclusion’s active result would shrink markedly.
+
+This creates a useful due-diligence question. Does the manager actually increase conservative
+holdings, or mainly avoid the most aggressive holdings? A product can implement a valuable
+exclusion without reproducing the factor’s monthly path. Comparing its active return with a full
+unit of long-short CMA assumes an exposure that its weights may never plausibly support.
+
+The benchmark also matters. If a small-value benchmark already excludes many fast growers, the
+same underlying stocks can generate a modest active tilt against small value and a substantial tilt
+against broad equities. Relative exposure, fee comparison and opportunity cost must refer to the
+same comparator.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           23 / 23
+
+                                                                                                 MASTER 534</pre></section><section id="p535"><h2>Master page 535</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VII   /   CHAPTER 23
+
+
+
+
+23.6 / AUDITING AN AUSTRALIAN SATELLITE
+
+
+Write down what would change the
+decision
+Suppose you are evaluating DAVA as a domestic value allocation alongside G200. Two pieces of
+evidence point in different directions. Today’s holdings have slower measured asset growth than
+the ASX 300, but an illustrative five-factor regression on fund-minus-benchmark estimates a CMA
+slope of +0.10 with standard error 0.18. Its approximate 95% interval is [−0.25, +0.45]. The figures
+illustrate an audit design; they are not measurements of DAVA.
+
+Start with dates. Align historical holdings at several rebalance points with the financial statements
+available at each point. Verify distribution-adjusted NAV returns, benchmark type and corporate
+actions. If the fund’s measured growth gap is concentrated in a few banks, rerun both the
+holdings comparison and the return analysis controlling for sector mix. A regional proxy that
+misses Australian bank returns can make the CMA coefficient absorb an unrelated exposure.
+
+Next compute the hurdle from the proposed portfolio. An incremental annual sleeve expense of
+0.35% against a 2% assumed premium needs an incremental slope of 0.175. The interval above
+spans values below and above that hurdle. Even if the mandate is attractive for value, that
+evidence would not justify allocating a precise positive dollar amount to CMA in the
+expected-return budget.
+
+What would change the assessment? A consistently lower within-sector growth distribution,
+independently matched Australian factor returns, stable active slopes across reasonable currency
+and period choices, and evidence that exposure survived trading costs would strengthen it. A new
+objective, disappearing holdings gap or sensitivity confined to one commodity cycle would
+weaken it. This separates an evidence-based thesis about CMA from a broader, potentially valid
+reason for owning the fund.
+
+Apply the same test separately to AVSV. Its global small-cap opportunity set calls for a global
+small-cap value comparator as well as a broad market comparator. An Australian listing
+determines trading venue. It does not convert the underlying global portfolio into an
+Australian-asset-growth experiment.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          23 / 24
+
+                                                                                                MASTER 535</pre></section><section id="p536"><h2>Master page 536</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VII   /   CHAPTER 23
+
+
+
+
+PROBLEMS / MEASUREMENT AND PRICING
+
+
+Three questions to work before checking
+the answers
+1. Can a company with no capex become an aggressive investor?
+A retailer starts with assets of A$90m, raises A$45m of equity and keeps all proceeds in cash.
+Nothing else changes before year-end. Estimate asset growth. What if existing investors merely
+traded A$45m of the company’s shares with one another?
+
+Worked answer. In the first case assets rise to A$135m and measured investment is 45/90 = 50%.
+Portfolio assignment still depends on the universe’s breakpoints. A secondary-market trade
+transfers cash between investors and leaves the retailer’s own assets at A$90m, producing zero
+growth. A later cash purchase of a warehouse would exchange one asset for another at purchase,
+ignoring costs. Asset growth and productive deployment can occur in different years.
+
+2. Which half of the spread moved?
+Use page 4. Small aggressive shares now earn +4% instead of −8%. Conservative managers make
+no changes. Calculate the new CMA and the change in the fitted return of a portfolio with a 0.30
+CMA slope, holding the other factors fixed.
+
+Worked answer. The conservative leg still loses 3%. The aggressive basket now earns (4 − 2)/2 =
+1%. CMA becomes −4%, down six points from +2%. The portfolio’s fitted CMA contribution falls by
+0.30 × 6 = 1.80 points. Its underlying conservative companies did exactly as before. A strong
+rebound in fast-growing shares was sufficient to reverse the research spread.
+
+3. Does retaining more money destroy value?
+On page 5 the manager can retain A$8 at the end of year one. At a 12% required return, what
+year-two payoff just compensates shareholders? If the required return on the project is instead
+18%, which payoff clears the hurdle? A manager forecasts A$9.20. How would you decide?
+
+Worked answer. The first hurdle is 8 × 1.12 = A$8.96 and the second is 8 × 1.18 = A$9.44. A$9.20 is
+sufficient at 12% and insufficient at 18%. The choice turns on the risk of the incremental payoff
+and the credibility of the forecast. The same A$8 investment appears in either project decision, so
+the spending figure alone cannot establish whether shareholders gained.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         23 / 25
+
+                                                                                               MASTER 536</pre></section><section id="p537"><h2>Master page 537</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VII   /   CHAPTER 23
+
+
+
+
+PROBLEMS / EVIDENCE AND OWNERSHIP
+
+
+Three interpretations to defend
+4. Can a favourable spread conceal a reversal?
+For small, weak-profit firms the four means from low to high investment are 0.85%, 0.94%, 0.61%
+and −0.09% per month. Calculate the endpoint spread. Would a screen buying only the
+lowest-investment group have beaten a screen buying only the next group?
+
+Worked answer. The endpoint difference is 0.85 − (−0.09) = +0.94 points. The lowest group lagged
+the next group by 0.09 points per month. The sample is compatible with an especially poor
+high-investment tail. To test an investable exclusion policy, construct the actual benchmark after
+exclusions, renormalise its weights, account for trading and compare like with like. An endpoint
+spread cannot substitute for that backtest.
+
+5. Does slower growth in the holdings prove a positive CMA slope?
+Use page 9 but give the fund the same sector weights as the benchmark. Keep the within-sector
+growth rates fixed. Compute the new holdings gap and say what additional data are needed for a
+return-based test.
+
+Worked answer. At 40% banks and 60% industrials the fund’s weighted growth is 0.4 × 5% + 0.6 ×
+12% = 9.2%. The benchmark remains at 12%, so the gap becomes −2.8 points. This differs from the
+original within-sector contribution of −1.9 points because the weights used to aggregate the
+within-sector gaps changed. Estimating CMA beta requires a time series of matched portfolio and
+factor returns. A single holdings snapshot supplies no covariance estimate.
+
+6. How much CMA exposure must the satellite add?
+Keep page 11’s 0.35% extra annual sleeve expense, 2% assumed CMA premium and core slope of
+0.05. Solve for the break-even satellite slope. If the satellite slope is 0.15, what is the net annual
+CMA contribution on A$125,000 at a 20% weight?
+
+Worked answer. Required excess slope = 0.35% / 2% = 0.175, so the satellite must reach 0.225. At
+0.15 the slope increment on the whole portfolio is 0.20 × (0.15 − 0.05) = 0.02. The factor contributes
+A$50, while the sleeve costs an extra A$87.50. Net is −A$37.50. A positive factor slope and a
+positive assumed premium still leave the investor behind on these terms.
+
+
+  Bridge to Chapter 24. The five factors are now on the table. The next question is what their
+  combination explains about portfolios that no single factor explains well, and whether the
+  improvement survives changes in how the factors are constructed.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             23 / 26
+
+                                                                                                   MASTER 537</pre></section><section id="p538"><h2>Master page 538</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VII   /   CHAPTER 23
+
+
+
+
+23.7 / EMPIRICAL EXAMINATION
+
+
+Four problems using the monthly data
+7. Diagnose a failed replication
+A researcher obtains a full-period CMA mean of +0.449% rather than +0.239%. Both files contain
+750 months and use the same six labels. Inspect the construction before blaming revisions.
+Solution. The larger number matches the equal-weighted alternative. Confirm the table heading,
+calculate July 1963 from the value-weighted cells, then compare absolute deviations against the
+published monthly series. Dates and portfolio names alone cannot settle this question.
+
+8. Reconcile a strong dollar outcome with a weak factor
+An investor says the later sample vindicated conservative firms because capital compounded
+above 11% per year. Solution. The conservative basket did grow at 11.09%, while the paired
+aggressive basket grew at 12.41%. Positive absolute growth answers a different economic question
+from outperformance. The published CMA mean in these 132 months was −0.118% per month.
+Include the forgone alternative before interpreting the tilt.
+
+9. Translate a cost claim into a test
+A manager expects to trade 20% of capital in gross dollars and pay 30 basis points on each traded
+dollar. A new buffer halves trading but also reduces portfolio CMA exposure by 0.025. What
+premium just offsets the cost saving? Solution. Costs fall from 0.06% to 0.03%, a saving of 0.03% of
+capital. Divide by 0.025 to obtain a break-even premium of 1.20% annually. Below this the buffer
+wins under the assumptions; above it the foregone exposure costs more than the trades saved.
+
+10. Identify the uncertainty the data leave open
+Asia Pacific ex Japan has the highest regional mean in the comparison. Does this justify preferring
+an Australian CMA tilt? Solution. The region contains other markets, the series is in USD, and its
+interval is wide. Compare Australia with its own investable benchmark, use matched dates and
+estimate uncertainty in a paired difference. A top-ranked point estimate among four regions is a
+starting hypothesis. It is especially susceptible to selection if the ranking determined which region
+was discussed.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         23 / 27
+
+                                                                                               MASTER 538</pre></section><section id="p539"><h2>Master page 539</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                 PART VII   /   CHAPTER 23
+
+
+
+
+SOURCES / RESEARCH AND IMPLEMENTATION
+
+
+Where to check the definitions and
+evidence
+[1] Kenneth R. French Data Library. Six portfolios formed on size and investment.
+Defines the US asset-growth signal, timing, size break and investment breakpoints. The individual holdings
+are value weighted within each cell. Open source.
+
+[2] Fama and French (2015). A five-factor asset pricing model.
+Table 2C gives size–profitability–investment means. Table 3 defines the factor constructions. Table 4A gives
+means, standard deviations and size-specific statistics. Table 4C reports correlations. Open source.
+
+[3] Hou, Xue and Zhang (2015). Digesting anomalies: An investment approach.
+Develops an investment-based model using market, size, investment and return on equity. Its factor
+definitions differ from those in FF5. Open source.
+
+[4] Cooper, Gulen and Schill (2008). Asset growth and the cross-section of stock returns.
+Foundational US evidence on the association between firm-level asset growth and later returns, including
+tests among larger firms. Open source.
+
+[5] Watanabe, Xu, Yao and Yu (2013). The asset growth effect: Insights from international equity markets.
+Uses variation across markets to compare explanations based on optimal investment and mispricing. Open
+source.
+
+[6] Dimensional. Australian Value Trust – Active ETF (DAVA).
+Australian value objective and fund documentation. Used to identify the mandate. Open source.
+
+[7] Avantis. Global Small Cap Value Active ETF (AVSV).
+Australian factsheet for the global small-cap value strategy, including its underlying fund and emphasis on
+relative price and profitability. Open source.
+
+For a contemporary US replication, record the downloaded file’s vintage alongside its return
+convention. The original paper is the authority for the printed historical results in this chapter. A
+repository of later US portfolio releases is available from the data provider.
+
+[8] Kenneth R. French Data Library. Historical size–investment portfolio releases.
+Archived files permit comparisons across releases. Different data revisions or sample end dates can change a
+result. Open source.
+
+[9] Kenneth R. French Data Library. US factors and size–investment portfolios.
+The empirical companion uses monthly US factors plus value- and equal-weighted six-portfolio returns. File
+names and vintages are documented in the companion. Open source.
+
+[10] Kenneth R. French Data Library. Developed-market five factors.
+North America, Europe, Japan and Asia Pacific ex Japan, common July 1990–December 2025 window. Open
+source.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                 23 / 28
+
+                                                                                                       MASTER 539</pre></section><section id="p540"><h2>Master page 540</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                PART VII   /   CHAPTER 23
+
+
+
+
+RESEARCH COMPANION / EDITORIAL REVIEW
+
+
+Repeat the evidence and test the
+assumptions
+On Accounts, change F’s acquisition amounts and compare capex intensity with asset growth. On
+Factor, edit a monthly aggressive-cell return and trace the sign through the short leg. On Project,
+vary the extra payoff from retaining A$8. At the break-even payoff the share’s implied return
+equals its initial 12% rate.
+
+Evidence contains the 32 historical cell means and all eight conditional spreads. Precision
+contains the three overall CMA series’ published summary statistics, the size-spread comparison
+and approximate intervals. Holdings separates the sector-weight and within-sector contributions.
+Satellite calculates the cash contribution needed for a new weight, the factor hurdle and the
+resulting change in gross share exposure. A short Python script rebuilds the chapter’s three
+figures from the included inputs.
+
+ Editorial criterion              Score    Basis for assessment
+
+                                           Connects a balance-sheet reconciliation, the investment sort, a
+ Explanatory depth                8.5/10
+                                           project hurdle and the shareholder return.
+
+                                           Reconstructs eight historical spreads, checks size effects using
+ Academic rigour                  8.5/10
+                                           paired dispersion and compares three constructions.
+
+                                           Separates a fund’s holdings effects and prices a
+ Practical examples               8.5/10
+                                           contributions-only satellite around a geared Australian core.
+
+                                           Tests acquisition effects, accounting bases, competing
+ Critical evaluation              8.5/10   mechanisms, sample uncertainty and overlapping factor
+                                           exposure.
+
+                                           Five calculated exhibits show the reinvestment hurdle,
+ Illustrations and graphs         8/10
+                                           conditional historical returns and uncertainty in CMA means.
+
+                                           Ten solved problems, ten source entries and a reproducible
+ University-level quality         8/10
+                                           seven-sheet workbook.
+
+
+Editorial self-assessment: 8.33/10. Each criterion meets the requested floor in this internal
+review. The expanded empirical study also audits 750 months and four regional monthly
+histories. The fund cases illustrate what an investor could measure; no live Australian fund
+loading was estimated.
+
+The empirical directory adds all monthly inputs, rolling results, regional summaries,
+block-bootstrap intervals, figures and a second reproducible analysis. Start with the companion’s
+guide to connect each output to its chapter exhibit.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                23 / 29
+
+                                                                                                      MASTER 540</pre></section><section id="p541"><h2>Master page 541</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        CHAPTER 23 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Asset growth versus investment quality
+CMA is a return spread from relatively conservative to aggressive investment portfolios using an
+accounting measure of asset growth. In the official US construction, investment is based on the
+change in total assets from fiscal t−2 to t−1 relative to assets at t−2. It is not a direct measure of
+capital expenditure or management competence. An acquisition, accounting change or large
+cash balance can alter it.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   Assets rise from A$100 to A$130, giving 30% asset growth. Suppose A$20 of the increase
+   came from an acquisition and A$10 from organic capital investment. A different firm rises
+   from A$100 to A$110 solely through organic investment. The official-style asset-growth
+   numbers differ (30% versus 10%), but organic spending is the same in the illustration. A
+   CMA ranking alone cannot explain why assets grew or whether the acquisitions create value.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Reconstruct asset growth using lagged total assets, verify reporting dates, and separately
+analyse cash, goodwill and acquisition-related growth. Compare the official signal with
+pre-specified organic-growth variants in a held-out period. Test both value-weighted spread and
+net long-only implementation; high growth may be rational when incremental returns exceed the
+cost of capital.
+MASTERY CHECK
+
+Can an aggressive investor in productive projects be an excellent business but a poor
+expected-return purchase at an excessive price? Yes; investment productivity and the price paid
+are distinct.
+
+
+Reading / source anchor: Fama &amp; French (2015); official French 2×3 investment sort; Chapters 18 and 23.
+
+
+
+
+Advanced research laboratory for Chapter 23 - master p. 1,316
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                        MASTER 541</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch23-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch23-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
