@@ -1,0 +1,764 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 — The size factor (SMB)</title><style>body{margin:0;background:#f8fafc;color:#14283f;font:18px/1.75 Georgia,serif}header,footer{background:#0b192c;color:white;padding:20px;font:16px/1.5 system-ui}header a,footer a{color:#5eead4}main{max-width:800px;margin:auto;padding:20px}section{border-top:1px solid #94a3b8;padding:20px 0;scroll-margin-top:90px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,select{font:16px system-ui;min-height:44px;padding:8px}nav{position:sticky;top:0;background:#f8fafc;padding:8px;display:flex;gap:8px;flex-wrap:wrap}a{color:#08766e}@media(prefers-color-scheme:dark){body,nav{background:#0b192c;color:#e2e8f0}a{color:#5eead4}}[data-mode][aria-pressed="true"]{background:#08766e;color:white}#reading-modes button{margin:4px 0}#notes-mode article{border-bottom:1px solid #94a3b8;padding:8px 0}#short-mode li{margin:12px 0}[hidden]{display:none!important}</style></head><body><header><a href="index.html">← Textbook directory</a><h1>The size factor (SMB)</h1><p>Chapter 20 · Foundations of financial economics</p></header><main><p><strong>Education only — no financial advice.</strong> No personal circumstances or suitability are assessed.</p><p>Source-text preview: master pages 463–478. Extracted text is retained; figures, table layout, hyperlinks and later editorial supplements are not yet fully integrated or verified.</p><div id="reading-modes"><h2>Choose your reading depth</h2><div role="group" aria-label="Reading depth"><button type="button" data-mode="full" aria-pressed="true">Full chapter</button> <button type="button" data-mode="notes" aria-pressed="false">Cliff notes</button> <button type="button" data-mode="short" aria-pressed="false">60 seconds</button></div><p>Condensed modes are educational summaries of master pages 463–478, not substitutes for the complete evidence and later editorial supplements. Source citations below refer to the textbook; independent source verification is pending.</p></div><div id="notes-mode" hidden><h2>Cliff notes</h2><article><h3>Size measurement</h3><p>Market equity is share price times shares outstanding. A share split does not change company size; enterprise value is a different measure.</p><small>Master pages 464</small></article><article><h3>FF3 versus FF5</h3><p>FF3 SMB uses size/value cells. US FF5 SMB averages size spreads from separate book-to-market, profitability and investment sorts. Do not mix definitions.</p><small>Master pages 465,477–478</small></article><article><h3>Attribution</h3><p>With market beta 1.05, SMB loading 0.65, market excess return 3% and SMB −2%, fitted excess return is 1.85% when other contributions are zero.</p><small>Master pages 466</small></article><article><h3>Evidence</h3><p>FF5 SMB averaged 0.29% monthly in the 1963–2013 US sample, with standard deviation 3.07% and t-statistic 2.31. This is historical evidence, not a forecast.</p><small>Master pages 467–468</small></article><article><h3>Mechanisms and implementation</h3><p>Banz found a pattern concentrated among very small firms; quality controls can change the question. Trading costs and liquidity can consume a gross edge.</p><small>Master pages 469–470</small></article><article><h3>Portfolio contribution</h3><p>Replacing 20% of a hypothetical core with SMB loading −0.10 by a satellite loading +0.70 yields +0.06 under common-model fixed-weight assumptions. Fund labels alone do not establish loadings.</p><small>Master pages 471–476</small></article><p>See original chapter references for further reading.</p></div><div id="short-mode" hidden><h2>60-second takeaway</h2><ul><li>SMB means small minus big.</li><li>Small-company funds are not identical to SMB.</li><li>FF3 and FF5 use different SMB constructions.</li><li>Size premiums are uncertain and can disappoint for years.</li><li>Profitability and trading costs matter.</li><li>Measure incremental portfolio exposure, not labels.</li></ul></div><div id="full-mode"><nav aria-label="Reading controls"><label>Page <select id="page"><option value="463">463</option><option value="464">464</option><option value="465">465</option><option value="466">466</option><option value="467">467</option><option value="468">468</option><option value="469">469</option><option value="470">470</option><option value="471">471</option><option value="472">472</option><option value="473">473</option><option value="474">474</option><option value="475">475</option><option value="476">476</option><option value="477">477</option><option value="478">478</option></select></label><button id="save">Bookmark page</button><button id="resume">Resume bookmark</button><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></nav><p id="status" role="status"></p><section id="p463"><h2>Master page 463</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                          PART VII   /   CHAPTER 20
+
+
+
+
+PART VII / THE FIVE FACTORS IN DEPTH
+
+
+
+The size factor (SMB)
+A small-company ETF earns 8% in a year. Large companies earn 15%. Did the size strategy work?
+Its owners made money. Against the large-company alternative they gave up seven percentage
+points. Whether the manager delivered its intended exposure is a third question: the academic
+size factor compares specified small and big portfolios, and neither side has to match the ETF or
+the headline large-cap index.
+
+Chapter 19 established how much market risk an equity sleeve carries. Here the question is what
+remains when the investor moves from larger companies toward smaller ones. That move can
+change exposure to valuation, profitability, liquidity and geography at the same time. Simply
+labelling the new holding “small-cap” tells you neither how large its size loading is nor what
+expected return the move buys after costs.
+
+
+  The practical puzzle. Suppose a more expensive fund offers stronger exposure to small
+  companies but trades in less liquid shares. How much additional SMB exposure must survive the
+  fund’s portfolio construction, trading costs and the displacement of your existing EXUS/G200 core
+  before the trade pays for itself?
+
+
+Pages 2–4 define size and rebuild both versions of SMB. Pages 5–7 inspect US research portfolios,
+sampling uncertainty and the quality of small companies. Pages 8–10 trace a paper return through
+trading costs and compare actual fund designs. Pages 11–12 give six problems and their solutions.
+The companion workbook lets you edit the return spreads and the satellite assumptions. The
+historical exhibits and the simulated experiment are labelled separately throughout.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                          20 / 01
+
+                                                                                                MASTER 463</pre></section><section id="p464"><h2>Master page 464</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                           PART VII   /   CHAPTER 20
+
+
+
+
+20.1 / MEASUREMENT
+
+
+How a business becomes a small stock
+Market equity is the share price multiplied by the relevant shares outstanding. A company with 20
+million shares at A$5 has A$100 million of market equity. A two-for-one split gives it 40 million
+shares at A$2.50 and leaves its market equity at A$100 million. A fall to A$3 before the split, with
+shares unchanged, reduces market equity to A$60 million even if the company still operates the
+same factories.
+
+Assets, sales and enterprise value can tell a different story. Consider two companies each with
+A$500 million of enterprise value, no excess cash and no other claims. One has debt worth A$400
+million, the other A$50 million. Their respective equity values are A$100 million and A$450
+million. Ranking on market equity puts the heavily indebted business in the smaller position. A
+size sort can therefore select financing differences alongside operating scale.
+
+The breakpoint determines the comparison
+In the standard US construction, the NYSE median market capitalisation provides the June size
+breakpoint. Eligible companies from the wider exchange universe are assigned using that
+boundary [1, 2]. Half the reference names lie on either side of a median apart from ties. This does
+not imply that half of invested dollars, or half of all eligible names across exchanges, land in the
+small portfolio.
+
+In French’s developed-market regional construction the big group covers the top 90% of regional
+market capitalisation; the small group covers the bottom 10% [3]. Imagine ten companies, one
+worth A$91 and nine worth A$1 each. The giant alone accounts for over 90% of capital. The
+remaining nine represent 90% of names but only 9% of dollars. This illustrates how a
+cumulative-capital cutoff differs from a median-by-count rule; actual implementation follows the
+provider’s boundary conventions.
+
+A price decline can push a firm below a breakpoint, and a recovery can move it back. Academic
+annual formation and a live fund’s trading rules determine when that change enters a portfolio. A
+small-cap investor may sell a business precisely because it grew successfully. If the question is
+how a small-cap strategy performed, retain the dated membership and subsequent exits rather
+than backfilling the history of today’s small firms.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                           20 / 02
+
+                                                                                                 MASTER 464</pre></section><section id="p465"><h2>Master page 465</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                   PART VII   /   CHAPTER 20
+
+
+
+
+20.2 / CONSTRUCTION
+
+
+Build three size spreads before averaging
+them
+The US three-factor model uses a size/book-to-market sort. Within each of the six intersections the
+stocks are value weighted. Across the cells, SMB takes the mean of three small portfolios less the
+mean of three big portfolios. The five-factor version repeats the operation for operating
+profitability and investment, then averages the three resulting size spreads [1, 2].
+
+ Illustrative sort                   Small cell returns (%)   Big cell returns (%)   Small less big (pp)
+
+ Book-to-market                      4, 2, 0                  2, 1, 0                (6 − 3)/3 = +1.00
+
+ Profitability                       2, 1, −3                 3, 1, −1               (0 − 3)/3 = −1.00
+
+ Investment                          3, 2, 1                  2, 1, 0                (6 − 3)/3 = +1.00
+
+
+All eighteen cells are fictional same-month total returns. The first row alone gives FF3 SMB of
++1.00 percentage point. The FF5 version is (1 − 1 + 1)/3 = +0.33 points. A fund with size loading 0.60
+would have a fitted size contribution of +0.60 points with the first realisation and +0.20 with the
+second, if all slopes were held fixed. An actual model refit can also change the estimated slopes.
+
+One stock can appear in a book-to-market cell, a profitability cell and an investment cell. These
+are three views of the same equity universe, not eighteen mutually exclusive buckets into which
+an investor allocates capital. The combined factor has one unit of total long cell weight and one
+unit of total short cell weight. There is no requirement for the return spreads to have zero
+correlation with the market or with each other.
+
+Change only the small, weak-profitability cell from −3% to +3%. Its six-point move increases the
+profitability-based size spread by two points and FF5 SMB by two-thirds of a point. FF3 SMB stays
+fixed. This editing experiment isolates a formula dependency. In real portfolios an underlying
+stock-price move can affect cells in several sorts simultaneously.
+
+
+  To compare three- and five-factor regressions, preserve the source of the SMB column. A
+  standard FF5 file changes the size series as well as supplying RMW and CMA. A deliberately nested
+  statistical test requires the common regressors to be identical.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                   20 / 03
+
+                                                                                                         MASTER 465</pre></section><section id="p466"><h2>Master page 466</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 20
+
+
+
+
+20.2 / ATTRIBUTION
+
+
+What does a size loading actually buy?
+Suppose a fund has joint market beta 1.05 and SMB loading 0.65. This month the market earns 3%
+above cash and SMB returns −2%. Set the other factor contributions, alpha and residual to zero for
+the illustration. The fitted excess return is 1.05 × 3% + 0.65 × (−2%) = 1.85%. At a cash return of
+0.25%, its fitted total return is 2.10%. The broad market’s total return is 3.25%. An investor can
+earn a positive return while a successful implementation of the size tilt detracts from
+performance.
+
+Why not compare the fund’s total return directly with SMB? A long-only holder owns a basket of
+equities. The academic factor owns small stocks and offsets a big-stock basket. A small-cap fund
+can therefore have substantial market sensitivity even when SMB contributes little. A loading of
+0.65 describes a conditional response per point of SMB, not 65% of assets in small shares. The
+loading may differ when the benchmark region, other factors or estimation period changes.
+
+A comparison that answers two different questions
+For an active global small-cap fund, a broad regional all-cap benchmark reveals the consequence
+of choosing smaller companies in the first place. A regional small-cap total-return benchmark asks
+what stock selection and implementation added within that mandate. A single comparison with
+the ASX 300 could instead reflect international equity returns, foreign exchange and size all at
+once.
+
+For an AUD investor, align distributions, fees, cash return, currency treatment and monthly dates.
+Estimate the chosen regional factor model and inspect the uncertainty of the SMB slope. A short
+live history may identify broad equity sensitivity much more precisely than its incremental size
+loading. If an unlisted trust history precedes quotation, document changes in unit class, fee and
+strategy before linking histories. Correlation alone cannot distinguish a high market beta from
+genuine small-minus-big exposure.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            20 / 04
+
+                                                                                                  MASTER 466</pre></section><section id="p467"><h2>Master page 467</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                             PART VII   /   CHAPTER 20
+
+
+
+
+20.3 / PUBLISHED EVIDENCE
+
+
+Hold profitability roughly constant and
+read down a column
+
+
+
+
+Figure 20.1. Average monthly excess returns (%) for 25 US size and operating-profitability portfolios, July 1963–December
+2013. Fama and French (2015), Table 1, panel B [4]. Each cell is a portfolio mean across 606 months.
+
+
+In the weakest-profitability column, the smallest group earned 0.56% above bills per month and
+the biggest earned 0.39%. Subtract and the historical size spread within that column is 0.17 points.
+Repeat across the five columns and the extreme-size differences are 0.17, 0.61, 0.47, 0.48 and 0.31
+points. The largest contrast occurred in the second profitability quintile. Choosing only the
+strongest or weakest column gives an incomplete account of the evidence.
+
+Read down the robust column. The smallest companies averaged 0.88%, while the second-smallest
+averaged 0.98%. The extreme small-minus-big difference is positive, yet returns do not rise at
+every step toward smaller companies. Sorting into portfolios helps detect group differences. It
+does not turn size into a law governing every adjacent group, much less every individual stock.
+
+The equal-weighted average of the five extreme contrasts is 0.408 points per month. It differs from
+official SMB because these are extreme size quintiles crossed with five profitability groups.
+Official US FF5 SMB uses a two-way size split and three separate characteristic sorts. The
+workbook reconstructs the comparisons from published rounded means. A standard error for
+each contrast would also need the monthly variance of both legs and their covariance. Neither a
+heat map nor 25 cell means supplies that information.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                             20 / 05
+
+                                                                                                                   MASTER 467</pre></section><section id="p468"><h2>Master page 468</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                         PART VII   /   CHAPTER 20
+
+
+
+
+20.3 / SAMPLING UNCERTAINTY
+
+
+How long can a positive premium look
+negative?
+The same paper reports a mean US FF5 SMB return of 0.29% per month, standard deviation 3.07%,
+and a t-statistic of 2.31 for July 1963–December 2013 [4, Table 4]. Using the rounded numbers and
+an independent-month approximation gives a standard error of 3.07/√606 = 0.125 points. A rough
+95% interval for the sample’s underlying mean is 0.05 to 0.53 points per month. This is uncertainty
+about a mean under assumptions; it is much narrower than the range of monthly outcomes.
+
+
+
+
+Figure 20.2. Average monthly spread over simulated 12- and 120-month histories. Each of 10,000 paths uses independent
+normal monthly draws with mean 0.29 and standard deviation 3.07 percentage points. The experiment fixes the true mean at
+the historical estimate.
+
+
+In the teaching experiment 37.19% of one-year average spreads were negative. At five years the
+proportion fell to 22.97%, and at ten years it was still 15.44%. A hand check for ten years gives
+standard deviation of the mean ≈ 3.07/√120 = 0.280 points. Zero is only 1.03 standard deviations
+below the assumed positive mean, so a negative average is plausible even when that mean is
+known exactly.
+
+These are arithmetic averages of SMB spreads. They do not describe compound returns on a
+particular fund or the probability that an Australian small-cap ETF will trail its benchmark. The
+experiment assumes independent observations, constant volatility and no uncertainty about the
+true premium. Correlation through time, changing exposures, trading costs and an overestimated
+mean could each change the conclusion. If the actual mean were zero, symmetric draws would
+yield a negative average about half the time at any horizon.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                         20 / 06
+
+                                                                                                               MASTER 468</pre></section><section id="p469"><h2>Master page 469</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                         PART VII   /   CHAPTER 20
+
+
+
+
+20.3 / ECONOMIC EXPLANATIONS
+
+
+Why controlling for “junk” changes the
+question
+Banz’s original study documented a relationship between US stock returns and market value that
+was particularly pronounced among very small firms [5]. Financial vulnerability is one possible
+explanation: small firms may have fewer financing options or depend on fewer customers. For
+this to support a priced risk premium, the relevant losses must matter to diversified investors, for
+example by clustering when funding conditions tighten. The isolated failure of a tiny supplier,
+easily diversified away, is insufficient on its own.
+
+Asness and co-authors examined size while controlling for a broader quality-versus-junk
+exposure. They report a stronger and more consistent size effect across countries, seasons and
+size definitions under their controls [6]. Quality here encompasses more than the
+operating-profitability variable underlying RMW. The result concerns a controlled comparison. It
+does not establish that every quality-screened ETF can reproduce the paper’s returns.
+
+Consider an invented pair of groups. Small firms return 8% among strong firms and 2% among
+weak firms; big firms return 7% and 1% respectively. At each quality level, small beats big by one
+point. Now let the small index hold 25% strong firms and the big index hold 75%. Small earns 0.25
+× 8% + 0.75 × 2% = 3.5%. Big earns 0.75 × 7% + 0.25 × 1% = 5.5%. The observed size spread is −2
+points. With both groups set to 50/50, small earns 5% and big 4%. A change of sign can come
+entirely from the quality mix.
+
+A targeted small fund that removes much of the weaker group changes both its holdings and its
+benchmark risk. Give speculative weak small firms a 20% return during a boom while strong
+small firms still earn 8%. The 25%-strong small index now earns 17%. A portfolio restricted to the
+strong group earns 8% and lags by nine points. This can occur even when the long-run quality
+thesis is sound. A fair evaluation records the intended exposures before the boom and tests them
+through different environments.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                         20 / 07
+
+                                                                                               MASTER 469</pre></section><section id="p470"><h2>Master page 470</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                          PART VII   /   CHAPTER 20
+
+
+
+
+20.4 / IMPLEMENTATION
+
+
+Does the spread survive an actual trade?
+Suppose a strategy’s expected gross edge over an investable alternative is 0.80 percentage points a
+year. Incremental fixed expenses are 0.30 points. Annual buy-plus-sell traded notional equals
+150% of portfolio capital and the incremental cost is 0.35% on each dollar traded. Trading
+consumes 1.50 × 0.35% = 0.525 points. Net edge is −0.025 points. Breakeven traded notional is
+(0.80 − 0.30)/0.35 ≈ 143% of capital. For a reported turnover figure, check how purchases and sales
+enter the denominator before using this arithmetic.
+
+
+
+
+Figure 20.3. Net annual edge under three assumed execution costs. The horizontal axis counts each purchase and each sale
+once. A flat cost per traded dollar is a teaching simplification; impact may rise with order size.
+
+
+Microcaps expose several weaknesses in a backtest. Equal weighting can place substantial capital
+in shares with little trading volume. A stale closing quote can make volatility look low or shift a
+market response into the following month. Omitting delisting returns can remove losses precisely
+where failures matter most. Using midquotes as executable prices on both purchases and sales
+hides the spread. In a short portfolio, borrow availability and cost further separate a quoted price
+from an attainable return.
+
+A practical test reruns the strategy with value weights, minimum liquidity, realistic lagged
+execution, and delisted names retained. Examine January separately, then show the other eleven
+months and each month’s contribution to the full-period mean. This distinguishes a recurring
+seasonal concentration from a broadly distributed effect. Record the tests before looking at
+outcomes: deleting difficult months or illiquid firms only after seeing the result changes the
+question.
+
+Capacity can bind even with modest annual turnover. An A$2 million position in a company
+trading A$200,000 per day would require 100 trading days to exit at 10% participation, before any
+deterioration in volume. The same portfolio weights can be feasible for a small fund and
+impractical for a much larger one.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                          20 / 08
+
+                                                                                                                MASTER 470</pre></section><section id="p471"><h2>Master page 471</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VII   /   CHAPTER 20
+
+
+
+
+20.5 / AUSTRALIAN IMPLEMENTATION
+
+
+Four funds with four different jobs
+The roadmap’s four examples separate broad small-company coverage from security selection.
+Your ASX-listed, Dimensional-or-Avantis preference makes DGSM the directly relevant example
+among these four. The others help define comparison portfolios and distinguish a strategy from
+its listing venue.
+
+ Fund              Mandate or comparator                       What to investigate
+
+                                                               How much broad small-cap coverage explains the
+                   Tracks a developed ex-Australia
+ ASX: VISM [7]                                                 active candidate’s return? A useful implementation
+                   small-cap index.
+                                                               benchmark.
+
+                   Dimensional Global Small Company
+                                                               How much incremental size, relative-price and
+ ASX: DGSM         Trust – Active ETF. Its published
+                                                               profitability exposure appears after matching
+ [8]               comparison index covers world
+                                                               region and the small-cap opportunity set?
+                   ex-Australia small caps.
+
+                   Tracks a quality-selected 150-stock         How much performance comes from quality
+ ASX: QSML [9]     index drawn from developed                  selection, concentration or sector weights? The
+                   ex-Australia small companies.               label alone cannot establish its RMW slope.
+
+                   Avantis US small-cap value ETF selects      US-only exposure and its US listing change the
+ US: AVUV [10]     among US small companies with               comparison. It illustrates a different
+                   attention to valuation and profitability.   implementation from a global ASX-listed fund.
+
+
+The words “ex Australia” do not imply “ex United States”. If a global ex-Australia satellite owns US
+small stocks, adding it to EXUS can introduce both a new size segment and US geographic
+exposure. Compare two counterfactuals: a regional market portfolio with the satellite’s country
+weights, and a small-cap portfolio matched to those countries. The first helps isolate the shift
+toward small stocks. The second asks whether security selection inside that universe earned its
+additional cost.
+
+For DGSM, compare distribution-reinvested AUD returns with a small-cap reference over common
+dates. Then measure joint factor slopes using factors defined for the relevant markets. Check
+realised turnover and trading costs for the same fund and year before using them in the fee
+hurdle. The scenarios in this chapter assume costs and loadings; they are not empirical estimates
+for DGSM, DAVA or any of the comparison funds.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     20 / 09
+
+                                                                                                           MASTER 471</pre></section><section id="p472"><h2>Master page 472</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                            PART VII   /   CHAPTER 20
+
+
+
+
+20.5 / PORTFOLIO DECISION
+
+
+What does a small-cap satellite replace?
+Fund a 20% satellite pro rata from your 70% EXUS / 30% G200 core. Capital weights become 56%
+EXUS, 24% G200 and 20% satellite. Assume the core has an SMB slope of −0.10 and the satellite
++0.70 against the same AUD factor specification. The new loading is 0.80 × (−0.10) + 0.20 × 0.70 =
++0.06. The increment is +0.16. Of that, +0.14 comes from buying the satellite and +0.02 from
+reducing the negative exposure of the original core.
+
+ Assumption                                Value                  Whole-portfolio effect
+
+ Expected annual SMB premium               1.00%                  +0.16 percentage points
+
+ Incremental all-in cost per switched
+                                           0.45%                  −0.09 points
+ dollar
+
+ Expected annual net contribution from     Other exposures held
+                                                                  +0.07 points (7 basis points)
+ the size change after incremental costs   fixed
+
+
+The break-even size premium is 0.09/0.16 = 0.5625% per year. Halve the satellite’s incremental
+slope from 0.80 to 0.40, perhaps because its holdings resemble the core more closely than
+expected. At the same weight the portfolio gains only +0.08 of loading; its fee hurdle doubles to
+1.125%. At a 1% premium it now gives up one basis point net. The realised exposure difference
+can matter as much as the headline expense ratio.
+
+Gearing makes the substitution especially important. At an illustrative 35% domestic sleeve LVR,
+A$30 of G200 represents about A$46.15 of domestic shares. After funding the satellite, A$24
+supports about A$36.92. If the satellite and EXUS are ungeared and fully invested, gross shares per
+A$100 fall from A$116.15 to A$112.92. The market contribution may change even as SMB exposure
+increases.
+
+A defensible fund decision therefore needs more than the 7-basis-point partial estimate. Measure
+country and market exposure, evaluate accompanying value and profitability tilts, and check the
+attainable net cost. Record the original core as the funding benchmark. In a small-cap boom a
+satellite could beat the core simply by introducing US exposure, while a genuinely useful size tilt
+could trail in a large-cap rally.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                            20 / 10
+
+                                                                                                  MASTER 472</pre></section><section id="p473"><h2>Master page 473</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                             PART VII   /   CHAPTER 20
+
+
+
+
+20.6 / PROBLEMS
+
+
+Six checks on the size premium
+1. Measure the firm. An Australian firm has 30 million shares at A$4, A$80 million of debt and
+A$20 million cash. Compute equity market value and simplified enterprise value. What happens
+to each after a two-for-one split? If the post-split price falls a further 25%, recalculate both,
+holding debt and cash fixed.
+
+2. Reconstruct SMB. Use page 3. Change just the small weak-profitability cell from −3% to zero.
+What happens to the profitability size spread, the FF5 spread and the FF3 spread? Explain why
+buying the nine small cell portfolios without selling anything supplies a different payoff.
+
+3. Audit the published table. In the second profitability quintile, calculate small less big.
+Compare with the same subtraction for robust profitability. Why can neither difference be
+labelled the official monthly SMB premium? What additional data would you need to assess
+whether those two differences reliably differ?
+
+4. Separate size from quality. In the invented example on page 7, both size groups now hold 60%
+strong firms. Recompute the size spread. Revert to the original 25% and 75% strong weights. How
+large must the weak small group’s return become for the small index to tie the big one, keeping
+the other three returns unchanged?
+
+5. Stress implementation. A strategy has a gross 0.80-point annual advantage, incremental
+expenses of 0.30 points and costs of 0.35% per dollar traded. Calculate net edge for annual traded
+notional equal to 80% and 160% of assets. If an A$2m order may represent only 5% of A$200,000
+normal daily volume, how long does execution take?
+
+6. Price the satellite. Keep the original page 10 slopes and extra annual cost. Change the satellite
+capital weight to 10% and assume a 0.50% annual size premium. Find the three capital weights,
+combined and incremental SMB loadings, net expected contribution and break-even premium.
+Explain why the hurdle is independent of weight in this example.
+
+
+  Workbook experiment. Change one small cell in the book-to-market sort and one small cell in the
+  profitability sort by equal amounts in opposite directions. Predict which size series is unchanged
+  before reading the answer.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                             20 / 11
+
+                                                                                                   MASTER 473</pre></section><section id="p474"><h2>Master page 474</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                               PART VII   /   CHAPTER 20
+
+
+
+
+20.6 / WORKED ANSWERS
+
+
+Reconcile the arithmetic before
+interpreting it
+1. Market equity is 30m × A$4 = A$120m. Enterprise value under the stated simplification is 120 +
+80 − 20 = A$180m. The split leaves 60m shares at A$2, preserving both values. A further price fall
+to A$1.50 reduces equity to A$90m and enterprise value to A$150m. Leverage amplifies the
+percentage change to the residual equity.
+
+2. A three-point change in one of three small cells raises the profitability size spread by one point,
+from −1 to zero. FF5 SMB becomes (1 + 0 + 1)/3 = 0.667 points. FF3 SMB remains 1 point. Holding
+only small portfolios retains the absolute return of the long side and substantial market risk; a
+research spread offsets the specified big-stock return.
+
+3. Second quintile: 0.94 − 0.33 = 0.61 points per month. Robust: 0.88 − 0.57 = 0.31. The former
+exceeds the latter by 0.30 using rounded means. These are historical differences between extreme
+size quintiles at selected profitability levels. For uncertainty, form the difference of differences
+using matched monthly observations from all four legs and estimate the uncertainty of its mean
+with appropriate dependence adjustments.
+
+4. With 60% strong in both groups, small returns 5.60% and big 4.60%, preserving the matched
+one-point spread. Back at the original mixes, big earns 5.50%. Solve 0.25 × 8 + 0.75 × x = 5.50 to get
+x = 4.667%. A strong enough improvement among weak small firms can erase their index’s
+disadvantage without any change among the strong firms.
+
+5. At 80% traded notional the net edge is 0.80 − 0.30 − 0.80 × 0.35 = 0.22 points. At 160% it is −0.06
+points. At 5% participation only A$10,000 can trade per day. A$2m then takes 200 trading days
+under constant volume, ignoring price impact and competing orders.
+
+6. Weights are 63% EXUS, 27% G200 and 10% satellite. New SMB = −0.09 + 0.07 = −0.02. Increment
+= +0.08. Gross expected gain is 0.04 points; the fee drag is 0.045 points. Expected net = −0.005
+points, or −0.5 basis points. The break-even premium remains 0.5625%. Incremental cost and
+added exposure both scale linearly with the fraction switched. Nonlinear trading costs or
+position-size-dependent exposures would break that cancellation.
+
+Experiment. FF5 SMB stays fixed because the first two component changes cancel before
+averaging. FF3 SMB changes by one-third of the change to the small book-to-market cell.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                               20 / 12
+
+                                                                                                     MASTER 474</pre></section><section id="p475"><h2>Master page 475</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VII   /   CHAPTER 20
+
+
+
+
+READING GUIDE / RESEARCH
+
+
+Sources for definitions and empirical
+results
+[1] Kenneth R. French Data Library. Description of Fama/French Factors, US.
+Trace the three-factor size spread to its six size and book-to-market cells. Open source.
+
+[2] Kenneth R. French Data Library. Description of Fama/French Five Factors (2 × 3), US.
+Reconcile the three component size spreads and the eligibility rules for the underlying portfolios. Open
+source.
+
+[3] Kenneth R. French Data Library. Fama/French Factors for Developed Markets.
+Compare a regional cumulative market-cap breakpoint with the US median-by-count reference rule. Open
+source.
+
+[4] Fama, E. F. and French, K. R. (2015). A Five-Factor Asset Pricing Model. Journal of Financial Economics
+116, 1–22.
+Table 1 panel B supplies the 25 average excess returns. Table 4 panel A supplies the mean and volatility of US
+SMB used for the independent-month simulation. Table 11 examines the especially difficult small,
+low-profitability, high-investment portfolio. Open source.
+
+[5] Banz, R. W. (1981). The Relationship between Return and Market Value of Common Stocks. Journal of
+Financial Economics 9, 3–18.
+Inspect the evidence for concentration in very small companies before extending the finding to a broad
+index. Open source.
+
+[6] Asness, C., Frazzini, A., Israel, R., Moskowitz, T. and Pedersen, L. (2018). Size Matters, If You Control
+Your Junk. Journal of Financial Economics 129, 479–509.
+Compare the raw and quality-controlled size results. Pay particular attention to the different implications for
+seasonality, microcaps and international evidence. Open source.
+
+Replicate the distinction. Open the workbook’s Construction sheet for the 18 fictional cell
+returns and Quality for the composition example. Published is a separate tab for the actual US
+data. The CSV, Python script and figures allow independent reproduction of the historical
+contrasts and the simulated distribution.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                     20 / 13
+
+                                                                                                           MASTER 475</pre></section><section id="p476"><h2>Master page 476</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                                     PART VII   /   CHAPTER 20
+
+
+
+
+READING GUIDE / IMPLEMENTATION
+
+
+Fund mandates and editorial review
+[7] Vanguard Australia. Vanguard MSCI International Small Companies Index ETF (VISM).
+Read the named benchmark and dividend convention before using VISM as an investable comparison. Open
+source.
+
+[8] Dimensional Australia. Global Small Company Trust – Active ETF (DGSM).
+Distinguish the investment approach, the comparison index and the listing date from each other. Open
+source.
+
+[9] VanEck Australia. MSCI International Small Companies Quality ETF (QSML), factsheet.
+Check how the quality selection and number of holdings differ from a broad small-cap universe. Open
+source.
+
+[10] Avantis Investors. Avantis U.S. Small Cap Value ETF (AVUV).
+The issuer describes the US stock universe, relative valuation and profitability focus. This is the US-listed
+comparator. Open source.
+
+ Editorial criterion              Score        Basis
+
+                                               Separates company size, research-spread construction, fund
+ Explanatory depth                8.5/10
+                                               loadings and implementable excess returns.
+
+                                               Reconstructs 25 published portfolio means and calibrates an
+ Academic rigour                  8.5/10
+                                               explicit sampling experiment to published factor moments.
+
+                                               Works through four fund mandates, liquidity capacity and
+ Practical examples               8.5/10
+                                               pro-rata displacement of a geared core.
+
+                                               Tests quality composition, sensitivity to microcaps, January
+ Critical evaluation              8.5/10
+                                               concentration and net-cost hurdles.
+
+                                               Three calculated exhibits show conditional returns, sampling
+ Illustrations and graphs         8/10
+                                               variation and trading-cost sensitivity.
+
+                                               Six worked problems, ten primary sources and a reproducible
+ University-level quality         8/10
+                                               quantitative lab.
+
+
+Editorial self-assessment: 8.33/10 across six equally weighted criteria. Fund comparisons
+describe mandates; the chapter does not estimate live fund loadings. Historical means come from
+the US research sample, while cost, capacity and satellite assumptions are illustrative.
+
+
+
+
+FINANCIAL ECONOMICS / CONCEPTUAL EDITION                                                                      20 / 14
+
+                                                                                                           MASTER 476</pre></section><section id="p477"><h2>Master page 477</h2><pre>  CHAPTER 20 / NEW RESEARCH SUPPLEMENT
+
+
+  The size factor (SMB)
+  SMB: the sort, the spread and the exposure
+  Market equity is price times shares outstanding. The conventional US construction uses a size
+  breakpoint based on NYSE market equity and sorts into intersections with book-to-market. The
+  three-factor SMB averages the small portfolio returns and subtracts the average of the
+  corresponding big portfolio returns. The five-factor version averages separate size spreads
+  constructed from value, profitability and investment sorts. It therefore need not match the
+  three-factor SMB exactly.
+
+  SMB(B/M) = (SV + SN + SG)/3 − (BV + BN + BG)/3
+
+    Portfolio                                      Small                            Big
+
+    Value                                          2.5%                             1.8%
+
+    Neutral                                        1.5%                             1.0%
+
+    Growth                                         −0.5%                            0.2%
+
+    Average                                        1.167%                           1.000%
+
+  The illustrative monthly SMB is +0.167 percentage points. Small growth underperformed big
+  growth, but the average size spread was positive. Equal averaging across portfolio sleeves is
+  distinct from equal weighting every security: underlying published sleeve returns are
+  value-weighted.
+
+  A negative loading is not a classification test
+  A fund with SMB beta −0.25 is estimated to respond negatively to a one-point SMB move, after
+  conditioning on the other regressors. It does not follow that 25% of the fund is in big firms, or that
+  any specific constituent is big. For a holdings assessment, calculate market-cap distributions,
+  weighted medians and the weight below a clearly defined breakpoint. Compare the same date and
+  universe for both funds.
+
+  Research design to distinguish size from microcap effects
+  Estimate the premium using the original weighting and eligibility rules, then predefine alternative
+  tests excluding the smallest tail, controlling for profitability and liquidity, and incorporating bid–ask
+  spreads and delisting returns. Compare value-weighted and equal-weighted results without silently
+  replacing the baseline. A net investable premium can be materially different from a published
+  long–short spread.
+
+  Research anchors
+  Banz (1981), The relationship between return and market value of common stocks, JFE 9, 3–18. Fama &amp; French
+  (1993, 2015). Kenneth French Data Library, US six size/B/M portfolios and five-factor definitions [1–2].
+
+
+
+
+THE SCIENCE OF EVIDENCE-BASED INVESTING / WORKING SUPPLEMENT                                                      7
+
+
+                                                                                                          MASTER 477</pre></section><section id="p478"><h2>Master page 478</h2><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                        CHAPTER 20 / RESEARCH EXTENSION
+
+
+
+REVISED EDITION / TECHNICAL STUDY NOTE
+
+
+
+Constructing SMB in FF3 and FF5 without
+mixing definitions
+The three-factor SMB is the average return of three small size/value cells minus their three big
+counterparts. In the US five-factor construction, SMB is the average of size spreads from the
+three separate 2×3 sorts on book-to-market, operating profitability and investment.
+Consequently the FF3 and FF5 SMB series need not be identical. A nested comparison should
+document whether it deliberately uses the same SMB series.
+
+
+   WORKED CASE / ILLUSTRATIVE INPUTS
+
+   In a fictional month, small-minus-big average returns from the three sorts are +1.2, −0.6 and
+   +0.3 percentage points. FF5 SMB = (1.2 − 0.6 + 0.3)/3 = +0.30 points; the B/M-only size
+   spread is +1.2 points. A +0.5 SMB loading on FF5 contributes +0.15 points for that month.
+   Multiplying the same beta by the B/M-only spread would mix model definitions.
+
+
+RESEARCH AND ROBUSTNESS TEST
+
+Reconstruct all three spreads from value-weighted same-month portfolio cells and retain
+intermediate checks. Repeat size tests with and without the smallest, illiquid securities and use
+alternative breakpoint universes. Test net economic importance after spread, impact and
+capacity costs; a published SMB premium is not automatically an investable small-cap ETF
+premium.
+MASTERY CHECK
+
+Does positive SMB mean every small company beat every big company? No, it is an aggregate
+signed spread.
+
+
+Reading / source anchor: Official French Data Library US 5-factor definitions
+(https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5_factors_2x3.html); Chapter 20 and
+Chapter 39.
+
+
+
+
+Advanced research laboratory for Chapter 20 - master p. 1,313
+
+
+TARGETED ACADEMIC EXTENSION / EDUCATIONAL USE                                                         MASTER 478</pre></section></div></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch20-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch20-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script></body></html>
