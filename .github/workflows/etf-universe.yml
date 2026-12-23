@@ -1,0 +1,27 @@
+name: Refresh ETF universe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/etf-universe.yml'
+      - 'scripts/refresh_etf_universe.py'
+  schedule:
+    - cron: '30 3 12 * *'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf
+      - run: python scripts/refresh_etf_universe.py
+      - run: |
+          git config user.name 'ETF data bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add data/etf-universe.json
+          git diff --cached --quiet || (git commit -m 'Refresh exchange ETF universe' && git push)
