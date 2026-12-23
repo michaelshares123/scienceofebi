@@ -26,11 +26,21 @@ for page in pdf:
             cells=[' '.join((c or '').split()) for c in row]
             if len(cells)<5: continue
             ticker,name,exchange,date,fee=cells[:5]
-            if not re.fullmatch(r'[A-Z0-9]{2,6}',ticker) or exchange not in ('ASX','CXA','CBOE') or not name: continue
+            if not re.fullmatch(r'[A-Z0-9]{2,6}',ticker) or exchange.upper() not in ('ASX','CXA','CBOE','CBOE AUSTRALIA') or not name: continue
             if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',date): continue
             try: fee=float(fee.rstrip('%'))
             except ValueError: fee=None
-            funds[ticker]={'ticker':ticker,'name':name,'exchange':exchange,'listingDate':date,'fee':fee}
+            def numeric(i):
+                try: return float(cells[i].replace('
+if len(funds)<350 or not any(f['exchange'] in ('CXA','CBOE','CBOE AUSTRALIA') for f in funds.values()) or not {'A200','DGVA','VAS'}.issubset(funds):
+    raise SystemExit(f'Incomplete extraction ({len(funds)} funds); refusing to publish')
+path=pathlib.Path('data/etf-universe.json')
+path.parent.mkdir(exist_ok=True)
+path.write_text(json.dumps({'asOf':month.strftime('%Y-%m'),'source':url,'funds':sorted(funds.values(),key=lambda f:f['ticker'])},indent=2)+'\n')
+print(f'Published {len(funds)} funds')
+,'').replace(',','').replace('%',''))
+                except (ValueError,IndexError): return None
+            funds[ticker]={'ticker':ticker,'name':name,'exchange':exchange.upper(),'listingDate':date,'fee':fee,'aumMillions':numeric(5),'monthlyLiquidityPct':numeric(11),'spreadPct':numeric(15),'return1mPct':numeric(16),'return1yPct':numeric(17),'return3yPct':numeric(18),'return5yPct':numeric(19)}
 if len(funds)<350 or not any(f['exchange'] in ('CXA','CBOE') for f in funds.values()) or not {'A200','DGVA','VAS'}.issubset(funds):
     raise SystemExit(f'Incomplete extraction ({len(funds)} funds); refusing to publish')
 path=pathlib.Path('data/etf-universe.json')
