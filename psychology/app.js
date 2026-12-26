@@ -384,6 +384,12 @@ function journal() {
   );
 }
 function bindJournal() {
+  document
+    .querySelectorAll("[data-review]")
+    .forEach((f) => (f.record = db.journal[f.dataset.review.split(",")[0]]));
+  document
+    .querySelectorAll("[data-remove]")
+    .forEach((b) => (b.record = db.journal[b.dataset.remove]));
   $("#entry").onsubmit = (e) => {
     e.preventDefault();
     let f = new FormData(e.target),
@@ -404,6 +410,10 @@ function bindJournal() {
       (f.onsubmit = (e) => {
         e.preventDefault();
         let [i, n] = f.dataset.review.split(",");
+        if (db.journal[i] !== f.record)
+          return alert(
+            "Your records changed in another tab. Reopen the journal before saving.",
+          );
         db.journal[i].reviews[n] = {
           ...Object.fromEntries(new FormData(f)),
           when: stamp(),
@@ -415,12 +425,36 @@ function bindJournal() {
   document.querySelectorAll("[data-remove]").forEach(
     (b) =>
       (b.onclick = () => {
+        if (db.journal[b.dataset.remove] !== b.record)
+          return alert(
+            "Your records changed in another tab. Reopen the journal before deleting.",
+          );
         if (confirm("Delete this entry and its reviews from this browser?")) {
           db.journal.splice(+b.dataset.remove, 1);
           save();
           render();
         }
       }),
+  );
+}
+function journalAccuracy() {
+  const resolved = db.journal.filter((j) =>
+    ["Yes", "No"].includes(j.reviews[12]?.hit),
+  );
+  if (!resolved.length) return "";
+  const probabilities = resolved.map((j) => j.p / 100),
+    outcomes = resolved.map((j) => +(j.reviews[12].hit === "Yes"));
+  const errors = probabilities.map((p, i) => (p - outcomes[i]) ** 2);
+  return (
+    "<h2>12-month forecast record</h2>" +
+    stats([
+      ["Resolved forecasts", resolved.length],
+      ["Mean probability", pct(mean(probabilities) * 100)],
+      ["Observed frequency", pct(mean(outcomes) * 100)],
+      ["Mean Brier score", num(mean(errors), 3)],
+    ]) +
+    "<p>The score averages squared differences between probabilities and actual outcomes. Zero is perfect. Unresolved forecasts are excluded. A small, selected set of predictions cannot show persistent skill. Matching averages can conceal errors for individual forecasts.</p>" +
+    sources("brier forecast")
   );
 }
 function dashboard() {
@@ -446,7 +480,7 @@ function dashboard() {
       ["Reviews due", due],
     ]) +
     `<div class="row">${link("assessment", complete ? "Review profile" : "Resume self-reflection", "btn")}${link("journal", "Open journal", "btn")}${link("labs", "All experiments")}</div>
- <h2>My portfolio</h2><p>Start from <a href="../custom-etf/">your ETF portfolio</a> and open “Test my response to a fall” to bring your holdings here. Save the simulation to revisit its balance, weights and results below.</p><h2>Expectations and observations</h2>
+ ${journalAccuracy()}<h2>My portfolio</h2><p>Start from <a href="../custom-etf/">your ETF portfolio</a> and open “Test my response to a fall” to bring your holdings here. Save the simulation to revisit its balance, weights and results below.</p><h2>Expectations and observations</h2>
  <div class="grid">${dimensions
    .map((d, i) => {
      let log = logs.find((x) => x.id === d.lab);
@@ -546,6 +580,30 @@ Psychometrics|If someone repeats an answer, it may be consistent without predict
   .trim()
   .split("\n")
   .map((s) => s.split("|"));
+const glossaryRefs = [
+  "loss dispute",
+  "check field",
+  "skill",
+  "forecast",
+  "sell alt",
+  "peer",
+  "recency",
+  "flow",
+  "fee",
+  "anchor",
+  "confirm",
+  "memory",
+  "frame",
+  "mental",
+  "regret",
+  "unknown",
+  "menu menus",
+  "out outrep",
+  "control",
+  "delay",
+  "news",
+  "default",
+];
 const glossary = `
 Loss aversion|An equal loss may weigh more than a gain relative to a reference point.|1
 Myopic loss aversion|Frequent short-term losses can dominate a long-term evaluation.|2
@@ -580,10 +638,14 @@ function research() {
       "Why we decide this way",
       "Explore 15 research areas and 22 common patterns. Open each source for its design, scope and limitations.",
     ) +
-    `<div class="notice">Read the study type first. A replication checks whether a finding recurs. An experiment tests a change under specified conditions. Records show associations. Models describe possible mechanisms. These are judgements about evidence type, not numerical quality ratings.</div>
+    `<div class="notice">Read the study type first. A replication checks whether a finding recurs. An experiment tests a change under specified conditions. Records show associations. Models describe possible mechanisms. The editorial ratings below describe the support in this reading list. Replication applies only to the tested choice pattern. Observation supports an association. Theory suggests a mechanism to test.</div>
  <p>Some explanations compete. Selling winners may reflect a preference for realising gains, a tax decision or a return to target weights. No single exercise identifies the cause. Where direct replications or comparable effect sizes are missing, uncertainty remains.</p>
- ${filterBox()}<h2>Fields of study</h2><div class="search">${areas.map(([title, desc, refs, id]) => `<details><summary>${title}</summary><p>${desc}</p>${link("lab/" + id, "Try " + labList[id - 1].title + " →")}${sources(refs)}</details>`).join("")}</div>
- <h2>Bias directory</h2><div class="search grid">${glossary.map(([title, desc, id]) => `<article><h3>${title}</h3><p>${desc}</p><p><b>Practical check</b> · ${labList[id - 1].tip}</p>${link("lab/" + id, labList[id - 1].title + " →")}</article>`).join("")}</div>
+ ${filterBox()}<h2>Where the evidence disagrees</h2>
+ <div class="search"><details><summary>Do losses always hurt twice as much?</summary><p>Brown and colleagues pooled estimates from different settings. Their average is close to two. Gal and Rucker question whether a single rule applies across situations. Both ideas can coexist if responses depend on stakes and context. Avoid using the average as an individual risk score.</p>${sources("pt rep loss dispute")}</details>
+ <details><summary>Can the fund menu change your asset allocation?</summary><p>One study found a relationship between the options offered and the share allocation. A later study of individual choices found a much weaker relationship. Check whether the research compared entire plans or individual savers.</p>${sources("menu menus")}</details>
+ <details><summary>Is a profitable trade evidence of skill?</summary><p>Research on outcome bias examines how observers judge decisions. Research on fund performance asks whether a track record is unusual relative to chance. A good result alone answers neither question.</p>${sources("out outrep skill")}</details></div>
+ <h2>Fields of study</h2><div class="search">${areas.map(([title, desc, refs, id]) => `<details><summary>${title}</summary><p>${desc}</p>${link("lab/" + id, "Try " + labList[id - 1].title + " →")}${sources(refs)}</details>`).join("")}</div>
+ <h2>Bias directory</h2><div class="search grid">${glossary.map(([title, desc, id], i) => `<article><h3>${title}</h3><p>${desc}</p><p><b>Practical check</b> · ${labList[id - 1].tip}</p>${link("lab/" + id, labList[id - 1].title + " →")}${sources(glossaryRefs[i])}</article>`).join("")}</div>
  <h2>Source index · ${Object.keys(papers).length} readings</h2><div class="search">${sources(Object.keys(papers).join(" "))}</div>`
   );
 }

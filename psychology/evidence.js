@@ -40,6 +40,9 @@ well|Netemeyer et al. (2018) · Financial wellbeing|Measurement research • Pre
 measure|Flake, Pek & Hehman (2017) · Construct validation|Methods review • Consistency alone cannot show that a scale measures what it claims. Evidence is needed for each intended interpretation.|10.1177/1948550617693063
 plan|Gollwitzer & Sheeran (2006) · Implementation intentions|Meta-analysis • Linking a situation with an action helped goal pursuit across settings. An investment return improvement has not been established by this exercise.|10.1016/S0065-2601(06)38002-1
 limit|Shleifer & Vishny (1997) · Limits of arbitrage|Model • Capital constraints may prevent professional investors from correcting mispricing. Finding a bias does not by itself imply a tradable premium.|10.1111/j.1540-6261.1997.tb03807.x
+dispute|Gal & Rucker (2018) · When do losses loom larger?|Critical review • The authors challenge the idea that losses always dominate equivalent gains. Context and competing explanations matter. Compare this argument with Brown et al.’s average across studies.|10.1002/jcpy.1047
+control|Fenton-O’Creevy et al. (2003) · Trading on illusions|Trader study • Greater illusory control was associated with weaker trading performance. The evidence concerns professional traders. It cannot tell you why any one order was placed.|10.1348/096317903321208880
+menus|Huberman & Jiang (2006) · Fund offerings and choices|Plan records • The share allocation of participants showed little sensitivity to the fraction of share funds offered. This challenges universal menu effects. A relationship between plan averages can miss individual differences.|10.1111/j.1540-6261.2006.00854.x
 recency|Greenwood & Shleifer (2013) · Return expectations|Survey research, working paper • Expectations tracked past returns in several surveys. A recent event can still be informative if fundamentals changed.|10.3386/w18686
 `
     .trim()
@@ -49,12 +52,32 @@ recency|Greenwood & Shleifer (2013) · Return expectations|Survey research, work
       return [k, v];
     }),
 );
+// Editorial labels describe support within this collection, not certainty scores.
+function evidenceLevel(key) {
+  const types = {
+    "Replicated choice pattern": "rep out outrep",
+    "Evidence synthesis": "loss confirm plan",
+    "Contested interpretation": "pt dispute menu menus alt",
+    "Theory or proposed mechanism": "goals limit regret delay evo retire",
+    "Methods or calculation": "measure brier lev",
+    "Preliminary working paper": "field recency",
+    "Experiment in a specific setting":
+      "frame check forecast peer fee memory super brain",
+    "Observational evidence":
+      "skill sell news flow fear trade default well control",
+    "Concept or review": "anchor mental unknown",
+  };
+  return (
+    Object.keys(types).find((name) => types[name].split(" ").includes(key)) ||
+    "Read the methods"
+  );
+}
 function sources(keys) {
   return keys
     .split(" ")
     .map((key) => {
       const [title, scope, doi] = papers[key];
-      return `<details><summary>${title}</summary><p>${scope}</p><a href="https://doi.org/${encodeURI(doi)}" target="_blank" rel="noopener noreferrer">Read paper · ${esc(doi)} ↗</a></details>`;
+      return `<details><summary>${title}</summary><small>${evidenceLevel(key)}</small><p>${scope}</p><a href="https://doi.org/${encodeURI(doi)}" target="_blank" rel="noopener noreferrer">Read paper · ${esc(doi)} ↗</a></details>`;
     })
     .join("");
 }

@@ -85,7 +85,7 @@ lab(
   "Market crash",
   "Emotion & discipline",
   "Separate the money you need soon from the amount you can leave invested. Decide what would justify changing your rule.",
-  "pt rep loss fear plan",
+  "pt rep loss dispute fear plan",
   (a) => {
     if (!a.length)
       return stage(
@@ -580,7 +580,7 @@ lab(
   "The fund menu",
   "Naïve diversification",
   "Check total exposure by asset class after combining the funds.",
-  "menu goals",
+  "menu menus goals",
   (a) =>
     a.length === 2
       ? null
@@ -624,7 +624,7 @@ lab(
   "Leverage under pressure",
   "Leverage psychology",
   "Stress-test consecutive daily moves and the dollar amount you can afford to lose.",
-  "lev fear",
+  "lev fear control",
   (a) =>
     a.length === 3
       ? null
@@ -697,7 +697,12 @@ function openLab(id, restart = false) {
   if (!s) {
     const result = l.review(a);
     if (!session.done) {
-      db.logs.unshift({ ...session, title: l.title, when: stamp(), result: {metrics: result.metrics, note: result.note} });
+      db.logs.unshift({
+        ...session,
+        title: l.title,
+        when: stamp(),
+        result: { metrics: result.metrics, note: result.note },
+      });
       db.logs.length = Math.min(100, db.logs.length);
       session.done = true;
       save();
@@ -745,10 +750,15 @@ function reviewLab(log) {
   let { id, result, a } = log,
     l = labList[id - 1];
   // Redraw charts from the recorded decisions, never from saved HTML.
-  let graphic="";
-  if ([1,3,4,7].includes(id)){
-    const old=session;
-    try{session=log;graphic=l.review(a).graphic||""}finally{session=old}
+  let graphic = "";
+  if ([1, 3, 4, 7].includes(id)) {
+    const old = session;
+    try {
+      session = log;
+      graphic = l.review(a).graphic || "";
+    } finally {
+      session = old;
+    }
   }
   return `<h2>${l.title} · debrief</h2>${table(
     ["What you saw", "Your choice", "Rating / feeling"],

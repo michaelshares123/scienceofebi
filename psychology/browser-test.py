@@ -16,7 +16,9 @@ with sync_playwright() as p:
   t.wait_for_timeout(30)
   assert ev("document.body.scrollWidth<=innerWidth"),name
   assert not errors,errors
- assert ev("[labList.length,toolsList.length,dimensions.length,Object.keys(papers).length]")==[20,12,12,39]
+ assert ev("[labList.length,toolsList.length,dimensions.length,Object.keys(papers).length]")==[20,12,12,42]
+ assert ev("Object.keys(papers).every(k=>evidenceLevel(k)!=='Read the methods')")
+ assert ev('glossaryRefs.length===glossary.length')
  for i in range(1,21):
   route('lab/'+str(i))
   n=ev("""()=>{let n=0;while(document.querySelector('#experiment')&&n<20){
