@@ -138,3 +138,12 @@ ul{margin:0;padding-left:20px}
 @media(max-width:375px){.brand{font-size:19px}.brand svg{display:none}.option>svg:last-child{display:none}.compact button svg{display:none}.compact div{font-size:14px}nav{gap:3px}nav button{min-width:34px;padding:6px}.form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{header,footer,button,dialog,.compact,.footline,canvas{display:none!important}.layout{display:block}.panel,.box,body,.bio{color:#152338!important;background:white!important;box-shadow:none}*{color:#152338!important;border-color:#ccc!important}aside .panel,.box{break-inside:avoid}.wrap{width:100%}.scene{padding:8px}}
+.stack>*,label,.row>*,.layout>*,.compact>*{min-width:0}
+input[type=range]{padding:0;accent-color:var(--gold);cursor:ew-resize}
+output{display:block}
+#reportBody p,.box p{overflow-wrap:anywhere}
+@media(max-width:740px){
+ dialog{margin:auto;max-height:calc(100dvh - 20px)}
+ .scene .small, .scene .result p{font-size:14px}
+ .row .chip{max-width:100%}
+}

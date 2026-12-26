@@ -63,14 +63,15 @@ function openGame(g,replace=true){
   save();render();window.scrollTo(0,0);
 }
 function fresh(spec,parent=null){
-  const g={id:seed(),spec,moves:[],generation:parent?parent.generation+1:1};
+  const g={id:seed(),spec:{v:2,...spec},moves:[],generation:parent?parent.generation+1:1};
   if(parent)g.family=[...(parent.family||[]),{age:s.age,pool:estate(s).pool,received:spec.inheritance}].slice(-20);
   openGame(g);
 }
 const shareable=()=>!['custom','sandbox'].includes(s.initial.mode)&&!game.family;
 function share(){
   const p=new URL(location.href);p.hash='';p.search='';
-  for(const k of ['seed','mode','speed','year','goal'])if(game.spec[k]!=null)p.searchParams.set(k,game.spec[k]);
+  for(const k of ['seed','mode','speed','year','goal','v'])if(game.spec[k]!=null)p.searchParams.set(k,game.spec[k]);
+  if(!game.spec.v)p.searchParams.set('v','1');
   modal('Share this starting life',`<p>Anyone with this link can start from your original position. Their decisions stay on their device. Your journal and choices stay here.</p>
     <label>Starting link<input readonly id="shareURL" value="${esc(p.href)}"></label>${btn('copy','Copy link','share','primary')}`);
 }
@@ -83,7 +84,7 @@ function chart(){
     <defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#80e2c6" stop-opacity=".26"/><stop offset="1" stop-color="#80e2c6" stop-opacity="0"/></linearGradient></defs>
     ${[9,36,64].map(y=>`<path d="M6 ${y}h338" stroke="#344057" stroke-dasharray="3 4"/>`).join('')}
     <polygon points="6,68 ${points} 344,68" fill="url(#wash)"/><polyline fill="none" stroke="#88e1c2" stroke-width="2.5" stroke-linejoin="round" points="${points}"/>
-    <text x="5" y="85">Age ${s.first}</text><text x="345" y="85" text-anchor="end">Age ${s.age}</text></svg>`;
+    <line class="marker" x1="344" x2="344" y1="3" y2="69" stroke="#ffce8a" opacity=".75"/><text x="5" y="85">Age ${s.first}</text><text x="345" y="85" text-anchor="end">Age ${s.age}</text></svg>`;
 }
 function balance(){
   return `<div class="row"><span class="subhead">Net worth</span>${s.done?btn('report','Report','book','link'):btn('plan','Your plan','sliders','link')}</div>
@@ -118,12 +119,22 @@ function changes(d){
   const lines=keys.filter(k=>Math.abs(diff(k))>=.5).map(k=>`${({cash:'Cash',fund:'Investments',super:'Super',home:'Home',debt:'Debt',loan:'Mortgage'})[k]||k} ${k[0]===k[0].toLowerCase()?signed(diff(k)):(diff(k)>0?'+':'')+diff(k)}`);
   return lines.join(' · ')||'No immediate balance or score change';
 }
+function attribution(d){
+  const years=d.years.map(a=>s.history[a-s.first]);
+  const sum=key=>years.reduce((n,h)=>n+h[key],0);
+  const parts=[['Immediate decision',d.instant.net-d.start.net],['Take-home pay',sum('takeHome')],['Super from work, net',sum('sg')],['Income support',sum('support')],
+    ['Surprises & business',sum('extra')],['Gains or losses on assets',sum('assetReturn')],['Fees',-sum('fee')],['Living costs',-sum('spend')],['Interest',-sum('interest')]];
+  const residual=d.end.net-d.start.net-parts.reduce((n,[k,v])=>n+v,0);
+  if(Math.abs(residual)>.005)parts.push(['Follow-ups, sale costs & unfunded needs',residual]);
+  return rows(parts.filter(([k,v])=>Math.abs(v)>.005).map(([k,v])=>[k,delta(v)]))+
+    '<p class="small">Transfers and loan principal move money between accounts without changing net worth. Figures are rounded.</p>';
+}
 function recap(d){
   const num=d.end.age-d.start.age;
   return `<div class="result"><div class="row"><b class="good">${d.event.options[d.index].title}</b><small>${num} yr${num===1?'':'s'}</small></div>
   <p>${changes(d)}</p>${d.notes.slice(0,2).map(n=>`<p>${n}</p>`).join('')}
   <p>Net worth ${delta(d.end.net-d.start.net)} including ${num===1?'this year’s':'all'} income, costs and returns.</p>
-  ${more(`What happened${d.notes.length>2?' · '+(d.notes.length-2)+' more events':''}`,d.notes.slice(2).map(n=>`<p>${n}</p>`).join('')+`<p>${d.event.insight}</p>${btn('journal','View yearly breakdown','book','link')}`)}</div>`;
+  ${more(`What happened${d.notes.length>2?' · '+(d.notes.length-2)+' more events':''}`,d.notes.slice(2).map(n=>`<p>${n}</p>`).join('')+attribution(d)+`<p>${d.event.insight}</p>${btn('journal','View yearly breakdown','book','link')}`)}</div>`;
 }
 function play(){
   active=scene(s);
@@ -170,6 +181,7 @@ function newLife(){
     <label>Life seed<input name="seed" id="seed" value="${seed()}" maxlength="30" required pattern="[A-Za-z0-9\\-]{2,30}" autocapitalize="characters"></label></div>
     <small>Use the same mode, inputs and seed to repeat a start. Major market falls and retirement milestones can interrupt a turn.</small>
     ${submit('Begin this life')}</form>
+    <div class="box stack"><span class="eyebrow">Featured starting life</span><h3>Adelaide · 25 · Electrician</h3><p>You inherit $30,000. One friend says invest today. Another says split it across two years.</p>${btn('featured','Try the inheritance story','arrow')}</div>
     ${btn('saves','Saved lives on this device','book')}<small>Starting a life keeps your last 12 saves, including branches. The oldest rolls off when the list is full.</small>`);
   $('#mode').onchange=modeFields;modeFields();
 }
@@ -245,15 +257,23 @@ function logRows(d){
     );
   }).join('');
 }
+function inspectAge(year){
+  const h=s.history[year-s.first];
+  return `<div class="row"><b>Age ${h.age}</b><b>${money(h.net)}</b></div><small>Cash ${money(h.cash)} · Investments ${money(h.fund)} · Super ${money(h.super)}<br>Home ${money(h.home)} · Loans ${money(h.debt+h.loan)}</small>${h.w?`<small>${h.w.name} · Shares ${pct(h.w.eq)} · Bonds ${pct(h.w.bond)}</small>`:''}`;
+}
+function ageSlider(){
+  if(s.history.length<2)return '';
+  return `<label>Explore a year<input type="range" min="${s.first}" max="${s.age}" value="${s.age}" id="scrub"></label><output id="ageRead" for="scrub">${inspectAge(s.age)}</output>`;
+}
 function journal(){
   modal('Life journal',`<div class="row"><span class="eyebrow">Generation ${game.generation} · ${s.story.length} choices</span>${btn('saves','Saved lives','book')}</div>
-    ${box(`Started at ${s.first} with ${money(s.history[0].net)}. ${s.done?'Finished':'Now'} at ${s.age} with ${money(net(s))}.${chart()}`)}
+    ${box(`Started at ${s.first} with ${money(s.history[0].net)}. ${s.done?'Finished':'Now'} at ${s.age} with ${money(net(s))}.${chart()}${ageSlider()}`)}
     <div class="tools">${btn('badges','Milestones','star')}${btn('csv','Yearly CSV')}${btn('report','Life report')}</div>
     ${game.family?.length?more('Family history',game.family.map((p,i)=>`<p>Generation ${game.generation-game.family.length+i} ended at ${p.age}. Received ${money(p.received)} of ${money(p.pool)}.</p>`).join('')):''}
     <div class="log">${[...s.story].reverse().map((d,j)=>{
       const i=s.story.length-j-1;
       return `<details class="box" ${j===0?'open':''}><summary>Age ${d.start.age} · ${d.event.title}<small>${d.event.options[d.index].title} · ${delta(d.end.net-d.start.net)}</small></summary><div class="stack">
-        <p>${changes(d)}</p>${d.notes.map(n=>`<small>${n}</small>`).join('')}<p>${d.event.insight}</p>
+        <p>${changes(d)}</p>${d.notes.map(n=>`<small>${n}</small>`).join('')}<p>${d.event.insight}</p>${attribution(d)}
         ${s.initial.mode!=='hardcore'?btn('rewind:'+i,'Replay from this decision','rewind'):''}</div>${logRows(d)}</details>`;
     }).join('')||'<p>Your first choice will appear here with a breakdown of each year.</p>'}</div>`);
 }
@@ -280,7 +300,7 @@ function comparison(){
 function legacy(){
   const e=estate(s);
   return `<h3>What you leave behind</h3>${rows([['Cash, investments & home',money(s.cash+s.fund+s.home)],['Mortgage & other debts',money(-s.debt-s.loan)],['Funeral, administration & sale',money(-e.costs)],['Ordinary estate after costs',money(Math.max(0,e.ordinary))],...(e.ordinary<0?[['Uncovered estate costs or debt',money(-e.ordinary)]]:[]),['Separate super benefit',money(s.super)],['Separate life cover',money(e.insurance)],['Combined legacy',money(e.pool)]])}
-    <hr class="divider">${rows(e.shares.map(v=>[v.label,money(v.value)]))}
+    <hr class="divider">${rows(e.shares.map(v=>[v.label,money(v.display)]))}
     <small>Fictional split before any beneficiary tax. Real super and insurance can pass separately from your will. No probate or tax advice.</small>`;
 }
 function reflection(){
@@ -290,7 +310,7 @@ function reflection(){
     explore:`You finished with ${d.Experiences} experience points, starting at ${s.history[0].Experiences}.`,
     freedom:`You had ${s.retired?s.age-s.retired:0} years in retirement and finished with ${d.Time} time points.`,
     legacy:`Your combined legacy was ${money(estate(s).pool)} before any beneficiary tax.`,
-    secure:`There were ${t.yearsShort} years or incidents with unmet costs totalling ${money(t.unmet)}.`,
+    secure:`Your costs exceeded available funds on ${t.yearsShort} occasions, leaving ${money(t.unmet)} uncovered.`,
     balance:`Time ${d.Time}/100, relationships ${d.Relationships}/100 and financial security ${d.Security}/100.`
   };
   const bears=s.story.filter(d=>d.event.id==='fall');
@@ -321,7 +341,7 @@ function heirs(){
     ${e.shares.map((v,i)=>{
       if(v.label==='Partner'||v.label==='Community fund')return '';
       const age=s.children[i-(s.partner?1:0)]||18;
-      return btn('heir:'+i,`${v.label} · inherit ${money(v.value)}`,'arrow','',age>=100?'disabled':'');
+      return btn('heir:'+i,`${v.label} · inherit ${money(v.display)}`,'arrow','',age>=100?'disabled':'');
     }).join('')||'<p>No younger family member received a share in this story. You can begin a new family with New life.</p>'}
     <small>Each generation is a separate fictional run. Earlier generations’ market years and policies do not extend into a real forecast.</small>`);
 }
@@ -363,6 +383,9 @@ function csv(){
   download('investor-life.csv',[fields.join(',')+',real_shares_pct,real_bonds_pct,CPI_pct,US_sample_year',
     ...s.history.map(r=>fields.map(k=>r[k]?.toFixed(2)??'').join(',')+','+(r.w?[r.w.eq,r.w.bond,r.w.infl].map(v=>(100*v).toFixed(3)).join(',')+','+(r.w.source||''):',,'+','))].join('\r\n'),'text/csv');
 }
+function annualTable(){
+  return `<div id="timeline"><table><caption>Annual balances in today’s AUD</caption><thead><tr><th>Age</th><th>Cash</th><th>Portfolio</th><th>Super</th><th>Home</th><th>Loans</th><th>Net worth</th></tr></thead><tbody>${s.history.map(v=>`<tr><td>${v.age}</td>${[v.cash,v.fund,v.super,v.home,v.loan+v.debt,v.net].map(n=>`<td>${money(n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
 function report(){
   modal('Life report',`<div class="tools">${btn('download','Save HTML report','book','primary')}${btn('csv','Save annual CSV')}</div>
     <small>Open the saved HTML in a browser and use Print to save a PDF. No network connection is required to read it.</small>
@@ -372,6 +395,7 @@ function report(){
       ${chart()}${comparison()}${s.done?reflection()+legacy():''}<h3>Totals since age ${s.first}</h3>${totals()}
       <h3>Decision journal</h3>${s.story.map(d=>box(`<b>Age ${d.start.age} · ${d.event.title}</b><p>${d.event.body}</p><p>${d.event.options[d.index].title} · ${changes(d)}</p>
       <p>${d.notes.join(' ')}</p><p>Age ${d.end.age} · ${money(d.end.net)} net worth</p><p>${d.event.insight}</p>`)).join('')}
+      ${more('Annual balances',annualTable())}
       <h3>Starting assumptions</h3><p>${esc(JSON.stringify(s.initial))}</p>
       ${modelText()}</div>`);
 }
@@ -379,7 +403,7 @@ function exportHTML(){
   const content=$('#reportBody').cloneNode(true);
   for(const el of content.querySelectorAll('details'))el.open=true;
   download('investor-life.html',`<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Investor’s Life · report</title>
-    <style>body{margin:5% auto;padding:0 5%;max-width:720px;font:16px/1.5 system-ui;color:#14283f;overflow-wrap:anywhere}h2,h3{color:#0c6962}.box{border-top:1px solid #aaa;padding:14px 0;break-inside:avoid}.chart{width:100%;max-width:490px;background:#19243a}.chart text{fill:white;font-size:11px}dl .row{display:flex;justify-content:space-between}small,summary{display:block;margin:12px 0}</style><body>${content.innerHTML}</body></html>`,'text/html');
+    <style>body{margin:5% auto;padding:0 5%;max-width:720px;font:16px/1.5 system-ui;color:#14283f;overflow-wrap:anywhere}h2,h3{color:#0c6962}.box{border-top:1px solid #aaa;padding:14px 0;break-inside:avoid}table{width:100%;border-collapse:collapse;text-align:right;font-size:12px}td,th{padding:3px;border-bottom:1px solid #ddd}#timeline{overflow:auto}.chart{width:100%;max-width:490px;background:#19243a}.chart text{fill:white;font-size:11px}dl .row{display:flex;justify-content:space-between}small,summary{display:block;margin:12px 0}</style><body>${content.innerHTML}</body></html>`,'text/html');
 }
 
 
@@ -434,7 +458,15 @@ function choose(index){
 function deleteAll(){
   try{localStorage.removeItem(archiveKey);shelf=[];storage=false;close();render();notice('Saves cleared. Your next action will save this life again.')}catch{notice('Could not clear storage.')}
 }
-document.addEventListener('input',e=>{if(e.target.form)for(const field of e.target.form.elements)field.setCustomValidity?.('')});
+document.addEventListener('input',e=>{
+  if(e.target.id==='scrub'){
+    const year=+e.target.value;
+    $('#ageRead').innerHTML=inspectAge(year);
+    const x=6+338*(year-s.first)/(s.age-s.first);
+    const marker=$('#sheet .chart .marker');
+    marker.setAttribute('x1',x);marker.setAttribute('x2',x);
+  }
+  if(e.target.form)for(const field of e.target.form.elements)field.setCustomValidity?.('')});
 document.addEventListener('submit',e=>{
   e.preventDefault();
   if(e.target.id==='strategy')applyPlan(e.target);
@@ -444,7 +476,7 @@ document.addEventListener('click',async e=>{
   const button=e.target.closest('button[data-a]');if(!button||button.disabled)return;
   const [a,i]=button.dataset.a.split(':');
   const actions={
-    new:newLife,close,plan,journal,share,saves,help,report,csv,download:exportHTML,luck,heir:()=>i===undefined?heirs():inherit(+i),
+    new:newLife,featured:()=>fresh({mode:'random',seed:'AU-U19PD',speed:3,goal:'balance'}),close,plan,journal,share,saves,help,report,csv,download:exportHTML,luck,heir:()=>i===undefined?heirs():inherit(+i),
     run:()=>run(i),model:()=>modal('Assumptions & sources',modelText()),badges:achievements,
     choice:()=>choose(+i),rewind:()=>rewind(+i),branch:()=>branch(+i),resume:()=>openGame(shelf[+i]),
     pause:()=>{paused=!paused;$('.motion').outerHTML=motion();harbour($('canvas'),s,paused);$('.motion').focus({preventScroll:true})},
@@ -458,7 +490,7 @@ $('#journal').innerHTML=icon('book')+'<span>Journal</span>';$('#journal').setAtt
 $('#help').innerHTML=icon('help',21);$('#new').innerHTML=icon('die')+'<span>New life</span>';$('#new').setAttribute('aria-label','New life');
 const query=url.searchParams;
 if(seedOK(query.get('seed')||'')&&Object.hasOwn(modes,query.get('mode'))&&!['sandbox','custom'].includes(query.get('mode'))){
-  confirmLife={mode:query.get('mode'),seed:query.get('seed'),speed:[1,3,5].includes(+query.get('speed'))?+query.get('speed'):3,
+  confirmLife={v:query.get('v')==='1'?1:2,mode:query.get('mode'),seed:query.get('seed'),speed:[1,3,5].includes(+query.get('speed'))?+query.get('speed'):3,
     goal:Object.hasOwn(goals,query.get('goal'))?query.get('goal'):'balance'};
   if(confirmLife.mode==='history')confirmLife.year=Math.trunc(Math.min(2025,Math.max(1928,Number(query.get('year'))||1973)));
 }

@@ -1,4 +1,5 @@
 import {historyUS} from './history.js';
+import {crossroads} from './crossroads.js';
 
 // A keyed draw keeps the world independent of how many choices the player makes.
 const clamp = (n, lo=0, hi=100) => Math.max(lo, Math.min(hi, n));
@@ -98,7 +99,7 @@ function create(spec){
   const [town,state,rent,price]=pick(towns,r('city'));
   const [role,base]=pick(roles.slice(age<23?0:1,age<23?4:undefined),r('job'));
   const partner=spec.partner??(mode!=='solo' && age>=23 && r('family')<.52);
-  const children=spec.children!=null?Array.from({length:spec.children},(_,i)=>Math.max(0,Math.min(24,age-24)-i*3)):
+  const children=spec.children!=null?Array.from({length:spec.children},(_,i)=>Math.max(0,(spec.v>=2?age-25:Math.min(24,age-24))-i*3)):
     mode==='solo'?[3,6]:age>26 && r('kids')<.54?[Math.max(0,age-26-Math.floor(r('child')*7))]:[];
   const salary=spec.salary??Math.round(base*(.86+.26*r('salary')+Math.min(.22,(age-18)*.01))/100)*100;
   const years=age-18;
@@ -115,7 +116,7 @@ function create(spec){
     super:spec.super??(poor?years*620:Math.round(years*salary*.101*(.33+1.3*r('pension')))),
     fund:spec.fund??(poor?0:rich?1450000:Math.round(years*5200*r('stocks')**3)),business:mode==='founder',
     basics:spec.basics??(age<23?14900:18500),spend:spec.spend??3400,
-    care:0,shared:age<23&&!home,goal:spec.goal||'balance',cover:false,will:'equal',fee:spec.fee??.0035,
+    care:0,shared:age<23&&!home&&!(spec.v>=2&&spec.rent!=null),goal:spec.goal||'balance',cover:false,will:'equal',fee:spec.fee??.0035,
     plan:spec.plan||'balanced',mix:[60,30,5],save:spec.save??60,buffer:spec.buffer??3,
     health:Math.round(72+22*r('health')-.32*years),mood:Math.round(52+27*r('mood')),
     ties:Math.round(53+28*r('ties')),joy:Math.round(23+31*r('joy')),time:retired?85:Math.round(38+26*r('time')),
@@ -173,6 +174,11 @@ function apply(s,e,notes,rollKey){
     apply(s,ok?e.yes:e.no,notes,rollKey+'2');return;
   }
   if(e.note)notes.push(e.note);
+  if(e.stage){
+    const amount=Math.max(0,Math.min(s.cash,e.stage));
+    s.cash-=amount;s.fund+=amount;
+    notes.push(`Your second instalment moves ${money(amount)} into investments.${amount<e.stage?' Earlier costs left less cash than planned.':''}`);
+  }
   if(e.flag)s.flags[e.flag]=true;
   for(const key of [...bars,'spend','salary','debt','care','cash','rent','fund','super','basics'])if(e[key])s[key]+=e[key];
   if(e.mult)s.salary*=e.mult;
@@ -232,8 +238,10 @@ function annual(s){
   const r=k=>roll(s.initial.seed,k,t);
   const notes=[],tot=s.totals;
   const begin=net(s);
-  for(const due of s.pending.filter(d=>d.at<=s.age))apply(s,due.action,notes,due.key);
-  s.pending=s.pending.filter(d=>d.at>s.age);
+  if(!(s.initial.v>=2)){
+    for(const due of s.pending.filter(d=>d.at<=s.age))apply(s,due.action,notes,due.key);
+    s.pending=s.pending.filter(d=>d.at>s.age);
+  }
   if(!s.retired && s.age>=75){retire(s);notes.push('Your last contract ends. You retire at 75.')}
   if(s.age===70&&s.cover){s.cover=false;notes.push('Your term life cover ends at 70.')}
   const w=market(s.initial,t,s.world.id);s.world=w;
@@ -278,9 +286,19 @@ function annual(s){
   normalise(s);
   const dead=r('mortality')<hazard(s.age);
   s.age++;
+  if(s.initial.v>=2){
+    const pending=s.pending.filter(d=>d.at<=s.age);
+    s.pending=s.pending.filter(d=>d.at>s.age);
+    for(const d of pending)apply(s,d.action,notes,d.key);
+    if(s.cash<0)settle(s,notes);
+    if(!dead&&!s.retired&&s.age===75){
+      retire(s);notes.push('Your last contract ends. You retire at 75.');
+    }
+    normalise(s);
+  }
   if(s.age===70 && s.cover){s.cover=false;notes.push('Your term life cover ends at 70.')}
   const row={...point(s),begin,open,exposure,feeRate:s.fee,after:s.fund+s.super-open*growth,
-    w,pay,tax:taxPay+sg*.15,sg:sg*.85,support,interest:interest+consumer,principal,
+    w,pay,tax:taxPay+sg*.15,sg:sg*.85,takeHome:pay-taxPay,assetReturn,support,interest:interest+consumer,principal,
     spend:out,available,extra,fee,invest,repay,notes};
   s.history.push(row);s.done=dead;
   return row;
@@ -296,6 +314,12 @@ function estate(s){
   const shares=family.map((label,i)=>({label,value:s.will==='first'&&family.length>1?
     (i===0?pool*.75:pool*.25/(family.length-1)):(pool-community)/family.length}));
   if(community)shares.push({label:'Community fund',value:community});
+  // Round running totals for display so the visible parts sum to the total.
+  let running=0;
+  for(const share of shares){
+    const last=Math.round(running);running+=share.value;
+    share.display=Math.round(running)-last;
+  }
   return {insurance,costs,ordinary,pool,shares};
 }
 
@@ -379,7 +403,7 @@ function scene(s){
   }
 
 
-  if(working&&a>=50){
+  if(working&&a>=50&&(a<75||!(s.initial.v>=2))){
     const priority=([60,65,67,70].includes(a)||a===50&&s.initial.mode==='fire'||a===first&&a>=60)?20:.85;
     event('retire'+a,'Retirement','Is this your last pay cheque?',`Your accessible savings total ${money(liquid(s))}. Regular costs are ${money(expenses(s))} a year before repayments. ${a<60?'Super stays locked until 60 if you retire now.':'If you retire now you can use super to cover gaps.'}`,
       'Retiring means one less year of pay and one more year to fund. A market fall near retirement can matter more than the long-run average.',[
@@ -503,7 +527,7 @@ function scene(s){
       opt('Move the portfolio to bills','Switch both accounts to cash and bills',{plan:'reserve',mood:4}),
       opt('Stick to your strategy','Keep the current allocation',{skill:3}),
       opt('Tilt towards shares','85% shares · 15% bonds in both accounts',{plan:'growth',skill:2,mood:-3})
-    ],10);
+    ],s.initial.v>=2?14:10);
   if(s.world.eq>.13)event('hype','Markets','Everyone at the barbecue is up',`Shares just returned ${pct(s.world.eq)} in real terms. A neighbour reckons the next winner will triple in a year. Their phone is full of screenshots.`,
     'Recent winners are easy to spot after the fact. A concentrated bet changes the range of future outcomes.',[
       opt('Try a speculative tilt','25% speculative assets · 75% shares',{plan:'venture',mood:2}),
@@ -556,6 +580,7 @@ function scene(s){
       opt(free,'No bill · give up some independence',{time:-6,mood:-2,ties:3})
     ],.45);
   }
+  if(s.initial.v>=2)crossroads({s,a,working,f,rng,amt,opt,buy,risk,money,event});
   // A scenario ineligible on another path cannot consume the next random draw.
   const score=e=>e.priority>=10?-e.priority:-Math.log(Math.max(1e-10,rng('event-'+e.id)))*(1+(s.counts[e.id]||0)*1.8)/e.priority;
   pool.sort((x,y)=>score(x)-score(y));

@@ -4,7 +4,7 @@ import * as g from '../investors-life/model.js';
 import {historyUS} from '../investors-life/history.js';
 
 const almost=(a,b)=>assert.ok(Math.abs(a-b)<.01,`${a} != ${b}`);
-const base={seed:'AU-CAMPFIRE',speed:3,mode:'random',goal:'balance'};
+const base={v:2,seed:'AU-CAMPFIRE',speed:3,mode:'random',goal:'balance'};
 assert.equal(g.tax(18200),0);assert.equal(g.tax(45000),4020);
 assert.equal(g.tax(135000),31020);assert.equal(g.tax(190000),51370);
 assert.equal(historyUS.length,98);
@@ -42,6 +42,7 @@ const ids=new Set();
 for(let n=0;n<1500;n++){
   const mode=keys[n%keys.length],spec={...base,seed:'CHECK-'+n,mode,speed:[1,3,5][Math.floor(n/keys.length)%3]};
   if(mode==='history')spec.year=1928+n%98;
+  if(n%11===0)spec.v=1;
   const s=g.create(spec),moves=[];
   while(!s.done){
     const e=g.scene(s);assert.ok(e);
@@ -56,9 +57,49 @@ for(let n=0;n<1500;n++){
   }
   if(n%15===0)assert.deepEqual(g.rebuild({spec,moves}),s);
   for(const row of s.history)almost(row.net,row.home+row.cash+row.fund+row.super-row.loan-row.debt);
+  assert.equal(g.estate(s).shares.reduce((x,h)=>x+h.display,0),Math.round(g.estate(s).pool));
   almost(g.estate(s).shares.reduce((x,h)=>x+h.value,0),g.estate(s).pool);
   almost(g.replay(s,1,'actual').percentiles[0][1],s.fund+s.super);
   years+=s.history.length-1;ends++;if(s.age<50)early++;
 }
 console.log({ends,decisions,years,early,distinctScenes:ids.size});
+
+
+// A reproducible two-stage opportunity, including the second instalment.
+const seaside={...base,seed:'AU-HARBOUR70'};
+const now=g.create(seaside),later=g.create(seaside);
+assert.equal(now.town,'Adelaide');assert.equal(now.first,33);
+assert.equal(g.scene(now).id,'bequest');
+g.step(now,0);g.step(later,1);
+assert.equal(g.scene(later).id,'lookback');
+assert.ok(later.story[0].notes.some(n=>n.includes('$8,650')));
+assert.deepEqual(now.history.map(v=>v.w),later.history.map(v=>v.w));
+assert.notEqual(g.net(now),g.net(later));
+for(const s of [now,later]){
+  const {start,instant,end}=s.story[0];
+  const sum=s.history.slice(1).reduce((n,h)=>n+h.takeHome+h.sg+h.extra+h.support+h.assetReturn-h.fee-h.spend-h.interest,0);
+  almost(instant.net-start.net+sum,end.net-start.net);
+  assert.deepEqual(g.replay(s,100,'blocks'),g.replay(s,100,'blocks'));
+}
+const elderly=g.create({...base,age:90,children:2,partner:false,retired:true});
+assert.deepEqual(elderly.children,[65,62]);
+const settings={plan:'mix',mix:[64,20,5],move:4000,buffer:5,save:35,goal:'secure'};
+const historic=g.create({...base,mode:'blocks'});
+g.tune(historic,settings);
+const choice=g.scene(historic).options.findIndex(v=>!v.reason);
+g.step(historic,choice);
+assert.deepEqual(g.rebuild({spec:historic.initial,moves:[{settings},{choice}]}),historic);
+console.log('Branch, ledger, staging, plan, ageing and replay checks passed.');
+
+
+for(let choice=0;choice<4;choice++){
+  const start=g.create({...base,seed:'AU-U19PD'});
+  assert.equal(start.town,'Adelaide');assert.equal(start.age,25);
+  assert.equal(start.role,'Electrician');
+  assert.ok(g.scene(start).body.includes('$30,000'));
+  g.step(start,choice);
+  assert.equal(start.age,26);
+  assert.equal(g.scene(start).id,'fall');
+  assert.ok(start.world.eq<-.25);
+}
 
