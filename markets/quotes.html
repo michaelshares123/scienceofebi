@@ -11,15 +11,15 @@
 </div>
 <script>
   const feed = document.getElementById('feed');
-  new ResizeObserver(() => {
+  function size() {
     const height = Math.ceil(feed.getBoundingClientRect().height);
     if (height) parent.postMessage({marketHeight:height}, '*');
-  }).observe(feed);
-  if (!feed.querySelector('iframe')) {
-    setTimeout(() => {
-      if (!feed.querySelector('iframe')) feed.innerHTML = '<p>Quotes unavailable. Use the individual market links.</p>';
-    }, 5000);
   }
+  new ResizeObserver(size).observe(feed);
+  window.addEventListener('load', size);
+  setTimeout(() => {
+    if (!feed.querySelector('iframe')) feed.innerHTML = '<p>Quotes unavailable. Use the individual market links.</p>';
+  }, 5000);
 </script>
 </body>
 </html>
