@@ -12,10 +12,10 @@
     if (e.source !== frame.contentWindow || e.origin !== 'null') return;
     const h = e.data?.marketHeight;
     if (!Number.isInteger(h) || h < 32 || h > 1500) return;
-    frame.height = String(h);
+    frame.style.setProperty('--quote-height',h+'px');
     clearTimeout(timeout);
     status.textContent = '';
-    frame.hidden = false;
+    frame.classList.add('ready');
   });
 
   async function loadYield() {
@@ -48,7 +48,7 @@
   function refresh() {
     clearTimeout(timeout);
     status.textContent = 'Loading index levels…';
-    frame.hidden = true;
+    frame.classList.remove('ready');
     frame.src = asset.href;
     timeout = setTimeout(() => {
       status.textContent = 'Quotes are slow to load. Try again or open a chart below.';

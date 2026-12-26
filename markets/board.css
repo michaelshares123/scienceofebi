@@ -6,10 +6,11 @@
 .quote-links a,.quote-meta a{display:inline-block;padding:7px 0}
 .quote-reload{margin-left:auto;padding:7px 10px;border:1px solid var(--line,#cbd5e1);background:transparent;border-radius:8px;cursor:pointer;font:inherit;min-height:40px}
 .quote-frame iframe{width:100%;border:0}
-.quote-frame iframe:not([hidden]){display:block}
+.quote-frame iframe{display:block;height:1px;visibility:hidden}
+.quote-frame iframe.ready{visibility:visible;height:var(--quote-height)}
 .quote-loading{padding:16px}
 .quote-loading:empty{display:none}
-.quote-frame:has(iframe:not([hidden])){background:white}
+.quote-frame:has(iframe.ready){background:white}
 .yield-line{background:#fff;border:1px solid #cbd5e1;border-radius:14px;font-variant-numeric:tabular-nums;padding:16px}
 .yield-value{font-size:22px;font-weight:700}
 .yield-line small{font-size:14px}
