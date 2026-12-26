@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Delayed market indices</title>
+<style>body{margin:0;font:14px/1.45 system-ui;color:#475569}iframe{display:block}p{padding:8px;margin:0}</style>
+<body>
+<div id="feed">
+<!-- Macroaxis Widget Start --><script src="https://www.macroaxis.com/widgets/url.jsp?t=2&amp;s=AXJO.INDX,GSPC.INDX,NDX.INDX,VIX.INDX&amp;theme=light"></script><div class="macroaxis-copyright"></div><!-- Macroaxis Widget End -->
+</div>
+<script>
+  const feed = document.getElementById('feed');
+  function size() {
+    const height = Math.ceil(feed.getBoundingClientRect().height);
+    if (height) parent.postMessage({marketHeight:height}, '*');
+  }
+  new ResizeObserver(size).observe(feed);
+  window.addEventListener('load', size);
+  size();
+  setTimeout(() => {
+    if (!feed.querySelector('iframe')) feed.innerHTML = '<p>Quotes unavailable. Use the individual market links.</p>';
+  }, 5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+.market-board{background:var(--panel,#fff);color:var(--ink,#14283f);border:1px solid var(--line,#cbd5e1);border-radius:14px;margin:16px 0;overflow:hidden}
+.market-board a,.quote-reload,.yield-line a{color:var(--accent,#08766e);text-underline-offset:3px}
+.quote-meta,.quote-links,.yield-line{display:flex;gap:4px 16px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:8px 16px;font-size:14px}
+.quote-meta{font-weight:600}
+.quote-links{justify-content:flex-start}
+.quote-links a,.quote-meta a{display:inline-block;padding:7px 0}
+.quote-reload{margin-left:auto;padding:7px 10px;border:1px solid var(--line,#cbd5e1);background:transparent;border-radius:8px;cursor:pointer;font:inherit;min-height:40px}
+.quote-frame iframe{width:100%;border:0}
+.quote-frame iframe{display:block;height:1px;visibility:hidden}
+.quote-frame iframe.ready{visibility:visible;height:var(--quote-height)}
+.quote-loading{padding:16px}
+.quote-loading:empty{display:none}
+.quote-frame:has(iframe.ready){background:white}
+.yield-line{background:#fff;border:1px solid #cbd5e1;border-radius:14px;font-variant-numeric:tabular-nums;padding:16px}
+.yield-value{font-size:22px;font-weight:700}
+.yield-line small{font-size:14px}
+@media(max-width:540px){.quote-meta,.quote-links{padding:8px 12px;gap:2px 12px}.quote-links strong{display:none}.quote-links a{min-height:26px}.quote-reload{margin-left:0}}
