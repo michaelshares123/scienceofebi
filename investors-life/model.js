@@ -182,7 +182,7 @@ function apply(s,e,notes,rollKey){
   if(e.flag)s.flags[e.flag]=true;
   for(const key of [...bars,'spend','salary','debt','care','cash','rent','fund','super','basics'])if(e[key])s[key]+=e[key];
   if(e.mult)s.salary*=e.mult;
-  if(e.plan)s.plan=e.plan;
+  if(e.plan){s.plan=e.plan;s.superMix=null;notes.push('Both accounts now use '+plans[e.plan][0]+'.')}
   if(e.save!=null)s.save=e.save;
   if(e.fee!=null)s.fee=e.fee;
   if(e.retire)retire(s);
@@ -245,12 +245,15 @@ function annual(s){
   if(!s.retired && s.age>=75){retire(s);notes.push('Your last contract ends. You retire at 75.')}
   if(s.age===70&&s.cover){s.cover=false;notes.push('Your term life cover ends at 70.')}
   const w=market(s.initial,t,s.world.id);s.world=w;
-  const exposure=weights(s);
+  const exposure=allocation(s),superExposure=allocation(s,'super');
+  const rates=returns(w,s.initial.seed,t),startFund=s.fund,startSuper=s.super;
   const open=s.fund+s.super;
-  const rate=portfolio(s,w);
-  const fee=s.fee*open*(1+rate), growth=(1+rate)*(1-s.fee);
-  const assetReturn=open*rate+s.cash*w.cash+s.home*w.house;
-  s.fund*=growth;s.super*=growth;s.cash*=1+w.cash;s.home*=1+w.house;s.price*=1+w.house;
+  const rate=basket(exposure,rates),superRate=basket(superExposure,rates);
+  const fee=s.fee*(s.fund*(1+rate)+s.super*(1+superRate));
+  const assetReturn=s.fund*rate+s.super*superRate+s.cash*w.cash+s.home*w.house;
+  s.fund*=(1+rate)*(1-s.fee);s.super*=(1+superRate)*(1-s.fee);
+  const grownFund=s.fund,grownSuper=s.super;
+  s.cash*=1+w.cash;s.home*=1+w.house;s.price*=1+w.house;
   tot.fees+=fee;tot.returns+=assetReturn;
   if(w.eq<=-.2)tot.crashes++;
   const disrupted=!s.retired && s.salary>0 && r('work')<w.job+(s.health<35?.08:0);
@@ -297,7 +300,9 @@ function annual(s){
     normalise(s);
   }
   if(s.age===70 && s.cover){s.cover=false;notes.push('Your term life cover ends at 70.')}
-  const row={...point(s),begin,open,exposure,feeRate:s.fee,after:s.fund+s.super-open*growth,
+  const row={...point(s),begin,open,exposure,feeRate:s.fee,superExposure,rates,startFund,startSuper,
+    fundFlow:s.fund-grownFund,superFlow:s.super-grownSuper,
+    fundReturn:(1+rate)*(1-s.fee)-1,superReturn:(1+superRate)*(1-s.fee)-1,
     w,pay,tax:taxPay+sg*.15,sg:sg*.85,takeHome:pay-taxPay,assetReturn,support,interest:interest+consumer,principal,
     spend:out,available,extra,fee,invest,repay,notes};
   s.history.push(row);s.done=dead;
@@ -393,9 +398,9 @@ function scene(s){
         opt('Accept the offer','12% pay rise · more responsibility',{mult:1.12,time:-5,role:'Team leader',flag:'network'}),
         opt('Negotiate a shorter week','Keep your salary · gain time',{time:12,flag:'network'})
       ],8);
-    if(a<60)event('super','Super','The annual statement arrives',`You have ${money(s.super)} in super. You can add money after tax today or keep it available outside super. Both accounts use the same investment mix.`,
+    if(a<60)event('super','Super','The annual statement arrives',`You have ${money(s.super)} in super. You can add money after tax today or keep it available outside super. Check the investment mix for each account before deciding.`,
       'Money set aside for retirement may be unavailable when something goes wrong today. This choice does not model a tax deduction.',[
-        buy(3000,'Move $3,000 into super','Locked until eligible · same investment mix',{super:3000,skill:2}),
+        buy(3000,'Move $3,000 into super','Locked until eligible · uses your super mix',{super:3000,skill:2}),
         buy(3000,'Invest outside super','Available if you need to sell',{fund:3000}),
         opt('Keep the money accessible','No transfer · review your balance',{skill:2}),
         opt('Read the fund guide','No transfer · use a 0.18% annual fee model',{fee:.0018,skill:4})
@@ -530,8 +535,8 @@ function scene(s){
     ],s.initial.v>=2?14:10);
   if(s.world.eq>.13)event('hype','Markets','Everyone at the barbecue is up',`Shares just returned ${pct(s.world.eq)} in real terms. A neighbour reckons the next winner will triple in a year. Their phone is full of screenshots.`,
     'Recent winners are easy to spot after the fact. A concentrated bet changes the range of future outcomes.',[
-      opt('Try a speculative tilt','25% speculative assets · 75% shares',{plan:'venture',mood:2}),
-      opt('Diversify the portfolio','60% shares · 40% bonds',{plan:'balanced',skill:3}),keep
+      opt('Try a speculative tilt','Both accounts · 25% speculative assets and 75% shares',{plan:'venture',mood:2}),
+      opt('Diversify the portfolio','Both accounts · 60% shares · 40% bonds',{plan:'balanced',skill:3}),keep
     ],3.2);
   event('fee','Investing','Two funds, very different bills',`You have ${money(s.fund+s.super)} across your portfolio and super. A fund offers a similar mix for a lower fee than its full-service rival. Your current fee is ${(s.fee*100).toFixed(2)}% a year.`,
     'Fees reduce what is left to compound. In this comparison the funds have identical gross returns. Real funds can differ in other ways.',[
@@ -606,6 +611,7 @@ function step(s,index,event=scene(s)){
 }
 function tune(s,params){
   for(const key of ['mix','plan','save','buffer','spend','goal','will','cover'])if(params[key]!=null)s[key]=params[key];
+  if(Object.hasOwn(params,'superMix'))s.superMix=params.superMix;
   if(params.retire)retire(s);
   if(params.move>0){const v=Math.min(params.move,s.cash);s.cash-=v;s.fund+=v}
   if(params.move<0){const v=Math.min(-params.move,s.fund);s.fund-=v;s.cash+=v}
@@ -627,30 +633,24 @@ function replay(s,n=10000,kind='blocks'){
   const totals=[];
   let failed=0,rank=0;
   for(let i=0;i<n;i++){
-    let value=s.history[0].fund+s.history[0].super,miss=false,prev=-1;
+    let fund=s.history[0].fund,pension=s.history[0].super,miss=false,prev=-1;
     const spec={...s.initial,mode:kind,seed:s.initial.seed+'|replay|'+i};
     for(let t=0;t<flows.length;t++){
       const row=flows[t];
-      const [a,b,c]=row.exposure;
-      let factor;
-      if(kind==='actual')factor=1+(a*row.w.eq+b*row.w.bond+c*row.w.spec+(100-a-b-c)*row.w.cash)/100;
-      else if(kind==='blocks'){
-        const start=Math.floor(roll(spec.seed,'block',Math.floor(t/5))*94);
-        const [,eq,bond,bill,infl]=historyUS[start+t%5];
-        const real=(100+eq)/(100+infl)-1;
-        const noise=roll(spec.seed,'speca',t)+roll(spec.seed,'specb',t)+roll(spec.seed,'specc',t)-1.5;
-        factor=1+(a*real+b*((100+bond)/(100+infl)-1)+c*clamp(real*1.6+noise*.82,-.97,2)+(100-a-b-c)*((100+bill)/(100+infl)-1))/100;
-      } else {
+      let rates=row.rates;
+      if(kind!=='actual'){
         const w=market(spec,t,prev);prev=w.id;
-        factor=1+(a*w.eq+b*w.bond+c*w.spec+(100-a-b-c)*w.cash)/100;
+        rates=returns(w,spec.seed,t);
       }
       const prior=s.history[t];
-      const open=value+row.open-prior.fund-prior.super;
-      if(open<-.001)miss=true;
-      value=Math.max(0,open)*factor*(1-row.feeRate)+row.after;
-      if(value<-.001)miss=true;
-      value=Math.max(0,value);
+      const f=fund+row.startFund-prior.fund,p=pension+row.startSuper-prior.super;
+      if(f<-.001||p<-.001)miss=true;
+      fund=Math.max(0,f)*(1+basket(row.exposure,rates))*(1-row.feeRate)+row.fundFlow;
+      pension=Math.max(0,p)*(1+basket(row.superExposure,rates))*(1-row.feeRate)+row.superFlow;
+      if(fund<-.001||pension<-.001)miss=true;
+      fund=Math.max(0,fund);pension=Math.max(0,pension);
     }
+    const value=fund+pension;
     if(miss)failed++;
     if(value<=s.fund+s.super+.001)rank++;
     totals.push(value);
@@ -678,3 +678,26 @@ function badges(s){
   ];return awards;
 }
 export {money,pct,net,modes,goals,weights,plans,create,scene,step,tune,rebuild,roll,market,estate,indicators,dependants,expenses,access,liquid,badges,replay,tax,annual,hazard};
+
+const assets=['Broad shares','Government bonds','Speculative assets','Australian shares','International ex-US','Small companies','Value shares','Technology','Listed property','Gold','Cash & bills'];
+function allocation(s,key='fund'){
+  if(key==='super'&&s.superMix)return s.superMix;
+  const v=weights(s);
+  if(v.length===assets.length)return v;
+  return [...v,0,0,0,0,0,0,0,100-v.reduce((a,b)=>a+b,0)];
+}
+function returns(w,seed,t){
+  // Fictional sleeves share market risk. The independent shocks use the
+  // same keyed draws on alternate branches even if no units are held.
+  const z=k=>roll(seed,k,t)*2-1;
+  const r=w.eq;
+  return [r,w.bond,w.spec,.8*r+.2*w.house+.14*z('aus'),.85*r+.16*z('intl'),
+    1.18*r+.19*z('size'),.92*r+.15*z('value'),1.28*r+.24*z('tech'),
+    .45*r+.35*w.house+.2*w.bond+.13*z('reit'),-.1*r+.25*w.infl+.23*z('gold'),w.cash].map(x=>Math.max(-.98,x));
+}
+function basket(v,rs){
+  let sum=0;
+  for(let i=0;i<v.length;i++)sum+=v[i]*rs[i];
+  return sum/100;
+}
+export {assets,allocation,returns,basket};

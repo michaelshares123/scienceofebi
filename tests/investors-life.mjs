@@ -103,3 +103,19 @@ for(let choice=0;choice<4;choice++){
   assert.ok(start.world.eq<-.25);
 }
 
+
+const custom={plan:'mix',mix:[0,0,0,30,70,0,0,0,0,0,0],superMix:[0,0,0,0,0,0,0,0,0,0,100]};
+const separate=g.create(base);
+g.tune(separate,custom);
+const turn=g.scene(separate).options.findIndex(o=>!o.reason&&!o.e.plan);
+g.step(separate,turn);
+const record=separate.history[1];
+almost(record.fundReturn,(1+record.rates[3]*.3+record.rates[4]*.7)*(1-record.feeRate)-1);
+almost(record.superReturn,(1+record.w.cash)*(1-record.feeRate)-1);
+assert.notEqual(record.fundReturn,record.superReturn);
+assert.deepEqual(g.rebuild({spec:base,moves:[{settings:custom},{choice:turn}]}),separate);
+almost(g.replay(separate,1,'actual').percentiles[0][1],separate.fund+separate.super);
+g.tune(separate,{superMix:null});
+assert.deepEqual(g.allocation(separate),g.allocation(separate,'super'));
+console.log('Independent holding returns, replay and save checks passed.');
+

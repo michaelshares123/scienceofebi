@@ -1,4 +1,4 @@
-import {money,pct,net,modes,goals,weights,plans,scene,step,tune,rebuild,estate,indicators,dependants,expenses,access,liquid,badges} from './model.js';
+import {assets,allocation,money,pct,net,modes,goals,weights,plans,scene,step,tune,rebuild,estate,indicators,dependants,expenses,access,liquid,badges} from './model.js';
 import {harbour} from './harbour.js';
 const $=q=>document.querySelector(q);
 const main=$('#main'),sheet=$('#sheet');
@@ -90,8 +90,10 @@ function balance(){
   return `<div class="row"><span class="subhead">Net worth</span>${s.done?btn('report','Report','book','link'):btn('plan','Your plan','sliders','link')}</div>
     <div class="big">${money(net(s))}</div>${s.story.length?`<small>${delta(net(s)-s.history[0].net)} since age ${s.first}</small>${chart()}`:'<small>Starting balance · AUD</small>'}
     <hr class="divider">${rows([['Cash',money(s.cash),'#89e4c4'],['Investments',money(s.fund),'#9cbcff'],['Super',money(s.super),'#bb9cf7'],['Home',money(s.home),'#ffd08c'],['Debts',`<span class="${s.debt+s.loan?'bad':''}">${money(-s.debt-s.loan)}</span>`,'#fd9588']])}
-    ${more('Income, costs & loans',rows([['Gross pay / yr',money(s.retired?0:s.salary)],['Usual costs / yr',money(expenses(s))],['Personal debt',money(s.debt)],['Mortgage',money(s.loan)],['Accessible savings',money(liquid(s))]])+`<p class="small">Costs exclude loan repayments. ${access(s)?'Super is available.':'Super is locked in this game.'} Portfolio and super follow the same mix.</p>`)}
-    <div class="row footline"><span>${plans[s.plan][0]} · ${(s.fee*100).toFixed(2)}% fee</span>${btn('journal','History','','link')}</div>`;
+    ${s.done?'':btn('investments','Choose investments','chart','wide gold')}
+    ${more('Your holdings',holdings())}
+    ${more('Income, costs & loans',rows([['Gross pay / yr',money(s.retired?0:s.salary)],['Usual costs / yr',money(expenses(s))],['Personal debt',money(s.debt)],['Mortgage',money(s.loan)],['Accessible savings',money(liquid(s))]])+`<p class="small">Costs exclude loan repayments. ${access(s)?'Super is available.':'Super is locked in this game.'}</p>`)}
+    <div class="row footline"><span>Outside · ${plans[s.plan][0]} · ${(s.fee*100).toFixed(2)}% fee</span>${btn('journal','History','','link')}</div>`;
 }
 function meters(){
   const data=indicators(s),keys=Object.keys(data);
@@ -111,7 +113,7 @@ function motion(){return btn('pause','',paused?'play':'pause','motion',`aria-lab
 function art(){
   return `<div class="picture"><canvas role="img" aria-label="Pixel art of a traveller looking over a harbour at sunset"></canvas><div class="place chip">${icon('pin',15)}${s.town}, ${s.state}</div>${motion()}</div>
     <div class="bio"><div class="age">Age ${s.age}</div><div><b>${s.retired?'Retired':s.role+' · '+money(s.salary)+'/yr'}</b><small>${s.partner?'Partnered':'Single'} · ${s.children.length?s.children.length+' '+(s.children.length===1?'child':'children'):'No children'} · ${s.home?s.loan?'Mortgage':'Own home':s.shared?'Shared rent':'Renting'}</small></div></div>
-    <div class="compact row">${label('Net worth',money(net(s)))}${label('Cash',money(s.cash))}${s.done?btn('report','Report','book'):btn('plan','Plan','sliders')}</div>`;
+    <div class="compact row">${label('Net worth',money(net(s)))}${label('Cash',money(s.cash))}${s.done?btn('report','Report','book'):btn('investments','Invest','chart')+btn('plan','Plan')}</div>`;
 }
 function changes(d){
   const diff=k=>d.instant[k]-d.start[k];
@@ -216,9 +218,7 @@ function submitNew(form){
 function plan(){
   modal('Your plan',`<form id="strategy" class="stack">
     <div class="row">${label('Cash',money(s.cash))}${label('Investments',money(s.fund))}${label('Super',money(s.super))}</div>
-    ${select('plan','How should investments and super be invested?',plansList,s.plan)}
-    <div class="box stack" id="mixFields"><div class="form">${['Shares','Bonds','Speculative'].map((k,i)=>num('mix'+i,k+' (%)',s.mix[i],0,100)).join('')}</div><small>The rest stays in bills. Total may not exceed 100%.</small></div>
-    <small>Applies to both accounts from the next return. The age mix holds 120 minus your age in shares, between 30% and 95%. No transaction taxes modelled.</small>
+    ${btn('investments','Choose investments','chart','gold wide')}
     <div class="form">${num('save','Invest spare income (%)',s.save,0,100)}${num('buffer','Cash buffer (months)',s.buffer,0,36)}
       ${num('spend','Extras budget / yr',s.spend,0,100000)}${num('pay','Repay debt now',0,0,Math.floor(Math.min(s.cash,s.debt+s.loan)))}</div>
     <div class="form">${select('direction','Move money now',{invest:'Cash to investments',sell:'Investments to cash'},'invest')}${num('amount','Transfer amount',0,0,Math.max(1e8,Math.ceil(s.fund+s.cash)))}</div>
@@ -229,16 +229,13 @@ function plan(){
     ${!s.retired?check('retire','Retire now and end employment income for life'):''}
     <div class="small">No time passes when saving your plan. Changes apply to this life. ${s.initial.mode==='hardcore'?'Retirement cannot be undone here.':''}</div>
     ${submit('Apply plan')}</form>`);
-  const planChanged=()=>$('#mixFields').hidden=$('#plan').value!=='mix';
-  $('#plan').onchange=planChanged;planChanged();
 }
 function applyPlan(form){
-  const d=Object.fromEntries(new FormData(form)),mix=[+d.mix0,+d.mix1,+d.mix2];
+  const d=Object.fromEntries(new FormData(form));
   const invalid=(field,line)=>{form.elements[field].setCustomValidity(line);form.elements[field].reportValidity()};
-  if(d.plan==='mix'&&mix.reduce((v,x)=>v+x,0)>100)return invalid('mix0','Combined weights must be 100% or less.');
   const move=d.amount*(d.direction==='invest'?1:-1);
   if(move>0&&move+Number(d.pay)>s.cash||-move>s.fund)return invalid('amount','The transfers and debt payment exceed your available balance.');
-  const settings={plan:d.plan,mix:d.plan==='mix'?mix:s.mix,save:+d.save,buffer:+d.buffer,spend:+d.spend,pay:+d.pay,
+  const settings={save:+d.save,buffer:+d.buffer,spend:+d.spend,pay:+d.pay,
     move,cover:!!d.cover,will:d.will,retire:!!d.retire,goal:d.goal};
   tune(s,settings);game.moves.push({settings});close();save();render();notice('Plan updated. No time has passed.');
 }
@@ -251,6 +248,7 @@ function logRows(d){
     const r=s.history[age-s.first];
     return more(`Age ${age-1} to ${age} · ${r.w.name} · ${money(r.net)}`,
       `<small>${r.w.source?'US market year '+r.w.source:'Fictional market'} · shares ${pct(r.w.eq)}, bonds ${pct(r.w.bond)}, CPI ${pct(r.w.infl)}</small>`+
+      `<p>Outside super ${pct(r.fundReturn)} after fees</p><small>${breakdown(r.exposure)}</small><p>Super ${pct(r.superReturn)} after fees</p><small>${breakdown(r.superExposure)}</small>`+
       rows([['Gross pay',money(r.pay)],['Tax incl. employer contributions',money(r.tax)],['Employer super after tax',money(r.sg)],['Fictional income support',money(r.support)],
         ['Surprises & business',signed(r.extra)],['Living costs',money(r.spend)],['Interest',money(r.interest)],['Mortgage principal',money(r.principal)],
         ['Fees',money(r.fee)],['New automatic investments',money(r.invest)],['Cash',money(r.cash)],['Outside super',money(r.fund)],['Super',money(r.super)],['Net worth',money(r.net)]])
@@ -363,7 +361,7 @@ function run(kind){
     target.innerHTML=box(`<h3>${kind==='blocks'?'Historical blocks':'Simulated markets'}</h3>
       <p>Your final invested balance was ${money(s.fund+s.super)}. ${(d.rank*100).toFixed(1)}% of paths ended at or below it.</p>
       ${rows(d.percentiles.map(([p,v])=>[p===50?'Median':`${p}th percentile`,money(v)]))}
-      <p>In ${(100*d.failed).toFixed(1)}% of paths the accounts could not meet at least one withdrawal. Each shortfall stops at zero. Later deposits can still build a balance.</p>
+      <p>In ${(100*d.failed).toFixed(1)}% of paths the accounts could not meet at least one withdrawal. Each account is tested separately and stops at zero when it falls short. Later deposits can still build a balance.</p>
       <small>5th percentile means roughly 5 in 100 simulated outcomes were at or below this balance.</small>`);
     worker.terminate();worker=null;
   };
@@ -380,8 +378,9 @@ function download(name,text,type){
 }
 function csv(){
   const fields=['age','net','cash','fund','super','home','loan','debt','pay','tax','sg','spend','interest','principal','support','fee','extra','invest','Security','Health','Wellbeing','Relationships','Time','Experiences','Knowledge'];
-  download('investor-life.csv',[fields.join(',')+',real_shares_pct,real_bonds_pct,CPI_pct,US_sample_year',
-    ...s.history.map(r=>fields.map(k=>r[k]?.toFixed(2)??'').join(',')+','+(r.w?[r.w.eq,r.w.bond,r.w.infl].map(v=>(100*v).toFixed(3)).join(',')+','+(r.w.source||''):',,'+','))].join('\r\n'),'text/csv');
+  fields.push('fundReturn','superReturn');
+  download('investor-life.csv',[fields.join(',')+',real_shares_pct,real_bonds_pct,CPI_pct,US_sample_year,outside_mix,super_mix',
+    ...s.history.map(r=>fields.map(k=>r[k]?.toFixed(2)??'').join(',')+','+(r.w?[r.w.eq,r.w.bond,r.w.infl].map(v=>(100*v).toFixed(3)).join(',')+','+(r.w.source||'')+','+breakdown(r.exposure)+','+breakdown(r.superExposure):',,,,,'))].join('\r\n'),'text/csv');
 }
 function annualTable(){
   return `<div id="timeline"><table><caption>Annual balances in today’s AUD</caption><thead><tr><th>Age</th><th>Cash</th><th>Portfolio</th><th>Super</th><th>Home</th><th>Loans</th><th>Net worth</th></tr></thead><tbody>${s.history.map(v=>`<tr><td>${v.age}</td>${[v.cash,v.fund,v.super,v.home,v.loan+v.debt,v.net].map(n=>`<td>${money(n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -392,7 +391,7 @@ function report(){
     <div id="reportBody" class="stack"><h2>The Investor’s Life</h2><div>${modes[s.initial.mode]} · Generation ${game.generation} · ${esc(s.initial.seed)}</div>
       <p>Age ${s.first} to ${s.age} · ${s.done?'Life ended':'In progress'} · ${s.town}, ${s.state}<br>
       Opening net worth ${money(s.history[0].net)} · Closing net worth ${money(net(s))}</p>
-      ${chart()}${comparison()}${s.done?reflection()+legacy():''}<h3>Totals since age ${s.first}</h3>${totals()}
+      ${chart()}${holdings()}${comparison()}${s.done?reflection()+legacy():''}<h3>Totals since age ${s.first}</h3>${totals()}
       <h3>Decision journal</h3>${s.story.map(d=>box(`<b>Age ${d.start.age} · ${d.event.title}</b><p>${d.event.body}</p><p>${d.event.options[d.index].title} · ${changes(d)}</p>
       <p>${d.notes.join(' ')}</p><p>Age ${d.end.age} · ${money(d.end.net)} net worth</p><p>${d.event.insight}</p>`)).join('')}
       ${more('Annual balances',annualTable())}
@@ -411,7 +410,7 @@ function help(){
   modal('How to play',`<p>You're dropped into a fictional life in Australia. There’s no single way to win. Try to improve what matters to you before your time runs out.</p>
     ${box('<h3>1. Read the situation</h3><p>Choose a response. The hint shows costs or trade-offs. Some effects arrive years later. If you cannot afford an optional purchase, it stays grey.</p>')}
     ${box('<h3>2. Follow the consequences</h3><p>Each choice advances time. Unexpected bills, good breaks and market moves happen on the way. Your journal keeps the numbers for every year.</p>')}
-    ${box('<h3>3. Make a plan</h3><p>Use Plan to change your investments, spending, insurance or priorities at any time. Check the balances and wellbeing scores below the story on a phone.</p>')}
+    ${box('<h3>3. Make a plan</h3><p>Use Invest to choose holdings and Plan to change spending, insurance or priorities at any time. Check the balances and wellbeing scores below the story on a phone.</p>')}
     ${box('<h3>4. Try a different path</h3><p>Your lifespan is hidden. At death you can pass on your legacy, compare markets or use the journal to rewind. New life offers different challenges and a custom start.</p>')}
     <small>No account or purchase. This device keeps up to 12 lives. These illustrations are educational and do not give financial advice.</small>
     ${btn('model','Assumptions & sources','book')}${btn('close','Back to your life','arrow','primary')}`);
@@ -436,11 +435,12 @@ function modelText(){
     <p>The game freezes the Australian 2026–27 resident income tax brackets in real terms for salary alone. It omits Medicare, offsets, deductions, benefit taxes, capital gains, franking and tax on portfolio earnings. Employer contributions are simplified to 12% of up to $200,000 of salary, less 15% contributions tax. The earnings ceiling is a game choice. Personal contributions are after tax. Caps, catch-up rules, minimum withdrawals and special release conditions are omitted.</p>
     <p>Super is accessible when retired at 60 or from 65 regardless of work. Employment ends by 75. From 67 a retired character receives fictional support up to $29,200/yr, reduced by 6 cents per dollar of cash, investments and super above $280,000. This is a game safety net. It does not calculate Age Pension eligibility or rates.</p>`)}
   ${more('Markets, fees and historical data',`<p>Sixteen invented economic conditions link wages, house prices, job disruptions, share and bond returns and inflation. A state has a 41% chance of being retained before drawing again (8% for panic). Chance events are keyed to your seed and elapsed year. Their effects depend on your circumstances. These probabilities are uncalibrated.</p>
-    <p>Both invested accounts rebalance annually to the same weights. Fees come off after returns. The speculative asset multiplies the real share return by 1.6, adds a random shock and clips the result between −97% and +200%. It is fictional.</p>
+    <p>The accounts rebalance annually to their selected weights. Fees come off after returns. The speculative asset multiplies the real share return by 1.6, adds a random shock and clips the result between −97% and +200%. It is fictional.</p>
     <p>Historical modes use 1928–2025 US S&amp;P 500 returns including dividends, 10-year US Treasury bond returns, three-month bills and changes in annual average US CPI. Returns are converted to purchasing power, with no currency adjustment. Housing, jobs and loan rates remain fictional. Historical mode switches to simulated returns after 2025. Block mode samples overlapping five-year windows with replacement. Past US returns cannot predict Australian outcomes.</p>`)}
   ${more('Life scores, mortality and inheritance',`<p>Security compares cash plus 75% of investments and 50% of accessible super, less personal debts, with one year of regular costs. Scores range from 0 to 100. Other scores reflect game choices, time, health, spending and hardship. They are invented indicators.</p>
     <p>Each year uses a fictional chance of death equal to 0.00045 + 0.0029 × exp((age − 50) / 9.35), capped at 65%. The last possible age is 110. Death is recorded at year end. Health affects work capacity, not the death draw. The curve is not fitted to ABS data. It cannot estimate anyone’s lifespan.</p>
     <p>After death the game sells the home, subtracts debt and $8,500 of costs, and floors the ordinary estate at zero. Separate super and any fictional insurance are added for a combined illustration. No death-benefit tax, disputes or legal tests are modelled. A real will may not control super. Check the official sources below.</p>`)}
+  ${more('Investment option assumptions',investmentRules())}
   <h3>Sources & further reading</h3>${links.map(([name,href])=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`).join(' ')}`;
 }
 let lastChoice=-1000;
@@ -476,7 +476,7 @@ document.addEventListener('click',async e=>{
   const button=e.target.closest('button[data-a]');if(!button||button.disabled)return;
   const [a,i]=button.dataset.a.split(':');
   const actions={
-    new:newLife,featured:()=>fresh({mode:'random',seed:'AU-U19PD',speed:3,goal:'balance'}),close,plan,journal,share,saves,help,report,csv,download:exportHTML,luck,heir:()=>i===undefined?heirs():inherit(+i),
+    investments,new:newLife,featured:()=>fresh({mode:'random',seed:'AU-U19PD',speed:3,goal:'balance'}),close,plan,journal,share,saves,help,report,csv,download:exportHTML,luck,heir:()=>i===undefined?heirs():inherit(+i),
     run:()=>run(i),model:()=>modal('Assumptions & sources',modelText()),badges:achievements,
     choice:()=>choose(+i),rewind:()=>rewind(+i),branch:()=>branch(+i),resume:()=>openGame(shelf[+i]),
     pause:()=>{paused=!paused;$('.motion').outerHTML=motion();harbour($('canvas'),s,paused);$('.motion').focus({preventScroll:true})},
@@ -503,4 +503,76 @@ try{
   console.error(err);
   main.innerHTML='<section class="panel pad"><h1>Unable to load this life</h1><p>Try a new starting position. Existing saves will be kept where possible.</p><button data-a="new">New life</button></section>';
 }
+
+
+function breakdown(v){
+  return v.map((x,i)=>x?`${x}% ${assets[i]}`:'').filter(Boolean).join(' · ');
+}
+function holdings(){
+  return ['fund','super'].map(k=>`<p><b>${k==='fund'?'Outside super':'Super'} · ${money(s[k])}</b><small>${breakdown(allocation(s,k))}</small></p>`).join('');
+}
+function investments(){
+  const presets={mix:'Pick my own',balanced:'Balanced',growth:'Growth',shares:'All broad shares',cautious:'Defensive',reserve:'Cash & bills',venture:'Speculative tilt',glide:'Reduce shares with age',diverse:'Australian & global shares',factor:'Small & value tilt'};
+  const explain=['Diversified share market','Interest and changing bond prices','Large, unpredictable swings','Shares linked to the local economy','Shares outside the US','Smaller listed businesses','Lower-priced shares relative to fundamentals','Concentrated sector exposure','Property traded on an exchange','A volatile commodity','Money held inside this account'];
+  const mix=['fund','super'].map(k=>allocation(s,k));
+  modal('Choose investments',`<form class="stack" id="invest">
+    <small>Set each account to 100%. New contributions follow your mix. To invest cash from the bank, use Your plan.</small>
+    ${select('outside','Outside super · '+money(s.fund),presets,s.plan)}
+    ${select('inside','Super · '+money(s.super),{follow:'Match outside super',...Object.fromEntries(Object.entries(presets).filter(([id])=>id!=='glide'))},s.superMix?'mix':'follow')}
+    <div class="weights">
+    <div class="wrow totals"><strong>Allocated</strong><b id="t0"></b><b id="t1"></b></div>
+    <div class="wrow small"><span>Investment</span><span>Outside %</span><span>Super %</span></div>
+    ${assets.map((title,i)=>`<div class="wrow"><div>${title}<small>${explain[i]}</small></div>${mix.map((v,j)=>`<label><input aria-label="${title} ${j?'super':'outside'} %" id="wt${j}-${i}" type="number" min="0" max="100" step="0.1" required inputmode="decimal" value="${v[i]}"><small id="amt${j}-${i}"></small></label>`).join('')}</div>`).join('')}
+    </div><div class="small" id="mixStatus" role="status"></div>
+    ${submit('Apply investments')}
+    <small>Annual rebalancing · ${(s.fee*100).toFixed(2)}% annual fee on each account. No trading taxes. A story choice that switches both accounts replaces these settings.</small>
+    ${more('How returns work',investmentRules())}</form>`);
+  const selectors=[$('#outside'),$('#inside')];
+  const field=(j,i)=>$('#wt'+j+'-'+i);
+  const read=j=>assets.map((_,i)=>field(j,i).valueAsNumber);
+  function update(){
+    const follow=selectors[1].value==='follow';
+    let valid=true;
+    for(let j=0;j<2;j++){
+      assets.forEach((_,i)=>{
+        const input=field(j,i);
+        if(follow&&j)input.value=field(0,i).value;
+        input.disabled=Boolean((follow&&j)||selectors[j].value==='glide');
+        $('#amt'+j+'-'+i).textContent=money((j?s.super:s.fund)*Number(input.value)/100);
+      });
+      const sum=Math.round(read(j).reduce((a,b)=>a+b,0)*10)/10;
+      const ok=sum===100;
+      const out=$('#t'+j);
+      out.textContent=Number.isFinite(sum)?sum+'%':'—';out.className=ok?'good':'bad';
+      valid=valid&&ok;
+    }
+    $('#mixStatus').textContent=valid?'Both accounts are fully allocated.':'Each column needs exactly 100%. Enter 0 for unused options.';
+    $('#invest button[type=submit]').disabled=!valid;
+  }
+  selectors.forEach((sel,j)=>{
+    sel.onchange=()=>{
+      let v=sel.value;
+      const next=v==='diverse'?[0,0,0,30,70,0,0,0,0,0,0]:v==='factor'?[50,10,0,10,0,15,15,0,0,0,0]:
+        ['follow','mix'].includes(v)?read(j):allocation({...s,plan:v});
+      next.forEach((x,i)=>field(j,i).value=x);update();
+    };
+    assets.forEach((_,i)=>field(j,i).oninput=()=>{sel.value='mix';update()});
+  });
+  update();
+  $('#invest').onsubmit=e=>{
+    e.preventDefault();
+    if($('#invest button[type=submit]').disabled)return;
+    const settings={plan:Object.hasOwn(plans,selectors[0].value)?selectors[0].value:'mix',
+      mix:read(0),superMix:selectors[1].value==='follow'?null:read(1)};
+    tune(s,settings);game.moves.push({settings});save();close();render();
+    notice('Investments updated for the next year.');
+  };
+}
+function investmentRules(){
+  return `<p>These are fictional investment options. Only broad shares, government bonds and bills use US market data in historical and block modes. Other returns are simulated in every mode. No individual fund, ETF or super provider is tracked.</p>
+  <p>Each extra option combines a market move with its own random shock. For example, technology takes 1.28 times the broad share return plus a shock between −24 and +24 percentage points. Its performance can diverge from the market in either direction.</p>
+  ${rows([['Australian','80% shares + 20% housing ±14 pts'],['Ex-US','85% of share return ±16 pts'],['Small','118% of share return ±19 pts'],['Value','92% of share return ±15 pts'],['Listed property','45% shares + 35% housing + 20% bonds ±13 pts'],['Gold','−10% of share return + 25% of inflation ±23 pts']])}
+  <p>These coefficients are gameplay assumptions. The age preset holds 120 minus age in broad shares, bounded at 30% and 95%, with the rest in bonds.</p>`;
+}
+
 

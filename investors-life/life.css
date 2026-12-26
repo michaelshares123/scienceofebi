@@ -147,3 +147,11 @@ output{display:block}
  .scene .small, .scene .result p{font-size:14px}
  .row .chip{max-width:100%}
 }
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(76px,22%));gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--edge);font-size:14px}
+.wrow input{padding:6px 8px;text-align:right}
+.wrow input:disabled{opacity:.7}
+.wrow small{font-size:12px;overflow-wrap:anywhere}
+.wrow label small,.wrow>:nth-child(n+2){text-align:right}
+.totals{position:sticky;top:72px;z-index:1;background:var(--card)}
+aside .wide.gold{margin-top:12px}
+@media(max-width:740px){.totals{top:64px}.compact{flex-wrap:wrap}.compact button{padding:6px 9px}.compact div:first-child{margin-right:auto}}

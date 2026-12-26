@@ -133,7 +133,7 @@ export function crossroads({s,a,working,f,rng,amt,opt,buy,risk,money,event}){
     ],1.3);
   if(f.borrowed)next('loanreview','Investing','The first statement after borrowing',`You borrowed to invest. Your personal debt is now ${money(s.debt)} after interest and automatic repayments. How do you feel about your portfolio after living with that decision?`,
     'A loan can feel easy to manage while pay is steady. Check whether you had to spend emergency savings or sell investments to pay bills.',[
-      opt('Reduce the risk','Switch the portfolio to a defensive mix',{plan:'cautious',mood:4}),
+      opt('Reduce the risk','Switch both accounts to a defensive mix',{plan:'cautious',mood:4}),
       opt('Keep the strategy','Leave both accounts unchanged',{skill:3}),
       opt('Take some money out','Sell 20% of the outside portfolio to cash',{sell:.2,mood:3})
     ]);
