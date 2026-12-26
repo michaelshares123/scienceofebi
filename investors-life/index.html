@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101622">
+<title>The Investor’s Life · The Science of Evidence-Based Investing</title>
+<meta name="description" content="Play a randomly generated Australian financial life. Navigate work, family and markets, compare decisions and pass your legacy on.">
+<link rel="stylesheet" href="life.css">
+<script type="module" src="life.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../" aria-label="EBI homepage"><svg viewBox="0 0 40 40" width="38" height="38" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffc67f" d="M6 21v-6h3v-4h4V8h4V6h7v2h4v3h4v4h3v6z"/><path fill="#e88266" d="M6 18h29v3H6z"/><path fill="#89dbc2" d="M2 23h36v3H2zm5 5h26v3H7zm6 5h14v3H13z"/></svg><span>The Investor’s Life</span></a>
+  <nav aria-label="Game controls"><button data-a="help" aria-label="How to play" title="How to play" class="quiet" id="help"></button><button data-a="journal" id="journal"></button><button data-a="new" class="gold" id="new"></button></nav>
+</div></header>
+<main class="wrap" id="main"><p>Generating your life…</p><noscript>This game needs JavaScript to simulate your choices.</noscript></main>
+<footer class="wrap"><a href="../">← EBI home</a><span>Fictional game · Australian dollars in today’s buying power · Education only. No financial advice.</span><button class="link" data-a="model">Assumptions &amp; sources</button></footer>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="announce" aria-live="polite" class="sr"></div>
+<div id="toast" role="status" hidden></div>
+</body></html>
