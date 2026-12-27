@@ -42,6 +42,7 @@ with sync_playwright() as p:
  assert t.is_visible('#reveal')
  t.click('#reveal')
  assert t.is_visible('#groupSummary')
+ t.click('#sleeves>summary')
  t.click('#chips button:first-child')
  assert not t.is_visible('#output')
  t.goto('https://local.test/labs/etf-audit#SOXL.US')
