@@ -117,7 +117,7 @@ if os.environ.get('TEST_AU'):
     aussie={}
     for ticker in ('A200','VGS','EXUS','G200','DGVA','DGSM','DAVA'):
         time.sleep(.6)
-        req=urllib.request.Request('https://scienceofebi.pages.dev/api/etf-history?frequency=daily&ticker='+ticker)
+        req=urllib.request.Request('https://scienceofebi.pages.dev/api/etf-history?review=2&frequency=daily&ticker='+ticker,headers={'User-Agent':'ScienceOfEBI ETF research (github.com/michaelshares123/scienceofebi)'})
         with urllib.request.urlopen(req,timeout=25) as res:data=json.load(res)
         assert data['reviewVersion']==2 and data['ticker']==ticker
         aussie[ticker]={r['date']:r['returnPct'] for r in data['monthly']}
