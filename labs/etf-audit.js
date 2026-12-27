@@ -154,7 +154,8 @@ async function evidence(names,maps,raw,report){
   const expected=sec?report?.usSource?.[t]:ref?.digest
   const matched=Boolean(expected)&&Object.keys(points).length>0&&Object.values(points).every(Number.isFinite)&&(await digest(points))===expected
   const other=sec?report?.issuer?.[t]:ref?.other
-  out.push({...r,name,t,first,latest,gaps,kind:r.kind||'input',matched,asx,checked:report?.asOf||null,other:other||[],nav:sec?report?.nav?.[t]:null,
+  const actions=sec&&report?.events?.usSource?.[t]===expected?report?.events?.us?.[t]:null
+  out.push({...r,name,t,first,latest,gaps,actions,actionCheck:report?.events?.asOf,kind:r.kind||'input',matched,asx,checked:report?.asOf||null,other:other||[],nav:sec?report?.nav?.[t]:null,
    source:au?'Yahoo Finance · adjusted market close (AUD)':sec?'SEC N-PORT · fund total return (USD) → AUD via Fed H.10':'Your file · unverified'})
  }
  return out
@@ -166,16 +167,32 @@ function init(d,items,fiction){
   return dates.every(Boolean)?dates.sort().at(-1):null
  })
 }
+function critical(items,dates){
+ for(const x of items){
+  if((x.kind==='au'&&!Object.keys(x.asx||{}).length)||(x.kind==='sec'&&!x.actions))return x.name+' has no available second-source check. Retry when the source report is available.'
+  if(x.kind==='sec'&&!x.matched)return x.name+' no longer matches the US source report. Wait for the checks to update.'
+ }
+ for(const x of items)for(const d of dates){
+  if(x.kind==='sec'&&Math.abs(x.actions?.[d]?.navGap)>.10)return x.name+' · '+d+' has a filing and reconstructed NAV difference above 0.10 percentage points.'
+  if(x.kind!=='au')continue
+  const row=x.per[d]
+  if(Math.abs(x.asx?.[d])>5)return x.name+' · '+d+' had an exchange difference above 5 percentage points in the last audit.'
+  if(row?.issues?.includes('Check split adjustment')||row?.issues?.includes('Invalid event'))return x.name+' · '+d+' has an unresolved corporate action.'
+  if(Math.abs(row?.rebuildGapPP)>5)return x.name+' · '+d+' has a distribution rebuild difference above 5 percentage points.'
+ }
+ return null
+}
 function diagnose(items,dates,rows){
  const flags=[],details=[]
  for(const [i,x] of items.entries()){
   const notes=(d,why)=>flags.push([x.name,d,why])
   if(x.kind!=='demo'&&x.latest<month(today().slice(0,7),-1))notes(x.latest,'History ends before the last completed month')
+  if((x.kind==='au'||x.kind==='sec')&&!x.matched)notes('—','No matching source snapshot. Open the dated fund audit for the last comparison.')
   if(x.kind==='au'&&!x.version)notes('—','Event feed unavailable')
   for(const d of x.gaps)notes(d,'Missing month in source history')
   for(const z of x.omitted||[])notes(z.date,z.reason)
   for(const [k,d] of dates.entries()){
-   const value=rows[k][i],row=x.per?.[d],a=x.asx?.[d],p=x.nav?.navGap?.[d]
+   const value=rows[k][i],row=x.per?.[d],a=x.asx?.[d]
    if(Math.abs(value)>.4)notes(d,'Large monthly move · '+pct(value))
    if(k>=2&&value===rows[k-1][i]&&value===rows[k-2][i])notes(d,'Three identical returns in a row')
    if(x.kind==='au'){
@@ -183,8 +200,13 @@ function diagnose(items,dates,rows){
     if(x.matched&&Number.isFinite(a)&&Math.abs(a)>.01)notes(d,'ASX gap '+fmt(a)+' pp')
     details.push([x.name,d,pct(value),row?.closeDate||'—',(row?.events||[]).map(e=>e.kind+' '+e.day).join(', ')||'—',fmt(row?.rebuildGapPP),x.matched?fmt(a):'—'])
    }else if(x.kind==='sec'){
-    if(x.matched&&Number.isFinite(p)&&Math.abs(p)>.01)notes(d,'NAV change differs by '+fmt(p)+' pp · check distributions')
-    details.push([x.name,d,pct(value),row[0],x.nav?.split?.[d]||'—','—',x.matched?fmt(p):'—'])
+    const events=x.actions?.[d],nav=events?.navGap
+    if(x.matched&&Math.abs(nav)>.01)notes(d,'Rebuilt NAV differs by '+fmt(nav)+' pp after reported payments')
+    if(x.matched&&Math.abs(events?.rebuildGap)>.01)notes(d,'Market rebuild gap '+fmt(events.rebuildGap)+' pp')
+    if(x.matched&&Math.abs(events?.marketGap)>1)notes(d,'Fund and market differ by '+fmt(events.marketGap)+' pp')
+    if(events?.review)notes(d,events.review)
+    const eventsText=[...(events?.cash||[]).map(v=>'Payment ex '+v),...(events?.splits?Object.keys(events.splits).map(v=>'Split '+v):[]),x.nav?.split?.[d]].filter(Boolean).join(', ')
+    details.push([x.name,d,pct(value),row[0],eventsText||'—',x.matched?fmt(events?.rebuildGap):'—',x.matched?fmt(nav):'—'])
    }
   }
   for(const z of x.other)if(x.matched&&z.margin!=null&&Math.abs(z.gap)>z.margin)notes(z.end,'Issuer difference outside rounding bounds · '+fmt(z.gap)+' pp over '+z.months+' months')
@@ -195,21 +217,32 @@ function band(x,f=fmt){return x?f(x[0])+' to '+f(x[2]):'—'}
 const escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function render(d,c,rows,chosen){
  const dates=c.dates,items=d.evidence,names=d.names
- const {flags,details}=diagnose(items,dates,rows),demo=items[0].kind==='demo'
+ const {flags,details}=diagnose(items,dates,rows),demo=items[0].kind==='demo',stopReason=critical(items,dates)
  const span=dates[0]+' to '+dates.at(-1)
  $('qualityTitle').textContent=demo?'Practice data only':'These returns are not fully verified'
  $('qualityText').textContent=span+' · '+rows.length+' shared months. '+(demo?'These returns are invented.':flags.length+' items to review. '+(items.some(x=>x.kind==='sec')&&items.some(x=>x.kind==='au')?'This mixes fund values and traded prices. ':'')+(rows.length<36?'Too short for a separate later test. ':'')+'Historical results can change with corrections.')
- $('provisional').hidden=!demo&&!d.revealed
- $('reveal').hidden=!$('provisional').hidden
- $('reveal').onclick=()=>{d.revealed=true;$('provisional').hidden=false;$('reveal').hidden=true}
+ if(stopReason){
+  $('qualityTitle').textContent='Comparison withheld'
+  $('qualityText').textContent=stopReason+' Check the source details or remove the affected fund.'
+  d.revealed=false
+ }
+ $('provisional').hidden=Boolean(stopReason)||(!demo&&!d.revealed)
+ $('reveal').hidden=Boolean(stopReason)||!$('provisional').hidden
+ $('reveal').onclick=()=>{if(stopReason)return;d.revealed=true;$('provisional').hidden=false;$('reveal').hidden=true}
  $('qualityNames').replaceChildren()
  for(const x of items){
   const p=document.createElement('p')
   p.textContent=x.name+' · through '+x.latest+' · '+x.source
+  if(x.kind==='au'||x.kind==='sec'){
+   const link=document.createElement('a')
+   link.href='/labs/etf-audit#'+encodeURIComponent(x.name)
+   link.textContent='Check '+x.name
+   p.append(' · ',link)
+  }
   $('qualityNames').append(p)
  }
- $('checkStamp').textContent='Data checked '+(items.find(x=>x.checked)?.checked||'—')+'. '+items.map(x=>x.name+' · '+(x.matched?'matches the comparison snapshot to four decimal places':'no matching snapshot')).join('. ')+'. Matching inputs do not establish accuracy.'
- $('coverage').innerHTML=table(['Fund','First','Latest','Matched checks in window','Filing or close at window end'],items.map(x=>[x.name,x.first,x.latest,x.matched?dates.filter(m=>Number.isFinite(x.asx?.[m]??x.nav?.navGap?.[m])).length:0,x.kind==='sec'?x.per[dates.at(-1)][0]:x.per?.[dates.at(-1)]?.closeDate||'—']))
+ $('checkStamp').textContent='Source report '+(items.find(x=>x.checked)?.checked||'—')+' · event report '+(items.find(x=>x.actionCheck)?.actionCheck||'—')+'. '+items.map(x=>x.name+' · '+(x.matched?'matches the comparison snapshot to four decimal places':'no matching snapshot')).join('. ')+'. Matching inputs do not establish accuracy.'
+ $('coverage').innerHTML=table(['Fund','First','Latest','Matched checks in window','Filing or close at window end'],items.map(x=>[x.name,x.first,x.latest,x.matched?dates.filter(m=>Number.isFinite(x.asx?.[m]??x.actions?.[m]?.navGap)).length:0,x.kind==='sec'?x.per[dates.at(-1)][0]:x.per?.[dates.at(-1)]?.closeDate||'—']))
  $('warningTable').innerHTML=flags.length?table(['Fund','Month','Review point'],flags.map(a=>a.map(escapeText))):'No automated flags. Source coverage can still be incomplete.'
  $('evidenceTable').innerHTML=details.length?table(['Fund','Month','AUD','Filed / close','Events','Rebuild gap','Reference gap'],details.map(a=>a.map(escapeText))):'No source records for custom inputs.'
  const refs=items.flatMap(x=>x.other.map(z=>[x.name,z.end,z.months,z.basis,fmt(z.gap),x.matched?'Matched snapshot':'Snapshot only']))
@@ -255,5 +288,5 @@ function render(d,c,rows,chosen){
   }catch(e){if(live())$('reviewResults').textContent=e.message}finally{if(live())run.disabled=false}
  }
 }
-return {init,render,checkUS,evidence,diagnose,rolling,intervals,variants,walk,stability,month,corr,draw,validMonth}
+return {critical,init,render,checkUS,evidence,diagnose,rolling,intervals,variants,walk,stability,month,corr,draw,validMonth}
 })()
