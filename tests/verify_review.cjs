@@ -12,6 +12,12 @@ const exampleAU={name:'A',kind:'au',per:{[one]:{issues:[]}},asx:{[one]:-6}}
 assert(api.critical([exampleAU],dates))
 assert.equal(api.critical([exampleAU],dates.slice(1)),null)
 assert(api.critical([{...exampleAU,asx:{}}],dates))
+const amended={...exampleAU,asx:{[one]:.01},matches:{[one]:true},per:{[one]:{returnPct:2,paymentReview:{corrected:true,original:18,findings:[{change:'remove'}]}}},cashReview:'2026-12-28',paymentDate:'2026-12-28',revision:2,paymentRevision:2,priorGaps:{[one]:{corrected:true}}}
+assert.equal(api.critical([amended],[one]),null)
+assert(api.critical([{...amended,asx:{[one]:.01001}}],[one]))
+assert(api.critical([{...amended,matches:{[one]:false}}],[one]))
+assert(api.critical([{...amended,paymentRevision:1}],[one]))
+assert(api.critical([{...amended,per:{[one]:{paymentReview:{findings:[{change:'conflict'}]}}}}],[one]))
 assert(api.critical([{kind:'sec',name:'B',matched:false,actions:{}}],dates))
 assert(api.critical([{kind:'sec',name:'B',matched:true,actions:{[one]:{navGap:.11}}}],dates))
 assert.equal(api.critical([{kind:'sec',name:'B',matched:true,actions:{[one]:{marketGap:3,navGap:.001}}}],dates),null)
