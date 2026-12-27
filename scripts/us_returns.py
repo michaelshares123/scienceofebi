@@ -9,18 +9,25 @@ def get(url, **headers):
     time.sleep(.45)
     req=urllib.request.Request(url,headers={'User-Agent':'ScienceOfEBI Research michaelshares123@users.noreply.github.com',**headers})
     return urllib.request.urlopen(req,timeout=90)
-for url in (tickers,fxurl,base+'2026q3_nport.zip',base+'2025q4_nport.zip'):
+import subprocess, sys
+subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:','duckdb==1.4.4','-q'],check=True)
+import duckdb
+con=duckdb.connect()
+hf='https://huggingface.co/datasets/trader298/sec-nport/'
+def table(name,year,q):
+    path=f'{name}/year={year}/quarter={q}/data.parquet'
+    with get(hf+'resolve/main/'+path) as f:
+        p=pathlib.Path('/tmp',name+'.parquet')
+        p.write_bytes(f.read())
+    return con.read_parquet(str(p)).fetchall(),con.read_parquet(str(p)).columns
+for name in ('FUND_REPORTED_INFO','SUBMISSION','MONTHLY_TOTAL_RETURN'):
     try:
-        with get(url,**({'Range':'bytes=-65536'} if url.endswith('zip') else {})) as f:
-            print('CHECK',url,f.status,f.headers.get('Content-Range'))
-            if url==tickers:
-                j=json.load(f)
-                print('CHECK',j['fields'],[r for r in j['data'] if r[-1] in codes])
-            elif url==fxurl:
-                data=f.read()
-                print('CHECK',data[:60],data[-70:])
-            else:
-                data=f.read(65536)
-                print('CHECK',data[:20],re.findall(rb'[a-zA-Z_]+\.tsv',data)[:40])
-    except Exception as e: print('CHECK',url,e)
-raise SystemExit('Data source verification only')
+        rows,cols=table(name,2025,4)
+        print('CHECK',name,cols[:15],str(rows[0])[:140])
+        if name=='FUND_REPORTED_INFO':
+            print('CHECK',[(r[cols.index('SERIES_ID')],r[cols.index('SERIES_NAME')]) for r in rows if re.search('proshares (ultra|short)|direxion daily',str(r),re.I)][:8])
+    except Exception as e: print('CHECK',name,e)
+try:
+    with get(hf+'tree/main/MONTHLY_TOTAL_RETURN/year=2026') as f:print('CHECK',set(re.findall('quarter=[1-4]',f.read().decode())))
+except Exception as e:print('CHECK',e)
+raise SystemExit('Checking fund identities before writing')
