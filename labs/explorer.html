@@ -129,6 +129,7 @@ section:has(#sleeves[open]) :is(#chips,#intro,#load,#preset,#preset+p,#catalog),
 <section><small id="periodLabel"></small><h2 id="duelTitle"></h2>
 <p id="ruleReport" class="notice"></p><div id="groupResult" hidden><b id="groupSummary"></b><p id="effect"></p><details><summary>Compare core-only and satellite weights</summary><p>Each row holds the mix inside each group constant. Reference rows fall outside your rules. These are monthly rebalanced historical comparisons. Fees are weighted directory estimates where available, already reflected in fund returns. Scroll across for more.</p><div id="groupTable"></div></details></div><button id="editGroups" hidden>Edit core and satellites</button> <button id="changeBounds">Lock weights &amp; set limits</button> <button id="jumpSplit">Edit original split</button>
 <div id="duel"></div><p class="notice" id="verdict"></p><details><summary>How we compared the portfolios</summary><p id="duelIntro"></p><p class="sub" id="past"></p></details><p class="sub">Historical results use hindsight. Future results may differ.</p>
+<div id="sourceImpact" class="notice" hidden></div>
 <h3>Did it still work on later data?</h3><div id="future"></div>
 <p class="sub">Educational examples only. The highest historical Sharpe ratio depends on the period, cash rate and limits you choose.</p>
 </section>
@@ -180,7 +181,7 @@ section:has(#sleeves[open]) :is(#chips,#intro,#load,#preset,#preset+p,#catalog),
 <p>Uncertainty ranges resample a fixed monthly rebalanced mix using observed data, independently of forecasts and shrinkage. Moving blocks preserve short historical runs. Normal Monte Carlo assumes independent Gaussian monthly returns. Optional shaded boxes show the two marginal ranges together, teal for blocks and purple for normal simulations. These are not joint confidence levels. Resampling repeats the optimisation on 300 new block histories at your chosen grid size and averages feasible solutions. The average can fall between grid points. The ranges describe estimation variability under these assumptions, not future outcomes. They omit selection error. Comparing many settings can overfit even a later test.</p>
 <p>The later test sets aside the last third of the window. Weights use only earlier months eligible by the decision date. Remaining months start at $10,000 invested. Resets charge buys plus sells before returns. Extra annual fees are divided by 12. No initial or sale costs, tax or external borrowing. Worst fall uses month-end peaks. Weights can drift outside limits between resets.</p>
 <p><a href="https://doi.org/10.1111/j.1540-6261.1952.tb01525.x">Markowitz (1952)</a> · <a href="https://web.stanford.edu/~wfsharpe/art/sr/SR.htm">Sharpe (1994)</a> · <a href="https://ledoit.net/honey_abstract.htm">Ledoit &amp; Wolf on covariance estimation</a> · <a href="https://doi.org/10.1093/rfs/hhm075">DeMiguel and colleagues on equal weights</a> · <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-2">CFA Institute on the CAL and CML</a>.</p></details>
-</main><script src="/labs/etf-audit.js?v=5"></script><script>
+</main><script src="/labs/etf-audit.js?v=6"></script><script>
 'use strict'
 const $=id=>document.getElementById(id)
 
@@ -761,7 +762,7 @@ async function loadHistory(preset,grouped=false){
  const records=new Map([...imported].map(([t,r])=>[t,r.kind==='sec'?{kind:'sec',per:r.per,fx:usRates}:{kind:'input'}]))
  const response=await Promise.allSettled(tickers.map(async ticker=>{
  if(imported.has(ticker))return imported.get(ticker).values
- const res=await fetch('/api/etf-history?review=payments2&frequency=daily&ticker='+ticker,{signal:AbortSignal.timeout(22000)})
+ const res=await fetch('/api/etf-history?review=payments3&frequency=daily&ticker='+ticker,{signal:AbortSignal.timeout(22000)})
  const j=await res.json()
  check(res.ok&&j.ticker===ticker&&Array.isArray(j.monthly),j.error||'Data unavailable')
  const m=new Map()
