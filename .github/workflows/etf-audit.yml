@@ -2,9 +2,12 @@ name: ETF data audit
 on:
   workflow_dispatch:
   push:
-    paths: ['scripts/check_etfs.py', '.github/workflows/etf-audit.yml']
+    paths: ['scripts/check_etfs.py', 'scripts/etf_pairs.py', '.github/workflows/etf-audit.yml']
   schedule:
     - cron: '23 11 19 * *'
+concurrency:
+  group: etf-source-checks
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -17,9 +20,18 @@ jobs:
         run: |
           python3 -m pip install --only-binary=:all: openpyxl==3.1.5 beautifulsoup4==4.13.4 pymupdf==1.26.5 -q
           python3 -u scripts/check_etfs.py
+          test -s data/etf-checks.json
           if [ -f data/etf-checks.json ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add data/etf-checks.json
-            git diff --cached --quiet || (git commit -m 'Refresh independent ETF data checks' && git push)
+            if ! git diff --cached --quiet; then
+              git commit -m 'Refresh independent ETF data and exhaustive pair checks'
+              for n in 1 2 3; do
+                git pull --rebase origin main
+                if git push; then exit 0; fi
+                sleep 2
+              done
+              exit 1
+            fi
           fi
