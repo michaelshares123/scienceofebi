@@ -112,6 +112,11 @@ with sync_playwright() as p:
   live.click('#reveal')
   live.wait_for_selector('#duel:visible')
   print('LIVE A200 / VGS',live.inner_text('#duel')[:250])
+  print('LIVE SOURCE TEST',live.inner_text('#sourceImpact')[:250])
+  if live.locator('#sourceImpact summary').count():
+   live.click('#sourceImpact summary')
+   assert 'ASX estimate' in live.inner_text('#sourceImpact')
+   assert live.evaluate('document.body.scrollWidth')==375
   live.click('button[aria-label="Remove A200"]')
   assert not live.is_visible('#duel')
   live.fill('#query','MAET')
