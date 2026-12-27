@@ -177,4 +177,6 @@ console.log(JSON.stringify(out))
             report['auExample']=dict(start=ds[0],end=ds[-1],corr=pair['rho'],grid=pair['w'])
     report.update(auPairs=len(payload),auChecks=count,auFunds=list(aussie))
     print('PASS Australian checks',len(payload),count,report.get('auExample'))
+import runpy
+report['moreGrids']=runpy.run_path('tests/verify_us_grids.py')['grid_checks']
 Path('data/etf-maths.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
