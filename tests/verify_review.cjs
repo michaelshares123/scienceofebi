@@ -31,6 +31,11 @@ assert.equal(compared.pairs[0].asx,api.corr(revised,0,1))
 assert.equal(compared.pairs[0].feed,api.corr(rows.slice(-12),0,1))
 reference[1].matches[dates.at(-11)]=false
 assert.equal(api.compareSources(reference,rows,c),null)
+reference[1].sensitivityMatches={[dates.at(-11)]:true}
+const estimate=api.compareSources(reference,rows,c)
+assert.equal(estimate.months,12)
+assert.deepEqual(estimate.approximate,[dates.at(-11)])
+assert(api.critical([{...amended,matches:{[one]:false},sensitivityMatches:{[one]:true}}],[one]))
 console.log('PASS source sensitivity, matching periods, same allocation inputs and no stitching over gaps')
 assert.equal(api.critical([amended],[one]),null)
 assert(api.critical([{...amended,asx:{[one]:.01001}}],[one]))
