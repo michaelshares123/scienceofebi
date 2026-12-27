@@ -1,0 +1,22 @@
+name: US ETF returns
+on:
+  workflow_dispatch:
+  push:
+    paths: ['scripts/us_returns.py', '.github/workflows/us-returns.yml']
+  schedule:
+    - cron: '42 9 15 * *'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build monthly data from public filings
+        run: |
+          if [ -f scripts/us_returns.py ]; then python3 -u scripts/us_returns.py; else echo 'Awaiting data script'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/us-returns.json
+          git diff --cached --quiet || (git commit -m 'Refresh US fund returns from public disclosures' && git push)
