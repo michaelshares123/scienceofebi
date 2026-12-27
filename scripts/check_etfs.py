@@ -33,6 +33,7 @@ def get_asx(url):
         book=openpyxl.load_workbook(io.BytesIO(fetch(url)),read_only=True,data_only=True)
         sheet=book['Spotlight ETP List']
         col=None
+        code_col=None
         data={}
         prices={}
         price_index=None
@@ -40,17 +41,23 @@ def get_asx(url):
             if col is None:
                 col=next((i for i,v in enumerate(row) if '1 month total return'==' '.join(str(v).lower().split())),None)
                 if col is not None:
+                    code_col=next((i for i,v in enumerate(row) if ''.join(str(v).lower().split()) in ('asxcode','code','asxticker','ticker')),None)
+                    if code_col is None:
+                        code_col=1 if month>='2024-02' else 0
                     candidates=[i for i,v in enumerate(row) if re.search(r'\b(price|close|last)\b',str(v),re.I) and not re.search(r'nav|high|low|change|average|premium|discount|spread',str(v),re.I)]
                     if len(candidates)==1:price_index=candidates[0]
                     if month in ['2026-10','2025-06'] or price_index is None:
                         print('HEADERS',month,[(i,str(v).strip()[:50]) for i,v in enumerate(row) if v and 17<=i<=26],price_index)
                 continue
-            t=str(row[1] or '').strip(' ^*#')
+            t=str(row[code_col] or '').strip(' ^*#')
             if re.fullmatch('[A-Z0-9]{2,6}',t) and isinstance(row[col],(float,int)):
+                if t in data and abs(data[t]-100*row[col])>.000001:raise ValueError('conflicting ETF code '+t)
                 data[t]=100*row[col]
                 if price_index is not None and isinstance(row[price_index],(float,int)) and row[price_index]>0:prices[t]=row[price_index]
         book.close()
-        if len(data)<100 or 'A200' not in data or abs(data['A200'])>50:raise ValueError('inconsistent table')
+        anchor='VGS' if month<'2018-06' else 'A200'
+        if len(data)<100 or anchor not in data or abs(data[anchor])>50:raise ValueError('inconsistent table')
+        if month=='2024-01':assert abs(data['VGS']-5.883471)<.00001 and abs(data['A200']-1.484857)<.00001
         return month, data,url,prices
     except Exception as e:
         print('WARN ASX',url,str(e)[:60])
@@ -65,7 +72,7 @@ issuer_au={
 histories={}
 def get_au(t):
     try:
-        url='https://scienceofebi.pages.dev/api/etf-history?review=payments2&frequency=daily&ticker='+t
+        url='https://scienceofebi.pages.dev/api/etf-history?review=payments'+str(payments['revision'])+'&frequency=daily&ticker='+t
         j=json.loads(fetch(url))
         assert j['ticker']==t and j['reviewVersion']==2 and j.get('cashReview')==payments['asOf'] and j.get('revision')==payments['revision'], 'Stale or absent issuer check'
         points={r['date']:r['returnPct'] for r in j['monthly']}
@@ -76,6 +83,7 @@ def get_au(t):
         summary={'start':min(points),'end':max(points),'observations':len(points),'asx':diffs,
                  'digest':digest({k:points[k] for k in diffs}),
                  'monthlyChecks':{k:digest({k:points[k]})[:16] for k in diffs},
+                 'sensitivityChecks':{k:hashlib.sha256((k+'='+format(points[k],'.3f')).encode()).hexdigest()[:16] for k in diffs},
                  'actionMonths':sum(bool(x.get('events')) for x in j['monthly']),
                  'priceWarnings':sum(bool(x.get('issues')) for x in j['monthly']),
                  'eventFeed':j.get('reviewVersion',0)}
@@ -140,7 +148,7 @@ print('COVER ASX',len(asx),sorted(asx))
 print('ASX price checks',len([d for d in asx_prices.values() if d]),asx_prices.get('2026-10',{}).get('A200'))
 assert len([d for d in asx_prices.values() if len(d)>100])>=min(24,len(asx)), 'Missing ASX last-price columns'
 if asx_prices.get('2026-10'):assert abs(asx_prices['2026-10']['A200']-148.76)<1e-7
-assert len(asx)>=6
+assert len(asx)>=34
 funds=[f['ticker'] for f in universe['funds'] if re.fullmatch('[A-Z0-9]{2,6}',f['ticker'])]
 with ThreadPoolExecutor(3) as pool:
     au=dict(x for x in pool.map(get_au,funds) if x)
@@ -155,7 +163,10 @@ for t,d,x in sorted(reviewed):
     if x['corrected'] or t=='MAET':print('CASH',t,d,x['original'],x['value'],x.get('beforeGap'),x.get('afterGap'))
 for d in ['2025-06','2026-06']:
     if d in asx and 'MAET' in asx[d]:assert abs(au['MAET']['asx'][d])<=.01,au['MAET'].get('payments')
-assert len(reviewed)>=80
+assert len(reviewed)>=450
+assert all(au[t].get('end') for t in ('MAET','MKAX','XALG','XASG','NNWH','LPGD','FUTR','LNAS'))
+for t,m in [('FUTR','2025-06'),('FUTR','2025-07'),('FUTR','2026-06'),('FUTR','2026-07'),('MAET','2025-07'),('MAET','2026-07'),('LNAS','2026-07')]:
+    if m in asx and t in asx[m]:assert abs(au[t]['asx'][m])<=.01,(t,m,'Changed independent exchange comparison')
 # Issuer check points are performance facts (NAV total return in USD).
 anchors=[
  ('UPRO','2025-12',12,32.04,'https://www.proshares.com/globalassets/proshares/fact-sheet/prosharesfactsheetupro.pdf'),
@@ -274,6 +285,9 @@ def compare_inputs(histories,asx,au):
 report['paymentDate']=payments['asOf']
 report['revision']=payments['revision']
 report['sensitivity']=compare_inputs(histories,asx,au)
+short_window={m:x for m,x in asx.items() if '2024-10'<=m<='2026-11'}
+if len(short_window)==26 and len(asx)>26:
+    report['comparisonWindow']=compare_inputs(histories,short_window,au)
 report['pairs']=sweep(histories,us['history'])
 flags=[(t,m,g) for t,r in au.items() for m,g in r.get('asx',{}).items() if abs(g)>.01]
 edits=[(t,m,x) for t,m,x in reviewed if x['corrected']]
