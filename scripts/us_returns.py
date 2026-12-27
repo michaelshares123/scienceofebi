@@ -11,6 +11,8 @@ def get(url, **headers):
     return urllib.request.urlopen(req,timeout=90)
 import subprocess, sys
 subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:','duckdb==1.4.4','-q'],check=True)
+import site
+site.addsitedir(site.getusersitepackages())
 import duckdb
 con=duckdb.connect()
 hf='https://huggingface.co/datasets/trader298/sec-nport/'
@@ -20,14 +22,79 @@ def table(name,year,q):
         p=pathlib.Path('/tmp',name+'.parquet')
         p.write_bytes(f.read())
     return con.read_parquet(str(p)).fetchall(),con.read_parquet(str(p)).columns
-for name in ('FUND_REPORTED_INFO','SUBMISSION','MONTHLY_TOTAL_RETURN'):
+# SEC EDGAR class identifiers, one class per listed fund
+classes={
+  "C000074109": "UPRO",
+  "C000018459": "SSO",
+  "C000018466": "SH",
+  "C000018470": "SDS",
+  "C000074101": "SPXU",
+  "C000074098": "TQQQ",
+  "C000018465": "QLD",
+  "C000018469": "PSQ",
+  "C000018462": "QID",
+  "C000074099": "SQQQ",
+  "C000051863": "TBT",
+  "C000082081": "UBT",
+  "C000084845": "SOXL",
+  "C000084846": "SOXS",
+  "C000070000": "TECL",
+  "C000070001": "TECS",
+  "C000065895": "SPXL",
+  "C000065893": "SPXS",
+  "C000065914": "TNA",
+  "C000065898": "TZA",
+  "C000065889": "FAS",
+  "C000065909": "FAZ",
+  "C000075253": "TMF",
+  "C000075254": "TMV"
+}
+def month(d,offset=0):
+    y,m=divmod(d.year*12+d.month-1+offset,12)
+    return f'{y}-{m+1:02}'
+today=datetime.date.today()
+dest=pathlib.Path('data/us-returns.json')
+old=json.loads(dest.read_text()) if dest.exists() else {}
+fx={}
+with get(fxurl) as res:
+    for date,value in list(csv.reader(io.StringIO(res.read().decode())))[1:]:
+        if value and value!='.' and date[:7]<month(today):
+            fx[date[:7]]=float(value)
+history=old.get('history',{t:{} for t in codes})
+seen=set(old.get('quarters',[]))
+for num in range(2020*4,today.year*4+(today.month-1)//3+1):
+    year,index=divmod(num,4)
+    tag=f'{year}Q{index+1}'
+    if tag in seen:continue
     try:
-        rows,cols=table(name,2025,4)
-        print('CHECK',name,cols[:15],str(rows[0])[:140])
-        if name=='FUND_REPORTED_INFO':
-            print('CHECK',[(r[cols.index('SERIES_ID')],r[cols.index('SERIES_NAME')]) for r in rows if re.search('proshares (ultra|short)|direxion daily',str(r),re.I)][:8])
-    except Exception as e: print('CHECK',name,e)
-try:
-    with get(hf+'tree/main/MONTHLY_TOTAL_RETURN/year=2026') as f:print('CHECK',set(re.findall('quarter=[1-4]',f.read().decode())))
-except Exception as e:print('CHECK',e)
-raise SystemExit('Checking fund identities before writing')
+        rows,cols=table('MONTHLY_TOTAL_RETURN',year,index+1)
+        returns=[dict(zip(cols,r)) for r in rows if r[cols.index('CLASS_ID')] in classes]
+        rows,cols=table('SUBMISSION',year,index+1)
+    except urllib.error.HTTPError as err:
+        print('WARN',tag,err)
+        if err.code==404:continue
+        raise
+    dates={r[cols.index('ACCESSION_NUMBER')]:dict(zip(cols,r)) for r in rows}
+    print('COVER',tag,len(returns))
+    if not returns:continue
+    for r in returns:
+        code=classes[r['CLASS_ID']]
+        acc=r['ACCESSION_NUMBER']
+        entry=dates[acc]
+        d=datetime.date.fromisoformat(str(entry['REPORT_DATE'])[:10])
+        filed=str(entry['FILING_DATE'])[:10]
+        for k in (1,2,3):
+            key=month(d,k-3)
+            val=r[f'MONTHLY_TOTAL_RETURN{k}']
+            if val is None or key>=month(today) or month(d,k-4) not in fx or key not in fx:continue
+            usd=float(val)
+            aud=100*((1+usd/100)*fx[month(d,k-4)]/fx[key]-1)
+            assert -100<=aud<2000 and -100<=usd<2000
+            record=[filed,acc,usd,round(aud,8)]
+            if record[:2]>history[code].get(key,[])[:2]:history[code][key]=record
+    seen.add(tag)
+for t in codes:
+    h=history[t]
+    print('SUMMARY',t,len(h),min(h,default=None),max(h,default=None),h.get('2025-04'))
+assert all(len(history[t])>=12 for t in codes)
+dest.write_text(json.dumps(dict(history=history,quarters=sorted(seen),fx=fx),sort_keys=True,separators=(',',':'))+'\n')
