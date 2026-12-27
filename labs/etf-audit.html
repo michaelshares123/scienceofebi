@@ -8,17 +8,17 @@
 <h1>Can I trust these numbers?</h1><p>Check the source of each return, where the figures differ and whether a second calculation gives the same answer.</p></div></header>
 <main>
 <section id="quality"><small id="stamp">SOURCE REVIEW</small><h2>Verification is incomplete</h2>
-<p>Comparisons are provisional. A calculator can produce the right answer from an inaccurate return. No fund here has a fully verified history.</p>
+<p>Comparisons are provisional. A calculation can pass every arithmetic check while using inaccurate inputs. No fund here has a fully verified history.</p>
 <div id="counts"></div><div id="summary" role="status">Loading source checks…</div>
 <details><summary>What does a gap mean?</summary><p>If the data feed reports 2.10% and another source reports 2.00%, the gap is +0.10 percentage points. We flag Australian exchange differences greater than 0.01 percentage points. This is a review threshold, not a guarantee for smaller differences.</p>
-<p>Distributions, tax assumptions, different closing times, rounding, fund values and traded prices can all produce differences. Exchange reports can share data suppliers. Comparing them cannot establish full independence. The explorer withholds calculations for unresolved split treatment, for an Australian exchange or distribution rebuild gap over 5 percentage points, or a US NAV rebuild gap over 0.10 percentage points. These conservative cutoffs are site settings. Smaller differences can still matter.</p></details></section>
+<p>Distributions, tax assumptions, different closing times, rounding, fund values and traded prices can all produce differences. Exchange reports can share data suppliers. Comparing them cannot establish full independence. The explorer withholds automatic comparisons if a second reference is unavailable, for unresolved split treatment, for an Australian exchange or distribution rebuild gap over 5 percentage points, or a US NAV rebuild gap over 0.10 percentage points. These conservative cutoffs are site settings. Smaller differences can still matter.</p></details></section>
 <section><small>FUND LOOKUP</small><h2>Check an ETF</h2>
 <label for="ticker">Exchange code</label><form id="find"><input id="ticker" maxlength="12" autocomplete="off" value="A200" list="codes"><datalist id="codes"></datalist><button>Check fund</button></form>
 <div id="quick"></div><div id="result" aria-live="polite"></div>
 <details><summary>Browse the full fund list</summary><p>Review flags count Australian ASX gaps above the threshold. US checks use separate measures.</p><div id="all"></div></details>
 </section>
 <section><small>CALCULATION AUDIT</small><h2>Can we reproduce the results?</h2>
-<div id="math" role="status">Checking the latest test record…</div>
+<div id="pairs"></div><div id="math" role="status">Checking the latest test record…</div>
 <p><a href="/data/etf-maths.json">Calculation record (JSON)</a> · <a href="https://github.com/michaelshares123/scienceofebi/blob/main/tests/check_calculations.py">Independent Python checks</a> · <a href="https://github.com/michaelshares123/scienceofebi/actions/workflows/etf-calculations.yml">Test runs</a></p></section>
 <section><small>METHODS AND EVIDENCE</small><h2>Where the figures come from</h2>
 <details><summary>Australian ETFs and corporate actions</summary>
@@ -47,6 +47,10 @@ Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,ex
  const stat=(v,label)=>'<div class="stat"><b>'+f(v)+'</b>'+label+'</div>'
  $('counts').innerHTML=stat(au.length,'Australian listings')+stat(ok.length,'usable histories')+stat(vals.length,'ASX comparisons')+stat(n,'gaps over 0.01 pp')
  $('summary').innerHTML='<p>'+short+' listings had fewer than 12 usable months and '+(au.length-ok.length-short)+' had unavailable feeds. The report also covers '+Object.keys(d.usDates).length+' US funds. '+Object.keys(d.issuer).length+' have issuer performance checkpoints and '+Object.keys(d.nav).length+' have NAV change checks. These groups overlap.</p>'
+ const pairs=d.pairs
+ if(pairs){
+  $('pairs').innerHTML='<h3>Every pair in the available histories</h3><p>On '+d.asOf+', we tested all '+f(pairs.attempted)+' pairs from '+pairs.funds+' available histories. '+f(pairs.eligible)+' had 12 or more consecutive shared months in the latest run. '+f(pairs.missing)+' pairs fell short.</p>'+table(['Eligible pairs','Count'],[['Australia only',f(pairs.au)],['US only',f(pairs.us)],['Australia and US',f(pairs.mixed)]])+'<p>Across '+f(pairs.grids)+' allocations, we reproduced '+f(pairs.correlations)+' defined correlations and '+f(pairs.defined)+' highest Sharpe results. '+f(pairs.short)+' eligible pairs had under 36 months. We included flagged feeds to test the code. The calculator still blocks major discrepancies.</p><details><summary>Scope and precision of the pair test</summary><p>For each eligible pair, JavaScript and independent Python arithmetic checked the same unrounded monthly AUD series. The search used 101 weights from 0% to 100% in 1% steps with an assumed annual 3% cash rate and no additional costs or constraints. The largest correlation difference was '+pairs.maxCorrError.toExponential(2)+' and the largest Sharpe difference was '+pairs.maxSharpeError.toExponential(2)+'. The test excludes portfolios of three or more funds, other settings and missing histories. It does not verify source accuracy.</p><a href="https://github.com/michaelshares123/scienceofebi/blob/main/scripts/etf_pairs.py">Pair test implementation</a></details>'
+ }
  const matched=extra?.parent===d.asOf
  if(extra){
   const us=Object.values(extra.us).flatMap(x=>Object.values(x)),nav=us.filter(x=>Number.isFinite(x.navGap)),ex=Object.values(extra.exchanges).flatMap(x=>Object.values(x))
@@ -93,7 +97,7 @@ Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,ex
 }).catch(()=>{$('summary').textContent='Source checks unavailable. Do not rely on the comparison until the report loads.'})
 load('etf-maths').then(d=>{
  const x=d.example
- let html='<p>Run on '+d.asOf+' · '+f(d.pairs)+' US fund pairs and a three-fund example. A separate Python calculation reproduced '+f(d.comparisons)+' portfolio statistics, '+f(d.rolling)+' rolling correlations and '+f(d.holdouts)+' later balances.</p>'
+ let html='<p>Detailed tests on '+d.asOf+' covered '+f(d.pairs)+' US fund pairs and a three-fund example. A separate Python calculation reproduced '+f(d.comparisons)+' portfolio statistics, '+f(d.rolling)+' rolling correlations and '+f(d.holdouts)+' later balances.</p>'
  if(d.auChecks)html+='<p>The Australian sample covered '+d.auFunds.join(', ')+'. All '+d.auPairs+' pairs and '+d.auChecks+' portfolio statistics agreed within the specified tolerance.</p>'
  html+='<p class="note">These checks test the maths using the same inputs. They cannot establish the accuracy of the original returns.</p><h3>Worked check · UPRO, SOXL and TECL</h3><p>'+x.start+' to '+x.end+' in AUD. The model used a 3% assumed annual cash rate and searched a 1% grid. The single later test held back '+x.lag+' months, using filings through '+x.trainThrough+'. The yearly test refitted '+x.folds+' times. Each test started with $10,000. Compare across each row because the dates differ.</p>'
  html+=table(['Test','Start','Equal holdings','Model'],[['One later period',x.split,money(x.original),money(x.model)],['Yearly refit',x.walkStart,money(x.walkOriginal),money(x.walkModel)]])
