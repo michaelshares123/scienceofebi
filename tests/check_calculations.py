@@ -136,12 +136,13 @@ print('PASS',report['pairs'],'pairs,',nchecks,'portfolio values,',rolling,'rolli
 print('CHECK',summary)
 if os.environ.get('TEST_AU'):
     import urllib.request,time
+    payment_version=json.loads(Path('data/etf-payments.json').read_text())['revision']
     aussie={}
     for ticker in ('A200','VGS','EXUS','G200','DGVA','DGSM','DAVA'):
         time.sleep(.6)
-        req=urllib.request.Request('https://scienceofebi.pages.dev/api/etf-history?review=payments2&frequency=daily&ticker='+ticker,headers={'User-Agent':'ScienceOfEBI ETF research (github.com/michaelshares123/scienceofebi)'})
+        req=urllib.request.Request('https://scienceofebi.pages.dev/api/etf-history?review=payments'+str(payment_version)+'&frequency=daily&ticker='+ticker,headers={'User-Agent':'ScienceOfEBI ETF research (github.com/michaelshares123/scienceofebi)'})
         with urllib.request.urlopen(req,timeout=25) as res:data=json.load(res)
-        assert data['reviewVersion']==2 and data['revision']>=2 and data['cashReview'] and data['ticker']==ticker
+        assert data['reviewVersion']==2 and data['revision']==payment_version and data['cashReview'] and data['ticker']==ticker
         aussie[ticker]={r['date']:r['returnPct'] for r in data['monthly']}
     code=js.split('const hist=JSON')[0]+"""
 const history=JSON.parse(require('fs').readFileSync(0,'utf8')),list=Object.keys(history)
