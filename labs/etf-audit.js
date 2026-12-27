@@ -66,7 +66,7 @@ function pick(rows,c){return makePair(rows,c,search(rows,c,true))[1]?.w||null}
 // Do not remove isolated months or reconstruct a gap without a matching snapshot.
 function compareSources(items,rows,c){
  if(c.mode!=='history'||!items.every(x=>x.kind==='au')||critical(items,c.dates))return null
- const eligible=d=>items.every(x=>x.matches?.[d]&&Number.isFinite(x.asx[d]))
+ const eligible=d=>items.every(x=>(x.matches?.[d]||x.sensitivityMatches?.[d])&&Number.isFinite(x.asx[d]))
  let end=c.dates.length
  while(end&&!eligible(c.dates[end-1]))end--
  let start=end
@@ -87,7 +87,8 @@ function compareSources(items,rows,c){
  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
   pairs.push({i,j,feed:corr(values,i,j),asx:corr(exchange,i,j)})
  }
- return {from:dates[0],to:dates.at(-1),months:dates.length,feed,asx,shift,pairs}
+ const approximate=dates.filter(d=>items.some(x=>!x.matches?.[d]))
+ return {from:dates[0],to:dates.at(-1),months:dates.length,approximate,feed,asx,shift,pairs}
 }
 function variants(rows,c){
  const list=[]
@@ -154,9 +155,9 @@ async function stability(rows,c,progress=()=>true,B=300){
  })}
 }
 
-async function digest(points){
+async function digest(points,precision=4){
  if(!globalThis.crypto?.subtle)return ''
- const s=Object.keys(points).sort().map(k=>k+'='+points[k].toFixed(4)).join('|')
+ const s=Object.keys(points).sort().map(k=>k+'='+points[k].toFixed(precision)).join('|')
  const binary=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))
  return Array.from(new Uint8Array(binary),x=>x.toString(16).padStart(2,'0')).join('')
 }
@@ -182,10 +183,17 @@ async function evidence(names,maps,raw,report){
   const matched=Boolean(expected)&&Object.keys(points).length>0&&Object.values(points).every(Number.isFinite)&&(await digest(points))===expected
   // A small vendor revision to one point must not invalidate other months.
   const matches=au?Object.fromEntries(await Promise.all(Object.entries(points).map(async([d,v])=>[d,matched||Boolean(Number.isFinite(v)&&ref.monthlyChecks?.[d]&&(await digest({[d]:v})).slice(0,16)===ref.monthlyChecks[d])]))):{}
+  // Three decimal matches permit a sensitivity estimate only. They never count
+  // towards coverage or release a hold on a corrected distribution.
+  const sensitivityMatches={}
+  if(au&&ref?.sensitivityChecks)await Promise.all(Object.entries(points).map(async([d,v])=>{
+   if(matches[d]||!Number.isFinite(v)||!ref.sensitivityChecks[d])return
+   if((await digest({[d]:v},3)).slice(0,16)===ref.sensitivityChecks[d])sensitivityMatches[d]=true
+  }))
   const other=sec?report?.issuer?.[t]:ref?.other
   const actions=sec&&report?.events?.usSource?.[t]===expected?report?.events?.us?.[t]:null
   out.push({...r,name,t,first,latest,gaps,matches,actions,actionCheck:report?.events?.asOf,kind:r.kind||'input',matched,asx,checked:report?.asOf||null,other:other||[],nav:sec?report?.nav?.[t]:null,
-   paymentDate:au?report?.paymentDate:null,paymentRevision:au?report?.revision:null,priorGaps:au?ref?.payments:null,
+   sensitivityMatches,paymentDate:au?report?.paymentDate:null,paymentRevision:au?report?.revision:null,priorGaps:au?ref?.payments:null,
    source:au?'Yahoo Finance · AUD market prices with selected issuer checks':sec?'SEC N-PORT · fund total return (USD) → AUD via Fed H.10':'Your file · unverified'})
  }
  return out
@@ -302,7 +310,7 @@ function render(d,c,rows,chosen){
   else{
    const {feed,asx,shift,pairs,from,to,months}=effect
    const outcome=shift==null?'One source gave no feasible result.':shift<1e-8?'The model picked the same weights.':'The biggest weight change was '+(100*shift).toFixed(2)+' percentage points.'
-   panel.innerHTML='<b>Does the source change the result?</b><p>'+outcome+' We compared '+months+' months from '+from+' to '+to+'.</p><details><summary>Compare weights, risk and correlations</summary><p>We kept your rules, objective and original weights fixed. Both runs use the latest continuous overlap with matching inputs. That can be shorter than your chosen history. ASX returns are estimated from the recorded gaps, rounded to five decimal places in percentage points. Small differences can change close results.</p>'+table(['Model weight','Site','ASX estimate'],names.map((x,i)=>[x,pct(feed.weights?.[i]),pct(asx.weights?.[i])]))+table(['Original mix','Site','ASX estimate'],[['Annual volatility',pct(feed.originalRisk),pct(asx.originalRisk)],['Sharpe',fmt(feed.originalSharpe),fmt(asx.originalSharpe)]])+table(['Correlation','Site','ASX estimate'],pairs.map(x=>[names[x.i]+' / '+names[x.j],fmt(x.feed),fmt(x.asx)]))+'<p>This checks sensitivity to the data. Neither result is a forecast.</p></details>'
+   panel.innerHTML='<b>Does the source change the result?</b><p>'+outcome+' We compared '+months+' months from '+from+' to '+to+'.</p><details><summary>Compare weights, risk and correlations</summary><p>We kept your rules, objective and original weights fixed. Both runs use the latest continuous overlap with matching inputs. That can be shorter than your chosen history. We estimate ASX returns by subtracting the recorded gaps. Small differences can change close results.</p>'+table(['Model weight','Site','ASX estimate'],names.map((x,i)=>[x,pct(feed.weights?.[i]),pct(asx.weights?.[i])]))+table(['Original mix','Site','ASX estimate'],[['Annual volatility',pct(feed.originalRisk),pct(asx.originalRisk)],['Sharpe',fmt(feed.originalSharpe),fmt(asx.originalSharpe)]])+table(['Correlation','Site','ASX estimate'],pairs.map(x=>[names[x.i]+' / '+names[x.j],fmt(x.feed),fmt(x.asx)]))+'<p>Gaps use five decimals in percentage points. '+effect.approximate.length+' months matched only to three decimals for at least one fund. This estimate never clears a warning. Neither result is a forecast.</p></details>'
   }
  }
  c.review=report
