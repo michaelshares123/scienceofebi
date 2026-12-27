@@ -13,6 +13,25 @@ assert(api.critical([exampleAU],dates))
 assert.equal(api.critical([exampleAU],dates.slice(1)),null)
 assert(api.critical([{...exampleAU,asx:{}}],dates))
 const amended={...exampleAU,asx:{[one]:.01},matches:{[one]:true},per:{[one]:{returnPct:2,paymentReview:{corrected:true,original:18,findings:[{change:'remove'}]}}},cashReview:'2026-12-28',paymentDate:'2026-12-28',revision:2,paymentRevision:2,priorGaps:{[one]:{corrected:true}}}
+const reference=t.map(name=>({name,kind:'au',asx:Object.fromEntries(dates.map(d=>[d,0])),matches:Object.fromEntries(dates.map(d=>[d,true])),per:{}}))
+let compared=api.compareSources(reference,rows,c)
+assert.equal(compared.months,rows.length)
+assert.equal(compared.shift,0)
+assert.deepEqual(compared.feed,compared.asx)
+assert.equal(compared.pairs.length,3)
+assert.equal(api.compareSources(reference,rows,{...c,mode:'forward'}),null)
+reference[0].matches[dates.at(-13)]=false
+reference[0].asx[dates.at(-1)]=3
+compared=api.compareSources(reference,rows,c)
+assert.equal(compared.months,12)
+assert.equal(compared.from,dates.at(-12))
+const revised=rows.slice(-12).map(r=>r.slice())
+revised[11][0]-=.03
+assert.equal(compared.pairs[0].asx,api.corr(revised,0,1))
+assert.equal(compared.pairs[0].feed,api.corr(rows.slice(-12),0,1))
+reference[1].matches[dates.at(-11)]=false
+assert.equal(api.compareSources(reference,rows,c),null)
+console.log('PASS source sensitivity, matching periods, same allocation inputs and no stitching over gaps')
 assert.equal(api.critical([amended],[one]),null)
 assert(api.critical([{...amended,asx:{[one]:.01001}}],[one]))
 assert(api.critical([{...amended,matches:{[one]:false}}],[one]))
