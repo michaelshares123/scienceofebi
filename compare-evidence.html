@@ -1,0 +1,127 @@
+<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Compare evidence | The Science of Evidence-Based Investing</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f2f6f8;--paper:white;--ink:#14283f;--line:#c8d5df;--accent:#006b62;--soft:#e1f4ef;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}body.dark{color-scheme:dark;--bg:#0b192c;--paper:#152b43;--ink:#edf6ff;--line:#496278;--accent:#73e3d5;--soft:#163f44}
+header{background:#0b192c;color:white;padding:24px 0 36px}header a{color:#80eada}header button{float:right}main,header div{width:min(1100px,92%);margin:auto}h1,h2,h3,p{margin:0 0 14px}h1{font: bold clamp(2.2rem,6vw,4rem)/1.1 Georgia;margin-top:32px}h2{font: bold 1.9rem/1.2 Georgia}h3{margin-top:20px;font-size:1.12rem}a{color:var(--accent)}button,input,nav a{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:10px;border-radius:9px;min-height:44px}button,summary{cursor:pointer}nav,.fields,.pair{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}nav{margin:-20px 0 20px}nav a{text-decoration:none;font-weight:600;display:flex;gap:10px;align-items:center}nav b,small,strong{color:var(--accent)}nav a[aria-current],nav a:hover{background:var(--soft);border-color:var(--accent)}article,aside{padding:clamp(14px,3vw,32px);background:var(--paper);border-radius:16px;border:1px solid var(--line);margin-bottom:20px}p{max-width:78ch}small{font-size:.85rem;font-weight:700;letter-spacing:.05em}label{display:flex;flex-direction:column;justify-content:space-between;font-size:.94rem}input{width:100%;font-size:1rem;margin-top:4px}form{margin:14px 0}form button{margin-top:12px}aside{background:var(--soft);overflow-wrap:anywhere}.pair div{padding:12px;background:var(--paper);border-radius:10px}.pair b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}aside p{margin:14px 0 0}summary{padding:12px 0;font-weight:bold;color:var(--accent)}footer{padding:0 0 40px}article{scroll-margin-top:10px}:focus-visible{outline:3px solid #dd8821;outline-offset:2px}
+@media(max-width:560px){nav{grid-template-columns:1fr 1fr;font-size:.87rem;gap:6px}nav a{padding:8px;gap:5px;overflow-wrap:anywhere}nav b{display:none}}
+</style>
+<header><div><button id="theme">Dark mode</button><a href="./#strategies">← Investment strategies</a><h1>Compare evidence</h1><p>Choose a question. Read what researchers measured, then change the numbers to see when the result reverses.</p></div></header>
+<main><nav aria-label="Comparisons"></nav><article id="study" tabindex="-1"></article><footer>Educational examples in Australian dollars. All inputs are hypothetical. Results are nominal and before tax unless specified. These examples do not predict returns or provide financial advice. <a href="./">Home</a></footer></main>
+<script>
+const money=x=>Math.round(x).toLocaleString('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:0});
+const pct=x=>Number(x.toFixed(2))+'%';
+const cash=['Starting cash ($)',10000,1,10000000],yrs=['Years',20,1,50,1],ret=['Market return per year (%)',7,-40,40],fee=['Index fee per year (%)',0.1,0,5];
+const growth=(v,r,n)=>v*(1+r/100)**n;
+const topics=[
+{
+id:'active',name:'Active vs passive',title:'How much skill pays for the extra fee?',
+finding:'In 2024, 56% of Australian Equity General funds trailed the S&P/ASX 200. The long-run average of the annual percentages was 58%. Some funds beat the index in any given year.',
+limit:'The scorecard counts funds. It cannot tell you which manager will outperform next year. A real index fund also charges a fee and may track imperfectly.',
+source:'S&P Dow Jones Indices · SPIVA Australia 2024, Exhibit 5',url:'https://www.spglobal.com/spdji/en/documents/spiva/spiva-australia-year-end-2024.pdf',
+fields:[cash,yrs,ret,fee,['Active fee per year (%)',1,0,5],['Active advantage before fees (percentage points a year)',0,-10,10]],
+labels:['Active fund','Index fund'],calc:([c,n,r,f,a,e])=>[growth(c,r+e-a,n),growth(c,r-f,n),'To draw level, the manager needs '+(a-f).toFixed(2)+' percentage points above the market each year before fees. Try changing the advantage to that number.'],
+method:'Subtract each fee from its annual return and compound the balance. Both portfolios take the same assumed market exposure. Real managers may take different risks. Performance fees and trading costs are excluded.'},
+{
+id:'property',name:'Property vs shares',title:'What stays in your pocket after tax?',
+finding:'Long-run international research found broadly similar average real total returns for housing and equities. Those averages include income. Individual properties can differ substantially in rent, maintenance and resale value.',
+limit:'An average across whole countries does not capture one investor’s borrowing risk. Australian tax treatment can also change with purchase date and property type. The ATO describes changes from 1 July 2027. Use illustrative effective rates below. This model does not determine eligibility or calculate statutory tax.',
+source:'Jordà et al. · The Rate of Return on Everything, Table 3',url:'https://www.frbsf.org/wp-content/uploads/wp2017-25.pdf',
+extra:'<a href="https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/tax-reform-boosting-home-ownership-reforming-negative-gearing-and-capital-gains-tax">ATO · Tax reforms</a> · <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-expenses/interest-expenses">Rental interest</a> · <a href="https://www.ato.gov.au/api/public/content/0-2c61a849-48b9-46d2-8932-a97ad972ffcd#page=18">Dividend income</a> · <a href="./#strategies">Original pre-tax calculator</a>',
+fields:[['Rental price ($)',600000,1000,10000000],['Deposit (%)',20,0,100],['Purchase costs ($)',30000,0,1000000],['Interest-only rate (%)',6,0,25],['Annual house price growth (%)',4,-25,25],['Gross rental yield (%)',4,0,25],['Weeks vacant per year',2,0,52],['Running costs (% of value per year)',1,0,20],['Selling costs (%)',2,0,20],['Annual share price growth after fees (%)',5,-25,25],['Annual dividend yield (%)',3,0,20],['Tax on positive rent and dividends (%)',30,0,100],['Immediate tax saving per dollar of rental loss (%)',0,0,100],['Effective tax on property gain (%)',25,0,100],['Effective tax on share gains (%)',25,0,100],['Years',10,1,50,1]],
+labels:['Rental plus surplus','Shares'],
+calc:([p,d,b,i,g,y,w,e,s,h,v,t,l,u,z,n])=>{
+const loan=p*(1-d/100),cost=p+b,start=cost-loan;
+function run(t,l,u,z){
+let price=p,total=start;
+const fund=amount=>({value:amount,basis:amount}),shares=fund(start),side=fund(0);
+function add(f,a){const div=f.value*v/100;const buy=div*(1-t/100)+a;f.value=f.value*(1+h/100)+buy;f.basis+=buy}
+for(let k=0;k<n;k++){
+const rent=price*(y*(1-w/52)-e)/100-loan*i/100;
+const net=rent*(1-(rent<0?l:t)/100);
+add(shares,Math.max(0,-net));total+=Math.max(0,-net);add(side,Math.max(net,0));price*=1+g/100
+}
+const sell=f=>f.value-Math.max(0,f.value-f.basis)*z/100;
+const sale=price*(1-s/100);
+return [sale-loan-Math.max(0,sale-cost)*u/100+sell(side),sell(shares),total]
+}
+const [a,balance,paidIn]=run(t,l,u,z),[a0,b0]=run(0,0,0,0);
+return [a,balance,'Each starts with '+money(start)+' and receives '+money(paidIn)+' in total contributions including that start. With all taxes switched off, rental wealth is '+money(a0)+' and share wealth is '+money(b0)+'. Switching taxes off also changes any matched top-ups. '+(a<0?'The rental leaves a shortfall after sale.':'Try a 100% deposit to isolate borrowing.')]},
+method:'Both options start with deposit plus purchase costs. Rent net of vacancy and expenses uses opening value, less fixed interest. Positive net rent and dividends incur the income rate. A loss gets only the assumed immediate saving. Each year-end deficit is matched by a share contribution. Surplus rent buys the same shares in a separate account. Net dividends buy more shares and increase cost basis. At sale we subtract selling costs and debt, applying the chosen gain rates to positive gains only. Property basis includes purchase costs. No inflation indexing, loss carry-forwards, franking credits, depreciation, principal repayments or tax brackets. Effective rates are examples, not legislated rates.'},
+{
+id:'factors',name:'Factors vs market',title:'How much of a factor premium reaches you?',
+finding:'Fama and French found that adding profitability and investment improved the explanation of average stock returns over their three-factor model. The five factors are market, size, value, profitability and investment.',
+limit:'The model still struggled with some small, low-profitability companies investing aggressively. Explaining historical differences does not ensure that a factor fund earns more after costs.',
+source:'Fama & French (2015) · A five-factor asset pricing model',url:'https://www.sciencedirect.com/science/article/pii/S0304405X14002323',
+fields:[cash,yrs,ret,fee,['Factor sleeve (%)',25,0,100],['Sleeve excess return before costs (points per year)',1,-15,15],['Sleeve fee and trading drag (% per year)',0.55,0,5]],
+labels:['Tilted portfolio','Market portfolio'],calc:([c,n,r,f,w,x,k])=>[growth(c,r-f+w*(x-k+f)/100,n),growth(c,r-f,n),'The tilt changes annual return by '+(w*(x-k+f)/100).toFixed(3)+' percentage points. Try a negative premium to see the cost of waiting.'],
+method:'Each year the portfolio resets to the chosen weights. The sleeve replaces part of the index. Its excess return is an assumption about the whole sleeve, not a regression estimate or a guaranteed factor premium.'},
+{
+id:'lump',name:'Lump sum vs DCA',title:'What if the market falls straight after you invest?',
+finding:'Vanguard compared one-year outcomes using MSCI World returns from 1976 to 2022. Investing immediately beat three equal monthly purchases in 68% of the windows in its example.',
+limit:'Staging helped in some falling markets. Overlapping historical windows are not independent trials. This question concerns money already available, not regular investing from wages.',
+source:'Vanguard · Cost averaging, 2023',url:'https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf',
+fields:[cash,['Month 1 return (%)',-10,-90,100],['Month 2 return (%)',5,-90,100],['Total return over months 3–12 (%)',10,-90,100],['Annual cash rate (%)',3,0,20]],
+labels:['Lump sum','Three purchases'],calc:([c,x,y,z,r])=>{const a=1+x/100,b=1+y/100,k=(1+r/100)**(1/12),m=1+z/100;return [c*a*b*m,c/3*(a*b+k*b+k*k)*m,'Try changing month one to +10%. Once the third purchase settles, both strategies face the same market moves.']},
+method:'One third goes in today, one third after month one and the rest after month two. Interest earned on each waiting portion goes in with it. This scenario includes cash interest and does not reproduce the historical study.'},
+{
+id:'leverage',name:'Leverage vs index',title:'Why can a flat market leave a leveraged fund down?',
+finding:'The SEC illustrates how a daily leveraged fund can hit its target on both days yet deliver a different multiple over the full period. A fall shrinks the balance available for the rebound.',
+limit:'Consecutive gains can also amplify compounding. A two-day example cannot establish a long-term expected return or describe borrowing against a home.',
+source:'US SEC · Leveraged and inverse ETFs',url:'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec',
+fields:[cash,['Daily exposure multiple',2,1,3],['Day one (%)',-20,-50,50],['Day two (%)',25,-50,50]],
+labels:['Daily leverage','Index'],calc:([c,m,x,y])=>{const f=k=>c*Math.max(0,1+k*x/100)*Math.max(0,1+k*y/100);return [f(m),f(1),f(m)===0?'The model reaches zero. Later gains cannot restore the balance.':'The index moved '+pct(100*(f(1)/c-1))+' overall. The daily fund moved '+pct(100*(f(m)/c-1))+'. Try two gains of 10% each.']},
+method:'Apply the multiple separately to each day’s move, then compound. The example floors the balance at zero and ignores financing, fees, tracking error and fund closure rules.'},
+{
+id:'income',name:'Dividends vs selling',title:'Does a dividend create extra wealth?',
+finding:'Hartzmark and Solomon found evidence that investors often treat dividends separately from price changes. Looking only at cash received can hide a fall in the remaining investment.',
+limit:'Selling units and receiving dividends can have different tax and transaction costs. A high-yield portfolio may hold very different companies. Here we isolate the payout decision.',
+source:'Hartzmark & Solomon · The Dividend Disconnect',url:'https://conference.nber.org/confer/2017/BFs17/Hartzmark_Solomon.pdf#page=1',
+fields:[cash,['Total one-year return including income (%)',8,-60,60],['Cash payout (% of opening value)',4,0,25],['Cost of selling units ($)',0,0,500]],
+labels:['After dividend','After unit sale'],calc:([c,r,y,k])=>{const a=growth(c,r-y,1);if(a<k&&y>0)return 'Reduce the sale cost so the portfolio can cover it.';return [a,a-(y?k:0),'Both deliver '+money(c*y/100)+' in spending cash. Add it back to either remaining balance to measure total wealth. Set the sale cost to zero to see the equal-return case.']},
+method:'One portfolio pays cash. The other retains all income and sells enough units at year end to deliver the same cash after the fee. Both earn the same total return before the sale. No franking or taxes.'},
+{
+id:'timing',name:'Timing vs holding',title:'Can you get both decisions right?',
+finding:'Morningstar found that the average dollar invested in US stock funds and ETFs earned 8.7% a year versus 9.9% for the funds over the decade ending December 2025.',
+limit:'Cash flows reflect life events and regular saving as well as timing decisions. The difference cannot be attributed entirely to poor decisions. Avoiding a further decline can help, while missing a rebound hurts.',
+source:'Morningstar · Mind the Gap 2026, p. 6',url:'https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/blt852a4301adc2f5db/US_Mind_the_Gap_2026.pdf',
+fields:[cash,['Market move before exit (%)',-15,-90,100],['Market move while out (%)',20,-90,100],['Cash return while out (%)',1,-10,30],['Market move after re-entry (%)',5,-90,100],['Cost per trade (%)',0.1,0,5]],
+labels:['Exit and return','Stay invested'],calc:([c,x,y,r,z,k])=>{const base=c*(1+x/100)*(1+z/100);return [base*(1+r/100)*(1-k/100)**2,base*(1+y/100),'Cash after trading costs returns '+pct(100*((1+r/100)*(1-k/100)**2-1))+' during the gap. Try a second market fall of 10% instead of a rebound.']},
+method:'Both portfolios experience the first and last movements. Only the middle period differs. Apply a proportional charge on exit and re-entry. Each return covers its full period. Capital gains tax is excluded.'},
+{
+id:'global',name:'Australia vs global',title:'When does investing overseas soften a fall?',
+finding:'Research covering 150 years of equity markets found that the benefit of international diversification varied over time. It depends on how closely markets move together and which markets are available.',
+limit:'Foreign shares can fall alongside Australian shares. An appreciating Australian dollar can reduce unhedged foreign returns in AUD. The example compares outcomes for one year and cannot identify the best long-term allocation.',
+source:'NBER · Long-Term Global Market Correlations',url:'https://www.nber.org/papers/w8612',
+fields:[cash,['Australian weight in mixed portfolio (%)',30,0,100],['Australian total return (%)',-12,-90,100],['Overseas return in local currency (%)',5,-90,100],['Change in AUD value of foreign currency (%)',4,-80,80]],
+labels:['Mixed portfolio','Australia only'],calc:([c,w,a,o,x])=>{const f=(1+o/100)*(1+x/100);return [c*(w/100*(1+a/100)+(1-w/100)*f),c*(1+a/100),'Overseas shares returned '+pct(100*(f-1))+' in Australian dollars. Change the currency move to −20% to see how exchange rates can reverse the result.']},
+method:'Multiply foreign investment growth by the change in the AUD price of foreign currency. A positive currency input means one foreign unit buys more Australian dollars. Weight this unhedged return and the Australian return using opening weights. Ignore fees and franking.'}
+];
+const $=s=>document.querySelector(s),nav=$('nav'),page=$('article'),theme=$('#theme');
+function mode(d){document.body.classList.toggle('dark',d);theme.textContent=d?'Light mode':'Dark mode';try{localStorage.setItem('ebi-dark',String(d))}catch{}}
+try{mode(localStorage.getItem('ebi-dark')==='true')}catch{}
+theme.onclick=()=>mode(!document.body.classList.contains('dark'));
+nav.innerHTML=topics.map((t,i)=>'<a href="#'+t.id+'"><b>0'+(i+1)+'</b>'+t.name+'</a>').join('');
+const values=new Map();
+function show(move){
+const t=topics.find(x=>location.hash==='#'+x.id)||topics[0];
+Array.from(nav.children).forEach(a=>a.hash==='#'+t.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.title=t.name+' | Compare evidence';
+page.innerHTML='<small>0'+(topics.indexOf(t)+1)+' / 08 · '+t.name+'</small><h2>'+t.title+'</h2><p>'+t.finding+'</p><p><strong>Where the evidence stops</strong><br>'+t.limit+'</p><p><a href="'+t.url+'">'+t.source+'</a>'+(t.extra?' · '+t.extra:'')+'</p><h3>Test an example</h3><form><div class="fields">'+t.fields.map(([label,v,min,max,step])=>'<label>'+label+'<input type="number" required min="'+min+'" max="'+max+'" step="'+(step||'any')+'" value="'+v+'"></label>').join('')+'</div><button type="reset">Reset example</button></form><aside aria-live="polite"></aside><details><summary>How the numbers work</summary><p>'+t.method+'</p></details><a href="#choices">↑ All comparisons</a>';
+const form=$('form'),out=$('aside'),inputs=Array.from(form.querySelectorAll('input'));
+if(values.has(t.id))inputs.forEach((x,i)=>x.value=values.get(t.id)[i]);
+function update(){
+values.set(t.id,inputs.map(x=>x.value));
+const bad=inputs.find(x=>!x.validity.valid);
+if(bad){out.textContent=bad.parentElement.textContent+' needs a '+(bad.step==='1'?'whole ':'')+'number between '+bad.min+' and '+bad.max+'.';return}
+const result=t.calc(inputs.map(x=>x.valueAsNumber));
+if(typeof result==='string'){out.textContent=result;return}
+const [a,b,note]=result,d=Math.round(a)-Math.round(b);
+out.innerHTML='<div class="pair">'+t.labels.map((l,i)=>'<div>'+l+'<b>'+money(result[i])+'</b></div>').join('')+'</div><p><strong>'+(d===0?'Equal to the nearest dollar':t.labels[d>0?0:1]+' ahead by '+money(Math.abs(d)))+' in this example</strong></p><p>'+note+'</p>';
+}
+form.oninput=update;form.onreset=()=>setTimeout(update,0);form.onsubmit=e=>e.preventDefault();update();
+if(move){page.focus({preventScroll:true});page.scrollIntoView()}
+}
+nav.id='choices';
+window.onhashchange=()=>{if(location.hash==='#choices')nav.scrollIntoView();else show(true)};
+nav.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();page.scrollIntoView()}};
+show(topics.some(t=>location.hash==='#'+t.id));
+</script></html>
