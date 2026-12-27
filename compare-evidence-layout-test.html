@@ -22,7 +22,31 @@ const errors=[],check=(ok,label)=>{if(!ok)errors.push(label)};
 check(a.getAttribute('aria-current')==='page','selection');
 check(win.innerWidth===width,'viewport');
 const output=doc.querySelector('aside'),field=doc.querySelector('input'),original=output.innerText;
-check(original.includes('$'),'currency');
+check(original.includes('
+field.value='';field.dispatchEvent(new win.Event('input',{bubbles:true}));
+check(output.innerText.includes('needs'),'validation');
+doc.querySelector('form').reset();await wait(35);
+check(output.innerText===original,'reset');
+doc.querySelector('details').open=true;
+check(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth,'page overflow');
+for(const x of doc.querySelectorAll('article,aside,nav,button,input,nav a,.pair div')){
+if(x.hidden)continue;check(x.scrollWidth<=x.clientWidth+1,'overflow '+x.tagName);
+if(x.matches('button,input,nav a'))check(x.getBoundingClientRect().height>=43.9,'tap target')
+}
+count++;
+if(errors.length){fail++;report.textContent+=width+' '+a.hash+' '+errors.join(', ')+'\n'}
+}
+report.textContent+=width+' px checked\n'
+}
+frame.width=390;report.textContent+=(count-fail)+' of '+count+' passed';
+}catch(e){report.textContent+='Stopped: '+e.message}finally{button.disabled=false}
+}
+button.onclick=run;run();
+</script></html>),'currency');
+doc.querySelector('#variation').click();
+check(output.innerText!==original,'scenario');
+doc.querySelector('#undo').click();
+check(output.innerText===original,'undo');
 field.value='';field.dispatchEvent(new win.Event('input',{bubbles:true}));
 check(output.innerText.includes('needs'),'validation');
 doc.querySelector('form').reset();await wait(35);
