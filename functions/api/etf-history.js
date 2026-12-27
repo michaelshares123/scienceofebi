@@ -1,18 +1,18 @@
-const allowed=new Set(["A200","BGBL","EXUS","G200","VAS","VGS","DAVA","DGSM","DGVA","DGPR","VTS","IVV","NDQ","IOZ","VEU","VGE","VAF","VGB","IAF","QAU","GOLD","VDHG","DHHF","HGBL","QUAL","VISM","VHY","STW","VAP","VGAD","ATEC","HACK","ETHI","FAIR","VESG","IEM","IXJ","IJR","IVE","IAA","VAE","IHVV","QLTY","IOO","QOZ","MVW","VSO","ILC","VIF","VBND","VCF","AAA","BILL","GEAR","GHHF","GGUS","BOND","IGB","UMAX","TECH","FANG"]);export async function onRequestGet({request}){const ticker=new URL(request.url).searchParams.get('ticker')?.toUpperCase();const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':status===200?'public, max-age=3600':'no-store'}});if(!allowed.has(ticker)){try{const catalog=await fetch(new URL('/data/etf-universe.json',request.url));const j=await catalog.json();if(!j.funds?.some(f=>f.ticker===ticker))return reply({error:'Unsupported ticker'},400)}catch{return reply({error:'Catalogue unavailable'},503)}}
+export async function onRequestGet({request}){const ticker=new URL(request.url).searchParams.get('ticker')?.toUpperCase();const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':status===200?'public, max-age=3600':'no-store'}});let listing;try{const catalog=await fetch(new URL('/data/etf-universe.json',request.url));const j=await catalog.json();listing=j.funds?.find(f=>f.ticker===ticker)?.listingDate;if(!listing)return reply({error:'Unsupported ticker'},400)}catch{return reply({error:'Catalogue unavailable'},503)}
 try {
  const url='https://query1.finance.yahoo.com/v8/finance/chart/'+ticker+'.AX?range=10y&interval=1d&includeAdjustedClose=true&events=div%2Csplits%2CcapitalGains'
  const res=await fetch(url,{headers:{Accept:'application/json','User-Agent':'Mozilla/5.0'}})
  if(!res.ok)return reply({error:'Upstream data unavailable'},503)
  const j=await res.json(),r=j.chart?.result?.[0],ts=r?.timestamp,prices=r?.indicators?.adjclose?.[0]?.adjclose
  if(!Array.isArray(ts)||!Array.isArray(prices)||ts.length!==prices.length||r.meta?.currency!=='AUD'||r.meta?.symbol!==ticker+'.AX')return reply({error:'Adjusted AUD history unavailable'},503)
- const {monthly,omitted}=reconcile(r)
+ const {monthly,omitted}=reconcile(r,undefined,listing)
  if(monthly.length<12)return reply({error:'Only '+monthly.length+' completed monthly returns available (12 required)'},422)
- return reply({ticker,source:'Yahoo Finance adjusted close',frequency:'daily aggregated to Sydney month end',monthly,omitted,reviewVersion:1})
+ return reply({ticker,source:'Yahoo Finance adjusted close',frequency:'daily aggregated to Sydney month end',monthly,omitted,listing,reviewVersion:2})
 }catch{return reply({error:'Historical data request failed'},503)}
 }
 // Provider closes already account for splits. Test continuity on split dates.
 // Reinvest the cash distribution on the ex-date and compare the two return paths.
-export function reconcile(r, current){
+export function reconcile(r, current, listing){
  const ts=r.timestamp, raw=r.indicators.quote?.[0]?.close, adj=r.indicators.adjclose[0].adjclose
  const local=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit'})
  function dateOf(seconds){
@@ -28,7 +28,7 @@ export function reconcile(r, current){
  for(let i=0;i<ts.length;i++){
   if(!Number.isFinite(ts[i]))throw Error('Invalid price date')
   const day=dateOf(ts[i]),m=day.slice(0,7)
-  if(m>=current)continue
+  if(m>=current||listing&&day<listing)continue
   const b=bucket(m)
   if(b.points.has(day)&&b.points.get(day).p!==adj[i])b.issues.add('Conflicting closes')
   b.points.set(day,{day,p:adj[i],raw:raw?.[i]})
@@ -37,7 +37,7 @@ export function reconcile(r, current){
   for(const e of Object.values(r.events?.[kind]||{})){
    if(!Number.isFinite(e.date))throw Error('Undated fund event')
    const day=dateOf(e.date),m=day.slice(0,7)
-   if(m>=current)continue
+   if(m>=current||listing&&day<listing)continue
    const b=bucket(m),a=actions.get(day)||{cash:0,ratio:1}
    const x=kind==='splits'?e.numerator/e.denominator:e.amount
    if(!Number.isFinite(x)||x<0||kind==='splits'&&!x){b.issues.add('Invalid event');continue}
@@ -71,7 +71,20 @@ export function reconcile(r, current){
     }
     prior=pt.raw
    }
-   const returnPct=100*(end.p/last.p-1)
+   // Documented consolidations. Apply once only when the feed still shows the unit jump.
+   // Global X SNAS 1:20 Nov 2024 and Betashares BBUS 1:10 Dec 2025.
+   const factor=({'SNAS.AX/2024-11':20,'BBUS.AX/2025-12':10})[r.meta?.symbol+'/'+m]
+   let growth=end.p/last.p
+   if(factor&&growth>factor*.6&&growth<factor*1.4){
+    growth/=factor
+    if(rebuilt>factor*.6&&rebuilt<factor*1.4)rebuilt/=factor
+    b.events.push({day:m,kind:'Documented unit consolidation applied',ratio:1/factor})
+    b.issues.add('Check against exchange after consolidation')
+   }
+   const returnPct=100*(growth-1)
+   if(growth>4||growth<.15){
+    omitted.push({date:m,reason:'Unresolved extreme price change'});last={n,close:end.raw,p:end.p};continue
+   }
    const gap=ok?returnPct-100*(rebuilt-1):null
    if(!Number.isFinite(returnPct)||returnPct<=-100)throw Error('Invalid return')
    if(gap!==null&&Math.abs(gap)>.01)b.issues.add('Distribution or price mismatch')
