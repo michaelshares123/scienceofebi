@@ -20,7 +20,8 @@ else:
     raise SystemExit('No recent report available')
 funds={}
 for page in pdf:
-    for table in page.find_tables().tables:
+    tables = page.find_tables()
+    for table in tables.tables:
         rows=table.extract()
         for row in rows:
             cells=[' '.join((c or '').split()) for c in row]
@@ -31,17 +32,10 @@ for page in pdf:
             try: fee=float(fee.rstrip('%'))
             except ValueError: fee=None
             def numeric(i):
-                try: return float(cells[i].replace('
-if len(funds)<350 or not any(f['exchange'] in ('CXA','CBOE','CBOE AUSTRALIA') for f in funds.values()) or not {'A200','DGVA','VAS'}.issubset(funds):
-    raise SystemExit(f'Incomplete extraction ({len(funds)} funds); refusing to publish')
-path=pathlib.Path('data/etf-universe.json')
-path.parent.mkdir(exist_ok=True)
-path.write_text(json.dumps({'asOf':month.strftime('%Y-%m'),'source':url,'funds':sorted(funds.values(),key=lambda f:f['ticker'])},indent=2)+'\n')
-print(f'Published {len(funds)} funds')
-,'').replace(',','').replace('%',''))
+                try: return float(cells[i].replace('$','').replace(',','').replace('%',''))
                 except (ValueError,IndexError): return None
             funds[ticker]={'ticker':ticker,'name':name,'exchange':exchange.upper(),'listingDate':date,'fee':fee,'aumMillions':numeric(5),'monthlyLiquidityPct':numeric(11),'spreadPct':numeric(15),'return1mPct':numeric(16),'return1yPct':numeric(17),'return3yPct':numeric(18),'return5yPct':numeric(19)}
-if len(funds)<350 or not any(f['exchange'] in ('CXA','CBOE') for f in funds.values()) or not {'A200','DGVA','VAS'}.issubset(funds):
+if len(funds)<350 or not any(f['exchange'] in ('CXA','CBOE','CBOE AUSTRALIA') for f in funds.values()) or not {'A200','DGVA','VAS'}.issubset(funds):
     raise SystemExit(f'Incomplete extraction ({len(funds)} funds); refusing to publish')
 path=pathlib.Path('data/etf-universe.json')
 path.parent.mkdir(exist_ok=True)
