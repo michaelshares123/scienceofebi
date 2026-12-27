@@ -67,3 +67,12 @@ r.events.dividends={ex:{date:d(2,9),amount:.5}}
 assert.equal(correction(r,2).paymentReview.findings[0].change,'conflict')
 assert(Math.abs(correction(r,2,{supplement:true}).returnPct-50/98)<1e-10)
 console.log('PASS issuer evidence, no double counting, split safety, price-only months and additional cash')
+r=sample()
+delete r.events.splits
+r.indicators.adjclose[0].adjclose[23]=99
+assert.equal(correction(r,2).paymentReview.findings[0].change,'reinvest')
+assert(Math.abs(correction(r,2).returnPct)<1e-10)
+assert.equal(correction(r,0,{verifyZero:true}).paymentReview.findings[0].change,'conflict')
+r.events.splits={s:{date:d(3,31),numerator:2,denominator:1}}
+assert.equal(reconcile(r,'2024-04',undefined,{'2024-02-07':{cash:3,url:'https://example.org'}}).monthly[0].paymentReview.findings[0].change,'conflict')
+console.log('PASS issuer reinvestment, unexpected cash and later unit changes')
