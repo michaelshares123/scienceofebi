@@ -52,6 +52,7 @@ issuer_au={
  'EXUS':([2.84,1.04,5.68,8.60],'https://www.betashares.com.au/fund/global-shares-ex-us-etf/'),
  'VGS':([3.08,2.95,5.77,7.33],'https://fund-docs.vanguard.com/ETF-Vanguard_MSCI_Index_International_Shares_ETF_8212_FS_VGS.pdf')
 }
+histories={}
 def get_au(t):
     try:
         url='https://scienceofebi.pages.dev/api/etf-history?review=2&frequency=daily&ticker='+t
@@ -62,6 +63,7 @@ def get_au(t):
         diffs={d:round(points[d]-asx[d][t],5) for d in months if t in asx[d]}
         summary={'start':min(points),'end':max(points),'observations':len(points),'asx':diffs,
                  'digest':digest({k:points[k] for k in diffs}),
+                 'monthlyChecks':{k:digest({k:points[k]})[:16] for k in diffs},
                  'actionMonths':sum(bool(x.get('events')) for x in j['monthly']),
                  'priceWarnings':sum(bool(x.get('issues')) for x in j['monthly']),
                  'eventFeed':j.get('reviewVersion',0)}
@@ -82,6 +84,7 @@ def get_au(t):
         if t in ('SNAS','BBUS'):
             dt0='2024-11' if t=='SNAS' else '2025-12'
             print('CHECK consolidation',t,dt0,points.get(dt0),diffs.get(dt0))
+        histories[t]=points
         return t,summary
     except urllib.error.HTTPError as e:
         return t,{'error':'Fewer than 12 completed months' if e.code==422 else 'Feed unavailable · '+str(e.code)}
@@ -176,4 +179,6 @@ if dest.exists():
     old=json.loads(dest.read_text())
     assert len(asx)>=len(old['asxLinks'])*.85
     assert sum('end' in x for x in au.values())>=sum('end' in x for x in old['au'].values())*.90
+from etf_pairs import sweep
+report['pairs']=sweep(histories,us['history'])
 dest.write_text(json.dumps(report,sort_keys=True,separators=(',',':'))+'\n')
