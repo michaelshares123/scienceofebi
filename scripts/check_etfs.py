@@ -34,16 +34,24 @@ def get_asx(url):
         sheet=book['Spotlight ETP List']
         col=None
         data={}
+        prices={}
+        price_index=None
         for row in sheet.values:
             if col is None:
                 col=next((i for i,v in enumerate(row) if '1 month total return'==' '.join(str(v).lower().split())),None)
+                if col is not None:
+                    candidates=[i for i,v in enumerate(row) if re.search(r'\b(price|close)\b',str(v),re.I) and not re.search(r'nav|high|low|change|average|premium|discount|spread',str(v),re.I)]
+                    if len(candidates)==1:price_index=candidates[0]
+                    if month in ['2026-10','2025-06'] or price_index is None:
+                        print('HEADERS',month,[(i,str(v).strip()[:50]) for i,v in enumerate(row) if v and 17<=i<=26],price_index)
                 continue
             t=str(row[1] or '').strip(' ^*#')
             if re.fullmatch('[A-Z0-9]{2,6}',t) and isinstance(row[col],(float,int)):
                 data[t]=100*row[col]
+                if price_index is not None and isinstance(row[price_index],(float,int)) and row[price_index]>0:prices[t]=row[price_index]
         book.close()
         if len(data)<100 or 'A200' not in data or abs(data['A200'])>50:raise ValueError('inconsistent table')
-        return month, data,url
+        return month, data,url,prices
     except Exception as e:
         print('WARN ASX',url,str(e)[:60])
 directory={f['ticker']:f for f in universe['funds']}
@@ -57,9 +65,9 @@ issuer_au={
 histories={}
 def get_au(t):
     try:
-        url='https://scienceofebi.pages.dev/api/etf-history?review=payments1&frequency=daily&ticker='+t
+        url='https://scienceofebi.pages.dev/api/etf-history?review=payments2&frequency=daily&ticker='+t
         j=json.loads(fetch(url))
-        assert j['ticker']==t and j['reviewVersion']==2 and j.get('cashReview')==payments['asOf'], 'Stale or absent issuer check'
+        assert j['ticker']==t and j['reviewVersion']==2 and j.get('cashReview')==payments['asOf'] and j.get('revision')==payments['revision'], 'Stale or absent issuer check'
         points={r['date']:r['returnPct'] for r in j['monthly']}
         rows={r['date']:r for r in j['monthly']}
         assert len(points)==len(j['monthly']) and all(math.isfinite(v) and v>-100 for v in points.values())
@@ -85,6 +93,11 @@ def get_au(t):
             row=rows[d]
             if any(x.get('kind') in ('dividends','capitalGains') for x in row['events']):summary.setdefault('cashMonths',[]).append(d)
             if row.get('pricePct') is not None and abs(row['pricePct']-asx[d][t])<=.01:summary.setdefault('priceOnly',[]).append(d)
+            prev=ym(key(d)-1)
+            if t in asx_prices.get(d,{}) and t in asx_prices.get(prev,{}) and row.get('pricePct') is not None:
+                exchange_move=100*(asx_prices[d][t]/asx_prices[prev][t]-1)
+                if abs(exchange_move-asx[d][t])<=.01 and abs(row['pricePct']-points[d])<=.01 and abs(exchange_move-row['pricePct'])>.01:
+                    summary.setdefault('closeGaps',[]).append(d)
             nxt=ym(key(d)+1)
             if nxt in diffs and abs(diffs[nxt])>.01 and diffs[nxt]*g<0:
                 two=compound([points[d],points[nxt]])-compound([asx[d][t],asx[nxt][t]])
@@ -111,14 +124,17 @@ def get_au(t):
     except Exception as e:
         return t,{'error':str(e)[:65] or 'Unexpected response'}
 links=[urljoin(ASX,a['href']) for a in BeautifulSoup(fetch(ASX),'html.parser').select('a[href]') if '.xlsx' in a['href'] and 'products' in a['href'] and urljoin(ASX,a['href']).startswith('https://www.asx.com.au/')]
-asx,urls={},{}
+asx,urls,asx_prices={},{},{}
 with ThreadPoolExecutor(2) as pool:
     for result in pool.map(get_asx,links[:26]):
         if result:
-            date,batch,url=result
+            date,batch,url,px=result
             asx[date]=batch
             urls[date]=url
+            asx_prices[date]=px
 print('COVER ASX',len(asx),sorted(asx))
+print('ASX price checks',len([d for d in asx_prices.values() if d]),asx_prices.get('2026-10',{}).get('A200'))
+if asx_prices.get('2026-10'):assert abs(asx_prices['2026-10']['A200']-148.76)<1e-7
 assert len(asx)>=6
 funds=[f['ticker'] for f in universe['funds'] if re.fullmatch('[A-Z0-9]{2,6}',f['ticker'])]
 with ThreadPoolExecutor(3) as pool:
@@ -134,7 +150,7 @@ for t,d,x in sorted(reviewed):
     if x['corrected'] or t=='MAET':print('CASH',t,d,x['original'],x['value'],x.get('beforeGap'),x.get('afterGap'))
 for d in ['2025-06','2026-06']:
     if d in asx and 'MAET' in asx[d]:assert abs(au['MAET']['asx'][d])<=.01,au['MAET'].get('payments')
-assert len(reviewed)>=50
+assert len(reviewed)>=80
 # Issuer check points are performance facts (NAV total return in USD).
 anchors=[
  ('UPRO','2025-12',12,32.04,'https://www.proshares.com/globalassets/proshares/fact-sheet/prosharesfactsheetupro.pdf'),
@@ -207,6 +223,51 @@ if dest.exists():
     assert len(asx)>=len(old['asxLinks'])*.85
     assert sum('end' in x for x in au.values())>=sum('end' in x for x in old['au'].values())*.90
 from etf_pairs import sweep
+def compare_inputs(histories,asx,au):
+    """Measure source sensitivity without filling missing dates or changing a live input."""
+    import itertools
+    from etf_pairs import latest
+    series={t:{d:v/100 for d,v in points.items() if t in asx.get(d,{})} for t,points in histories.items()}
+    result=dict(eligible=0,defined=0,different=0,large=0,unstableCorrelation=0,unchanged=0,examples=[])
+    def best(x,y):
+        n=len(x)
+        mx,my=math.fsum(x)/n,math.fsum(y)/n
+        xx=math.fsum((v-mx)**2 for v in x)*12/(n-1)
+        yy=math.fsum((v-my)**2 for v in y)*12/(n-1)
+        xy=math.fsum((v-mx)*(w-my) for v,w in zip(x,y))*12/(n-1)
+        if min(xx,yy)<1e-16:return None
+        def score(i):
+            w=i/100
+            s=math.sqrt(max(0,w*w*xx+2*w*(1-w)*xy+(1-w)**2*yy))
+            return (12*(w*mx+(1-w)*my)-.03)/s if s>1e-10 else -math.inf
+        rates=list(map(score,range(101)))
+        peak=max(rates)
+        if not math.isfinite(peak):return None
+        winners=[i for i,r in enumerate(rates) if peak-r<1e-10]
+        if len(winners)!=1:return None
+        return dict(rho=round(xy/math.sqrt(xx*yy),8),firstPct=winners[0],sharpe=round(peak,8))
+    for t,u in itertools.combinations(sorted(series),2):
+        days=latest(series[t],series[u])
+        if len(days)<12:continue
+        result['eligible']+=1
+        feed=best(*[[series[k][d] for d in days] for k in [t,u]])
+        reference=best(*[[asx[d][k]/100 for d in days] for k in [t,u]])
+        if not feed or not reference:continue
+        result['defined']+=1
+        delta=abs(feed['firstPct']-reference['firstPct'])
+        result['different']+=int(delta>0)
+        result['unchanged']+=int(delta==0)
+        result['large']+=int(delta>=5)
+        result['unstableCorrelation']+=int(abs(feed['rho']-reference['rho'])>=.05)
+        if (t,u) in [('A200','VGS'),('EXUS','G200'),('DAVA','G200'),('DGSM','DGVA')]:
+            result['examples'].append(dict(pair=[t,u],start=days[0],end=days[-1],n=len(days),feed=feed,asx=reference))
+    assert result['defined']==result['different']+result['unchanged']
+    assert result['defined']>10000 and result['large']<=result['different']
+    print('SENSITIVITY',result)
+    return result
+
 report['paymentDate']=payments['asOf']
+report['revision']=payments['revision']
+report['sensitivity']=compare_inputs(histories,asx,au)
 report['pairs']=sweep(histories,us['history'])
 dest.write_text(json.dumps(report,sort_keys=True,separators=(',',':'))+'\n')
