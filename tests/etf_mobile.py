@@ -10,7 +10,7 @@ with sync_playwright() as p:
   u=r.request.url.split('local.test/')[-1]
   if 'ticker=' in u:
    key=u.split('ticker=')[1]
-   r.fulfill(json=dict(ticker=key,reviewVersion=2,cashReview='2026-12-28',revision=2,listing='2018-05-03',monthly=[dict(date=f'{2020+i//12}-{i%12+1:02}',returnPct=1+4*math.sin(i+ord(key[-1])),issues=[],events=[]) for i in range(48)]))
+   r.fulfill(json=dict(ticker=key,reviewVersion=2,cashReview='2026-12-28',revision=4,listing='2018-05-03',monthly=[dict(date=f'{2020+i//12}-{i%12+1:02}',returnPct=1+4*math.sin(i+ord(key[-1])),issues=[],events=[]) for i in range(48)]))
   elif u.endswith('.json'):r.fulfill(path=u,content_type='application/json')
   elif '.js?' in u:r.fulfill(path=u.split('?')[0],content_type='text/javascript')
   elif 'etf-audit' in u:r.fulfill(path='labs/etf-audit.html',content_type='text/html')
@@ -100,10 +100,20 @@ with sync_playwright() as p:
    live.wait_for_selector('#qualityTitle:visible')
    print('LIVE',live.inner_text('#qualityTitle'),live.inner_text('#qualityText')[:225])
    assert live.evaluate('document.body.scrollWidth')==375
+  # Give the scheduled verification time to finish when a new cash book is published.
+  import time
+  version=json.load(open('data/etf-payments.json'))['revision']
+  for trial in range(14):
+   checked=live.request.get('https://scienceofebi.pages.dev/data/etf-checks.json',headers={'Cache-Control':'no-cache'})
+   if checked.ok and checked.json().get('revision')==version:break
+   print('Awaiting matching public payment review',version)
+   if trial<13:time.sleep(20)
+  else:raise AssertionError('The published source report has not caught up to the payment ledger')
   visit('etf-audit#MAET','#result h3')
   assert 'Issuer payments' in live.inner_text('#result')
   print('LIVE AUDIT',live.inner_text('#stamp'),live.inner_text('#counts'),live.inner_text('#impact')[:220],live.inner_text('#reconcile')[:280])
   assert 'Australian distributions' in live.inner_text('#reconcile')
+  assert 'Australian fund pairs' in live.inner_text('#impact')
   assert live.evaluate('document.body.scrollWidth')==375
   visit('explorer','#load')
   compare()
@@ -113,6 +123,7 @@ with sync_playwright() as p:
   live.wait_for_selector('#duel:visible')
   print('LIVE A200 / VGS',live.inner_text('#duel')[:250])
   print('LIVE SOURCE TEST',live.inner_text('#sourceImpact')[:250])
+  assert live.locator('#sourceImpact summary').count(), 'A200 and VGS lack a continuous matched reference period'
   if live.locator('#sourceImpact summary').count():
    live.click('#sourceImpact summary')
    assert 'ASX estimate' in live.inner_text('#sourceImpact')
