@@ -23,6 +23,24 @@ if __name__=='__main__':
     base=json.loads((root/'etf-checks.json').read_text())
     events=json.loads((root/'etf-events.json').read_text())
     import openpyxl
+    import sys
+    if '--layouts' in sys.argv:
+        for d in ['2024-01','2023-12','2021-12','2020-12','2019-12','2018-12','2017-12']:
+            try:
+                year,mo=d.split('-')
+                url=base['asxLinks']['2026-10'].replace('/2026/', '/'+year+'/').replace('-oct-2026-',('-jan-' if mo=='01' else '-dec-')+year+'-')
+                b=openpyxl.load_workbook(io.BytesIO(fetch(url)),read_only=True,data_only=True)
+                print('LAYOUT',d,b.sheetnames[:7])
+                sheet=next(x for x in b if x.title.strip().lower()=='spotlight etp list')
+                for i,r in enumerate(sheet.values):
+                    if i<16 and any('return' in str(x).lower() for x in r) or any(x=='A200' or x=='VGS' for x in r):print('COLUMNS',d,i,[(k,str(x).strip()[:36])for k,x in enumerate(r) if x is not None][:34])
+            except Exception as exc:print('FORMAT',d,str(exc)[:100])
+        for t in ['XALG','BAOR','MCGG','MAET','JHLO','GOOD','VAE','QMAX','NNWH','MKAX']:
+            try:
+                prices,amounts=y(t+'.AX')
+                print('RECHECK',t,[(d,v) for d,v in amounts.items() if d>='2024-01'])
+            except Exception as exc:print('FORMAT',t,str(exc)[:100])
+        sys.exit()
     for d in ['2026-10','2025-06']:
         b=openpyxl.load_workbook(io.BytesIO(fetch(base['asxLinks'][d])),read_only=True,data_only=True)
         print('SHEETS',d,b.sheetnames)
