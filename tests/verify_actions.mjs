@@ -42,3 +42,28 @@ for(const [t,year,m,f] of [['SNAS',2024,11,20],['BBUS',2025,12,10]]){
  assert.equal(reconcile(r,'2026-01').monthly.length,0)
 }
 console.log('PASS both known consolidations, pre-adjusted series, listing dates and extreme moves')
+
+const book=JSON.parse(fs.readFileSync(new URL('../data/etf-payments.json',import.meta.url)))
+for(const [t,series] of Object.entries(book.funds))for(const [day,e] of Object.entries(series)){
+ assert.match(day,/^20\d\d-\d\d-\d\d$/)
+ assert(Number.isFinite(e.cash)&&e.cash>=0)
+ assert(new URL(e.url).protocol==='https:')
+ if(e.exDate)assert.equal(series[e.exDate].cash,e.dropIf)
+}
+const correction=(source,cash,opts={})=>reconcile(source,'2024-03',undefined,{'2024-02-07':{cash,url:'https://example.org/notice',...opts}}).monthly[0]
+let r=sample()
+assert.equal(correction(r,2).paymentReview.corrected,false)
+assert.equal(correction(r,3).paymentReview.findings[0].change,'conflict')
+delete r.events.splits
+const changed=correction(r,3)
+assert(Math.abs(changed.returnPct-1)<1e-10)
+assert.equal(changed.paymentReview.original,0)
+assert(Math.abs(correction(r,0,{dropIf:2}).returnPct+2)<1e-10)
+assert.equal(correction(r,0,{dropIf:3}).paymentReview.corrected,false)
+delete r.events.dividends
+assert(Math.abs(correction(r,2).returnPct)<1e-10)
+assert.equal(correction(r,2).paymentReview.findings[0].change,'insert')
+r.events.dividends={ex:{date:d(2,9),amount:.5}}
+assert.equal(correction(r,2).paymentReview.findings[0].change,'conflict')
+assert(Math.abs(correction(r,2,{supplement:true}).returnPct-50/98)<1e-10)
+console.log('PASS issuer evidence, no double counting, split safety, price-only months and additional cash')
