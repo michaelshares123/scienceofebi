@@ -130,13 +130,6 @@
     "cash": 0.13474682,
     "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06531991jkk9w0.pdf"
    },
-   "2024-06-30": {
-    "cash": 0,
-    "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06531991jkk9w0.pdf",
-    "dropIf": 0.13474682,
-    "exDate": "2024-07-01",
-    "onlyIfPresent": true
-   },
    "2025-07-01": {
     "cash": 1.30684623,
     "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kk5cmw2l07.pdf"
@@ -157,6 +150,13 @@
     "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nd00nvbqtt.pdf",
     "dropIf": 1.15600563,
     "exDate": "2026-07-01",
+    "onlyIfPresent": true
+   },
+   "2024-06-28": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06531991jkk9w0.pdf",
+    "dropIf": 0.13474682,
+    "exDate": "2024-07-01",
     "onlyIfPresent": true
    }
   },
@@ -206,6 +206,17 @@
     "dropIf": 1.53207037,
     "exDate": "2026-07-01",
     "onlyIfPresent": true
+   },
+   "2024-06-28": {
+    "cash": 0,
+    "exDate": "2024-07-01",
+    "dropIf": 0.65451091,
+    "url": "https://www.gsfm.com.au/wp-content/uploads/2024/06/MCGG-distribution-notification-240630.pdf",
+    "onlyIfPresent": true
+   },
+   "2024-07-01": {
+    "cash": 0.65451091,
+    "url": "https://www.gsfm.com.au/wp-content/uploads/2024/06/MCGG-distribution-notification-240630.pdf"
    }
   },
   "VAS": {
@@ -272,6 +283,13 @@
    "2026-07-01": {
     "cash": 0.528959,
     "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   },
+   "2026-07-02": {
+    "cash": 0,
+    "dropIf": 0.528959,
+    "exDate": "2026-07-01",
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670",
+    "onlyIfPresent": true
    }
   },
   "VEQ": {
@@ -2612,5 +2630,5 @@
    }
   }
  },
- "revision": 3
+ "revision": 4
 }
