@@ -90,8 +90,22 @@ def check_usa(t,h,issuer):
     if not out:raise ValueError('No shared periods')
     return out
 def cboe(d,universe):
-    url='https://cdn.cboe.com/resources/au/reports/funds_monthly/Monthly-Funds-Report-'+d+'.pdf'
-    pdf=fitz.open(stream=fetch(url),filetype='pdf')
+    root='https://cdn.cboe.com/resources/au/reports/funds_monthly/'
+    templates=['Monthly-Funds-Report-'] if d>='2024-10' else ['MonthlyFunds_','MonthlyFunds-','Monthly-Funds-Report-']
+    if d=='2023-12':templates=['MonthlyFunds-']
+    for prefix in templates:
+        url=root+prefix+d+'.pdf'
+        try:
+            raw=fetch(url)
+            if raw.startswith(b'%PDF-'):break
+        except urllib.error.HTTPError as e:
+            if e.code not in [403,404]:raise
+    else:raise ValueError('Missing monthly report')
+    pdf=fitz.open(stream=raw,filetype='pdf')
+    heading=' '.join(pdf[0].get_text().split()).lower()
+    if d<'2024-10':
+        expected=dt.datetime.strptime(d,'%Y-%m')
+        assert expected.strftime('%B').lower() in heading and str(expected.year) in heading, 'Unrecognised report period'
     # Reconstruct printed rows by horizontal baseline, not text extraction order.
     values={}
     for page in pdf:
@@ -107,11 +121,13 @@ def cboe(d,universe):
             # before the price columns. Newer editions put the spread just before 1M.
             count=0
             for x in reversed(parts):
-                if not re.fullmatch(r'-?\d+(?:\.\d+)?%',x):break
+                if x not in ('-','–','—') and not re.fullmatch(r'-?\d+(?:\.\d+)?%',x):break
                 count+=1
             if len(parts)<12 or count not in (3,4,5):continue
             if (d>='2026-07')!=(count==5):continue
-            v=float(parts[-min(4,count)][:-1])
+            cell=parts[-min(4,count)]
+            if not cell.endswith('%'):continue
+            v=float(cell[:-1])
             if t in values and values[t]!=v:raise ValueError('Duplicate fund')
             if v and d>universe[t]['listingDate'][:7]:values[t]=v
     # July 2025 prints placeholder zeros for A200. Do not use that cell or
@@ -120,6 +136,7 @@ def cboe(d,universe):
     if d=='2025-07':assert values['VGS']==3.84
     if d=='2026-06':assert values['VGS']==3.06
     if d=='2025-03':assert values['VGS']==-4.86
+    if d=='2023-12':assert values['A200']==7.31
     return url,values
 root=Path('data')
 base=json.loads((root/'etf-checks.json').read_text())
@@ -160,8 +177,23 @@ for t,year,ref,url in [
 # Compare issuer performance in the US with distribution and split-adjusted market histories.
 # For Australia, compare the exchange reports to each other independently of the vendor.
 from openpyxl import load_workbook
-cboelinks,exchanges={},{}
-for m,u in sorted(base['asxLinks'].items(),reverse=True):
+cboelinks,exchanges,sourcebooks={},{},{}
+books=base['asxLinks'].copy()
+# Source reports are independent of feed returns. Read historical links directly,
+# retaining only comparisons for precisely the same ASX workbook editions.
+from urllib.parse import urljoin
+directory_url='https://www.asx.com.au/issuers/investment-products/asx-investment-products-monthly-report'
+try:
+    page=fetch(directory_url).decode('utf-8')
+    for path in re.findall(r'href="([^"]+\.xlsx)"',page):
+        url=urljoin(directory_url,path)
+        found=re.search(r'products-([a-z]+)-(20\d\d)',url.lower())
+        if not (found and url.startswith('https://www.asx.com.au/')):continue
+        m=dt.datetime.strptime(found[1][:3]+found[2],'%b%Y').strftime('%Y-%m')
+        if '2023-01'<=m<min(base['asxLinks']):books.setdefault(m,url)
+except Exception as e:print('WARN older listings',str(e)[:80])
+for m,u in sorted(books.items(),reverse=True):
+    if m<'2023-01':continue
     try:
         url,cv=cboe(m,funds)
         if m==directory['asOf']:
@@ -173,12 +205,14 @@ for m,u in sorted(base['asxLinks'].items(),reverse=True):
         for row in book['Spotlight ETP List'].values:
             if col is None:
                 col=next((i for i,v in enumerate(row) if ' '.join(str(v).lower().split())=='1 month total return'),None)
+                code=next((i for i,v in enumerate(row) if ''.join(str(v).lower().split()) in ('asxcode','code','asxticker','ticker')),1 if m>='2024-02' else 0)
                 continue
-            t=str(row[1]).strip(' ^*#')
+            t=str(row[code]).strip(' ^*#')
             if t in cv and isinstance(row[col],(int,float)):pairs[t]=round(cv[t]-100*row[col],5)
         book.close()
         if len(pairs)<100:raise ValueError('Too few shared codes')
         cboelinks[m]=url
+        sourcebooks[m]=u
         for t,g in pairs.items():exchanges.setdefault(t,{})[m]=g
         print('CHECK exchange',m,len(pairs),sum(abs(v)>.01 for v in pairs.values()))
     except Exception as e:
@@ -189,5 +223,5 @@ path=root/'etf-events.json'
 if path.exists():
     prior=json.loads(path.read_text())
     assert len(reports)>=.9*len(prior.get('us',{})) and len(cboelinks)>=.85*len(prior.get('links',{}))
-result=dict(asOf=dt.datetime.now(ZoneInfo('Australia/Adelaide')).date().isoformat(),parent=base['asOf'],usSource=base['usSource'],annual=annual,us=reports,links=cboelinks,exchanges=exchanges)
+result=dict(asOf=dt.datetime.now(ZoneInfo('Australia/Adelaide')).date().isoformat(),parent=base['asOf'],usSource=base['usSource'],annual=annual,us=reports,links=cboelinks,exchanges=exchanges,sourcebooks=sourcebooks)
 path.write_text(json.dumps(result,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n')
