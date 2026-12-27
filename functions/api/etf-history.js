@@ -11,7 +11,7 @@ try {
  if(!paymentData.funds||!paymentData.asOf)throw Error('Invalid issuer checks')
  const {monthly,omitted}=reconcile(r,undefined,listing,paymentData.funds[ticker]||{})
  if(monthly.length<12)return reply({error:'Only '+monthly.length+' completed monthly returns available (12 required)'},422)
- return reply({ticker,source:'Yahoo Finance adjusted close with dated issuer cash corrections',frequency:'daily aggregated to Sydney month end',monthly,omitted,listing,reviewVersion:2,cashReview:paymentData.asOf})
+ return reply({ticker,source:'Yahoo Finance adjusted close with dated issuer cash corrections',frequency:'daily aggregated to Sydney month end',monthly,omitted,listing,reviewVersion:2,cashReview:paymentData.asOf,revision:paymentData.revision})
 }catch{return reply({error:'Historical data request failed'},503)}
 }
 // Provider closes already account for splits. Test continuity on split dates.
@@ -52,6 +52,7 @@ export function reconcile(r, current, listing, notices={}){
    if(!b.points.has(day))b.issues.add('Event without close')
   }
  }
+ const splitDates=[...actions].filter(([,a])=>a.ratio!==1).map(([d])=>d)
  let last=null
  const good=x=>Number.isFinite(x)&&x>0
  for(const m of [...buckets.keys()].sort()){
@@ -99,13 +100,16 @@ export function reconcile(r, current, listing, notices={}){
     if(e.onlyIfPresent&&!actual)continue
     if(!Number.isFinite(amount)||amount<0||!e.url)throw Error('Invalid cash notice')
     let change='match'
-    if(Math.abs(actual-amount)>.00000051){
-     const extra=b.events.some(a=>a.kind!=='splits'&&a.day!==day&&!notices[a.day])
+    const extra=b.events.some(a=>a.kind!=='splits'&&a.day!==day&&!notices[a.day])
+    const suspect=extra&&!e.supplement
+    const unsafe=!ok||!good(b.points.get(day)?.raw)||b.events.some(a=>a.ratio)||splitDates.some(d=>d>day)||b.issues.has('Few daily observations')
+    if(suspect||e.verifyZero&&actual)change='conflict'
+    else if(Math.abs(actual-amount)>.00000051){
      const known=!e.dropIf||Math.abs(actual-e.dropIf)<=.0001
-     if(!known||!ok||!good(b.points.get(day)?.raw)||b.events.some(a=>a.ratio)||extra&&!e.supplement||b.issues.has('Few daily observations'))change='conflict'
+     if(!known||unsafe)change='conflict'
      else change=amount===0?'remove':actual?'replace':'insert'
-    }
-    findings.push({day,actual,amount,change,source:e.url,exDate:e.exDate})
+    }else if(actual&&!unsafe&&Math.abs(gap)>.00001)change='reinvest'
+    findings.push({day,actual,amount,change,source:e.url,exDate:e.exDate,timetable:e.timetable})
    }
    if(findings.length){
     paymentReview={findings,original:returnPct,corrected:false}
