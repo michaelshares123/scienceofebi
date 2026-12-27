@@ -153,9 +153,11 @@ async function evidence(names,maps,raw,report){
   const points=sec?Object.fromEntries(dates.map(d=>[d,r.per[d][2]])):Object.fromEntries(Object.keys(asx).map(d=>[d,series.get(d)]))
   const expected=sec?report?.usSource?.[t]:ref?.digest
   const matched=Boolean(expected)&&Object.keys(points).length>0&&Object.values(points).every(Number.isFinite)&&(await digest(points))===expected
+  // A small vendor revision to one point must not invalidate other months.
+  const matches=au?Object.fromEntries(await Promise.all(Object.entries(points).map(async([d,v])=>[d,matched||Boolean(Number.isFinite(v)&&ref.monthlyChecks?.[d]&&(await digest({[d]:v})).slice(0,16)===ref.monthlyChecks[d])]))):{}
   const other=sec?report?.issuer?.[t]:ref?.other
   const actions=sec&&report?.events?.usSource?.[t]===expected?report?.events?.us?.[t]:null
-  out.push({...r,name,t,first,latest,gaps,actions,actionCheck:report?.events?.asOf,kind:r.kind||'input',matched,asx,checked:report?.asOf||null,other:other||[],nav:sec?report?.nav?.[t]:null,
+  out.push({...r,name,t,first,latest,gaps,matches,actions,actionCheck:report?.events?.asOf,kind:r.kind||'input',matched,asx,checked:report?.asOf||null,other:other||[],nav:sec?report?.nav?.[t]:null,
    source:au?'Yahoo Finance · adjusted market close (AUD)':sec?'SEC N-PORT · fund total return (USD) → AUD via Fed H.10':'Your file · unverified'})
  }
  return out
@@ -187,7 +189,8 @@ function diagnose(items,dates,rows){
  for(const [i,x] of items.entries()){
   const notes=(d,why)=>flags.push([x.name,d,why])
   if(x.kind!=='demo'&&x.latest<month(today().slice(0,7),-1))notes(x.latest,'History ends before the last completed month')
-  if((x.kind==='au'||x.kind==='sec')&&!x.matched)notes('—','No matching source snapshot. Open the dated fund audit for the last comparison.')
+  if(x.kind==='sec'&&!x.matched)notes('—','No matching US snapshot. Open the dated fund audit for the last comparison.')
+  if(x.kind==='au'&&!x.matched)notes('—','One or more source observations could not be matched. The table excludes comparison gaps on changed inputs.')
   if(x.kind==='au'&&!x.version)notes('—','Event feed unavailable')
   for(const d of x.gaps)notes(d,'Missing month in source history')
   for(const z of x.omitted||[])notes(z.date,z.reason)
@@ -197,8 +200,9 @@ function diagnose(items,dates,rows){
    if(k>=2&&value===rows[k-1][i]&&value===rows[k-2][i])notes(d,'Three identical returns in a row')
    if(x.kind==='au'){
     for(const issue of row?.issues||[])notes(d,issue)
-    if(x.matched&&Number.isFinite(a)&&Math.abs(a)>.01)notes(d,'ASX gap '+fmt(a)+' pp')
-    details.push([x.name,d,pct(value),row?.closeDate||'—',(row?.events||[]).map(e=>e.kind+' '+e.day).join(', ')||'—',fmt(row?.rebuildGapPP),x.matched?fmt(a):'—'])
+    if(Number.isFinite(a)&&!x.matches?.[d])notes(d,'Month differs from the report or cannot be matched at four decimal places')
+    if(x.matches?.[d]&&Number.isFinite(a)&&Math.abs(a)>.01)notes(d,'ASX gap '+fmt(a)+' pp')
+    details.push([x.name,d,pct(value),row?.closeDate||'—',(row?.events||[]).map(e=>e.kind+' '+e.day).join(', ')||'—',fmt(row?.rebuildGapPP),x.matches?.[d]?fmt(a):'—'])
    }else if(x.kind==='sec'){
     const events=x.actions?.[d],nav=events?.navGap
     if(x.matched&&Math.abs(nav)>.01)notes(d,'Rebuilt NAV differs by '+fmt(nav)+' pp after reported payments')
@@ -241,8 +245,10 @@ function render(d,c,rows,chosen){
   }
   $('qualityNames').append(p)
  }
- $('checkStamp').textContent='Source report '+(items.find(x=>x.checked)?.checked||'—')+' · event report '+(items.find(x=>x.actionCheck)?.actionCheck||'—')+'. '+items.map(x=>x.name+' · '+(x.matched?'matches the comparison snapshot to four decimal places':'no matching snapshot')).join('. ')+'. Matching inputs do not establish accuracy.'
- $('coverage').innerHTML=table(['Fund','First','Latest','Matched checks in window','Filing or close at window end'],items.map(x=>[x.name,x.first,x.latest,x.matched?dates.filter(m=>Number.isFinite(x.asx?.[m]??x.actions?.[m]?.navGap)).length:0,x.kind==='sec'?x.per[dates.at(-1)][0]:x.per?.[dates.at(-1)]?.closeDate||'—']))
+ const stamp=items.find(x=>x.actionCheck)?.actionCheck
+ const matchCount=x=>dates.filter(m=>x.kind==='au'?x.matches?.[m]:x.matched&&Number.isFinite(x.actions?.[m]?.navGap)).length
+ $('checkStamp').textContent='Source report '+(items.find(x=>x.checked)?.checked||'unavailable')+(stamp?' · event report '+stamp:'')+'. The count covers only months with a matching input and a reference gap. The Australian check uses ASX reports and the US check uses rebuilt NAV. Inputs are compared to four decimal places. Matching does not establish accuracy.'
+ $('coverage').innerHTML=table(['Fund','First','Latest','Checked months in window','Filing or close at window end'],items.map(x=>[x.name,x.first,x.latest,matchCount(x)+' of '+dates.length,x.kind==='sec'?x.per[dates.at(-1)][0]:x.per?.[dates.at(-1)]?.closeDate||'—']))
  $('warningTable').innerHTML=flags.length?table(['Fund','Month','Review point'],flags.map(a=>a.map(escapeText))):'No automated flags. Source coverage can still be incomplete.'
  $('evidenceTable').innerHTML=details.length?table(['Fund','Month','AUD','Filed / close','Events','Rebuild gap','Reference gap'],details.map(a=>a.map(escapeText))):'No source records for custom inputs.'
  const refs=items.flatMap(x=>x.other.map(z=>[x.name,z.end,z.months,z.basis,fmt(z.gap),x.matched?'Matched snapshot':'Snapshot only']))
