@@ -10,7 +10,7 @@ with sync_playwright() as p:
   u=r.request.url.split('local.test/')[-1]
   if 'ticker=' in u:
    key=u.split('ticker=')[1]
-   r.fulfill(json=dict(ticker=key,reviewVersion=2,listing='2018-05-03',monthly=[dict(date=f'{2020+i//12}-{i%12+1:02}',returnPct=1+4*math.sin(i+ord(key[-1])),issues=[],events=[]) for i in range(48)]))
+   r.fulfill(json=dict(ticker=key,reviewVersion=2,cashReview='2026-12-28',revision=2,listing='2018-05-03',monthly=[dict(date=f'{2020+i//12}-{i%12+1:02}',returnPct=1+4*math.sin(i+ord(key[-1])),issues=[],events=[]) for i in range(48)]))
   elif u.endswith('.json'):r.fulfill(path=u,content_type='application/json')
   elif '.js?' in u:r.fulfill(path=u.split('?')[0],content_type='text/javascript')
   elif 'etf-audit' in u:r.fulfill(path='labs/etf-audit.html',content_type='text/html')
@@ -57,9 +57,82 @@ with sync_playwright() as p:
  t.click('#result details>summary')
  assert 'Cboe' in t.inner_text('#result')
  print('PASS exchange comparison references and event diagnostics')
+ t.fill('#ticker','MAET')
+ t.click('#find button')
+ t.wait_for_selector('#result h3:has-text("MAET")')
+ assert 'Issuer payments' in t.inner_text('#result')
+ assert t.locator('#result a[href^="https://"]').count()>0
+ assert 'Australian distributions' in t.inner_text('#reconcile')
+ print(t.inner_text('#reconcile')[:340])
+ if json.load(open('data/etf-checks.json')).get('sensitivity'):
+  assert 'Australian fund pairs' in t.inner_text('#impact')
+  t.click('#impact summary')
+  assert 'A200 / VGS' in t.inner_text('#impact')
+  assert t.evaluate('document.body.scrollWidth')==375
+ t.fill('#ticker','SH.US')
+ t.click('#find button')
+ t.wait_for_selector('#result h3:has-text("SH.US")')
+ assert '2022 full-year check' in t.inner_text('#result')
+ assert 'rounding' in t.inner_text('#result')
+ print('PASS mobile issuer evidence, US annual checks and NAV precision')
  t.fill('#ticker','DGPR')
  t.click('#find button')
  print(t.inner_text('#result'))
  assert t.evaluate('document.body.scrollWidth')==375
  assert not errors
  print('PASS mobile controls, evidence, dated holdout, seeded checks and downloaded report')
+
+ # A separate, unmocked page checks what a visitor can currently open.
+ # The source audit and calculator can deploy at different times.
+ import os
+ if os.environ.get('TEST_AU')=='1':
+  live=b.new_page(viewport=dict(width=375,height=800))
+  live.set_default_timeout(35000)
+  issues=[]
+  live.on('pageerror',lambda error:issues.append(str(error)))
+  site='https://scienceofebi.pages.dev/labs/'
+  def visit(page,selector):
+   response=live.goto(site+page,wait_until='domcontentloaded')
+   assert response.ok, response.status
+   live.wait_for_selector(selector)
+  def compare():
+   live.click('#load')
+   live.wait_for_selector('#qualityTitle:visible')
+   print('LIVE',live.inner_text('#qualityTitle'),live.inner_text('#qualityText')[:225])
+   assert live.evaluate('document.body.scrollWidth')==375
+  visit('etf-audit#MAET','#result h3')
+  assert 'Issuer payments' in live.inner_text('#result')
+  print('LIVE AUDIT',live.inner_text('#stamp'),live.inner_text('#counts'),live.inner_text('#impact')[:220],live.inner_text('#reconcile')[:280])
+  assert 'Australian distributions' in live.inner_text('#reconcile')
+  assert live.evaluate('document.body.scrollWidth')==375
+  visit('explorer','#load')
+  compare()
+  assert 'A200' in live.inner_text('#qualityNames') and 'VGS' in live.inner_text('#qualityNames')
+  assert live.is_visible('#reveal') and not live.is_visible('#duel')
+  live.click('#reveal')
+  live.wait_for_selector('#duel:visible')
+  print('LIVE A200 / VGS',live.inner_text('#duel')[:250])
+  live.click('button[aria-label="Remove A200"]')
+  assert not live.is_visible('#duel')
+  live.fill('#query','MAET')
+  live.click('#hits button:has-text("MAET")')
+  compare()
+  assert 'MAET' in live.inner_text('#qualityNames')
+  if live.is_visible('#reveal'):
+   live.click('#reveal')
+   live.click('#checks>summary')
+   with live.expect_download() as item:live.click('#auditFile')
+   evidence=json.load(open(item.value.path()))
+   maet=next(x for x in evidence['sources'] if x['name']=='MAET')
+   for month in ('2025-06','2026-06'):
+    if month in maet['per'] and month in maet['asx']:
+     assert abs(maet['asx'][month])<=.01 and maet['matches'][month]
+     print('LIVE MAET',month,maet['per'][month]['returnPct'],maet['asx'][month])
+  visit('explorer?check=us#us','#includeUS')
+  live.check('#includeUS')
+  live.select_option('#usPick','SH.US')
+  compare()
+  assert 'Comparison withheld' in live.inner_text('#qualityTitle')
+  assert 'SH.US' in live.inner_text('#qualityText') and not live.is_visible('#reveal')
+  assert not issues,issues
+  print('PASS deployed audit, mobile explorer, Australian pair, issuer evidence and US hold')
