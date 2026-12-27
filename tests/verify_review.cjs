@@ -7,6 +7,14 @@ const db=JSON.parse(fs.readFileSync('data/us-returns.json','utf8'))
 const h=db.history,t=['UPRO','SOXL','TECL'],dates=Object.keys(h.UPRO).filter(d=>h.TECL[d]).sort()
 const rows=dates.map(m=>t.map(s=>h[s][m][3]/100)),c={dates,release:dates.map(d=>t.map(s=>h[s][d][0]).sort().at(-1)),lo:[0,0,0],hi:[1,1,1],step:1,rf:.03,fees:[0,0,0],mode:'history',au:[0,0,0],cap:1,intl:1,policy:'hold',cost:.001,current:t.map(()=>1/3),goal:'sh',block:3}
 api.checkUS(h,db.fx)
+const one=dates[0]
+const exampleAU={name:'A',kind:'au',per:{[one]:{issues:[]}},asx:{[one]:-6}}
+assert(api.critical([exampleAU],dates))
+assert.equal(api.critical([exampleAU],dates.slice(1)),null)
+assert(api.critical([{...exampleAU,asx:{}}],dates))
+assert(api.critical([{kind:'sec',name:'B',matched:false,actions:{}}],dates))
+assert(api.critical([{kind:'sec',name:'B',matched:true,actions:{[one]:{navGap:.11}}}],dates))
+assert.equal(api.critical([{kind:'sec',name:'B',matched:true,actions:{[one]:{marketGap:3,navGap:.001}}}],dates),null)
 const bad=structuredClone(h)
 bad.TECL[dates[0]][0]='2024-02-31'
 assert.throws(()=>api.checkUS(bad,db.fx))
