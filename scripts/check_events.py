@@ -81,11 +81,20 @@ def cboe(d,universe):
             parts=[w[4] for w in words]
             t=parts[0]
             if t not in universe or not any(x in parts for x in ('ASX','CXA')):continue
-            if len(parts)<12 or not all(re.fullmatch(r'-?\d+(?:\.\d+)?%',x) for x in parts[-5:]):continue
-            v=float(parts[-4][:-1])
+            # Older editions printed three or four return horizons, with the spread
+            # before the price columns. Newer editions put the spread just before 1M.
+            count=0
+            for x in reversed(parts):
+                if not re.fullmatch(r'-?\d+(?:\.\d+)?%',x):break
+                count+=1
+            if len(parts)<12 or count not in (3,4,5):continue
+            if (d>='2026-07')!=(count==5):continue
+            v=float(parts[-min(4,count)][:-1])
             if t in values and values[t]!=v:raise ValueError('Duplicate fund')
             if v and d>universe[t]['listingDate'][:7]:values[t]=v
     if len(values)<150 or 'A200' not in values or 'VGS' not in values:raise ValueError('No comparable Cboe table')
+    if d=='2026-06':assert values['VGS']==3.06
+    if d=='2025-03':assert values['VGS']==-4.86
     return url,values
 root=Path('data')
 base=json.loads((root/'etf-checks.json').read_text())
@@ -95,6 +104,9 @@ funds={x['ticker']:x for x in directory['funds']}
 reports={}
 for t,h in us['history'].items():
     try:
+        import hashlib
+        token='|'.join(m+'='+format(v[2],'.4f') for m,v in sorted(h.items()))
+        assert hashlib.sha256(token.encode()).hexdigest()==base['usSource'][t]
         o=check_usa(t,h,base['nav'].get(t))
         reports[t]=o
         print('CHECK US',t,len(o),sum('cash' in x for x in o.values()),sum('splits' in x for x in o.values()),maximum([x['navGap'] for x in o.values() if 'navGap' in x]))
