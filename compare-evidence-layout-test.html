@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Compare evidence layout tests</title>
+<style>body{font:16px system-ui}iframe{border:1px solid #999;display:block;margin:16px 0}pre{white-space:pre-wrap}</style>
+<h1>Compare evidence layout tests</h1>
+<p>Checks the published calculators inside a narrow browser frame. A viewport test cannot reproduce a device keyboard or browser-specific behaviour.</p>
+<button>Run again</button><pre aria-live="polite"></pre><iframe title="Test viewport" width="320" height="740"></iframe>
+<script>
+const frame=document.querySelector('iframe'),report=document.querySelector('pre'),button=document.querySelector('button');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){
+button.disabled=true;report.textContent='';let count=0,fail=0;
+try{
+await new Promise(resolve=>{frame.onload=resolve;frame.src='./compare-evidence.html#active'});
+const doc=frame.contentDocument,win=frame.contentWindow;
+const links=Array.from(doc.querySelectorAll('nav a'));
+if(links.length!==8)throw Error('Missing comparisons');
+for(const width of [320,375,390,430,768,1100]){
+frame.width=width;await wait(60);
+for(const a of links){
+a.click();
+for(let k=0;k<30&&a.getAttribute('aria-current')!=='page';k++)await wait(40);
+const errors=[],check=(ok,label)=>{if(!ok)errors.push(label)};
+check(a.getAttribute('aria-current')==='page','selection');
+check(win.innerWidth===width,'viewport');
+const output=doc.querySelector('aside'),field=doc.querySelector('input'),original=output.innerText;
+check(original.includes('$'),'currency');
+field.value='';field.dispatchEvent(new win.Event('input',{bubbles:true}));
+check(output.innerText.includes('needs'),'validation');
+doc.querySelector('form').reset();await wait(35);
+check(output.innerText===original,'reset');
+doc.querySelector('details').open=true;
+check(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth,'page overflow');
+for(const x of doc.querySelectorAll('article,aside,nav,button,input,nav a,.pair div')){
+check(x.scrollWidth<=x.clientWidth+1,'overflow '+x.tagName);
+if(x.matches('button,input,nav a'))check(x.getBoundingClientRect().height>=43.9,'tap target')
+}
+count++;
+if(errors.length){fail++;report.textContent+=width+' '+a.hash+' '+errors.join(', ')+'\n'}
+}
+report.textContent+=width+' px checked\n'
+}
+report.textContent+=(count-fail)+' of '+count+' passed';
+}catch(e){report.textContent+='Stopped: '+e.message}finally{button.disabled=false}
+}
+button.onclick=run;run();
+</script></html>
