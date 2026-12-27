@@ -21,6 +21,25 @@ def maximum(x):
     return max([abs(v) for v in x],default=None)
 def previous(d):
     return month(mkey(d)-1)
+def rounding_range(t,nav,first,last,cash,cashdays,reported):
+    # A sensitivity check, conditional on precision in original share units.
+    # Hold distributions fixed. Use a wider interval only where the value
+    # converts exactly to original cents. Do not count a fit as verification.
+    def bounds(d):
+        scale=1/math.prod(f for k,f in issuer_splits[t].items() if k>d)
+        original=nav[d]/scale
+        half=0.
+        for places in [2,4]:
+            if abs(original-round(original,places))<1e-8:
+                half=.5*scale*10**(-places)
+                break
+        return (nav[d]-half,nav[d]+half)
+    def edge(i):
+        z=bounds(last)[i]/bounds(first)[1-i]
+        for d in cashdays:z*=1+cash[d]/bounds(d)[1-i]
+        return (z-1)*100
+    lo,hi=edge(0),edge(1)
+    return dict(low=round(lo,7),high=round(hi,7),filed=reported,fits=lo<=reported<=hi)
 def check_usa(t,h,issuer):
     src='https://query1.finance.yahoo.com/v8/finance/chart/'+t+'?range=10y&interval=1d&includeAdjustedClose=true&events=div%2Csplits%2CcapitalGains'
     r=json.loads(fetch(src))['chart']['result'][0]
@@ -64,6 +83,9 @@ def check_usa(t,h,issuer):
             elif abs((nav[last]/nav[first]-1)*100+issuer['navGap'].get(m,1e4)-rec[2])<.0001:
                 z0=nav[last]/nav[first]*math.prod(1+cash[d]/nav[d] for d in cashdays)
                 x['navGap']=round(rec[2]-100*(z0-1),6)
+                if m.startswith('2019-') and abs(x['navGap'])>.01 and not splitdays and last not in cashdays:
+                    x['rounding']=rounding_range(t,nav,first,last,cash,cashdays,rec[2])
+                    print('RANGE',t,m,x['rounding'])
         out[m]=x
     if not out:raise ValueError('No shared periods')
     return out
@@ -105,6 +127,11 @@ us=json.loads((root/'us-returns.json').read_text())
 directory=json.loads((root/'etf-universe.json').read_text())
 funds={x['ticker']:x for x in directory['funds']}
 reports={}
+issuer_splits=collections.defaultdict(dict)
+for x in csvfile('https://accounts.profunds.com/etfdata/etf_splits.csv'):
+    if x['Symbol'] in base['nav']:
+        issuer_splits[x['Symbol']][usdate(x['Date of Split'])]=float(x['Ratio'])**(-1 if x['Split Type'].lower()=='reverse' else 1)
+assert len(issuer_splits)>=8
 for t,h in us['history'].items():
     try:
         import hashlib
@@ -115,6 +142,21 @@ for t,h in us['history'].items():
         print('CHECK US',t,len(o),sum('cash' in x for x in o.values()),sum('splits' in x for x in o.values()),maximum([x['navGap'] for x in o.values() if 'navGap' in x]))
     except Exception as e:
         print('WARN US',t,str(e)[:90])
+# Check the complete calendar year before considering any change to a filing.
+annual={}
+for t,year,ref,url in [
+    ('SH',2022,17.98,'https://www.sec.gov/Archives/edgar/data/1174610/000168386323006682/f36293d1.htm'),
+    ('QLD',2023,117.08,'https://www.sec.gov/Archives/edgar/data/1174610/000168386324005628/f39474d1.htm')]:
+    periods=[f'{year}-{i:02}' for i in range(1,13)]
+    history=us['history'][t]
+    assert all(m in history for m in periods)
+    def compound(z):return round(100*(math.prod(1+v/100 for v in z)-1),6)
+    filed=compound([history[m][2] for m in periods])
+    rebuilt=None
+    if all('navGap' in reports.get(t,{}).get(m,{}) for m in periods):
+        rebuilt=compound([history[m][2]-reports[t][m]['navGap'] for m in periods])
+    annual[t]=dict(year=year,published=ref,filed=filed,rebuilt=rebuilt,agrees=abs(filed-ref)<=.005,url=url)
+    print('ANNUAL',t,annual[t])
 # Compare issuer performance in the US with distribution and split-adjusted market histories.
 # For Australia, compare the exchange reports to each other independently of the vendor.
 from openpyxl import load_workbook
@@ -147,5 +189,5 @@ path=root/'etf-events.json'
 if path.exists():
     prior=json.loads(path.read_text())
     assert len(reports)>=.9*len(prior.get('us',{})) and len(cboelinks)>=.85*len(prior.get('links',{}))
-result=dict(asOf=dt.date.today().isoformat(),parent=base['asOf'],usSource=base['usSource'],us=reports,links=cboelinks,exchanges=exchanges)
+result=dict(asOf=dt.datetime.now(ZoneInfo('Australia/Adelaide')).date().isoformat(),parent=base['asOf'],usSource=base['usSource'],annual=annual,us=reports,links=cboelinks,exchanges=exchanges)
 path.write_text(json.dumps(result,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n')
