@@ -1,0 +1,457 @@
+{
+  "asOf": "2026-12-28",
+  "basis": "Australian exchange ex-date, AUD per unit",
+  "funds": {
+    "A200": {
+      "2026-10-01": {
+        "cash": 1.673342,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2026-07-01": {
+        "cash": 0.98102,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2026-04-01": {
+        "cash": 1.195966,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2026-01-02": {
+        "cash": 1.153635,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2025-10-01": {
+        "cash": 1.51838,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2025-07-01": {
+        "cash": 1.075765,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2025-04-01": {
+        "cash": 0.883714,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2025-01-02": {
+        "cash": 1.381097,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2024-10-01": {
+        "cash": 1.257712,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2024-07-01": {
+        "cash": 0.897203,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2024-04-02": {
+        "cash": 1.086962,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      },
+      "2024-01-02": {
+        "cash": 1.053115,
+        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+      }
+    },
+    "G200": {
+      "2026-07-01": {
+        "cash": 0.122105,
+        "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
+      },
+      "2026-01-02": {
+        "cash": 0.4148,
+        "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
+      },
+      "2025-07-01": {
+        "cash": 0.186866,
+        "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
+      },
+      "2025-01-02": {
+        "cash": 0.43269,
+        "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
+      },
+      "2024-07-01": {
+        "cash": 0.157015,
+        "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
+      }
+    },
+    "EXUS": {
+      "2026-07-01": {
+        "cash": 0.372423,
+        "url": "https://www.betashares.com.au/fund/global-shares-ex-us-etf/"
+      },
+      "2026-01-02": {
+        "cash": 0.035467,
+        "url": "https://www.betashares.com.au/fund/global-shares-ex-us-etf/"
+      }
+    },
+    "NDQ": {
+      "2026-07-01": {
+        "cash": 0.901224,
+        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
+      },
+      "2025-07-01": {
+        "cash": 0.49022,
+        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
+      },
+      "2025-01-02": {
+        "cash": 0.028393,
+        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
+      },
+      "2024-07-01": {
+        "cash": 0.916846,
+        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
+      },
+      "2024-01-02": {
+        "cash": 0.029459,
+        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
+      },
+      "2025-10-01": {
+        "cash": 0,
+        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/",
+        "dropIf": 0.4145
+      }
+    },
+    "ASAO": {
+      "2026-07-01": {
+        "cash": 0.198414,
+        "url": "https://announcements.asx.com.au/asxpdf/20260702/pdf/0718gsc088rjnx.pdf"
+      },
+      "2026-06-30": {
+        "cash": 0,
+        "url": "https://announcements.asx.com.au/asxpdf/20260702/pdf/0718gsc088rjnx.pdf",
+        "dropIf": 0.198414,
+        "exDate": "2026-07-01"
+      }
+    },
+    "MAET": {
+      "2024-07-01": {
+        "cash": 0.13474682,
+        "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06531991jkk9w0.pdf"
+      },
+      "2024-06-30": {
+        "cash": 0,
+        "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06531991jkk9w0.pdf",
+        "dropIf": 0.13474682,
+        "exDate": "2024-07-01"
+      },
+      "2025-07-01": {
+        "cash": 1.30684623,
+        "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kk5cmw2l07.pdf"
+      },
+      "2025-06-30": {
+        "cash": 0,
+        "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kk5cmw2l07.pdf",
+        "dropIf": 1.30684623,
+        "exDate": "2025-07-01"
+      },
+      "2026-07-01": {
+        "cash": 1.15600563,
+        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nd00nvbqtt.pdf"
+      },
+      "2026-06-30": {
+        "cash": 0,
+        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nd00nvbqtt.pdf",
+        "dropIf": 1.15600563,
+        "exDate": "2026-07-01"
+      }
+    },
+    "MCCL": {
+      "2025-07-01": {
+        "cash": 3.12980098,
+        "url": "https://www.gsfm.com.au/wp-content/uploads/2025/07/MCCL-Distribution-Notice-June-25.pdf"
+      },
+      "2025-06-30": {
+        "cash": 0,
+        "url": "https://www.gsfm.com.au/wp-content/uploads/2025/07/MCCL-Distribution-Notice-June-25.pdf",
+        "dropIf": 3.12980098,
+        "exDate": "2025-07-01"
+      },
+      "2026-07-01": {
+        "cash": 2.98916141,
+        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nj6rjslgln.pdf"
+      },
+      "2026-06-30": {
+        "cash": 0,
+        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nj6rjslgln.pdf",
+        "dropIf": 2.98916141,
+        "exDate": "2026-07-01"
+      }
+    },
+    "MCGG": {
+      "2025-07-01": {
+        "cash": 2.5326735,
+        "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kp971gqq9f.pdf"
+      },
+      "2025-06-30": {
+        "cash": 0,
+        "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kp971gqq9f.pdf",
+        "dropIf": 2.5326735,
+        "exDate": "2025-07-01"
+      },
+      "2026-07-01": {
+        "cash": 1.53207037,
+        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nndy969rj8.pdf"
+      },
+      "2026-06-30": {
+        "cash": 0,
+        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nndy969rj8.pdf",
+        "dropIf": 1.53207037,
+        "exDate": "2026-07-01"
+      }
+    },
+    "VAS": {
+      "2026-07-01": {
+        "cash": 0.488299,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VAP": {
+      "2026-07-01": {
+        "cash": 1.470202,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VAF": {
+      "2026-07-01": {
+        "cash": 0.53365,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VGB": {
+      "2026-07-01": {
+        "cash": 0.570106,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VHY": {
+      "2026-07-01": {
+        "cash": 0.406508,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VLC": {
+      "2026-07-01": {
+        "cash": 0.266593,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VGE": {
+      "2026-07-01": {
+        "cash": 0.000235,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VGS": {
+      "2026-07-01": {
+        "cash": 0.815432,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VIF": {
+      "2026-07-01": {
+        "cash": 1.578041,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VCF": {
+      "2026-07-01": {
+        "cash": 1.469827,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VAE": {
+      "2026-07-01": {
+        "cash": 0.528959,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VEQ": {
+      "2026-07-01": {
+        "cash": 0.974878,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VACF": {
+      "2026-07-01": {
+        "cash": 0.609156,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VBND": {
+      "2026-07-01": {
+        "cash": 1.578951,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VDCO": {
+      "2026-07-01": {
+        "cash": 1.375599,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VDBA": {
+      "2026-07-01": {
+        "cash": 1.482512,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VDGR": {
+      "2026-07-01": {
+        "cash": 1.335087,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VDHG": {
+      "2026-07-01": {
+        "cash": 1.215619,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VESG": {
+      "2026-07-01": {
+        "cash": 0.644034,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VEFI": {
+      "2026-07-01": {
+        "cash": 0.314421,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VBLD": {
+      "2026-07-01": {
+        "cash": 0.475403,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VISM": {
+      "2026-07-01": {
+        "cash": 3.226337,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VETH": {
+      "2026-07-01": {
+        "cash": 0.343828,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VDAL": {
+      "2026-07-01": {
+        "cash": 0.580594,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VDIF": {
+      "2026-07-01": {
+        "cash": 1.300509,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VSO": {
+      "2026-07-01": {
+        "cash": 2.196947,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VGAD": {
+      "2026-07-01": {
+        "cash": 2.935078,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "V500": {
+      "2026-07-01": {
+        "cash": 0.114515,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "V5AH": {
+      "2026-07-01": {
+        "cash": 0.220378,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VIHY": {
+      "2026-07-01": {
+        "cash": 0.494872,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VTEK": {
+      "2026-07-01": {
+        "cash": 0.167177,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VTKH": {
+      "2026-07-01": {
+        "cash": 0.621638,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VMIN": {
+      "2026-07-01": {
+        "cash": 3.774155,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "VVLU": {
+      "2026-07-01": {
+        "cash": 6.199341,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+      }
+    },
+    "GOOD": {
+      "2025-02-03": {
+        "cash": 0.183819,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-02909043-2A1576155"
+      },
+      "2025-09-01": {
+        "cash": 0.089353,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-02988181-2A1618716"
+      },
+      "2025-12-01": {
+        "cash": 0.266434,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03031766-2A1640228"
+      },
+      "2026-10-01": {
+        "cash": 0.023607,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03143719-2A1701428"
+      },
+      "2026-11-02": {
+        "cash": 0.092471,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03157421-2A1708034"
+      }
+    },
+    "JHPI": {
+      "2026-06-29": {
+        "cash": 4.899541,
+        "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/au/en/supplemental/fund-announcement/adhoc-distribution-notice-jpmorgan-etf-asx-20260630.pdf",
+        "supplement": true
+      }
+    },
+    "JPHQ": {
+      "2026-06-29": {
+        "cash": 5.704021,
+        "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/au/en/supplemental/fund-announcement/adhoc-distribution-notice-jpmorgan-etf-asx-20260630.pdf",
+        "supplement": true
+      }
+    },
+    "JHGA": {
+      "2026-06-29": {
+        "cash": 3.780491,
+        "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/au/en/supplemental/fund-announcement/adhoc-distribution-notice-jpmorgan-etf-asx-20260630.pdf",
+        "supplement": true
+      }
+    },
+    "QGFH": {
+      "2026-07-01": {
+        "cash": 0.09088938,
+        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106746-2A1681640",
+        "onlyIfPresent": true
+      }
+    }
+  }
+}
