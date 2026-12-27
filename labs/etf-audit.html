@@ -8,10 +8,10 @@
 <h1>Can I trust these numbers?</h1><p>Check the source of each return, where the figures differ and whether a second calculation gives the same answer.</p></div></header>
 <main>
 <section id="quality"><small id="stamp">SOURCE REVIEW</small><h2>Verification is incomplete</h2>
-<p>We keep comparisons provisional. A calculator can produce the right answer from an inaccurate return. No fund here has a fully verified history.</p>
+<p>Comparisons are provisional. A calculator can produce the right answer from an inaccurate return. No fund here has a fully verified history.</p>
 <div id="counts"></div><div id="summary" role="status">Loading source checks…</div>
 <details><summary>What does a gap mean?</summary><p>If the data feed reports 2.10% and another source reports 2.00%, the gap is +0.10 percentage points. We flag Australian exchange differences greater than 0.01 percentage points. This is a review threshold, not a guarantee for smaller differences.</p>
-<p>Distributions, tax assumptions, different closing times, rounding, fund values and traded prices can all produce differences. Exchange reports can share data suppliers. Comparing them cannot establish full independence.</p></details></section>
+<p>Distributions, tax assumptions, different closing times, rounding, fund values and traded prices can all produce differences. Exchange reports can share data suppliers. Comparing them cannot establish full independence. The explorer withholds calculations for unresolved split treatment, for an Australian exchange or distribution rebuild gap over 5 percentage points, or a US NAV rebuild gap over 0.10 percentage points. These conservative cutoffs are site settings. Smaller differences can still matter.</p></details></section>
 <section><small>FUND LOOKUP</small><h2>Check an ETF</h2>
 <label for="ticker">Exchange code</label><form id="find"><input id="ticker" maxlength="12" autocomplete="off" value="A200" list="codes"><datalist id="codes"></datalist><button>Check fund</button></form>
 <div id="quick"></div><div id="result" aria-live="polite"></div>
@@ -27,9 +27,9 @@
 <p>We corrected two unit consolidations when the feed still showed the price jump. <a href="https://www.marketindex.com.au/asx/snas/announcements/completion-of-unit-consolidation-for-snas-2A1564930">SNAS consolidated 20 units into one</a> in November 2024 and <a href="https://www.betashares.com.au/files/FinancialStatements/Dec2025/6.pdf">BBUS consolidated 10 into one</a> in December 2025. Already adjusted changes stay unchanged.</p></details>
 <details><summary>US fund returns and currency</summary>
 <p>Monthly fund total returns come from <a href="https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets">SEC N-PORT</a> via a <a href="https://huggingface.co/datasets/trader298/sec-nport">third-party archive</a>. The AUD calculation multiplies USD growth by the previous month-end USD per AUD divided by the new rate, using <a href="https://fred.stlouisfed.org/series/DEXUSAL">Federal Reserve H.10</a>. These rates may differ from a broker’s execution rate.</p>
-<p>Issuer comparisons stay in USD. Published total returns include distributions. A standalone change in net asset value (NAV) omits cash paid out and can differ legitimately. ProShares split checks cover only events in the issuer file. Direxion performance checks include short periods inferred from rounded cumulative figures. The tolerance reflects reported rounding. These comparisons do not verify every distribution.</p></details>
+<p>Issuer comparisons stay in USD. Published total returns include distributions. A standalone change in net asset value (NAV) omits cash paid out and can differ legitimately. ProShares split checks cover only events in the issuer file. Direxion performance checks include short periods inferred from rounded cumulative figures. The tolerance reflects reported rounding. The additional review uses Yahoo Finance market closes, adjusted closes, cash payments and split events. For ProShares we also apply those payments at the issuer’s daily NAV when the calendars and split treatment align. This assumes the same per-unit basis. A gap could reflect timing, rounding or a missing event. These comparisons do not verify every distribution.</p></details>
 <details><summary>Decisions, uncertainty and hindsight</summary><p>For historical tests, the training sample ends before late filings. We assume one full month of delay for Australian prices. Custom uploads without release dates and current forecasts cannot support a dated test. Revised source data, the survival of funds in today's directory and investor choices made after seeing history can still introduce bias.</p><p>The explorer uses sample correlations and 12, 36 and 60 month windows. Approximate 95% percentile intervals use 1,000 moving-block samples with the same dates for each holding. The allocation test refits 300 samples. Neither test guarantees future performance. In particular, a grid winner may just reflect luck.</p></details>
-<p><a href="/data/etf-checks.json">Source checks (JSON)</a> · <a href="https://github.com/michaelshares123/scienceofebi/blob/main/scripts/check_etfs.py">Comparison code</a> · <a href="https://github.com/michaelshares123/scienceofebi/actions/workflows/etf-audit.yml">Source runs</a></p></section>
+<p><a href="/data/etf-checks.json">Source checks (JSON)</a> · <a href="/data/etf-events.json">Event checks (JSON)</a> · <a href="https://github.com/michaelshares123/scienceofebi/blob/main/scripts/check_events.py">Event calculations</a> · <a href="https://github.com/michaelshares123/scienceofebi/blob/main/scripts/check_etfs.py">Comparison code</a> · <a href="https://github.com/michaelshares123/scienceofebi/actions/workflows/etf-audit.yml">Source runs</a></p></section>
 <footer>Educational research only. No financial advice. <a href="/labs/explorer">Return to the ETF explorer</a></footer></main>
 <script>
 'use strict'
@@ -40,13 +40,19 @@ const gap=(g,margin=.01)=>'<span class="'+(Math.abs(g)>margin?'flag':'')+'">'+(g
 const link=(url,text)=>/^https:\/\/[\w.-]+\/[\w\/.%()-]+$/.test(url)?'<a href="'+url+'">'+text+'</a>':text
 const url=t=>'<a href="#'+t+'">'+t+'</a>'
 const load=async p=>{const r=await fetch('/data/'+p+'.json',{cache:'no-cache'});if(!r.ok)throw Error();return r.json()}
-load('etf-checks').then(d=>{
+Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,extra])=>{
  const au=Object.values(d.au),ok=au.filter(x=>x.end),vals=ok.flatMap(x=>Object.values(x.asx))
  const n=vals.filter(g=>Math.abs(g)>.01).length,short=au.filter(x=>x.error?.startsWith('Fewer')).length
  $('stamp').textContent='SOURCE REVIEW · '+d.asOf
  const stat=(v,label)=>'<div class="stat"><b>'+f(v)+'</b>'+label+'</div>'
  $('counts').innerHTML=stat(au.length,'Australian listings')+stat(ok.length,'usable histories')+stat(vals.length,'ASX comparisons')+stat(n,'gaps over 0.01 pp')
  $('summary').innerHTML='<p>'+short+' listings had fewer than 12 usable months and '+(au.length-ok.length-short)+' had unavailable feeds. The report also covers '+Object.keys(d.usDates).length+' US funds. '+Object.keys(d.issuer).length+' have issuer performance checkpoints and '+Object.keys(d.nav).length+' have NAV change checks. These groups overlap.</p>'
+ const matched=extra?.parent===d.asOf
+ if(extra){
+  const us=Object.values(extra.us).flatMap(x=>Object.values(x)),nav=us.filter(x=>Number.isFinite(x.navGap)),ex=Object.values(extra.exchanges).flatMap(x=>Object.values(x))
+  $('summary').innerHTML+='<p>The additional review on '+extra.asOf+' covered '+f(us.length)+' US market comparisons, including '+f(nav.length)+' NAV rebuilds with reported payments. '+f(nav.filter(r=>Math.abs(r.navGap)>.01).length)+' rebuilt returns differed from the filing by more than 0.01 percentage points. The Australian review compared '+f(ex.length)+' entries across '+Object.keys(extra.links).length+' pairs of Cboe and ASX reports.</p>'
+  if(!matched)$('summary').innerHTML+='<p class="note">The additional review uses an older source report. Gaps from different runs are kept separate.</p>'
+ }
  const codes=[...Object.keys(d.au),...Object.keys(d.usDates).map(x=>x+'.US')].sort()
  $('codes').innerHTML=codes.map(t=>'<option value="'+t+'"></option>').join('')
  $('quick').innerHTML=['A200','VGS','EXUS','G200','DGPR','UPRO.US','SOXL.US','TECL.US'].map(url).join('')
@@ -63,11 +69,20 @@ load('etf-checks').then(d=>{
    const gaps=Object.entries(a.asx),flags=gaps.filter(([,v])=>Math.abs(v)>.01)
    html+='<p>'+a.observations+' market return months since '+a.start+'. '+flags.length+' of '+gaps.length+' ASX comparisons exceeded 0.01 percentage points. '+a.priceWarnings+' months had price or event flags, including '+a.rebuildWarnings+' rebuild differences above the threshold. '+a.omitted+' month-end checks failed.</p>'
    if(!gaps.length)html+='<p class="note">No matching monthly exchange comparison.</p>'
-   if(gaps.length)html+='<details><summary>Monthly exchange gaps</summary>'+table(['Report','Market series minus ASX (pp)'],gaps.reverse().map(([m,v])=>[link(d.asxLinks[m],m),gap(v)]))+'</details>'
+   if(gaps.length)html+='<details><summary>Monthly exchange gaps</summary><p>All gaps are percentage points. The third column compares the exchanges directly. The final column uses their difference to compare the feed with Cboe. Rounded numbers can differ in the last digit.</p>'+table(['ASX report','Feed − ASX','Cboe − ASX','Feed − Cboe','Cboe report'],gaps.reverse().map(([m,v])=>{
+    const e=matched?extra.exchanges[t]?.[m]:null
+    return [link(d.asxLinks[m],m),gap(v),Number.isFinite(e)?gap(e):'—',Number.isFinite(e)?gap(v-e):'—',Number.isFinite(e)?link(extra.links[m],m):'—']
+   }))+'</details>'
   }else html+='<p>SEC fund returns in USD. Last available month in the filing dataset shown above. Currency conversion is tested separately.</p>'
   const refs=a?.other||d.issuer[key]||[]
   if(refs.length)html+='<h3>Source comparisons</h3><p>Feed minus reference, in percentage points. Issuer NAV and traded market prices can differ. Issuer links may now show newer periods.</p>'+table(['Source','End','Months','Gap','Rounding ±'],refs.map(r=>[link(r.url,r.basis),r.end,r.months,gap(r.gap,r.margin??Infinity),r.margin??'—']))
   else html+='<p>No extra performance checkpoint is available.</p>'
+  const events=!a&&extra?.usSource?.[key]===d.usSource?.[key]&&extra?.us?.[key]
+  if(events){
+   const z=Object.entries(events).reverse(),rebuilt=z.filter(([,x])=>Number.isFinite(x.navGap)),anomalies=rebuilt.filter(([,x])=>Math.abs(x.navGap)>.01)
+   html+='<p>'+z.length+' market comparisons · '+z.filter(([,x])=>x.cash).length+' payment months · '+z.filter(([,x])=>x.splits).length+' split months. '+(rebuilt.length?anomalies.length+' of '+rebuilt.length+' NAV rebuilds differed by more than 0.01 percentage points.':'No independent daily NAV rebuild available.')+'</p>'
+   html+='<details><summary>Cash payments, splits and US market prices</summary><p>The filing is compared with adjusted market returns and, where available, NAV with cash reinvested on the ex-date. Market prices can move differently from the assets in the fund. Market rebuild checks compare two calculations using the same vendor. All gaps are percentage points in USD.</p>'+table(['Month','Cash ex-dates','Split factor','Filing − market','Filing − rebuilt NAV','Market rebuild gap'],z.map(([m,v])=>[m,v.cash?.join(', ')||'—',v.splits?Object.values(v.splits).join(', '):'—',gap(v.marketGap,1),Number.isFinite(v.navGap)?gap(v.navGap):'—',Number.isFinite(v.rebuildGap)?gap(v.rebuildGap):'—']))+'</details>'
+  }
   const nav=!a&&d.nav[key]
   if(nav)html+='<details><summary>Issuer NAV and splits</summary><p>Cash distributions are absent from the NAV price change. Differences require review. See the <a href="https://accounts.profunds.com/etfdata/ByFund/'+key+'-historical_nav.csv">NAV file</a> and <a href="https://accounts.profunds.com/etfdata/etf_splits.csv">split history</a>.</p>'+table(['Month','Total less NAV change (pp)','Split'],Object.entries(nav.navGap).reverse().map(([m,v])=>[m,gap(v),nav.split[m]||'—']))+'</details>'
   $('result').innerHTML=html
