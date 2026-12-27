@@ -5,14 +5,18 @@ try {
  if(!res.ok)return reply({error:'Upstream data unavailable'},503)
  const j=await res.json(),r=j.chart?.result?.[0],ts=r?.timestamp,prices=r?.indicators?.adjclose?.[0]?.adjclose
  if(!Array.isArray(ts)||!Array.isArray(prices)||ts.length!==prices.length||r.meta?.currency!=='AUD'||r.meta?.symbol!==ticker+'.AX')return reply({error:'Adjusted AUD history unavailable'},503)
- const {monthly,omitted}=reconcile(r,undefined,listing)
+ const ledger=await fetch(new URL('/data/etf-payments.json',request.url))
+ if(!ledger.ok)throw Error('Missing issuer checks')
+ const paymentData=await ledger.json()
+ if(!paymentData.funds||!paymentData.asOf)throw Error('Invalid issuer checks')
+ const {monthly,omitted}=reconcile(r,undefined,listing,paymentData.funds[ticker]||{})
  if(monthly.length<12)return reply({error:'Only '+monthly.length+' completed monthly returns available (12 required)'},422)
- return reply({ticker,source:'Yahoo Finance adjusted close',frequency:'daily aggregated to Sydney month end',monthly,omitted,listing,reviewVersion:2})
+ return reply({ticker,source:'Yahoo Finance adjusted close with dated issuer cash corrections',frequency:'daily aggregated to Sydney month end',monthly,omitted,listing,reviewVersion:2,cashReview:paymentData.asOf})
 }catch{return reply({error:'Historical data request failed'},503)}
 }
 // Provider closes already account for splits. Test continuity on split dates.
 // Reinvest the cash distribution on the ex-date and compare the two return paths.
-export function reconcile(r, current, listing){
+export function reconcile(r, current, listing, notices={}){
  const ts=r.timestamp, raw=r.indicators.quote?.[0]?.close, adj=r.indicators.adjclose[0].adjclose
  const local=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit'})
  function dateOf(seconds){
@@ -30,7 +34,7 @@ export function reconcile(r, current, listing){
   const day=dateOf(ts[i]),m=day.slice(0,7)
   if(m>=current||listing&&day<listing)continue
   const b=bucket(m)
-  if(b.points.has(day)&&b.points.get(day).p!==adj[i])b.issues.add('Conflicting closes')
+  if(b.points.has(day)&&(b.points.get(day).p!==adj[i]||b.points.get(day).raw!==raw?.[i]))b.issues.add('Conflicting closes')
   b.points.set(day,{day,p:adj[i],raw:raw?.[i]})
  }
  for(const kind of ['dividends','capitalGains','splits']){
@@ -81,14 +85,49 @@ export function reconcile(r, current, listing){
     b.events.push({day:m,kind:'Documented unit consolidation applied',ratio:1/factor})
     b.issues.add('Check against exchange after consolidation')
    }
-   const returnPct=100*(growth-1)
+   let returnPct=100*(growth-1)
    if(growth>4||growth<.15){
     omitted.push({date:m,reason:'Unresolved extreme price change'});last={n,close:end.raw,p:end.p};continue
    }
-   const gap=ok?returnPct-100*(rebuilt-1):null
+   const pricePct=good(last.close)&&good(end.raw)?100*(end.raw/last.close-1):null
+   let gap=ok?returnPct-100*(rebuilt-1):null,paymentReview
+   // Only edit documented ex-dates. Keep the original path visible for audit.
+   const findings=[]
+   for(const [day,e] of Object.entries(notices)){
+    if(!day.startsWith(m+'-'))continue
+    const actual=actions.get(day)?.cash||0,amount=e.cash
+    if(e.onlyIfPresent&&!actual)continue
+    if(!Number.isFinite(amount)||amount<0||!e.url)throw Error('Invalid cash notice')
+    let change='match'
+    if(Math.abs(actual-amount)>.00000051){
+     const extra=b.events.some(a=>a.kind!=='splits'&&a.day!==day&&!notices[a.day])
+     const known=!e.dropIf||Math.abs(actual-e.dropIf)<=.0001
+     if(!known||!ok||!good(b.points.get(day)?.raw)||b.events.some(a=>a.ratio)||extra&&!e.supplement||b.issues.has('Few daily observations'))change='conflict'
+     else change=amount===0?'remove':actual?'replace':'insert'
+    }
+    findings.push({day,actual,amount,change,source:e.url,exDate:e.exDate})
+   }
+   if(findings.length){
+    paymentReview={findings,original:returnPct,corrected:false}
+    if(findings.some(a=>a.change==='conflict'))b.issues.add('Unresolved issuer cash discrepancy')
+    else if(findings.some(a=>a.change!=='match')){
+     // Rebuild from daily closes once. No cash is added to adjusted closes.
+     let revised=rebuilt
+     for(const x of findings){
+      if(x.change==='match')continue
+      const raw=b.points.get(x.day).raw
+      revised*=(raw+x.amount)/(raw+x.actual)
+     }
+     if(revised>4||revised<.15||!good(revised))throw Error('Unresolved cash adjustment')
+     paymentReview.corrected=true
+     paymentReview.feedRebuildGap=gap
+     returnPct=100*(revised-1)
+     gap=null
+    }
+   }
    if(!Number.isFinite(returnPct)||returnPct<=-100)throw Error('Invalid return')
    if(gap!==null&&Math.abs(gap)>.01)b.issues.add('Distribution or price mismatch')
-   monthly.push({date:m,returnPct,closeDate:end.day,events:b.events,rebuildGapPP:gap,issues:[...b.issues]})
+   monthly.push({date:m,returnPct,pricePct,closeDate:end.day,events:b.events,rebuildGapPP:gap,issues:[...b.issues],paymentReview})
   }
   last={n,close:end.raw,p:end.p}
  }
