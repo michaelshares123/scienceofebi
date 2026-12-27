@@ -15,7 +15,8 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 #outcomes{display:grid;grid-template-columns:1fr 1fr;gap:10px}#outcomes>div{padding:15px;background:#edf6f5;border-radius:12px}#outcomes b{display:block;font-size:clamp(20px,4.5vw,29px);letter-spacing:-.04em;overflow-wrap:anywhere}#outcomes span{font-size:14px}#outcomes>div+div{background:#f9f2eb}#output{scroll-margin-top:14px}#output>details>summary{font-size:18px}#statement{font-size:17px}#rules[hidden], [hidden]{display:none!important}
 @media(max-width:580px){main{padding:12px}header>div{padding:18px}#options button{font-size:14px;padding:9px 5px}#outcomes>div{padding:10px}.row{gap:7px}#params table,#params tbody{display:block}#params thead{display:none}#params tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#params td{text-align:left;font-size:13px;padding:0;border:0}#params td:first-child{grid-column:span 2;font-size:16px;font-weight:bold}#params td[data-field]:before{content:attr(data-field)}#params input{font-size:16px;min-width:0}}
 @media print{#controls,#options,button{display:none!important}#output>details[open]{display:block}}#duel table,#future table{table-layout:fixed}#duel th,#future th,#duel td,#future td{white-space:normal;overflow-wrap:anywhere;font-size:clamp(13px,3.5vw,16px);padding:10px 4px}#duel td:nth-child(3),#future td:nth-child(3){background:#edf7f5;color:#00695f;font-weight:650}#duel td:nth-child(2),#future td:nth-child(2){background:#f3f6fa}#splitError{color:#932b13}#duelTitle{margin:12px 0}#factorOutput{overflow:auto}#factorInput{margin-top:10px}code{overflow-wrap:anywhere}#jumpSplit{margin-bottom:10px}#future .notice{background:#edf2f8}
-.bound{border-bottom:1px solid #d4e1e6;padding:10px 0;overflow-wrap:anywhere}.bound>div{display:flex;gap:9px}.bound label{flex:1;min-width:0;font-size:14px}.bound input{font-size:16px;min-width:0}.bound input:disabled{background:#eff3f5;color:#718190}#preset{width:100%;font-size:15px;color:#00695f}#ruleReport:empty{display:none}#bounds{scroll-margin-top:12px}</style>
+.bound{border-bottom:1px solid #d4e1e6;padding:10px 0;overflow-wrap:anywhere}.bound>div{display:flex;gap:9px}.bound label{flex:1;min-width:0;font-size:14px}.bound input{font-size:16px;min-width:0}.bound input:disabled{background:#eff3f5;color:#718190}#preset{width:100%;font-size:15px;color:#00695f}#ruleReport:empty{display:none}#bounds{scroll-margin-top:12px}.member{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;align-items:center;gap:6px;margin:9px 0;overflow-wrap:anywhere}.member>*{min-width:0;padding:7px 3px}.member b,.member strong{font-size:14px}.member strong{text-align:right;color:#00695f}#sleeves{background:#f6fbfa}#sleeves summary{font-size:18px}#members:before{content:"Fund   ·   Group   ·   Within group %   ·   Total %";font-size:14px;color:#365267}#mix{accent-color:#00695f}#groupMessage{font-size:14px}#groupResult{padding:12px;background:#edf6f6;border-radius:10px}@media(max-width:500px){#sleeves{padding:10px;margin-inline:-8px}.member{grid-template-columns:1fr 1.6fr 1fr 1fr;gap:4px}.member select{font-size:14px}}
+</style>
 <header><div><a href="./">← Research laboratories</a>
 <h1>Compare ETFs</h1><p>Compare your original split with the mix that had the highest Sharpe ratio. Then see how both held up on later data.</p></div></header>
 <main><div id="controls"><section>
@@ -24,7 +25,18 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 <div id="chips"></div>
 <label for="query">Add a fund</label><input id="query" type="search" placeholder="Search by name or code, e.g. VGS" autocomplete="off">
 <div id="hits"></div><p id="catalog"></p>
-<button id="load" class="primary">Compare funds</button>
+<details id="sleeves"><summary>Core–Satellite builder</summary>
+<p>Put your broad holdings in the core and smaller tilts in satellites. The slider divides the whole portfolio. The percentages beneath it divide each group.</p>
+<button id="groupFive">Try five funds with history</button> <button id="groupSix">Plan six including DGPR</button>
+<p class="sub">Both examples use EXUS and G200 as the core. DGPR has too little history for a live comparison. You can still plan its weight.</p>
+<label id="mixLabel" for="mix"></label><input id="mix" type="range" min="0" max="100" value="80">
+<div class="bar"><span id="coreBar" style="background:#00695f"></span><span style="flex:1;background:#4757a3"></span></div>
+<div id="members"></div><button id="match">Split evenly within each group</button>
+<p id="groupMessage" role="status"></p>
+<label>What can the optimiser change?<select id="scope"><option value="sat">Satellites only · keep my core</option><option value="core">Core only · keep my satellites</option><option value="both">Both groups · keep group totals</option><option value="ratio">Group totals only · keep proportions</option><option value="all">All weights within limits</option><option value="fixed">Keep every weight</option></select></label>
+<label id="maxLabel" hidden>Maximum satellites %<input id="maxSat" type="number" min="0" max="100" value="40"></label>
+<p class="sub">The builder uses your split as the original portfolio. Individual locks and exposure limits still apply to the optimiser. After loading, use “Lock weights &amp; set limits” to add them.</p>
+<button id="applyGroups" class="primary">Compare this structure</button> <button id="normal">Use standard mode</button></details><button id="load" class="primary">Compare funds</button>
 <button id="preset">Try 60% EXUS + 20% G200 with a 30% Australian cap</button><p class="sub">This five-fund example starts the remaining 20% at 10% DAVA, 5% DGSM and 5% DGVA. The optimiser can change those three weights.</p><p id="status" role="status"></p>
 <details id="extras"><summary>Other examples and your own data</summary>
 <button id="pair">Australian and global shares</button> <button id="five">EXUS, G200, DAVA, DGSM and DGVA</button> <button id="six">Same five plus DGPR</button>
@@ -67,7 +79,7 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 <p role="alert" id="error"></p>
 <div id="output" hidden>
 <section><small id="periodLabel"></small><h2 id="duelTitle"></h2><p id="duelIntro"></p>
-<p id="ruleReport" class="notice"></p><button id="changeBounds">Lock weights &amp; set limits</button> <button id="jumpSplit">Edit original split</button>
+<p id="ruleReport" class="notice"></p><div id="groupResult" hidden><b id="groupSummary"></b><p id="effect"></p><details><summary>Compare core-only and satellite weights</summary><p>Each row holds the mix inside each group constant. Reference rows fall outside your rules. These are monthly rebalanced historical comparisons. Fees are weighted directory estimates where available, already reflected in fund returns. Scroll across for more.</p><div id="groupTable"></div></details></div><button id="editGroups" hidden>Edit core and satellites</button> <button id="changeBounds">Lock weights &amp; set limits</button> <button id="jumpSplit">Edit original split</button>
 <div id="duel"></div><p class="notice" id="verdict"></p><p class="sub" id="past"></p>
 <h3>Did it still work on later data?</h3><div id="future"></div>
 <p class="sub">Educational examples only. The highest historical Sharpe ratio depends on the period, cash rate and limits you choose.</p>
@@ -95,7 +107,7 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 <button id="play">Play timeline</button> <button id="reset">Full history</button></div>
 <p id="summary" class="notice"></p>
 <svg id="plot" viewBox="0 0 660 400" role="img" aria-label="Portfolio annual return by annual volatility"></svg>
-<p><b style="color:#00695f">Green</b> · efficient frontier &nbsp; <b style="color:#ad5209">Dashed orange</b> · without selected fund &nbsp; <b style="color:#694498">Purple</b> · capital allocation line. Blue dots sample feasible mixes. Tap a point or choose a result below.</p>
+<p><b style="color:#00695f">Green</b> · efficient frontier &nbsp; <b style="color:#ad5209">Dashed orange</b> · without selected fund &nbsp; <b style="color:#694498">Purple</b> · capital allocation line. In Core–Satellite mode the pink dotted edge shows the core alone without limits. Blue dots sample feasible mixes. Tap a point or choose a result below.</p>
 <div id="choices"></div><div id="inspect" aria-live="polite"></div>
 <label>Cash versus highest-Sharpe mix · risky share <span id="fraction"></span><input type="range" min="0" max="100" value="75" id="blend"></label><p id="cash"></p>
 <label><input style="display:inline;width:auto" type="checkbox" id="zones"> Show uncertainty ranges for the chosen weights</label><p id="comparison"></p><div id="metrics"></div>
@@ -188,13 +200,35 @@ function merit(p,c){
  default:return p.sh
  }
 }
+function splitWeights(g,share){
+ return g.core.map((flag,i)=>g.frac[i]*(flag?share:1-share))
+}
+function groupOK(g,w){
+ if(!g)return true
+ const share=dot(w,g.core)
+ if(1-share>g.max+1e-9)return false
+ if(['all','ratio'].includes(g.scope)){
+  return g.scope==='all'||splitWeights(g,share).every((x,i)=>Math.abs(w[i]-x)<1e-9)
+ }
+ return Math.abs(share-g.share)<1e-9
+}
+function useGroups(c,g){
+ c.group=g
+ c.current=splitWeights(g,g.share)
+ c.current.forEach((x,i)=>{
+ if(g.scope==='fixed'||g.scope===(g.core[i]?'sat':'core')){
+ check(x>=c.lo[i]-1e-9&&x<=c.hi[i]+1e-9,'A fixed group conflicts with an ETF limit. Check your locks.')
+ c.lo[i]=c.hi[i]=x
+ }
+ })
+}
 function search(rows,c,light=false){
  const {score}=model(rows,c),k=c.lo.length
  let best=null,min=null,pick=null,value=-Infinity,count=0
  const points=[]
  function allowed(w){
   const au=dot(w,c.au),gross=dot(w,c.exposure||c.au)
-  return w.every((x,i)=>x+1e-9>=c.lo[i]&&x<=c.hi[i]+1e-9)&&gross<=c.cap+1e-9&&1-au<=c.intl+1e-9
+  return groupOK(c.group,w)&&w.every((x,i)=>x+1e-9>=c.lo[i]&&x<=c.hi[i]+1e-9)&&gross<=c.cap+1e-9&&1-au<=c.intl+1e-9
  }
  const free=c.lo.map((x,i)=>i).filter(i=>c.lo[i]!==c.hi[i])
  const base=c.lo.map((x,i)=>x===c.hi[i]?x:0)
@@ -206,6 +240,12 @@ function search(rows,c,light=false){
    if(low>high+1e-10)return
    const options=new Set(rest.length?[]:[Math.max(0,Math.round(left*1e12)/1e12)])
    for(let j=Math.ceil((low-1e-10)/grid);j*grid<=high+1e-10;j++)options.add(j*c.step/100)
+   const g=c.group
+   if(g&&!['ratio','all'].includes(g.scope)&&!rest.some(j=>g.core[j]===g.core[i])){
+    options.clear()
+    const remain=(g.core[i]?g.share:1-g.share)-sum(base.map((v,j)=>j!==i&&g.core[i]===g.core[j]?v:0))
+    if(remain>=low-1e-9&&remain<=high+1e-9)options.add(Math.max(0,Math.round(remain*1e12)/1e12))
+   }
    for(const x of [...options].sort((a,b)=>a-b)){
     base[i]=x
     visit(level+1,left-x)
@@ -222,7 +262,9 @@ function search(rows,c,light=false){
   if(p.sh!==null&&(!best||p.sh>best.sh))best=p
   if(m!==null&&m>value){value=m;pick=p}
  }
- visit(0,1-sum(base))
+ if(c.group?.scope==='ratio'){
+  for(let j=0;j<=100;j++){base.splice(0,k,...splitWeights(c.group,j/100));visit(free.length,0)}
+ }else visit(0,1-sum(base))
  const equal=score(Array(k).fill(1/k),true)
  if(c.goal==='equal')pick=allowed(equal.w)?equal:null
  let high=-Infinity
@@ -320,7 +362,72 @@ function dirty(){stop();$('output').hidden=true;$('error').textContent=''}
 function invalidate(){
  ++serial;dirty();dataset=null;$('rules').hidden=true;$('source').textContent='Load returns before calculating.';$('status').textContent=''
 }
+let groupNames=[],groupActive=false
+const feeMap=new Map()
+function prepareGroups(names){
+ if(groupNames.join('|')===names.join('|'))return
+ groupActive=false;groupNames=names.slice()
+ $('members').innerHTML=names.map((name,i)=>'<div class="member"><b>'+name+'</b><select aria-label="'+name+' group" id="role'+i+'"><option value="1">Core</option><option value="0">Satellite</option></select><input aria-label="'+name+' within group percent" id="part'+i+'" type="number" min="0" max="100" step="any"><strong id="whole'+i+'"></strong></div>').join('')
+ names.forEach((name,i)=>$('role'+i).value=+(i<Math.min(2,names.length-1)))
+ $('mix').value=80;$('scope').value='sat';$('maxSat').value=40
+ evenGroups()
+}
+function roles(){return groupNames.map((_,i)=>+$('role'+i).value)}
+function evenGroups(){
+ const flags=roles()
+ flags.forEach((f,i)=>$('part'+i).value=Number((100/flags.filter(x=>x===f).length).toFixed(6)))
+ renderGroups()
+}
+function readGroups(){
+ const core=roles(),share=+$('mix').value/100,scope=$('scope').value
+ const frac=groupNames.map((_,i)=>$('part'+i).valueAsNumber/100)
+ for(const f of [1,0]){
+ const total=sum(frac.filter((_,i)=>core[i]===f))
+ check(Math.abs(total-1)<1e-6&&frac.every(x=>x>=0&&x<=1),'Each group needs at least one fund and must add to 100%.')
+ frac.forEach((x,i)=>{if(core[i]===f)frac[i]/=total})
+ }
+ const max=['ratio','all'].includes(scope)?$('maxSat').valueAsNumber/100:1-share
+ check(max>=0&&max<=1,'Set a satellite maximum from 0% to 100%.')
+ return {core,share,scope,frac,max}
+}
+function renderGroups(){
+ const share=+$('mix').value,flags=roles()
+ $('mixLabel').textContent='Core '+share+'%   ·   Satellites '+(100-share)+'%'
+ $('coreBar').style.width=share+'%'
+ $('maxLabel').hidden=!['ratio','all'].includes($('scope').value)
+ flags.forEach((x,i)=>$('whole'+i).textContent=pct((x?share:100-share)*Number($('part'+i).value)/10000))
+ try{readGroups();$('groupMessage').textContent='Both groups add to 100%. The last column shows each fund’s share of the whole portfolio.'}
+ catch(e){$('groupMessage').textContent=e.message}
+}
+function showBuilder(){ $('sleeves').open=true;$('sleeves').scrollIntoView() }
+$('sleeves').oninput=e=>{
+ if(groupActive)dirty()
+ if(e.target.id.startsWith('role'))evenGroups();else renderGroups()
+}
+$('match').onclick=()=>{if(groupActive)dirty();evenGroups()}
+function groupPreset(six){
+ $(six?'six':'five').click()
+ groupActive=false;$('mix').value=80;$('scope').value='sat'
+ groupNames.forEach((_,i)=>$('role'+i).value=+(i<2))
+ evenGroups();$('part0').value=75;$('part1').value=25;renderGroups()
+}
+$('groupFive').onclick=()=>groupPreset(false)
+$('groupSix').onclick=()=>groupPreset(true)
+$('applyGroups').onclick=()=>{
+ try{readGroups()}catch(e){$('groupMessage').textContent=e.message;return}
+ groupActive=true
+ if(dataset){syncGroups();$('run').click()}else loadHistory(false,true)
+}
+$('normal').onclick=()=>{groupActive=false;$('sleeves').open=false;if(dataset){$('editSplit').hidden=false;$('run').click()}}
+$('editGroups').onclick=showBuilder
+function syncGroups(){
+ const g=readGroups()
+ splitWeights(g,g.share).forEach((x,i)=>$('v'+i+'x0').value=x*100)
+ $('editSplit').hidden=true
+ total()
+}
 function list(){
+ if(!dataset)prepareGroups(selected)
  $('chips').replaceChildren()
  for(const t of selected){
   btn('chips','',()=>{selected=selected.filter(x=>x!==t);invalidate();list()})
@@ -352,17 +459,19 @@ $('pair').onclick=()=>{invalidate();selected=['A200','VGS'];$('query').value='';
 $('five').onclick=()=>{invalidate();selected=['EXUS','G200','DAVA','DGSM','DGVA'];$('query').value='';list();$('extras').open=false}
 $('six').onclick=()=>{invalidate();selected=['EXUS','G200','DAVA','DGSM','DGVA','DGPR'];$('query').value='';list();$('extras').open=false}
 list()
+if(location.hash==='#sleeves')showBuilder()
 $('catalog').textContent='Loading fund catalogue…'
 fetch('/data/etf-universe.json').then(r=>r.json()).then(j=>{
- for(const f of j.funds)if(/^[A-Z0-9]{2,6}$/.test(f.ticker))funds.set(f.ticker,String(f.name))
+ for(const f of j.funds)if(/^[A-Z0-9]{2,6}$/.test(f.ticker)){funds.set(f.ticker,String(f.name));feeMap.set(f.ticker,f.fee)}
  $('catalog').textContent=j.funds.length+' funds in the directory · '+j.asOf;list()
 }).catch(()=>$('catalog').textContent='Starter list of '+funds.size+' codes. Full exchange catalogue unavailable.')
-function activate(s,label,preset=false){
+function activate(s,label,preset=false,grouped=false){
  const d=parse(s)
  invalidate();dataset=d;raw=s;origin=label;for(const item of $('output').querySelectorAll('details'))item.open=false;$('zones').checked=false
  const {names,dates}=d
  $('csv').value=s;$('source').textContent=label+' · '+names.join(', ')+' · '+dates.length+' months · '+dates[0]+' to '+dates.at(-1)
  $('rules').hidden=false
+ prepareGroups(names);groupActive=grouped;$('editSplit').hidden=groupActive
  initLimits(names)
  $('params').innerHTML=table(['Fund','Extra fee %','Forecast %'],names.map((name,i)=>[name,...[3,4].map(j=>'<input type="number" step="any" aria-label="'+name+(j===3?' fee':' forecast')+'" id="v'+i+'x'+j+'" value="'+(j===3?'0':'')+'">')]))
  $('originalInputs').innerHTML=names.map((name,i)=>'<label>'+name+' (%)<input type="number" step="any" min="0" max="100" id="v'+i+'x0"></label>').join('')
@@ -380,6 +489,7 @@ function activate(s,label,preset=false){
   ;[60,20,10,5,5].forEach((x,i)=>$('v'+i+'x0').value=x)
   total();refreshLimits()
  }
+ if(grouped)syncGroups()
  $('advanced').open=false;$('extras').open=false
  calculate()
  if(!$('output').hidden)$('output').scrollIntoView()
@@ -397,7 +507,7 @@ $('load').onclick=()=>{
  if(dataset&&origin.startsWith('Yahoo Finance')&&dataset.names.join(',')===selected.join(','))$('run').click()
  else loadHistory(false)
 }
-async function loadHistory(preset){
+async function loadHistory(preset,grouped=false){
  invalidate();$('csv').value='';const id=serial,tickers=selected.slice()
  try{
  check(tickers.length>=2,'Select at least two funds.')
@@ -426,7 +536,7 @@ async function loadHistory(preset){
  }
  const dates=runs.filter(r=>r.dates.length>=12).at(-1)?.dates
  check(dates,'These funds need 12 months of returns over the same dates. Try removing the newest fund.')
- activate(['Month,'+tickers.join(','),...dates.map(d=>[d,...series.map(m=>m.get(d))].join(','))].join('\n'),'Yahoo Finance · AUD adjusted closes · '+(common.length===dates.length?'common months only':'most recent continuous sample of at least 12 months · '+(common.length-dates.length)+' observations excluded due to gaps'),preset)
+ activate(['Month,'+tickers.join(','),...dates.map(d=>[d,...series.map(m=>m.get(d))].join(','))].join('\n'),'Yahoo Finance · AUD adjusted closes · '+(common.length===dates.length?'common months only':'most recent continuous sample of at least 12 months · '+(common.length-dates.length)+' observations excluded due to gaps'),preset,grouped)
  }catch(e){if(id===serial)$('status').textContent=e.message}
 }
 function initLimits(names){
@@ -481,8 +591,9 @@ function settings(){
   check(!field.validity.badInput&&!$('au').validity.badInput&&!$('intl').validity.badInput,'Enter valid percentages for the locks and caps.')
   if(field.value!=='')c.lo[i]=c.hi[i]=val('lock'+i)
  })
+ if(groupActive){useGroups(c,readGroups());if(c.group.scope==='ratio')c.step=1}
  const free=c.lo.filter((x,i)=>x!==c.hi[i]).length
- check(c.step!==1||free<=4,'For more than four unlocked funds choose 5% or 10% steps in Advanced settings.')
+ check(c.group?.scope==='ratio'||c.step!==1||free<=4,'For more than four unlocked funds choose 5% or 10% steps in Advanced settings.')
  check(c.lo.every((x,i)=>x>=0&&x<=c.hi[i]&&c.hi[i]<=1)&&c.fees.every(x=>x>=0&&x<1),'Check the exact weights, minimums, maximums and fees.')
  check(sum(c.lo)<=1+1e-9,'Your locks and minimums exceed 100%. Reduce a weight.')
  check(sum(c.hi)>=1-1e-9,'These locks and maximums cannot reach 100%. Add another fund or raise a limit.')
@@ -506,7 +617,7 @@ function settings(){
  check(c.lvr>=0&&c.lvr<=.8&&c.loan>=0&&c.cost>=0&&c.cost<.5,'Use 0–80% external borrowing, nonnegative interest and trading costs below 50%.')
  check(Number.isInteger(c.block)&&c.block>=1&&c.block<=12,'Choose a block of 1–12 months.')
  const w=col(0);check(w.every(x=>x>=0&&x<=1)&&Math.abs(sum(w)-1)<.000001,'Enter an original split totalling 100%.')
- c.current=w.map(x=>x/sum(w));return c
+ if(!groupActive)c.current=w.map(x=>x/sum(w));return c
 }
 function weights(w){return w.map((x,i)=>dataset.names[i]+' '+pct(x)).join(' · ')}
 function examine(label,p){
@@ -526,7 +637,7 @@ $('blend').oninput=cash
 
 function plot(q,alt,labels,c){
  const dots=q.points.filter((_,i)=>i%Math.ceil(q.count/360)===0)
- const pool=[...dots,...labels.map(x=>x[1]),...q.front,...alt.front]
+ const pool=[...dots,...labels.map(x=>x[1]),...q.front,...alt.front,...c.coreFront]
  if($('zones').checked)for(const [r,v] of c.ranges)pool.push({sd:v[1],ret:r[0]},{sd:v[1],ret:r[1]})
  let xmax=.001,ymin=c.rf,ymax=c.rf
  for(const p of pool){xmax=Math.max(xmax,p.sd);ymin=Math.min(ymin,p.ret);ymax=Math.max(ymax,p.ret)}
@@ -551,6 +662,8 @@ function plot(q,alt,labels,c){
  function line(points,color,style){
  return '<polyline stroke="'+color+'" stroke-width="3" fill="none" pointer-events="none" '+style+' points="'+points.map(p=>X(p.sd)+','+Y(p.ret)).join(' ')+'"/>'
  }
+ if(c.coreFront.length>1)html+=line(c.coreFront,'#bf3567','stroke-dasharray="3 3"')
+ else if(c.coreFront.length)html+=dotAt('Core only',c.coreFront[0],'#bf3567',10)
  html+=line(q.front,'#00695f','')+line(alt.front,'#ad5209','stroke-dasharray="8 6"')
  if(q.best&&q.best.sh>0)html+=line([{sd:0,ret:c.rf},q.best],'#694498','')
  for(const p of q.front.filter((_,i)=>i%Math.ceil(q.front.length/120)===0))html+=dotAt('Frontier mix',p,'#00695f',4)
@@ -591,6 +704,25 @@ function simpleResult(c,q,chosen,rows,start,n){
  $('caution').hidden=rows.length>=60&&c.goal==='equal'&&!demo
  $('caution').textContent=(demo?'These figures are invented for practice. ':'')+(rows.length<60?'Only '+rows.length+' months of data. A few unusual months can change the result. ':'')+(c.goal!=='equal'?'This comparison uses hindsight. The later-period test below checks a mix chosen using earlier data.':'')
  if(c.mode==='forward'||rows.length<36)$('caution').textContent=$('caution').textContent.replace(' The later-period test below checks a mix chosen using earlier data.','')
+}
+function groupReport(rows,c,q,bench){
+ const g=c.group
+ $('groupResult').hidden=!g;$('editGroups').hidden=!g;$('jumpSplit').hidden=!!g
+ if(!g)return
+ const share=dot(q.pick.w,g.core)
+ $('groupSummary').textContent='Model split · '+pct(share)+' core and '+pct(1-share)+' satellites. Original · '+pct(g.share)+' core and '+pct(1-g.share)+' satellites.'
+ const header=['Core / satellite','Rules','Annual growth','Volatility','Sharpe','Sortino','Beta','Worst fall','Fee p.a.']
+ const charges=dataset.names.map(t=>feeMap.get(t))
+ const values=[...new Set([0,5,10,15,20,25,30,35,40,Math.round(100*(1-g.share))])].sort((a,b)=>a-b).map(s=>{
+ const w=splitWeights(g,1-s/100),p=describeMix(rows,w,c,bench)
+ const fee=w.every((v,i)=>!v||Number.isFinite(charges[i]))?pct(dot(w,charges.map(x=>(x||0)/100))):'—'
+ return [(100-s)+' / '+s,q.allowed(w)?'Fits':'Reference',pct(p.growth),pct(p.vol),fmt(p.sh),fmt(p.sort),fmt(p.beta),pct(p.worst),fee]
+ })
+ const core=describeMix(rows,splitWeights(g,1),c,bench),mix=describeMix(rows,c.current,c,bench)
+ const diff=(a,b)=>((a-b)*100).toFixed(2)+' percentage points'
+ $('effect').textContent='Compared with the same core alone, your original split changed annual growth by '+diff(mix.growth,core.growth)+', volatility by '+diff(mix.vol,core.vol)+' and the size of the worst fall by '+diff(mix.worst,core.worst)+'.'
+ $('groupTable').innerHTML=table(header,values)
+ results.push([],['Group comparison',...dataset.names.map((x,i)=>x+' '+(g.core[i]?'core':'satellite')+' '+pct(g.frac[i]))],header,...values)
 }
 function showDuel(rows,c,q,start,n,span){
  const d=dataset,second=$('goal').selectedOptions[0].text,modelled=c.mode!=='history'
@@ -635,6 +767,7 @@ function showDuel(rows,c,q,start,n,span){
   }else $('future').textContent='The earlier months did not produce a valid mix for this objective.'
  }
  results.push(...data)
+ groupReport(rows,c,q,bench)
  c.duel={stats,dates:d.dates.slice(start,n),name}
  $('factorOutput').replaceChildren()
 }
@@ -662,6 +795,15 @@ $('factorRun').onclick=()=>{
  const fit=fitExposure(y,f),alpha=fit.beta[0]*12,se=fit.se[0]*12
  rows.push([{1:'CAPM',3:'FF3',5:'FF5',6:'FF5 + momentum'}[count],i?name:'Original',pct(alpha),se>1e-10?pct(alpha-1.96*se)+' to '+pct(alpha+1.96*se):'—',fmt(fit.p),pct(fit.adjusted),...fit.beta.slice(1).map(fmt)])
  }
+ }
+ if(config.group){
+  const g=config.group
+  for(const s of [0,5,10,15,20,25,30,35,40]){
+   const w=splitWeights(g,1-s/100)
+   const y=config.rows.map((r,i)=>dot(r,w)-dot(w,config.fees)/12-x[i][0])
+   const fit=fitExposure(y,Array.from({length:5},(_,i)=>x.map(row=>row[i+1])))
+   rows.push(['FF5',s+'% satellites',pct(12*fit.beta[0]),pct(12*(fit.beta[0]-1.96*fit.se[0]))+' to '+pct(12*(fit.beta[0]+1.96*fit.se[0])),fmt(fit.p),pct(fit.adjusted),...fit.beta.slice(1).map(fmt)])
+  }
  }
  $('factorOutput').innerHTML=table(['Model','Mix','Annual alpha','Approx. 95% range','p','Adjusted R²','Market','SMB','HML','RMW','CMA',...(x[0].length===7?['MOM']:[])],rows.map(r=>[...r,...Array(6+x[0].length-1-r.length).fill('—')]))
  }catch(e){$('factorOutput').textContent=e.message}
@@ -705,6 +847,12 @@ function paint(){
  return search(rows,{...c,lo,hi},i!==idx)
  })
  const alt=without[idx]
+ c.coreFront=[]
+ if(c.group){
+  const core=c.group.core
+  const ref=search(rows,{...c,group:null,step:Math.max(c.step,core.filter(Boolean).length>4?5:1),lo:core.map(()=>0),hi:core.slice(),cap:Infinity,intl:1})
+  c.coreFront=ref.front
+ }
  $('context').textContent=origin+' · '+span+' · '+rows.length+' months · '+$('mode').selectedOptions[0].text+' · '+q.count.toLocaleString('en-AU')+' grid choices · '+c.step+'% steps · cash '+pct(c.rf)+(rows.length<60?' · Short sample. A few months can dominate.':'')
  simpleResult(c,q,chosen,rows,start,n)
  $('summary').textContent=weights(chosen.w)+' | '+pct(chosen.ret)+' annual average, '+pct(chosen.sd)+' volatility. '+(q.best&&q.best.sh<=0?'No positive Sharpe ratio on the grid. ':'')+'This is a model result, not a forecast.'
@@ -755,7 +903,7 @@ $('resample').onclick=async()=>{
  if(sol.length)examine('Average of resampled mixes',c.result.score(w))
  }finally{button.disabled=config.mode==='forward'}
 }
-function calculate(){dirty();try{config=settings();paint()}catch(e){$('error').textContent=e.message}
+function calculate(){dirty();try{if(groupActive)syncGroups();config=settings();paint()}catch(e){$('error').textContent=e.message}
  if($('output').hidden&&$('error').textContent){$('bounds').open=true;$('error').scrollIntoView({block:'center'})}
 }
 $('rules').oninput=()=>{dirty();$('targetBox').hidden=!['vol','return'].includes($('goal').value)}
