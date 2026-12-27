@@ -1,5 +1,5 @@
 """Cross-check the explorer against official tables. Keep only audit evidence."""
-import io, csv, json, datetime as dt, re, time
+import math, hashlib, io, csv, json, datetime as dt, re, time
 import urllib.request
 from urllib.parse import urljoin
 from pathlib import Path
@@ -13,31 +13,133 @@ def fetch(url):
     time.sleep(.6)
     req=urllib.request.Request(url,headers={'User-Agent':'ScienceOfEBI ETF research (github.com/michaelshares123/scienceofebi)'})
     with urllib.request.urlopen(req,timeout=25) as f:return f.read()
-for u in [ASX,PRO+'ByFund/UPRO-historical_nav.csv',DIREX,'https://www.proshares.com/our-etfs/leveraged-and-inverse/upro','https://www.direxion.com/uploads/SOXL-SOXS-Fact-Sheet.pdf','https://scienceofebi.pages.dev/api/etf-history?frequency=daily&ticker=A200']:
+from concurrent.futures import ThreadPoolExecutor
+today=dt.date.today()
+dest=Path('data/etf-checks.json')
+universe=json.loads(Path('data/etf-universe.json').read_text())
+us=json.loads(Path('data/us-returns.json').read_text())
+def key(s): return int(s[:4])*12+int(s[5:7])-1
+def ym(k): return f'{k//12:04}-{k%12+1:02}'
+def compound(values):return 100*(math.prod(1+x/100 for x in values)-1)
+def digest(points):
+    return hashlib.sha256('|'.join(m+'='+format(v,'.4f') for m,v in sorted(points.items())).encode()).hexdigest()
+def get_asx(url):
     try:
-        b=fetch(u)
-        print('CHECK',u,len(b))
-        if u==ASX:
-            links=[urljoin(ASX,a['href']) for a in BeautifulSoup(b,'html.parser').select('a[href]') if '.xls' in a['href'] and 'products' in a['href']]
-            print('CHECK',[x.split('/')[-1] for x in links[0:96:11]])
-            book=openpyxl.load_workbook(io.BytesIO(fetch(links[0])),read_only=True,data_only=True)
-            for sheet in book:
-                if 'ETP' in sheet.title:
-                    for i,row in enumerate(sheet.values):
-                        if 'A200' in row: print('CHECK',sheet.title,i)
-                        if i<14 and 'total return' in str(row).lower():print('CHECK',sheet.title,i,[(j,str(c)[:36]) for j,c in enumerate(row) if 'return' in str(c).lower()][:6])
-                        if i>100: break
-        elif u.endswith('csv'):
-            rows=list(csv.DictReader(io.StringIO(b.decode())))
-            for i in range(len(rows)-1):
-                r=rows[i]
-                if r['Date'].endswith('2025') and abs(float(r['Prior NAV'])-float(rows[i+1]['NAV']))>.005:print('CHECK',r['Date'],r['NAV'],r['Prior NAV'],rows[i+1]['NAV'])
-        elif u.endswith('pdf'):
-            t=fitz.open(stream=b,filetype='pdf')[0].get_text()
-            print('CHECK',repr(t[t.find('YTD')-30:t.find('YTD')+200]))
-        elif 'api/' in u:print('CHECK',len(json.loads(b)['monthly']))
-        else:
-            html=b.decode(errors='ignore')
-            print('CHECK',[(len(line),line.strip()[:100]) for line in html.splitlines() if 'ividend' in line or 'istributions' in line or ('NAV' in line and len(line)>5000)][-10:])
-            print('CHECK',[line.strip()[:130] for line in html.splitlines() if 'split' in line.lower() and 'href' in line][:4])
-    except Exception as e: print('WARN',u,str(e)[:100])
+        match=re.search(r'products-([a-z]+)-(20\d\d)',url.lower())
+        if not match:return None
+        month=dt.datetime.strptime(match[1][:3]+match[2],'%b%Y').strftime('%Y-%m')
+        book=openpyxl.load_workbook(io.BytesIO(fetch(url)),read_only=True,data_only=True)
+        sheet=book['Spotlight ETP List']
+        col=None
+        data={}
+        for row in sheet.values:
+            if col is None:
+                col=next((i for i,v in enumerate(row) if '1 month total return'==' '.join(str(v).lower().split())),None)
+                continue
+            t=str(row[1] or '').strip(' ^*#')
+            if re.fullmatch('[A-Z0-9]{2,6}',t) and isinstance(row[col],(float,int)):
+                data[t]=100*row[col]
+        book.close()
+        if len(data)<100 or 'A200' not in data or abs(data['A200'])>50:raise ValueError('inconsistent table')
+        return month, data,url
+    except Exception as e:
+        print('WARN ASX',url,str(e)[:60])
+def get_au(t):
+    try:
+        url='https://scienceofebi.pages.dev/api/etf-history?frequency=daily&ticker='+t
+        j=json.loads(fetch(url))
+        if j['ticker']!=t:return
+        points={r['date']:r['returnPct'] for r in j['monthly']}
+        months=sorted(set(points)&set(asx))
+        diffs={d:round(points[d]-asx[d][t],5) for d in months if t in asx[d]}
+        summary={'start':min(points),'end':max(points),'observations':len(points),'asx':diffs,
+                 'digest':digest({k:points[k] for k in diffs}),
+                 'actionMonths':sum(bool(x.get('events')) for x in j['monthly']),
+                 'priceWarnings':sum(bool(x.get('issues')) for x in j['monthly']),
+                 'eventFeed':j.get('reviewVersion',0)}
+        return t,summary
+    except Exception as e:
+        return t,{'error':str(e)[:65]}
+links=[urljoin(ASX,a['href']) for a in BeautifulSoup(fetch(ASX),'html.parser').select('a[href]') if '.xlsx' in a['href'] and 'products' in a['href'] and urljoin(ASX,a['href']).startswith('https://www.asx.com.au/')]
+asx,urls={},{}
+with ThreadPoolExecutor(2) as pool:
+    for result in pool.map(get_asx,links[:26]):
+        if result:
+            date,batch,url=result
+            asx[date]=batch
+            urls[date]=url
+print('COVER ASX',len(asx),sorted(asx))
+assert len(asx)>=6
+funds=[f['ticker'] for f in universe['funds'] if re.fullmatch('[A-Z0-9]{2,6}',f['ticker'])]
+with ThreadPoolExecutor(3) as pool:
+    au=dict(x for x in pool.map(get_au,funds) if x)
+print('COVER AU',len(au),sum('end' in row for row in au.values()),sum(len(row.get('asx',{})) for row in au.values()))
+print('CHECK A200',str(au.get('A200'))[:410])
+assert sum('end' in row for row in au.values())>100
+# Issuer check points are performance facts (NAV total return in USD).
+anchors=[
+ ('UPRO','2025-12',12,32.04,'https://www.proshares.com/globalassets/proshares/fact-sheet/prosharesfactsheetupro.pdf'),
+ ('SOXL','2026-03',12,203.60,'https://www.direxion.com/uploads/SOXL-SOXS-Fact-Sheet.pdf'),
+ ('TECL','2025-09',12,42.81,'https://www.direxion.com/uploads/TECL-TECS-Fact-Sheet.pdf')]
+refs={}
+def record(t,end,n,ref,url,label='Issuer NAV',precision=.005):
+    series=us['history'][t]
+    months=[ym(k) for k in range(key(end)-n+1,key(end)+1)]
+    if not all(m in series for m in months):return
+    gap=compound([series[m][2] for m in months])-ref
+    refs.setdefault(t,[]).append(dict(end=end,months=n,gap=round(gap,7),basis=label,margin=precision,url=url))
+for item in anchors:record(*item)
+def inspect_direx(pair):
+    url='https://www.direxion.com/uploads/'+pair+'-Fact-Sheet.pdf'
+    try:
+        pdf=fitz.open(stream=fetch(url),filetype='pdf')
+        txt=' '.join(pdf[0].get_text().split()).replace('−','-')
+        d=dt.datetime.strptime(re.search(r'Performance \(As of (\d+/\d+/\d+)\)',txt,re.I)[1],'%m/%d/%Y')
+        for t in pair.split('-'):
+            p=re.search(r'\b'+t+r' NAV (-?[\d,.]+) (-?[\d,.]+) (-?[\d,.]+) (-?[\d,.]+)',txt)
+            if p is None:continue
+            m,q,y,a=[float(x.replace(',','')) for x in p.groups()]
+            for length,value in [(1,m),(3,q),(12,a)]:record(t,d.strftime('%Y-%m'),length,value,url)
+            # Undo the final quarter from rounded YTD values with rounding bounds.
+            if d.month>3 and q>-99:
+                f=lambda v,w:100*((100+v)/(100+w)-1)
+                e=max(f(y+.005,q-.005)-f(y,q),f(y,q)-f(y-.005,q+.005))
+                record(t,ym(key(d.strftime('%Y-%m'))-3),d.month-3,f(y,q),url,'Issuer NAV from YTD and quarter',round(e+.000001,6))
+    except Exception as e:print('WARN issuer',pair,str(e)[:70])
+for p in ['SOXL-SOXS','TECL-TECS','SPXL-SPXS','TNA-TZA','FAS-FAZ','TMF-TMV']:inspect_direx(p)
+# Compare SEC to issuer NAV changes. A price change excludes cash distributions.
+def us_date(x):return dt.datetime.strptime(x,'%m/%d/%Y').date().isoformat()
+def csvfile(u):return list(csv.DictReader(io.StringIO(fetch(u).decode('utf-8-sig'))))
+splits={}
+try:
+    for x in csvfile(PRO+'etf_splits.csv'):
+        if x['Symbol'] in us['history']:
+            splits.setdefault(x['Symbol'],{})[us_date(x['Date of Split'])]=float(x['Ratio'])**(-1 if x['Split Type'].lower()=='reverse' else 1)
+except Exception as e:print('WARN split',e)
+pro={}
+for t in 'UPRO SSO SH SDS SPXU TQQQ QLD PSQ QID SQQQ TBT UBT'.split():
+    try:
+        rows=csvfile(PRO+'ByFund/'+t+'-historical_nav.csv')
+        prices={us_date(x['Date']):float(x['NAV']) for x in rows if x['Ticker']==t}
+        dates=sorted(prices)
+        closes={d[:7]:prices[d] for d in dates}
+        gaps={}
+        eventChecks={}
+        for m,row in us['history'][t].items():
+            prev=ym(key(m)-1)
+            if m not in closes or prev not in closes:continue
+            ratio=closes[m]/closes[prev]
+            for d,f in splits.get(t,{}).items():
+                if d[:7]!=m or d not in prices:continue
+                change=prices[d]/prices[dates[dates.index(d)-1]]
+                if abs(math.log(change*f))<abs(math.log(change)):
+                    ratio*=f
+                    eventChecks[m]='Applied issuer split'
+                else:eventChecks[m]='Split already reflected'
+            gaps[m]=round(row[2]-(ratio-1)*100,6)
+        pro[t]={'navGap':gaps,'split':eventChecks}
+    except Exception as e:print('WARN NAV',t,str(e)[:80])
+print('COVER NAV',len(pro),'issuer reports',len(refs))
+report=dict(asOf=today.isoformat(),asxLinks=urls,au=au,issuer=refs,nav=pro,usDates={t:max(series) for t,series in us['history'].items()})
+print('SUMMARY sources',len(au),len(refs),len(pro))
+dest.write_text(json.dumps(report,sort_keys=True,separators=(',',':'))+'\n')
