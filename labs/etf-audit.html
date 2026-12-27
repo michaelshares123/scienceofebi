@@ -29,6 +29,7 @@
 <p>Returns before the first full month following listing are excluded. Month-end closes more than four calendar days early and unresolved extreme price jumps are withheld. This does not prove that every trading day is present.</p>
 <p>We corrected two unit consolidations when the feed still showed the price jump. <a href="https://www.marketindex.com.au/asx/snas/announcements/completion-of-unit-consolidation-for-snas-2A1564930">SNAS consolidated 20 units into one</a> in November 2024 and <a href="https://www.betashares.com.au/files/FinancialStatements/Dec2025/6.pdf">BBUS consolidated 10 into one</a> in December 2025. Already adjusted changes stay unchanged.</p></details>
 <details><summary>US fund returns and currency</summary>
+<p>On 28 December 2026 we checked 84 month-end USD per AUD rates against a fresh Federal Reserve download. All 1,944 AUD conversions agreed when recomputed using decimal arithmetic. The SEC archive and filing indexes returned access errors. That run could not verify the monthly USD inputs directly. <a href="https://github.com/michaelshares123/scienceofebi/actions/runs/52168613550">View the source check</a>.</p>
 <p>Monthly fund total returns come from <a href="https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets">SEC N-PORT</a> via a <a href="https://huggingface.co/datasets/trader298/sec-nport">third-party archive</a>. The AUD calculation multiplies USD growth by the previous month-end USD per AUD divided by the new rate, using <a href="https://fred.stlouisfed.org/series/DEXUSAL">Federal Reserve H.10</a>. These rates may differ from a broker’s execution rate.</p>
 <p>Issuer comparisons stay in USD. Published total returns include distributions. A standalone change in net asset value (NAV) omits cash paid out and can differ legitimately. ProShares split checks cover only events in the issuer file. Direxion performance checks include short periods inferred from rounded cumulative figures. The tolerance reflects reported rounding. The additional review uses Yahoo Finance market closes, adjusted closes, cash payments and split events. For ProShares we also apply those payments at the issuer’s daily NAV when the calendars and split treatment align. This assumes the same per-unit basis. A gap could reflect timing, rounding or a missing event. These comparisons do not verify every distribution.</p></details>
 <details><summary>Decisions, uncertainty and hindsight</summary><p>For historical tests, the training sample ends before late filings. We assume one full month of delay for Australian prices. Custom uploads without release dates and current forecasts cannot support a dated test. Revised source data, the survival of funds in today's directory and investor choices made after seeing history can still introduce bias.</p><p>The explorer uses sample correlations and 12, 36 and 60 month windows. Approximate 95% percentile intervals use 1,000 moving-block samples with the same dates for each holding. The allocation test refits 300 samples. Neither test guarantees future performance. In particular, a grid winner may just reflect luck.</p></details>
@@ -144,9 +145,12 @@ Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,ex
   if(nav)html+='<details><summary>Issuer NAV and splits</summary><p>Cash distributions are absent from the NAV price change. Differences require review. See the <a href="https://accounts.profunds.com/etfdata/ByFund/'+key+'-historical_nav.csv">NAV file</a> and <a href="https://accounts.profunds.com/etfdata/etf_splits.csv">split history</a>.</p>'+table(['Month','Total less NAV change (pp)','Split'],Object.entries(nav.navGap).reverse().map(([m,v])=>[m,gap(v),nav.split[m]||'—']))+'</details>'
   $('result').innerHTML=html
  }
- window.onhashchange=show
+ function openFund(){show();$('result').scrollIntoView({block:'start'})}
+ window.onhashchange=()=>{if(location.hash!=='#sources')openFund()}
  $('find').onsubmit=e=>{e.preventDefault();const t=$('ticker').value.trim().toUpperCase();if(t)location.hash=t;show()}
- show()
+ if(location.hash&&location.hash!=='#sources')openFund()
+ else if(location.hash==='#sources'){$('sources').scrollIntoView();$('result').textContent='Enter an ETF code to inspect its return history.'}
+ else show()
 }).catch(()=>{$('summary').textContent='Source checks unavailable. Do not rely on the comparison until the report loads.'})
 load('etf-maths').then(d=>{
  const x=d.example
