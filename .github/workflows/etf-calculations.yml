@@ -19,6 +19,9 @@ jobs:
       TEST_AU: '1'
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - name: Validate source rules and compare JavaScript with Python
         run: |
           set -e
