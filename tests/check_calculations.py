@@ -7,13 +7,31 @@ def get(t,units=3,months=None):
     ds=sorted(set.intersection(*(set(db[a]) for a in t)))
     assert np.all(np.diff(list(map(idx,ds)))==1)
     return ds,np.array([[db[f][d][units]/100 for f in t] for d in ds])
-def stats(p,bench):
+def stats(p,bench,weights):
     path=np.r_[1,(1+p).cumprod()]; draw=1-path/np.maximum.accumulate(path)
     growth=path[-1]**(12/len(p))-1
     excess=(p.mean()*12-.03);sd=p.std(ddof=1)*np.sqrt(12)
     b,a=np.linalg.lstsq(np.c_[bench-.0025,np.ones(len(p))],p-.0025,rcond=None)[0]
     d=np.sqrt(12*(np.minimum(p-.0025,0)**2).mean())
     r=dict(sh=excess/sd,vol=sd,wealth=path[-1]*1e4,worst=draw.max(),growth=growth,down=d,sort=excess/d,beta=b,alpha=a*12,r2=np.corrcoef(p,bench)[0,1]**2,omega=(p-.0025).clip(min=0).sum()/(.0025-p).clip(min=0).sum(),calmar=growth/draw.max(),tracking=(p-bench).std(ddof=1)*12**.5)
+    n=len(p)
+    def capture(idx):
+        if not idx.any():return None
+        geo=lambda v:np.expm1(np.log1p(v[idx]).mean())
+        return geo(p)/geo(bench) if abs(geo(bench))>1e-10 else None
+    active=p-bench
+    below=draw[1:]>1e-12
+    lengths=[len(list(g)) if a else 0 for a,g in itertools.groupby(below)]
+    ulcer=np.sqrt(np.mean(np.square(draw[1:])))
+    z=(p-p.mean())/p.std(ddof=0)
+    r.update(treynor=excess/b if b>1e-10 else None,
+        ir=active.mean()*12/r['tracking'] if r['tracking']>1e-10 else None,
+        up=capture(bench>0),downcap=capture(bench<0),
+        tail=np.sort(p)[:int(np.ceil(n*.05))].mean() if n>=60 else None,
+        ulcer=ulcer,martin=(growth-.03)/ulcer if ulcer>1e-10 else None,
+        skew=(z**3).mean() if n>=36 else None,kurt=(z**4).mean()-3 if n>=36 else None,
+        months=int(below.sum()),longest=max(lengths),under=lengths[-1],
+        effective=1/np.square(weights).sum(),annual=p.mean()*12)
     return r
 js=Path('labs/explorer.html').read_text().split('<script>')[1].split('const funds=new Map')[0]+'\n'+Path('labs/etf-audit.js').read_text()+'''
 const hist=JSON.parse(require('fs').readFileSync('data/us-returns.json','utf8')).history
@@ -62,8 +80,11 @@ for a in out:
     bestw=best(r)
     np.testing.assert_allclose(bestw,a['both'][1]['w'],atol=1e-10)
     for ix,x in enumerate(a['both']):
-        m=stats(r@bestw if ix else r.mean(axis=1),r.mean(axis=1))
+        m=stats(r@bestw if ix else r.mean(axis=1),r.mean(axis=1),bestw if ix else np.ones(r.shape[1])/r.shape[1])
         for k,v in m.items():
+            if v is None:
+                assert x[k] is None,(t,k,x[k])
+                continue
             nchecks+=1
             maxerr[k]=max(maxerr.get(k,0),abs(v-x[k]))
             np.testing.assert_allclose(v,x[k],rtol=1e-10,atol=1e-10)
@@ -145,9 +166,9 @@ console.log(JSON.stringify(out))
         bestw=best(r)
         np.testing.assert_allclose(bestw,pair['w'],atol=1e-10)
         for ix,x in enumerate(pair['values']):
-            m=stats(r@bestw if ix else r.mean(axis=1),r.mean(axis=1))
+            m=stats(r@bestw if ix else r.mean(axis=1),r.mean(axis=1),bestw if ix else np.ones(r.shape[1])/r.shape[1])
             for k,v in m.items():
-                if not np.isfinite(v):
+                if v is None or not np.isfinite(v):
                     assert x[k] is None
                 else:
                     np.testing.assert_allclose(v,x[k],atol=1e-10,rtol=1e-10)
