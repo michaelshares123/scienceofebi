@@ -60,6 +60,10 @@ with get(fxurl) as res:
     for date,value in list(csv.reader(io.StringIO(res.read().decode())))[1:]:
         if value and value!='.' and date[:7]<month(today):
             fx[date[:7]]=float(value)
+# Never silently rewrite a past AUD series when a provider revises FX.
+for m,v in old.get('fx',{}).items():
+    if m not in fx or abs(fx[m]-v)>1e-10:
+        raise ValueError('Missing or revised historical FX at '+m+' requires review')
 history=old.get('history',{t:{} for t in codes})
 seen=set(old.get('quarters',[]))
 for num in range(2020*4,today.year*4+(today.month-1)//3+1):
@@ -91,10 +95,24 @@ for num in range(2020*4,today.year*4+(today.month-1)//3+1):
             aud=100*((1+usd/100)*fx[month(d,k-4)]/fx[key]-1)
             assert -100<=aud<2000 and -100<=usd<2000
             record=[filed,acc,usd,round(aud,8)]
-            if record[:2]>history[code].get(key,[])[:2]:history[code][key]=record
-    seen.add(tag)
+            original=history[code].get(key)
+            if original and abs(original[2]-usd)>1e-9:
+                raise ValueError(f'Changed filing for {code} {key} requires source review')
+            if not original or record[:2]<original[:2]:history[code][key]=record
+    if {classes[r['CLASS_ID']] for r in returns}==set(codes):seen.add(tag)
+    else:print('WARN Partial quarter kept open for retry',tag)
 for t in codes:
     h=history[t]
     print('SUMMARY',t,len(h),min(h,default=None),max(h,default=None),h.get('2025-04'))
 assert all(len(history[t])>=12 for t in codes)
+# Check every month in the candidate release before publishing it.
+for t,h in history.items():
+    last=None
+    for m,(filed,acc,usd,aud) in sorted(h.items()):
+        d=datetime.date.fromisoformat(m+'-01')
+        assert (last is None or last==month(d,-1)) and m<month(today), (t,m)
+        assert m<filed[:7] and datetime.date.fromisoformat(filed)<=today and re.fullmatch(r'\d{10}-\d{2}-\d{6}',acc)
+        assert fx[m]>0 and fx[month(d,-1)]>0 and usd>-100 and aud>-100
+        assert abs((100+usd)*fx[month(d,-1)]/fx[m]-100-aud)<1e-7
+        last=m
 dest.write_text(json.dumps(dict(history=history,quarters=sorted(seen),fx=fx),sort_keys=True,separators=(',',':'))+'\n')
