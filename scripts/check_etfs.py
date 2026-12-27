@@ -40,7 +40,7 @@ def get_asx(url):
             if col is None:
                 col=next((i for i,v in enumerate(row) if '1 month total return'==' '.join(str(v).lower().split())),None)
                 if col is not None:
-                    candidates=[i for i,v in enumerate(row) if re.search(r'\b(price|close)\b',str(v),re.I) and not re.search(r'nav|high|low|change|average|premium|discount|spread',str(v),re.I)]
+                    candidates=[i for i,v in enumerate(row) if re.search(r'\b(price|close|last)\b',str(v),re.I) and not re.search(r'nav|high|low|change|average|premium|discount|spread',str(v),re.I)]
                     if len(candidates)==1:price_index=candidates[0]
                     if month in ['2026-10','2025-06'] or price_index is None:
                         print('HEADERS',month,[(i,str(v).strip()[:50]) for i,v in enumerate(row) if v and 17<=i<=26],price_index)
@@ -123,17 +123,22 @@ def get_au(t):
         return t,{'error':'Fewer than 12 completed months' if e.code==422 else 'Feed unavailable · '+str(e.code)}
     except Exception as e:
         return t,{'error':str(e)[:65] or 'Unexpected response'}
-links=[urljoin(ASX,a['href']) for a in BeautifulSoup(fetch(ASX),'html.parser').select('a[href]') if '.xlsx' in a['href'] and 'products' in a['href'] and urljoin(ASX,a['href']).startswith('https://www.asx.com.au/')]
+links=list(dict.fromkeys(urljoin(ASX,a['href']) for a in BeautifulSoup(fetch(ASX),'html.parser').select('a[href]') if '.xlsx' in a['href'].lower() and 'products' in a['href'].lower() and urljoin(ASX,a['href']).startswith('https://www.asx.com.au/')))
+print('COVER workbooks',len(links))
 asx,urls,asx_prices={},{},{}
 with ThreadPoolExecutor(2) as pool:
-    for result in pool.map(get_asx,links[:26]):
+    for result in pool.map(get_asx,links):
         if result:
             date,batch,url,px=result
+            if date in asx:
+                if asx[date]!=batch:raise ValueError('Conflicting ASX workbooks for '+date)
+                continue
             asx[date]=batch
             urls[date]=url
             asx_prices[date]=px
 print('COVER ASX',len(asx),sorted(asx))
 print('ASX price checks',len([d for d in asx_prices.values() if d]),asx_prices.get('2026-10',{}).get('A200'))
+assert len([d for d in asx_prices.values() if len(d)>100])>=min(24,len(asx)), 'Missing ASX last-price columns'
 if asx_prices.get('2026-10'):assert abs(asx_prices['2026-10']['A200']-148.76)<1e-7
 assert len(asx)>=6
 funds=[f['ticker'] for f in universe['funds'] if re.fullmatch('[A-Z0-9]{2,6}',f['ticker'])]
@@ -270,4 +275,12 @@ report['paymentDate']=payments['asOf']
 report['revision']=payments['revision']
 report['sensitivity']=compare_inputs(histories,asx,au)
 report['pairs']=sweep(histories,us['history'])
+flags=[(t,m,g) for t,r in au.items() for m,g in r.get('asx',{}).items() if abs(g)>.01]
+edits=[(t,m,x) for t,m,x in reviewed if x['corrected']]
+checked=[x for t,m,x in edits if 'afterGap' in x]
+print('IMPACT',dict(edited=len(edits),funds=len(set(t for t,m,x in edits)),cash=sum(any(y['change'] in ['insert','remove','replace'] for y in x['findings']) for t,m,x in edits),checked=len(checked),resolved=sum(abs(x['beforeGap'])>.01>=abs(x['afterGap']) for x in checked),new=sum(abs(x['beforeGap'])<=.01<abs(x['afterGap']) for x in checked)))
+print('UNRESOLVED',len(flags),'large',sum(abs(g)>5 for t,m,g in flags),'close differences',sum(len(x.get('closeGaps',[])) for x in au.values()),'recent flags',sum('2024-10'<=m<='2026-11' for t,m,g in flags))
+print('LARGE',[v for v in flags if abs(v[2])>5])
+for t in ('MAET','FUTR','A200','VGS','EXUS','G200'):
+    print('REVIEW',t,len(au[t]['asx']),[m for m in au[t]['asx'] if abs(au[t]['asx'][m])>.01])
 dest.write_text(json.dumps(report,sort_keys=True,separators=(',',':'))+'\n')
