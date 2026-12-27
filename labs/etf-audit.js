@@ -158,7 +158,8 @@ async function evidence(names,maps,raw,report){
   const other=sec?report?.issuer?.[t]:ref?.other
   const actions=sec&&report?.events?.usSource?.[t]===expected?report?.events?.us?.[t]:null
   out.push({...r,name,t,first,latest,gaps,matches,actions,actionCheck:report?.events?.asOf,kind:r.kind||'input',matched,asx,checked:report?.asOf||null,other:other||[],nav:sec?report?.nav?.[t]:null,
-   source:au?'Yahoo Finance · adjusted market close (AUD)':sec?'SEC N-PORT · fund total return (USD) → AUD via Fed H.10':'Your file · unverified'})
+   paymentDate:au?report?.paymentDate:null,paymentRevision:au?report?.revision:null,priorGaps:au?ref?.payments:null,
+   source:au?'Yahoo Finance · AUD market prices with selected issuer checks':sec?'SEC N-PORT · fund total return (USD) → AUD via Fed H.10':'Your file · unverified'})
  }
  return out
 }
@@ -178,6 +179,9 @@ function critical(items,dates){
   if(x.kind==='sec'&&Math.abs(x.actions?.[d]?.navGap)>.10)return x.name+' · '+d+' has a filing and reconstructed NAV difference above 0.10 percentage points.'
   if(x.kind!=='au')continue
   const row=x.per[d]
+  if(row?.paymentReview?.findings?.some(p=>p.change==='conflict'))return x.name+' · '+d+' has an unresolved payment date, amount or unit change.'
+  const change=row?.paymentReview?.corrected?Math.abs(row.returnPct-row.paymentReview.original):0
+  if(change>1&&(!x.matches?.[d]||Math.abs(x.asx[d])>.01||!x.priorGaps?.[d]?.corrected||x.paymentDate!==x.cashReview||x.paymentRevision!==x.revision))return x.name+' · '+d+' has a large payment correction that still needs exchange confirmation.'
   if(Math.abs(x.asx?.[d])>5)return x.name+' · '+d+' had an exchange difference above 5 percentage points in the last audit.'
   if(row?.issues?.includes('Check split adjustment')||row?.issues?.includes('Invalid event'))return x.name+' · '+d+' has an unresolved corporate action.'
   if(Math.abs(row?.rebuildGapPP)>5)return x.name+' · '+d+' has a distribution rebuild difference above 5 percentage points.'
@@ -200,12 +204,16 @@ function diagnose(items,dates,rows){
    if(k>=2&&value===rows[k-1][i]&&value===rows[k-2][i])notes(d,'Three identical returns in a row')
    if(x.kind==='au'){
     for(const issue of row?.issues||[])notes(d,issue)
+    if(row?.paymentReview?.corrected)notes(d,'Issuer cash reinvested at the ex-date close. Original feed '+pct(row.paymentReview.original/100)+', revised '+pct(value)+'.')
     if(Number.isFinite(a)&&!x.matches?.[d])notes(d,'Month differs from the report or cannot be matched at four decimal places')
     if(x.matches?.[d]&&Number.isFinite(a)&&Math.abs(a)>.01)notes(d,'ASX gap '+fmt(a)+' pp')
-    details.push([x.name,d,pct(value),row?.closeDate||'—',(row?.events||[]).map(e=>e.kind+' '+e.day).join(', ')||'—',fmt(row?.rebuildGapPP),x.matches?.[d]?fmt(a):'—'])
+    const cash=row?.paymentReview?.findings||[]
+    const actions=[...(row?.events||[]).filter(e=>!cash.some(p=>p.day===e.day)).map(e=>e.kind+' '+e.day),...cash.map(p=>p.day+' '+p.change+' · $'+p.amount)]
+    details.push([x.name,d,pct(value),row?.closeDate||'—',actions.join(', ')||'—',fmt(row?.rebuildGapPP),x.matches?.[d]?fmt(a):'—'])
    }else if(x.kind==='sec'){
     const events=x.actions?.[d],nav=events?.navGap
     if(x.matched&&Math.abs(nav)>.01)notes(d,'Rebuilt NAV differs by '+fmt(nav)+' pp after reported payments')
+    if(events?.rounding?.fits)notes(d,'Rounding could explain this gap. It remains unverified.')
     if(x.matched&&Math.abs(events?.rebuildGap)>.01)notes(d,'Market rebuild gap '+fmt(events.rebuildGap)+' pp')
     if(x.matched&&Math.abs(events?.marketGap)>1)notes(d,'Fund and market differ by '+fmt(events.marketGap)+' pp')
     if(events?.review)notes(d,events.review)
