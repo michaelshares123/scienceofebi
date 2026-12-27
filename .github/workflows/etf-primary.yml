@@ -1,0 +1,15 @@
+name: ETF primary source verification
+on:
+  workflow_dispatch:
+  push:
+    paths: ['scripts/etf_primary.py','data/us-returns.json','.github/workflows/etf-primary.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Compare month-end AUD rates, conversions and available agency tables
+        run: python3 -u scripts/etf_primary.py
