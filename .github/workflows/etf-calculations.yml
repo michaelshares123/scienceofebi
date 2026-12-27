@@ -1,0 +1,36 @@
+name: ETF calculation checks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 12 19 * *'
+  push:
+    paths: ['.github/workflows/etf-calculations.yml','tests/check_calculations.py','tests/verify_review.cjs','tests/etf_mobile.py','labs/explorer.html','labs/etf-audit.js','labs/etf-audit.html','data/us-returns.json']
+concurrency:
+  group: etf-calculations
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      TEST_AU: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate source rules and compare JavaScript with Python
+        run: |
+          set -e
+          python3 -m pip install --only-binary=:all: numpy==2.2.6 playwright==1.56.0 -q
+          for name in actions.mjs groups.cjs locked_weights.cjs original_mix.cjs us.cjs review.cjs; do node "tests/verify_$name"; done
+          python3 tests/verify_explorer.py
+          python3 tests/check_calculations.py
+      - name: Test mobile controls, warnings and audit reports in Chrome
+        run: python3 -u tests/etf_mobile.py
+      - name: Publish successful check record
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/etf-maths.json
+          git diff --cached --quiet || (git commit -m 'Record reproducible ETF calculation audit' && git pull --rebase origin main && git push)
