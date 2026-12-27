@@ -14,9 +14,10 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 #allocation{margin:14px 0 24px}.row{display:grid;align-items:center;grid-template-columns:minmax(74px,1fr) 2fr 72px;gap:12px;margin:10px 0;overflow-wrap:anywhere}.track{background:#edf2f6;border-radius:5px;height:14px;overflow:hidden}.track div{height:100%;border-radius:5px}.row strong{text-align:right;font-variant-numeric:tabular-nums}
 #outcomes{display:grid;grid-template-columns:1fr 1fr;gap:10px}#outcomes>div{padding:15px;background:#edf6f5;border-radius:12px}#outcomes b{display:block;font-size:clamp(20px,4.5vw,29px);letter-spacing:-.04em;overflow-wrap:anywhere}#outcomes span{font-size:14px}#outcomes>div+div{background:#f9f2eb}#output{scroll-margin-top:14px}#output>details>summary{font-size:18px}#statement{font-size:17px}#rules[hidden], [hidden]{display:none!important}
 @media(max-width:580px){main{padding:12px}header>div{padding:18px}#options button{font-size:14px;padding:9px 5px}#outcomes>div{padding:10px}.row{gap:7px}#params table,#params tbody{display:block}#params thead{display:none}#params tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#params td{text-align:left;font-size:13px;padding:0;border:0}#params td:first-child{grid-column:span 2;font-size:16px;font-weight:bold}#params td[data-field]:before{content:attr(data-field)}#params input{font-size:16px;min-width:0}}
-@media print{#controls,#options,button{display:none!important}#output>details[open]{display:block}}</style>
+@media print{#controls,#options,button{display:none!important}#output>details[open]{display:block}}#duel table,#future table{table-layout:fixed}#duel th,#future th,#duel td,#future td{white-space:normal;overflow-wrap:anywhere;font-size:clamp(13px,3.5vw,16px);padding:10px 4px}#duel td:nth-child(3),#future td:nth-child(3){background:#edf7f5;color:#00695f;font-weight:650}#duel td:nth-child(2),#future td:nth-child(2){background:#f3f6fa}#splitError{color:#932b13}#duelTitle{margin:12px 0}#factorOutput{overflow:auto}#factorInput{margin-top:10px}code{overflow-wrap:anywhere}#jumpSplit{margin-bottom:10px}#future .notice{background:#edf2f8}
+</style>
 <header><div><a href="./">← Research laboratories</a>
-<h1>Compare ETFs</h1><p>See how a mix of funds performed and how far it fell along the way.</p></div></header>
+<h1>Compare ETFs</h1><p>Compare your original split with the mix that had the highest Sharpe ratio. Then see how both held up on later data.</p></div></header>
 <main><div id="controls"><section>
 <h2>Which funds would you like to compare?</h2>
 <p id="intro">Try the two funds below or choose your own. Tap × to remove a fund.</p>
@@ -33,7 +34,7 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 <p>First row, Month followed by fund names. Then one row per consecutive YYYY-MM month with percentage returns including distributions. Use 2 for 2%, in the same currency. At least 12 rows. Simple comma or tab separators, no quotes.</p>
 <input type="file" id="file" accept=".csv,.txt"><textarea aria-label="Monthly data" id="csv"></textarea><button id="apply">Use these returns</button></details>
 </details></section>
-<div id="rules" hidden>
+<div id="rules" hidden><details id="editSplit"><summary>Edit your original split</summary><p>Enter the percentage you originally invested in each fund. Changing the comparison method leaves these weights alone.</p><div class="grid" id="originalInputs"></div><p id="total" role="status"></p><button id="saveSplit" class="primary">Update comparison</button> <button id="restore">Split evenly</button><p id="splitError" role="alert"></p></details>
 <details id="advanced"><summary>Advanced settings · limits, costs and forecasts</summary><p>Use these controls to customise the comparison. Newly loaded funds start with the default settings.</p>
 <div class="grid">
 <label>Estimate<select id="mode"><option value="history">Historical</option><option value="forward">Forward-looking</option><option value="robust">Robust · shrinkage</option></select></label>
@@ -43,7 +44,7 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 <label>Allocation increments<select id="step"><option>5</option><option>10</option><option>1</option></select></label></div>
 <p>Sharpe rewards return above cash per unit of volatility. Sortino counts only shortfalls below cash. Diversification compares the funds’ individual volatility with their combined volatility. Equal risk seeks similar contributions to portfolio variance.</p>
 <div class="scroll" id="params"></div>
-<p>Scroll across to edit. Current weights are a chart reference only. They start equal and are normalised to 100%. Extra fee means an additional annual cost. Leave at zero for fund fees already reflected in returns. Forward returns are your annual assumptions before extra fees. Historical data supplies volatility and correlations.</p>
+<p>Scroll across to edit. Edit your original weights above. They start equal. Extra fee means an additional annual cost. Leave at zero for fund fees already reflected in returns. Forward returns are your annual assumptions before extra fees. Historical data supplies volatility and correlations.</p>
 <details><summary>Country limits, borrowing and later testing</summary>
 <p>Enter each fund’s Australian share from 0 to 100 in the table above to use country caps. The remainder counts as international. This two-region approximation uses invested capital and ignores internal leverage.</p>
 <div class="grid"><label>Australia maximum %<input id="au" type="number" value="100"></label><label>International maximum %<input id="intl" type="number" value="100"></label>
@@ -55,11 +56,28 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 <button id="run" class="primary">Update results</button></details></div></div>
 <p role="alert" id="error"></p>
 <div id="output" hidden>
-<section><small id="periodLabel"></small><h2 id="title"></h2>
+<section><small id="periodLabel"></small><h2 id="duelTitle"></h2><p id="duelIntro"></p>
+<button id="jumpSplit">Edit original split</button>
+<div id="duel"></div><p class="notice" id="verdict"></p><p class="sub" id="past"></p>
+<h3>Did it still work on later data?</h3><div id="future"></div>
+<p class="sub">Educational examples only. The highest historical Sharpe ratio depends on the period, cash rate and limits you choose.</p>
+</section>
+<details><summary>Compare risk, beta and performance ratios</summary><p>The figures below use the actual monthly returns supplied for this window, even if a forecast or a more conservative model selected the weights.</p>
+<label>Compare both portfolios with<select id="reference"></select></label><p id="betaNote"></p><div id="relative"></div>
+<p>Jensen’s alpha estimates annual return unexplained by the selected benchmark and cash rate. Treynor measures extra return per unit of positive beta. The information ratio measures relative return per unit of tracking error, the volatility of the difference. Capture compares compound monthly growth in the benchmark’s up or down months.</p>
+<p>These are benchmark-relative estimates. A single ETF or equal split may be a poor market proxy. Low R² makes beta less informative. Alpha alone cannot establish skill.</p>
+<h3>How did each mix handle losses?</h3><div id="standalone"></div>
+<p>Sharpe counts all swings. Sortino focuses on returns below the cash target. Omega divides gains above that target by shortfalls below it. Calmar divides annual compound growth by the largest month-end fall. The Ulcer Index measures the depth and persistence of declines. Martin compares compound growth above cash with that index.</p>
+<p>Effective fund count measures weight concentration without looking through to holdings. Skewness measures asymmetry and excess kurtosis reflects extreme moves. These use population moments with at least 36 observations. Worst 5% averages the lowest monthly returns, rounded up to whole months, with at least 60 observations. A dash indicates insufficient data or an undefined calculation.</p></details>
+<details><summary>Did market and factor exposures explain the returns?</summary>
+<p>For advanced research, paste matching monthly factors in percentage points in this order. Use the same currency and market as the returns and at least 36 shared months. Omit MOM if unavailable.</p>
+<code>Month,RF,Mkt-RF,SMB,HML,RMW,CMA,MOM</code><textarea id="factorInput" aria-label="Monthly factor returns" placeholder="Month,RF,Mkt-RF,SMB,HML,RMW,CMA,MOM"></textarea><button id="factorRun">Compare factor models</button> <a href="data-prep.html">Prepare factor data</a><div id="factorOutput" role="status"></div>
+<p>These regressions use your supplied market and monthly cash series. Alpha is the monthly intercept multiplied by 12. Intervals and two-sided p-values use Newey–West standard errors and a normal approximation. They ignore selection of the winning mix and multiple comparisons. Treat these as exploratory estimates.</p></details>
+<details id="other"><summary>Try other splits and optimisation goals</summary><h2 id="title"></h2>
 <div id="options" aria-label="Compare different ways to split your money"><button id="even">Equal split</button><button id="steady">Smaller swings</button><button id="reward">Return for risk</button></div>
 <p id="why"></p><div id="allocation"></div><div id="outcomes"></div><p id="statement"></p>
 <p class="sub" id="assumptions"></p><p id="caution" class="notice"></p>
-<p class="sub">For education only. Past performance cannot tell you what will happen next.</p></section>
+<p class="sub">For education only. Past performance cannot tell you what will happen next.</p></details>
 <details id="chartPanel"><summary>See the chart and explore the timeline</summary>
 <p>Each fund is a dot. Higher means more return. Further right means bigger swings. The green edge shows the highest returns you could get at different levels of risk among the mixes tested.</p><p id="context"></p>
 <div id="timer"><div class="grid"><label>History window<select id="window"></select></label><label>Compare without<select id="exclude"></select></label></div>
@@ -78,7 +96,7 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 </div>
 <details><summary>Methods, limitations and academic sources</summary>
 <p>Monthly adjusted AUD closes come from the site’s Yahoo Finance service when available. They approximate reinvested distributions. Check against the issuer for corporate actions and missing distributions. Each window uses common completed months only. A short shared history, exposure to surviving funds and a changing cash rate can distort results.</p>
-<p>The grid checks all fully invested long-only weights at the selected increment. Equal money and the current portfolio are exact reference points. Fund dots may sit outside your limits. The green edge joins non-dominated grid choices. Lines between points are visual guides. Ties use the first solution. A negative Sharpe ratio may favour more volatile mixes. No CAL is drawn without a positive slope.</p>
+<p>Reported beta is the slope of portfolio excess returns against the selected reference excess returns using a constant annual cash assumption divided by 12. Jensen’s alpha is the monthly intercept multiplied by 12. Tracking error uses sample standard deviation scaled by the square root of 12. Downside deviation counts all months in the denominator. The maximum Sharpe objective also checks the original weights when they meet the limits. The grid checks all fully invested long-only weights at the selected increment. Equal money and the current portfolio are exact reference points. Fund dots may sit outside your limits. The green edge joins non-dominated grid choices. Lines between points are visual guides. Ties use the first solution. A negative Sharpe ratio may favour more volatile mixes. No CAL is drawn without a positive slope.</p>
 <p>Annual arithmetic return equals 12 times monthly mean less extra fees. Sample covariance is multiplied by 12, assuming no serial correlation. Robust mode reduces off-diagonal covariances by 35% towards zero, a fixed sensitivity test, not a fitted Ledoit–Wolf estimator. Forward mode shifts historical means to your forecasts. Sortino uses annual excess return divided by annualised root mean squared monthly shortfall against cash across all months. Its shortfalls use observed co-movement even in robust mode. Risk parity minimises squared differences from equal risk shares.</p>
 <p>Uncertainty ranges resample a fixed monthly rebalanced mix using observed data, independently of forecasts and shrinkage. Moving blocks preserve short historical runs. Normal Monte Carlo assumes independent Gaussian monthly returns. Optional shaded boxes show the two marginal ranges together, teal for blocks and purple for normal simulations. These are not joint confidence levels. Resampling repeats the optimisation on 30 new block histories at your chosen grid size and averages feasible solutions. The average can fall between grid points. The ranges describe estimation variability under these assumptions, not future outcomes. They omit selection error. Comparing many settings can overfit even a later test.</p>
 <p>The later test selects weights from the first two thirds of the window. Remaining months start at $10,000 invested. Resets charge buys plus sells before returns. Extra annual fees are divided by 12. No initial or sale costs, tax or external borrowing. Worst fall uses month-end peaks. Weights can drift outside limits between resets.</p>
@@ -204,10 +222,59 @@ function bands(rows,c,w){
  }
  return [block,normal].map(arr=>[0,1].map(i=>{const s=arr.map(x=>x[i]).sort((a,b)=>a-b);return [s[24],s[474]]}))
 }
+function describeMix(rows,w,c,bench){
+ const series=rows.map(r=>dot(r,w)-dot(c.fees,w)/12)
+ const m=x=>sum(x)/x.length
+ const centered=x=>{const mean=m(x);return x.map(v=>v-mean)}
+ const cov=(a,b)=>dot(centered(a),centered(b))/(a.length-1)
+ const sd=x=>Math.sqrt(cov(x,x))
+ const ratio=(a,b)=>b>1e-10?a/b:null
+ const plus=x=>Math.max(0,x),loss=x=>Math.max(0,-x)
+ const n=series.length,ex=series.map(x=>x-c.rf/12),excess=12*m(ex)
+ const down=Math.sqrt(12*m(ex.map(x=>loss(x)**2)))
+ const r={series,sh:ratio(excess,Math.sqrt(12)*sd(series)),sort:ratio(excess,down),down,
+ omega:ratio(sum(ex.map(plus)),sum(ex.map(loss))),annual:12*m(series),vol:Math.sqrt(12)*sd(series),
+ effective:1/dot(w,w)}
+ let peak=1,wealth=1,worst=0,under=0,longest=0,squares=0,months=0
+ for(const x of series){
+  wealth*=Math.max(0,1+x);peak=Math.max(peak,wealth)
+  const decline=1-wealth/peak
+  worst=Math.max(worst,decline);squares+=decline**2
+  if(decline>1e-12){months++;under++;longest=Math.max(longest,under)}else under=0
+ }
+ const growth=wealth**(12/n)-1
+ Object.assign(r,{growth,wealth:wealth*10000,worst,longest,months,under,ulcer:Math.sqrt(squares/n),calmar:ratio(growth,worst)})
+ r.martin=ratio(growth-c.rf,r.ulcer)
+ const ordered=series.slice().sort((a,b)=>a-b)
+ r.tail=n>=60?m(ordered.slice(0,Math.ceil(n*.05))):null
+ const deviations=centered(series),second=m(deviations.map(x=>x*x))
+ r.skew=n>=36&&second>1e-18?m(deviations.map(x=>x**3))/second**1.5:null
+ r.kurt=n>=36&&second>1e-18?m(deviations.map(x=>x**4))/second**2-3:null
+ if(bench){
+  const active=series.map((x,i)=>x-bench[i]),bex=bench.map(x=>x-c.rf/12)
+  const beta=cov(bench,bench)>1e-18?cov(series,bench)/cov(bench,bench):null
+  const tracking=sd(active)*Math.sqrt(12)
+  const capture=sign=>{const idx=bench.map((x,i)=>sign*x>0?i:-1).filter(i=>i>=0)
+   if(!idx.length)return null
+   const geo=a=>idx.reduce((acc,i)=>acc*(1+a[i]),1)**(1/idx.length)-1
+   return Math.abs(geo(bench))>1e-10?geo(series)/geo(bench):null}
+  Object.assign(r,{beta,tracking,ir:ratio(12*m(active),tracking),up:capture(1),downcap:capture(-1),
+  alpha:beta===null?null:excess-beta*12*m(bex),treynor:beta>0?ratio(excess,beta):null,
+  r2:beta===null||sd(series)<1e-10?null:Math.min(1,(beta*sd(bench)/sd(series))**2)})
+ }
+ return r
+}
+function makePair(rows,c,q){
+ const original=q.score(c.current,true),candidate=q.pick
+ const chosen=c.goal==='sh'&&q.allowed(c.current)&&original.sh!==null&&(!candidate||candidate.sh<=original.sh)?original:candidate
+ return [original,chosen]
+}
+function fitExposure(y,f){const n=y.length,k=f.length+1,names=['MKT-RF','SMB','HML','RMW','CMA',...(f.length===6?['MOM']:[])];if(n<=k||f.some(a=>a.length!==n))throw Error('Supply more observations than estimated coefficients, with all series aligned. Longer histories are strongly preferred.');const cols=[Array(n).fill(1),...f],dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),q=[],R=Array.from({length:k},()=>Array(k).fill(0));for(let j=0;j<k;j++){let a=[...cols[j]];for(let i=0;i<j;i++){R[i][j]=dot(q[i],a);a=a.map((x,t)=>x-R[i][j]*q[i][t])}R[j][j]=Math.sqrt(dot(a,a));if(R[j][j]<1e-10*Math.max(1,Math.sqrt(dot(cols[j],cols[j]))))throw Error('Factors are collinear or numerically singular.');q.push(a.map(x=>x/R[j][j]))}const beta=Array(k).fill(0);for(let i=k-1;i>=0;i--)beta[i]=(dot(q[i],y)-R[i].slice(i+1).reduce((s,x,j)=>s+x*beta[i+j+1],0))/R[i][i];const mean=y.reduce((s,x)=>s+x,0)/n,sst=y.reduce((s,x)=>s+(x-mean)**2,0),sse=y.reduce((s,x,t)=>s+(x-cols.reduce((a,c,j)=>a+c[t]*beta[j],0))**2,0),r2=sst>0?1-sse/sst:null;const inv=Array.from({length:k},()=>Array(k).fill(0));for(let j=0;j<k;j++)for(let i=k-1;i>=0;i--)inv[i][j]=((i===j?1:0)-R[i].slice(i+1).reduce((sum,x,t)=>sum+x*inv[i+t+1][j],0))/R[i][i];const residual=y.map((x,t)=>x-cols.reduce((a,c,j)=>a+c[t]*beta[j],0)),lag=Math.min(n-1,Math.floor(4*(n/100)**(2/9))),scores=Array.from({length:n},(_,t)=>Array.from({length:k},(_,j)=>q[j][t]*residual[t])),se=inv.map(row=>{const z=scores.map(a=>dot(row,a));let variance=dot(z,z);for(let l=1;l<=lag;l++){let cov=0;for(let t=l;t<n;t++)cov+=z[t]*z[t-l];variance+=2*(1-l/(lag+1))*cov}return Math.sqrt(Math.max(0,variance*n/(n-k)))});const normalTail=t=>{const x=Math.abs(t),z=1/(1+0.2316419*x);return Math.min(1,2*Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*z*(0.319381530+z*(-0.356563782+z*(1.781477937+z*(-1.821255978+z*1.330274429)))))};return {beta,se,r2,adjusted:r2===null?null:1-(1-r2)*(n-1)/(n-k),p:se[0]>1e-12?normalTail(beta[0]/se[0]):null}}
+
 function validate(rows,c){
  const cut=Math.floor(rows.length*2/3),train=search(rows.slice(0,cut),c,true)
  const test=rows.slice(cut).map(r=>r.map((x,i)=>Math.max(-1,x-c.fees[i]/12)))
- return [train.pick,train.equal,train.min,train.best].map(p=>p&&({w:p.w,...testPath(test,p.w,c.policy,c.cost)}))
+ return [c.current?makePair(rows.slice(0,cut),c,train)[1]:train.pick,train.equal,train.min,train.best,...(c.current?[{w:c.current}]:[])].map(p=>p&&({w:p.w,...testPath(test,p.w,c.policy,c.cost)}))
 }
 
 const sample=['Month,Australian shares,Global shares,Bonds,Cash',...Array.from({length:72},(_,i)=>{
@@ -218,7 +285,7 @@ const sample=['Month,Australian shares,Global shares,Bonds,Cash',...Array.from({
 })].join('\n')
 
 const funds=new Map(["A200","BGBL","EXUS","G200","VAS","VGS","DAVA","DGSM","DGVA","DGPR","VTS","IVV","NDQ","IOZ","VEU","VGE","VAF","VGB","IAF","QAU","GOLD","VDHG","DHHF","HGBL","QUAL","VISM","VHY","STW","VAP","VGAD","ATEC","HACK","ETHI","FAIR","VESG","IEM","IXJ","IJR","IVE","IAA","VAE","IHVV","QLTY","IOO","QOZ","MVW","VSO","ILC","VIF","VBND","VCF","AAA","BILL","GEAR","GHHF","GGUS","BOND","IGB","UMAX","TECH","FANG"].map(t=>[t,'']))
-let selected=['VAS','VGS'],serial=0,dataset,config,timer,results=[],raw='',origin=''
+let selected=['A200','VGS'],serial=0,dataset,config,timer,results=[],raw='',origin=''
 function table(h,r){
  return '<div class="scroll" tabindex="0"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
@@ -258,7 +325,7 @@ function list(){
  if(!matches.length)$('hits').textContent='No match. Check the exchange code or import a return series.'
 }
 $('query').oninput=list
-$('pair').onclick=()=>{invalidate();selected=['VAS','VGS'];$('query').value='';list();$('extras').open=false}
+$('pair').onclick=()=>{invalidate();selected=['A200','VGS'];$('query').value='';list();$('extras').open=false}
 $('five').onclick=()=>{invalidate();selected=['EXUS','G200','DAVA','DGSM','DGVA'];$('query').value='';list();$('extras').open=false}
 $('six').onclick=()=>{invalidate();selected=['EXUS','G200','DAVA','DGSM','DGVA','DGPR'];$('query').value='';list();$('extras').open=false}
 list()
@@ -273,13 +340,17 @@ function activate(s,label){
  const {names,dates}=d
  $('csv').value=s;$('source').textContent=label+' · '+names.join(', ')+' · '+dates.length+' months · '+dates[0]+' to '+dates.at(-1)
  $('rules').hidden=false
- $('params').innerHTML=table(['Fund','Current %','Min %','Max %','Extra fee %','Forecast %','Australia %'],names.map((name,i)=>[name,...[100/names.length,0,100,0,'',''].map((v,j)=>'<input type="number" step="any" aria-label="'+name+' '+['current','minimum','maximum','fee','forecast','Australia'][j]+'" id="v'+i+'x'+j+'" value="'+v+'">')]))
+ $('params').innerHTML=table(['Fund','Min %','Max %','Extra fee %','Forecast %','Australia %'],names.map((name,i)=>[name,...[0,100,0,'',''].map((v,k)=>{const j=k+1;return '<input type="number" step="any" aria-label="'+name+' '+['current','minimum','maximum','fee','forecast','Australia'][j]+'" id="v'+i+'x'+j+'" value="'+v+'">'})]))
+ $('originalInputs').innerHTML=names.map((name,i)=>'<label>'+name+' (%)<input type="number" step="any" min="0" max="100" id="v'+i+'x0"></label>').join('')
+ $('reference').innerHTML='<option value="equal">Equal split of these funds</option>'+names.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('')
+ $('editSplit').open=false
+ resetSplit()
  $('exclude').innerHTML=names.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')
  $('window').innerHTML='<option value="0">All months to date</option>'+[12,24,36,60].filter(x=>x<=dates.length).map(x=>'<option value="'+x+'">'+x+' months</option>').join('')
  $('end').max=dates.length;$('end').min=12;$('end').value=dates.length
- $('mode').value='history';$('goal').value='equal';$('targetBox').hidden=true;$('step').value='5'
+ $('mode').value='history';$('goal').value='sh';$('targetBox').hidden=true;$('step').value=names.length<=3?'1':'5'
  for(const [id,val] of Object.entries({au:100,intl:100,lvr:0,block:3,loan:6,rf:3,cost:0.1,policy:'hold'}))$(id).value=val
- $('params').querySelectorAll('tr').forEach(row=>[...row.querySelectorAll('td')].forEach((td,i)=>{if(i)td.dataset.field=['','Current %','Minimum %','Maximum %','Extra fee %','Forecast %','Australia %'][i]}))
+ $('params').querySelectorAll('tr').forEach(row=>[...row.querySelectorAll('td')].forEach((td,i)=>{if(i)td.dataset.field=['','Minimum %','Maximum %','Extra fee %','Forecast %','Australia %'][i]}))
  $('advanced').open=false;$('extras').open=false
  calculate()
  if(!$('output').hidden)$('output').scrollIntoView()
@@ -338,7 +409,7 @@ function settings(){
  if(c.mode==='forward'){check(names.every((_,i)=>$('v'+i+'x4').value!==''),'Enter annual forecasts for all funds.');c.forecast=col(4)}
  check(c.lvr>=0&&c.lvr<=.8&&c.loan>=0&&c.cost>=0&&c.cost<.5,'Use 0–80% external borrowing, nonnegative interest and trading costs below 50%.')
  check(Number.isInteger(c.block)&&c.block>=1&&c.block<=12,'Choose a block of 1–12 months.')
- const w=col(0);check(w.every(x=>x>=0)&&sum(w)>0,'Current weights must be nonnegative with a positive total.')
+ const w=col(0);check(w.every(x=>x>=0&&x<=1)&&Math.abs(sum(w)-1)<.000001,'Enter an original split totalling 100%.')
  c.current=w.map(x=>x/sum(w));return c
 }
 function weights(w){return w.map((x,i)=>dataset.names[i]+' '+pct(x)).join(' · ')}
@@ -425,6 +496,94 @@ function simpleResult(c,q,chosen,rows,start,n){
  $('caution').textContent=(demo?'These figures are invented for practice. ':'')+(rows.length<60?'Only '+rows.length+' months of data. A few unusual months can change the result. ':'')+(c.goal!=='equal'?'This comparison uses hindsight. The later-period test below checks a mix chosen using earlier data.':'')
  if(c.mode==='forward'||rows.length<36)$('caution').textContent=$('caution').textContent.replace(' The later-period test below checks a mix chosen using earlier data.','')
 }
+function showDuel(rows,c,q,start,n,span){
+ const d=dataset,second=$('goal').selectedOptions[0].text,modelled=c.mode!=='history'
+ const [a,b]=[q.score(c.current,true),q.pick]
+ const name=c.goal==='sh'?'Max Sharpe':c.goal==='min'?'Lower risk':c.goal==='equal'?'Equal split':'Model mix'
+ const reference=$('reference').value
+ const bench=reference==='equal'?rows.map(r=>sum(r)/r.length):rows.map(r=>r[Number(reference)])
+ const stats=[a,b].map(x=>describeMix(rows,x.w,c,bench))
+ const [one,two]=stats
+ const header=['','Original',name],data=[]
+ const gap=(delta)=>Math.abs(delta)<.005?'finished level with': 'finished '+money(Math.abs(delta))+(delta>0?' ahead of':' behind')
+ const formats={pct,fmt,money,count:x=>String(x)}
+ function line(label,key,f='fmt'){return [label,...stats.map(x=>x[key]==null?'—':formats[f](x[key]))]}
+ const asWeights=d.names.map((x,i)=>[x,pct(a.w[i]),pct(b.w[i])])
+ const basics=[...asWeights,['Sharpe'+(modelled?' (model)':''),fmt(a.sh),fmt(b.sh)],line('End value','wealth','money'),line('Annual growth','growth','pct'),line('Worst fall','worst','pct')]
+ $('duel').innerHTML=table(header,basics)
+ $('jumpSplit').textContent='Edit original split · '+a.w.map(x=>Number((100*x).toFixed(2))+'%').join(' / ')
+ $('duelTitle').textContent='Your split vs '+(c.goal==='sh'?'highest Sharpe':second.toLowerCase())
+ $('duelIntro').textContent=(c.goal==='sh'?'Which mix earned the most above cash for the size of its ups and downs? We tested '+q.count.toLocaleString('en-AU')+' combinations in '+c.step+'% steps, plus your split if allowed. The assumed cash return is '+pct(c.rf)+' a year.':'You selected '+second+'. Compare it with your original split over the same dates.')+(q.allowed(a.w)?'':' Your original split falls outside the limits and is shown for comparison only.')
+ const delta=two.wealth-one.wealth,change=two.worst-one.worst
+ $('verdict').textContent=(a.w.every((x,i)=>Math.abs(x-b.w[i])<1e-9)?'Both approaches selected the same split.':name+' '+gap(delta)+' your original split. Its worst fall was '+(Math.abs(change)<.00005?'about the same.':(100*Math.abs(change)).toFixed(2)+' percentage points '+(change>0?'larger.':'smaller.')))+(b.w.some(x=>x>.999999)&&c.goal!=='equal'?' The model put everything in one fund. You can cap each fund in Advanced settings.':'')+(b.sh!==null&&b.sh<=0?' This mix did not beat the assumed cash rate on an arithmetic basis.':'')
+ $('past').textContent='Both start at $10,000 and reset to their starting split monthly. The figures use month-end returns, include any extra fund fees and exclude trading costs, external loans and tax. '+(modelled?'Weights use model estimates. Dollar amounts replay actual input returns. ':'')+'The full-period comparison uses hindsight. It cannot tell you which mix will win next.'
+ const risk=[line('Volatility','vol','pct'),line('Downside deviation','down','pct'),line('Sharpe','sh'),line('Sortino','sort'),line('Omega','omega'),line('Calmar','calmar'),line('Worst 5% average','tail','pct'),line('Ulcer index','ulcer','pct'),line('Martin','martin'),line('Months below peak','months','count'),line('Longest stretch (months)','longest','count'),line('Still below peak (months)','under','count'),line('Effective fund count','effective'),line('Skewness','skew'),line('Excess kurtosis','kurt')]
+ const relative=[line('Beta','beta'),line('R²','r2','pct'),line('Jensen’s alpha','alpha','pct'),line('Treynor','treynor','pct'),line('Information ratio','ir'),line('Tracking error','tracking','pct'),line('Upside capture','up','pct'),line('Downside capture','downcap','pct')]
+ $('standalone').innerHTML=table(header,risk)
+ $('relative').innerHTML=table(header,relative)
+ const ref=$('reference').selectedOptions[0].text
+ $('betaNote').textContent='Compared with '+ref+', the original beta was '+fmt(one.beta)+' and the other mix’s beta was '+fmt(two.beta)+'. A beta of 1.2 means a 1% benchmark move was associated with about a 1.2% move in the mix, on average. R² tells you how much of its movement this comparison explains.'+(rows.length<36?' This estimate uses fewer than 36 months. Treat it cautiously.':'')
+ data.push([],['Original comparison',span,second],header,...basics,[],['Historical risk'],header,...risk,[],['Benchmark',ref],header,...relative)
+ $('future').textContent=c.mode==='forward'?'Later testing is unavailable for forecasts made today.':rows.length<36?'This comparison has only '+rows.length+' months. We need 36 for a separate test on later data.':''
+ if(rows.length>=36&&c.mode!=='forward'){
+  const cut=Math.floor(rows.length*2/3),train=search(rows.slice(0,cut),c,true)
+  const pick=makePair(rows.slice(0,cut),c,train)[1]
+  if(pick){
+   const test=rows.slice(cut).map(r=>r.map((v,i)=>Math.max(-1,v-c.fees[i]/12)))
+   const [x,y]=[a.w,pick.w].map(w=>testPath(test,w,c.policy,c.cost))
+   const info='We used '+d.dates[start]+' to '+d.dates[start+cut-1]+' to choose the second split. Both then started with $10,000 in '+d.dates[start+cut]+' and ran to '+d.dates[n-1]+'. '+$('policy').selectedOptions[0].text+' · '+pct(c.cost)+' per buy or sell.'
+   const vals=[...d.names.map((v,i)=>[v,pct(a.w[i]),pct(pick.w[i])]),['End value',money(x.wealth),money(y.wealth)],['Annual growth',pct(x.growth),pct(y.growth)],['Worst fall',pct(-x.dd),pct(-y.dd)],['Costs paid',money(x.fees),money(y.fees)]]
+   $('future').innerHTML='<p>'+info+'</p>'+table(header,vals)+'<p class="notice">In those later months, the earlier model mix '+gap(y.wealth-x.wealth)+' your original split. This is one historical test. Changing settings after seeing it can bias the result.</p>'
+   data.push([],[info],header,...vals)
+  }else $('future').textContent='The earlier months did not produce a valid mix for this objective.'
+ }
+ results.push(...data)
+ c.duel={stats,dates:d.dates.slice(start,n),name}
+ $('factorOutput').replaceChildren()
+}
+$('reference').onchange=()=>{stop();paint()}
+$('factorRun').onclick=()=>{
+ stop()
+ try{
+ const {stats,dates,name}=config.duel
+ const lines=$('factorInput').value.trim().split(/\r?\n/).map(l=>l.split(/[,\t]/).map(t=>t.trim()))
+ const head=lines.shift().map(x=>x.toUpperCase()).join(',')
+ check(['MONTH,RF,MKT-RF,SMB,HML,RMW,CMA','MONTH,RF,MKT-RF,SMB,HML,RMW,CMA,MOM'].includes(head),'Use the column order shown above.')
+ const byDate=new Map()
+ for(const [date,...values] of lines){
+ check(!byDate.has(date)&&/^\d{4}-\d{2}$/.test(date)&&values.length===head.split(',').length-1,'Check repeated months, dates and columns.')
+ byDate.set(date,values.map(t=>number(t)/100))
+ }
+ const x=dates.map(t=>byDate.get(t))
+ check(x.length>=36&&x.every(Boolean),'Supply every month in the current window, with at least 36 observations.')
+ const rows=[]
+ for(const count of [1,3,5,6]){
+ if(count>=x[0].length)continue
+ const f=Array.from({length:count},(_,i)=>x.map(row=>row[i+1]))
+ for(const [i,s] of stats.entries()){
+ const y=s.series.map((v,j)=>v-x[j][0])
+ const fit=fitExposure(y,f),alpha=fit.beta[0]*12,se=fit.se[0]*12
+ rows.push([{1:'CAPM',3:'FF3',5:'FF5',6:'FF5 + momentum'}[count],i?name:'Original',pct(alpha),se>1e-10?pct(alpha-1.96*se)+' to '+pct(alpha+1.96*se):'—',fmt(fit.p),pct(fit.adjusted),...fit.beta.slice(1).map(fmt)])
+ }
+ }
+ $('factorOutput').innerHTML=table(['Model','Mix','Annual alpha','Approx. 95% range','p','Adjusted R²','Market','SMB','HML','RMW','CMA',...(x[0].length===7?['MOM']:[])],rows.map(r=>[...r,...Array(6+x[0].length-1-r.length).fill('—')]))
+ }catch(e){$('factorOutput').textContent=e.message}
+}
+$('factorInput').oninput=()=>$('factorOutput').replaceChildren()
+function total(){
+ const v=dataset.names.map((_,i)=>$('v'+i+'x0').valueAsNumber)
+ const valid=v.every(x=>x>=0&&x<=100)&&Math.abs(sum(v)-100)<.0001
+ $('total').textContent=Number.isFinite(sum(v))?'Total '+Number(sum(v).toFixed(4))+'%'+(valid?'':' · Adjust to 100%'):'Fill in each percentage.'
+ $('saveSplit').disabled=!valid
+}
+function resetSplit(){
+ dataset.names.forEach((_,i)=>$('v'+i+'x0').value=Number((100/dataset.names.length).toFixed(6)))
+ total()
+}
+$('jumpSplit').onclick=()=>{stop();$('editSplit').open=true;$('editSplit').scrollIntoView();$('v0x0').focus({preventScroll:true})}
+$('restore').onclick=()=>{resetSplit();dirty()}
+$('originalInputs').oninput=total
+$('saveSplit').onclick=()=>{$('run').click();if(!$('output').hidden)$('editSplit').open=false}
 function paint(){
  try{
  const c=config,d=dataset,n=+$('end').value,start=Math.max(0,n-(+$('window').value||n)),rows=d.rows.slice(start,n)
@@ -432,10 +591,12 @@ function paint(){
  $('period').textContent=d.dates[n-1]
  const q=search(rows,c);c.result=q
  check(q.count,'No mix fits these limits and increments. Check minimums, maximums and region caps.')
+ q.pick=makePair(rows,c,q)[1]
+ if(c.goal==='sh'&&q.pick)q.best=q.pick
  check(q.pick,c.goal==='equal'?'An equal split is outside your limits. Choose another objective in Advanced settings.':'No mix fits this goal. Check the target and limits in Advanced settings.')
  const chosen=q.score(q.pick.w,true)
  const assets=d.names.map((name,i)=>[name,q.score(d.names.map((_,j)=>+(i===j)),true),colours[i]])
- const labels=[...assets,['Current',q.score(c.current,true),'#c42b4e'],['Equal money',q.equal,'#53606b'],['Minimum risk',q.min,'#6750b9'],['Max Sharpe',q.best,'#b97900'],['Chosen',chosen,'#101d36']].filter(x=>x[1])
+ const labels=[...assets,['Original',q.score(c.current,true),'#c42b4e'],['Equal money',q.equal,'#53606b'],['Minimum risk',q.min,'#6750b9'],['Max Sharpe',q.best,'#b97900'],['Chosen',chosen,'#101d36']].filter(x=>x[1])
  const idx=+$('exclude').value
  const without=d.names.map((name,i)=>{
  if(!c.lo[i]){
@@ -462,11 +623,12 @@ function paint(){
  if(rows.length<36||c.mode==='forward')$('test').textContent=c.mode==='forward'?'Later testing is disabled for forecasts because today’s assumptions may reflect later information. Switch to historical or robust.':'Select at least 36 months for a separate test.'
  else{
  const cut=start+Math.floor(rows.length*2/3),tests=validate(rows,c),head=['Mix','Balance','Annual growth','Worst fall','Costs',...d.names]
- const vals=tests.flatMap((p,i)=>p?[[['Chosen','Equal money','Minimum risk','Max Sharpe'][i],money(p.wealth),pct(p.growth),pct(p.dd),money(p.fees),...p.w.map(pct)]]:[])
+ const vals=tests.flatMap((p,i)=>p?[[['Chosen','Equal money','Minimum risk','Max Sharpe','Original'][i],money(p.wealth),pct(p.growth),pct(p.dd),money(p.fees),...p.w.map(pct)]]:[])
  const info='Selected through '+d.dates[cut-1]+'. Tested '+d.dates[cut]+' to '+d.dates[n-1]+' with $10,000 · '+$('policy').selectedOptions[0].text+' · '+pct(c.cost)+' per side. Equal money ignores limits.'
  $('test').innerHTML='<p>'+info+'</p>'+(!tests[0]?'<p>Chosen objective had no solution in the training period.</p>':'')+table(head,vals)
  results.push([],[info],head,...vals)
  }
+ showDuel(rows,c,q,start,n,span)
  $('output').hidden=false;$('error').textContent=''
  }catch(e){dirty();$('error').textContent=e.message}
 }
