@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ETF data and calculation audit | The Science of Evidence-Based Investing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132d42;background:#f3f7f8;font:16px/1.55 system-ui}header{background:#10273d;color:white}main,header div{max-width:1000px;margin:auto;padding:clamp(16px,4vw,36px)}header a{color:#99ead9}h1{letter-spacing:-.04em;line-height:1.1;font-size:clamp(30px,5vw,48px);margin:24px 0 12px}h2{font-size:23px;line-height:1.25;margin:6px 0 12px}p{margin:8px 0 14px;max-width:78ch}a,summary{color:#00695f;font-weight:650}section{background:white;padding:clamp(16px,3vw,28px);border-radius:16px;border:1px solid #d4e1e6;margin:0 0 18px}small{color:#396275;letter-spacing:.05em;font-weight:650}details{padding:12px 0;border-top:1px solid #dfebee}summary,button{cursor:pointer}input,button,select{padding:12px;font:inherit;border-radius:8px;border:1px solid #688396;max-width:100%;color:#10273d;background:white}input{width:190px}button{font-weight:650;background:#00695f;color:white;border:0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid orange}label{font-weight:650;display:block;margin:14px 0 6px}form{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:16px 0}.stat{background:#ecf5f4;padding:12px;border-radius:10px}.stat b{display:block;font-size:27px;color:#00695f}#quality{border-left:5px solid #cb790b}.scroll{overflow:auto;max-height:420px;margin:10px 0 18px}table{width:100%;font-size:15px;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px;border-bottom:1px solid #d4e1e6;text-align:right}th:first-child,td:first-child{text-align:left;padding-left:0}th{background:white;position:sticky;top:0}footer{color:#425f70}#result{overflow-wrap:anywhere}.flag{color:#974400;font-weight:650}.note{background:#fff4df;border-radius:10px;padding:12px}h3{margin:14px 0 6px}#quick a{display:inline-block;margin:0 14px 8px 0}#result a{overflow-wrap:anywhere}code{overflow-wrap:anywhere}@media(max-width:500px){#counts{grid-template-columns:1fr 1fr}.stat{font-size:14px}}@media print{form,button,summary{display:none}.scroll{overflow:visible;max-height:none}table{font-size:10px;white-space:normal}}
+</style></head>
+<body><header><div><a href="/labs/explorer">← Compare ETFs</a>
+<h1>Can I trust these numbers?</h1><p>Check the source of each return, where the figures differ and whether a second calculation gives the same answer.</p></div></header>
+<main>
+<section id="quality"><small id="stamp">SOURCE REVIEW</small><h2>Verification is incomplete</h2>
+<p>We keep comparisons provisional. A calculator can produce the right answer from an inaccurate return. No fund here has a fully verified history.</p>
+<div id="counts"></div><div id="summary" role="status">Loading source checks…</div>
+<details><summary>What does a gap mean?</summary><p>If the data feed reports 2.10% and another source reports 2.00%, the gap is +0.10 percentage points. We flag Australian exchange differences greater than 0.01 percentage points. This is a review threshold, not a guarantee for smaller differences.</p>
+<p>Distributions, tax assumptions, different closing times, rounding, fund values and traded prices can all produce differences. Exchange reports can share data suppliers. Comparing them cannot establish full independence.</p></details></section>
+<section><small>FUND LOOKUP</small><h2>Check an ETF</h2>
+<label for="ticker">Exchange code</label><form id="find"><input id="ticker" maxlength="12" autocomplete="off" value="A200" list="codes"><datalist id="codes"></datalist><button>Check fund</button></form>
+<div id="quick"></div><div id="result" aria-live="polite"></div>
+<details><summary>Browse the full fund list</summary><p>Review flags count Australian ASX gaps above the threshold. US checks use separate measures.</p><div id="all"></div></details>
+</section>
+<section><small>CALCULATION AUDIT</small><h2>Can we reproduce the results?</h2>
+<div id="math" role="status">Checking the latest test record…</div>
+<p><a href="/data/etf-maths.json">Calculation record (JSON)</a> · <a href="https://github.com/michaelshares123/scienceofebi/blob/main/tests/check_calculations.py">Independent Python checks</a> · <a href="https://github.com/michaelshares123/scienceofebi/actions/workflows/etf-calculations.yml">Test runs</a></p></section>
+<section><small>METHODS AND EVIDENCE</small><h2>Where the figures come from</h2>
+<details><summary>Australian ETFs and corporate actions</summary>
+<p>Yahoo Finance adjusted closing prices approximate market total returns in AUD. The service rebuilds returns from closing prices and reported distributions reinvested on the ex-date. Both come from the same vendor. A missing event can affect both. We also compare monthly returns against <a href="https://www.asx.com.au/issuers/investment-products/asx-investment-products-monthly-report">ASX reports</a>, selected Cboe measures and dated issuer figures. Placeholder zeros are excluded from Cboe comparisons.</p>
+<p>Returns before the first full month following listing are excluded. Month-end closes more than four calendar days early and unresolved extreme price jumps are withheld. This does not prove that every trading day is present.</p>
+<p>We corrected two unit consolidations when the feed still showed the price jump. <a href="https://www.marketindex.com.au/asx/snas/announcements/completion-of-unit-consolidation-for-snas-2A1564930">SNAS consolidated 20 units into one</a> in November 2024 and <a href="https://www.betashares.com.au/files/FinancialStatements/Dec2025/6.pdf">BBUS consolidated 10 into one</a> in December 2025. Already adjusted changes stay unchanged.</p></details>
+<details><summary>US fund returns and currency</summary>
+<p>Monthly fund total returns come from <a href="https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets">SEC N-PORT</a> via a <a href="https://huggingface.co/datasets/trader298/sec-nport">third-party archive</a>. The AUD calculation multiplies USD growth by the previous month-end USD per AUD divided by the new rate, using <a href="https://fred.stlouisfed.org/series/DEXUSAL">Federal Reserve H.10</a>. These rates may differ from a broker’s execution rate.</p>
+<p>Issuer comparisons stay in USD. Published total returns include distributions. A standalone change in net asset value (NAV) omits cash paid out and can differ legitimately. ProShares split checks cover only events in the issuer file. Direxion performance checks include short periods inferred from rounded cumulative figures. The tolerance reflects reported rounding. These comparisons do not verify every distribution.</p></details>
+<details><summary>Decisions, uncertainty and hindsight</summary><p>For historical tests, the training sample ends before late filings. We assume one full month of delay for Australian prices. Custom uploads without release dates and current forecasts cannot support a dated test. Revised source data, the survival of funds in today's directory and investor choices made after seeing history can still introduce bias.</p><p>The explorer uses sample correlations and 12, 36 and 60 month windows. Approximate 95% percentile intervals use 1,000 moving-block samples with the same dates for each holding. The allocation test refits 300 samples. Neither test guarantees future performance. In particular, a grid winner may just reflect luck.</p></details>
+<p><a href="/data/etf-checks.json">Source checks (JSON)</a> · <a href="https://github.com/michaelshares123/scienceofebi/blob/main/scripts/check_etfs.py">Comparison code</a> · <a href="https://github.com/michaelshares123/scienceofebi/actions/workflows/etf-audit.yml">Source runs</a></p></section>
+<footer>Educational research only. No financial advice. <a href="/labs/explorer">Return to the ETF explorer</a></footer></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const f=n=>n.toLocaleString('en-AU'),money=x=>x.toLocaleString('en-AU',{style:'currency',currency:'AUD'})
+const table=(h,r)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const gap=(g,margin=.01)=>'<span class="'+(Math.abs(g)>margin?'flag':'')+'">'+(g>0?'+':'')+g.toFixed(5)+'</span>'
+const link=(url,text)=>/^https:\/\/[\w.-]+\/[\w\/.%()-]+$/.test(url)?'<a href="'+url+'">'+text+'</a>':text
+const url=t=>'<a href="#'+t+'">'+t+'</a>'
+const load=async p=>{const r=await fetch('/data/'+p+'.json',{cache:'no-cache'});if(!r.ok)throw Error();return r.json()}
+load('etf-checks').then(d=>{
+ const au=Object.values(d.au),ok=au.filter(x=>x.end),vals=ok.flatMap(x=>Object.values(x.asx))
+ const n=vals.filter(g=>Math.abs(g)>.01).length,short=au.filter(x=>x.error?.startsWith('Fewer')).length
+ $('stamp').textContent='SOURCE REVIEW · '+d.asOf
+ const stat=(v,label)=>'<div class="stat"><b>'+f(v)+'</b>'+label+'</div>'
+ $('counts').innerHTML=stat(au.length,'Australian listings')+stat(ok.length,'usable histories')+stat(vals.length,'ASX comparisons')+stat(n,'gaps over 0.01 pp')
+ $('summary').innerHTML='<p>'+short+' listings had fewer than 12 usable months and '+(au.length-ok.length-short)+' had unavailable feeds. The report also covers '+Object.keys(d.usDates).length+' US funds. '+Object.keys(d.issuer).length+' have issuer performance checkpoints and '+Object.keys(d.nav).length+' have NAV change checks. These groups overlap.</p>'
+ const codes=[...Object.keys(d.au),...Object.keys(d.usDates).map(x=>x+'.US')].sort()
+ $('codes').innerHTML=codes.map(t=>'<option value="'+t+'"></option>').join('')
+ $('quick').innerHTML=['A200','VGS','EXUS','G200','DGPR','UPRO.US','SOXL.US','TECL.US'].map(url).join('')
+ $('all').innerHTML=table(['Code','Latest month','ASX flags'],codes.map(t=>[url(t),d.au[t]?.end||d.usDates[t.split('.')[0]]||'Unavailable',d.au[t]?.asx?Object.values(d.au[t].asx).filter(g=>Math.abs(g)>.01).length:'—']))
+ function show(){
+  let t=location.hash.slice(1).toUpperCase()||'A200'
+  if(!codes.includes(t)&&codes.includes(t+'.US'))t+='.US'
+  if(!codes.includes(t)){$('result').textContent='No record for this code. Try a code in the fund list.';return}
+  $('ticker').value=t
+  const a=d.au[t],key=t.split('.')[0]
+  if(a?.error){$('result').textContent=t+' · '+a.error+'. Results withheld.';return}
+  let html='<h3>'+t+' · through '+(a?.end||d.usDates[key])+'</h3>'
+  if(a){
+   const gaps=Object.entries(a.asx),flags=gaps.filter(([,v])=>Math.abs(v)>.01)
+   html+='<p>'+a.observations+' market return months since '+a.start+'. '+flags.length+' of '+gaps.length+' ASX comparisons exceeded 0.01 percentage points. '+a.priceWarnings+' months had price or event flags, including '+a.rebuildWarnings+' rebuild differences above the threshold. '+a.omitted+' month-end checks failed.</p>'
+   if(!gaps.length)html+='<p class="note">No matching monthly exchange comparison.</p>'
+   if(gaps.length)html+='<details><summary>Monthly exchange gaps</summary>'+table(['Report','Market series minus ASX (pp)'],gaps.reverse().map(([m,v])=>[link(d.asxLinks[m],m),gap(v)]))+'</details>'
+  }else html+='<p>SEC fund returns in USD. Last available month in the filing dataset shown above. Currency conversion is tested separately.</p>'
+  const refs=a?.other||d.issuer[key]||[]
+  if(refs.length)html+='<h3>Source comparisons</h3><p>Feed minus reference, in percentage points. Issuer NAV and traded market prices can differ. Issuer links may now show newer periods.</p>'+table(['Source','End','Months','Gap','Rounding ±'],refs.map(r=>[link(r.url,r.basis),r.end,r.months,gap(r.gap,r.margin??Infinity),r.margin??'—']))
+  else html+='<p>No extra performance checkpoint is available.</p>'
+  const nav=!a&&d.nav[key]
+  if(nav)html+='<details><summary>Issuer NAV and splits</summary><p>Cash distributions are absent from the NAV price change. Differences require review. See the <a href="https://accounts.profunds.com/etfdata/ByFund/'+key+'-historical_nav.csv">NAV file</a> and <a href="https://accounts.profunds.com/etfdata/etf_splits.csv">split history</a>.</p>'+table(['Month','Total less NAV change (pp)','Split'],Object.entries(nav.navGap).reverse().map(([m,v])=>[m,gap(v),nav.split[m]||'—']))+'</details>'
+  $('result').innerHTML=html
+ }
+ window.onhashchange=show
+ $('find').onsubmit=e=>{e.preventDefault();const t=$('ticker').value.trim().toUpperCase();if(t)location.hash=t;show()}
+ show()
+}).catch(()=>{$('summary').textContent='Source checks unavailable. Do not rely on the comparison until the report loads.'})
+load('etf-maths').then(d=>{
+ const x=d.example
+ let html='<p>Run on '+d.asOf+' · '+f(d.pairs)+' US fund pairs and a three-fund example. A separate Python calculation reproduced '+f(d.comparisons)+' portfolio statistics, '+f(d.rolling)+' rolling correlations and '+f(d.holdouts)+' later balances.</p>'
+ if(d.auChecks)html+='<p>The Australian sample covered '+d.auFunds.join(', ')+'. All '+d.auPairs+' pairs and '+d.auChecks+' portfolio statistics agreed within the specified tolerance.</p>'
+ html+='<p class="note">These checks test the maths using the same inputs. They cannot establish the accuracy of the original returns.</p><h3>Worked check · UPRO, SOXL and TECL</h3><p>'+x.start+' to '+x.end+' in AUD. The model used a 3% assumed annual cash rate and searched a 1% grid. The single later test held back '+x.lag+' months, using filings through '+x.trainThrough+'. The yearly test refitted '+x.folds+' times. Each test started with $10,000. Compare across each row because the dates differ.</p>'
+ html+=table(['Test','Start','Equal holdings','Model'],[['One later period',x.split,money(x.original),money(x.model)],['Yearly refit',x.walkStart,money(x.walkOriginal),money(x.walkModel)]])
+ html+='<p>The original held equal starting amounts without rebalancing. The first model held its starting position. The yearly model paid 0.1% per side to trade. No taxes or extra fees.</p>'+table(['Pair','Correlation','Approx. 95% interval'],x.correlations.map(p=>[p.pair,p.rho.toFixed(3),p.interval[0].toFixed(3)+' to '+p.interval[2].toFixed(3)]))
+ html+='<details><summary>Precision and reproduction</summary><p>Python and JavaScript used the same source file. Portfolio statistics use absolute and relative tolerances of 10⁻¹⁰. Later balances must agree to within $0.000001. The record includes the input file fingerprints and source revision. Values below show the largest absolute differences.</p>'+table(['Measure','Difference'],Object.entries(d.errors).map(([k,v])=>[k,v.toExponential(2)]))+'</details>'
+ $('math').innerHTML=html
+}).catch(()=>{$('math').textContent='No successful calculation record could be loaded. See the test runs below.'})
+</script></body></html>
