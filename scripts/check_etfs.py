@@ -14,7 +14,9 @@ def fetch(url):
     req=urllib.request.Request(url,headers={'User-Agent':'ScienceOfEBI ETF research (github.com/michaelshares123/scienceofebi)'})
     with urllib.request.urlopen(req,timeout=25) as f:return f.read()
 from concurrent.futures import ThreadPoolExecutor
-today=dt.date.today()
+from zoneinfo import ZoneInfo
+today=dt.datetime.now(ZoneInfo('Australia/Adelaide')).date()
+payments=json.loads(Path('data/etf-payments.json').read_text())
 dest=Path('data/etf-checks.json')
 universe=json.loads(Path('data/etf-universe.json').read_text())
 us=json.loads(Path('data/us-returns.json').read_text())
@@ -55,10 +57,12 @@ issuer_au={
 histories={}
 def get_au(t):
     try:
-        url='https://scienceofebi.pages.dev/api/etf-history?review=2&frequency=daily&ticker='+t
+        url='https://scienceofebi.pages.dev/api/etf-history?review=payments1&frequency=daily&ticker='+t
         j=json.loads(fetch(url))
-        assert j['ticker']==t and j['reviewVersion']==2
+        assert j['ticker']==t and j['reviewVersion']==2 and j.get('cashReview')==payments['asOf'], 'Stale or absent issuer check'
         points={r['date']:r['returnPct'] for r in j['monthly']}
+        rows={r['date']:r for r in j['monthly']}
+        assert len(points)==len(j['monthly']) and all(math.isfinite(v) and v>-100 for v in points.values())
         months=sorted(set(points)&set(asx))
         diffs={d:round(points[d]-asx[d][t],5) for d in months if t in asx[d]}
         summary={'start':min(points),'end':max(points),'observations':len(points),'asx':diffs,
@@ -69,6 +73,22 @@ def get_au(t):
                  'eventFeed':j.get('reviewVersion',0)}
         summary['omitted']=len(j.get('omitted',[]))
         summary['rebuildWarnings']=sum(abs(x.get('rebuildGapPP') or 0)>.01 for x in j['monthly'])
+        for m,row in rows.items():
+            if 'paymentReview' not in row:continue
+            r=row['paymentReview']
+            assert all(payments['funds'][t][x['day']]['cash']==x['amount'] and payments['funds'][t][x['day']]['url']==x['source'] for x in r['findings'])
+            evidence=dict(findings=r['findings'],original=round(r['original'],7),value=round(points[m],7),corrected=r['corrected'])
+            if m in diffs:evidence.update(beforeGap=round(r['original']-asx[m][t],5),afterGap=diffs[m])
+            summary.setdefault('payments',{})[m]=evidence
+        for d,g in diffs.items():
+            if abs(g)<=.01:continue
+            row=rows[d]
+            if any(x.get('kind') in ('dividends','capitalGains') for x in row['events']):summary.setdefault('cashMonths',[]).append(d)
+            if row.get('pricePct') is not None and abs(row['pricePct']-asx[d][t])<=.01:summary.setdefault('priceOnly',[]).append(d)
+            nxt=ym(key(d)+1)
+            if nxt in diffs and abs(diffs[nxt])>.01 and diffs[nxt]*g<0:
+                two=compound([points[d],points[nxt]])-compound([asx[d][t],asx[nxt][t]])
+                if abs(two)<=.01:summary.setdefault('offsets',{})[d]=round(two,6)
         summary['other']=[]
         def compare(end,n,v,basis,url):
             dates=[ym(i) for i in range(key(end)-n+1,key(end)+1)]
@@ -77,7 +97,7 @@ def get_au(t):
             summary['other'].append(dict(end=end,months=n,gap=round(value-v,6),basis=basis,url=url))
         for n,field in [(1,'return1mPct'),(12,'return1yPct')]:
             v=directory[t].get(field)
-            if v:compare(universe['asOf'],n,v,'Cboe report',universe['source'])
+            if v is not None and v!=0:compare(universe['asOf'],n,v,'Cboe report',universe['source'])
         if t in issuer_au:
             values,url=issuer_au[t]
             for n,v in zip([1,3,6,12],values):compare('2026-11',n,v,'Issuer NAV',url)
@@ -108,6 +128,13 @@ print('CHECK A200',str(au.get('A200'))[:410])
 assert sum('end' in row for row in au.values())>300
 assert len(au)==len(funds)==len(directory)
 for symbol in ['A200','VGS','EXUS','G200','SNAS','BBUS']:assert au[symbol].get('asx'),symbol
+reviewed=[(t,d,x) for t,a in au.items() for d,x in a.get('payments',{}).items()]
+print('SUMMARY payments',len(reviewed),sum(x['corrected'] for t,d,x in reviewed),'recalculated')
+for t,d,x in sorted(reviewed):
+    if x['corrected'] or t=='MAET':print('CASH',t,d,x['original'],x['value'],x.get('beforeGap'),x.get('afterGap'))
+for d in ['2025-06','2026-06']:
+    if d in asx and 'MAET' in asx[d]:assert abs(au['MAET']['asx'][d])<=.01,au['MAET'].get('payments')
+assert len(reviewed)>=50
 # Issuer check points are performance facts (NAV total return in USD).
 anchors=[
  ('UPRO','2025-12',12,32.04,'https://www.proshares.com/globalassets/proshares/fact-sheet/prosharesfactsheetupro.pdf'),
@@ -180,5 +207,6 @@ if dest.exists():
     assert len(asx)>=len(old['asxLinks'])*.85
     assert sum('end' in x for x in au.values())>=sum('end' in x for x in old['au'].values())*.90
 from etf_pairs import sweep
+report['paymentDate']=payments['asOf']
 report['pairs']=sweep(histories,us['history'])
 dest.write_text(json.dumps(report,sort_keys=True,separators=(',',':'))+'\n')
