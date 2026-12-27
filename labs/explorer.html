@@ -15,10 +15,24 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 #outcomes{display:grid;grid-template-columns:1fr 1fr;gap:10px}#outcomes>div{padding:15px;background:#edf6f5;border-radius:12px}#outcomes b{display:block;font-size:clamp(20px,4.5vw,29px);letter-spacing:-.04em;overflow-wrap:anywhere}#outcomes span{font-size:14px}#outcomes>div+div{background:#f9f2eb}#output{scroll-margin-top:14px}#output>details>summary{font-size:18px}#statement{font-size:17px}#rules[hidden], [hidden]{display:none!important}
 @media(max-width:580px){main{padding:12px}header>div{padding:18px}#options button{font-size:14px;padding:9px 5px}#outcomes>div{padding:10px}.row{gap:7px}#params table,#params tbody{display:block}#params thead{display:none}#params tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#params td{text-align:left;font-size:13px;padding:0;border:0}#params td:first-child{grid-column:span 2;font-size:16px;font-weight:bold}#params td[data-field]:before{content:attr(data-field)}#params input{font-size:16px;min-width:0}}
 @media print{#controls,#options,button{display:none!important}#output>details[open]{display:block}}#duel table,#future table{table-layout:fixed}#duel th,#future th,#duel td,#future td{white-space:normal;overflow-wrap:anywhere;font-size:clamp(13px,3.5vw,16px);padding:10px 4px}#duel td:nth-child(3),#future td:nth-child(3){background:#edf7f5;color:#00695f;font-weight:650}#duel td:nth-child(2),#future td:nth-child(2){background:#f3f6fa}#splitError{color:#932b13}#duelTitle{margin:12px 0}#factorOutput{overflow:auto}#factorInput{margin-top:10px}code{overflow-wrap:anywhere}#jumpSplit{margin-bottom:10px}#future .notice{background:#edf2f8}
-.bound{border-bottom:1px solid #d4e1e6;padding:10px 0;overflow-wrap:anywhere}.bound>div{display:flex;gap:9px}.bound label{flex:1;min-width:0;font-size:14px}.bound input{font-size:16px;min-width:0}.bound input:disabled{background:#eff3f5;color:#718190}#preset{width:100%;font-size:15px;color:#00695f}#ruleReport:empty{display:none}#bounds{scroll-margin-top:12px}.member{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;align-items:center;gap:6px;margin:9px 0;overflow-wrap:anywhere}.member>*{min-width:0;padding:7px 3px}.member b,.member strong{font-size:14px}.member strong{text-align:right;color:#00695f}#sleeves{background:#f6fbfa}#sleeves summary{font-size:18px}#members:before{content:"Fund   ·   Group   ·   Within group %   ·   Total %";font-size:14px;color:#365267}#mix{accent-color:#00695f}#groupMessage{font-size:14px}#groupResult{padding:12px;background:#edf6f6;border-radius:10px}@media(max-width:500px){#sleeves{padding:10px;margin-inline:-8px}.member{grid-template-columns:1fr 1.6fr 1fr 1fr;gap:4px}.member select{font-size:14px}}
+.bound{border-bottom:1px solid #d4e1e6;padding:10px 0;overflow-wrap:anywhere}.bound>div{display:flex;gap:9px}.bound label{flex:1;min-width:0;font-size:14px}.bound input{font-size:16px;min-width:0}.bound input:disabled{background:#eff3f5;color:#718190}#preset{width:100%;font-size:15px;color:#00695f}#ruleReport:empty{display:none}#bounds{scroll-margin-top:12px}.member{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;align-items:center;gap:6px;margin:9px 0;overflow-wrap:anywhere}.member>*{min-width:0;padding:7px 3px}.member b,.member strong{font-size:14px}.member strong{text-align:right;color:#00695f}#sleeves{background:#f6fbfa}#sleeves summary{font-size:18px}#mix{accent-color:#00695f}#groupMessage{font-size:14px}#groupResult{padding:12px;background:#edf6f6;border-radius:10px}@media(max-width:500px){#sleeves{padding:10px;margin-inline:-8px}.member{grid-template-columns:1fr 1.6fr 1fr 1fr;gap:4px}.member select{font-size:14px}}
+
+section:has(#sleeves[open]) :is(#chips,#intro,#load,#preset,#preset+p,#catalog),#sleeves[open]~#extras{display:none}
+#sleeves .member{grid-template-columns:minmax(44px,1fr) minmax(96px,1.4fr) minmax(68px,1fr) 36px;gap:5px}
+#sleeves .member>*{margin:0;font-size:16px;padding:8px 2px}
+#sleeves .member button{border:none;background:transparent;color:#526878;font-size:20px}
+#sleeves .member b{font-size:14px}
+#sleeves .head>*{font-size:13px;color:#455f71}
+#sleeves input{text-align:center}
+#applyGroups{width:100%}#applyGroups:disabled{opacity:.55}
+#mixLabel{display:flex;justify-content:space-between;font-weight:bold;color:#00695f}
+#mixLabel span{color:#4757a3}#groupMessage{font-weight:600;margin:7px 0}
+#sleeves details{margin:10px 0;padding:10px}#sleeves details summary{font-size:15px}
+#sleeves{scroll-margin-top:95px}#sleeves .bar{display:flex;height:10px;border-radius:8px;overflow:hidden;margin:6px 0}
+@media(max-width:370px){#sleeves .member{grid-template-columns:1fr 90px 65px 28px;gap:3px}}
 </style>
 <header><div><a href="./">← Research laboratories</a>
-<h1>Compare ETFs</h1><p>Compare your original split with the mix that had the highest Sharpe ratio. Then see how both held up on later data.</p></div></header>
+<h1>Compare ETFs</h1><p>See how your portfolio performed and what changed when you adjusted the weights.</p></div></header>
 <main><div id="controls"><section>
 <h2>Which funds would you like to compare?</h2>
 <p id="intro">Try the two funds below or choose your own. Tap × to remove a fund.</p>
@@ -26,17 +40,21 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 <label for="query">Add a fund</label><input id="query" type="search" placeholder="Search by name or code, e.g. VGS" autocomplete="off">
 <div id="hits"></div><p id="catalog"></p>
 <details id="sleeves"><summary>Core–Satellite builder</summary>
-<p>Put your broad holdings in the core and smaller tilts in satellites. The slider divides the whole portfolio. The percentages beneath it divide each group.</p>
-<button id="groupFive">Try five funds with history</button> <button id="groupSix">Plan six including DGPR</button>
-<p class="sub">Both examples use EXUS and G200 as the core. DGPR has too little history for a live comparison. You can still plan its weight.</p>
-<label id="mixLabel" for="mix"></label><input id="mix" type="range" min="0" max="100" value="80">
-<div class="bar"><span id="coreBar" style="background:#00695f"></span><span style="flex:1;background:#4757a3"></span></div>
-<div id="members"></div><button id="match">Split evenly within each group</button>
+<p>Enter each fund’s share of your <b>whole portfolio</b>. For $60 out of every $100, enter 60.</p>
+<div class="member head"><span>ETF</span><span>Role</span><span>Share %</span></div>
+<div id="members"></div>
+<div id="mixLabel"></div>
+<div class="bar"><span id="coreBar" style="background:#00695f"></span><span id="satBar" style="background:#4757a3"></span></div>
 <p id="groupMessage" role="status"></p>
-<label>What can the optimiser change?<select id="scope"><option value="sat">Satellites only · keep my core</option><option value="core">Core only · keep my satellites</option><option value="both">Both groups · keep group totals</option><option value="ratio">Group totals only · keep proportions</option><option value="all">All weights within limits</option><option value="fixed">Keep every weight</option></select></label>
+<p class="sub" id="whatChanges"></p>
+<button id="applyGroups" class="primary">Compare my portfolio</button>
+<details id="moreGroups"><summary>Examples &amp; other ways to compare</summary>
+<button id="groupFive">Reset to 80% core / 20% satellites</button> <button id="groupSix">Plan with DGPR</button>
+<button id="match">Split equally across all funds</button>
+<label>What can change?<select id="scope"><option value="sat">Satellites only · keep my core</option><option value="core">Core only · keep my satellites</option><option value="both">Both groups · keep group totals</option><option value="ratio">Group totals only · keep proportions</option><option value="all">All weights within limits</option><option value="fixed">Keep every weight</option></select></label>
 <label id="maxLabel" hidden>Maximum satellites %<input id="maxSat" type="number" min="0" max="100" value="40"></label>
-<p class="sub">The builder uses your split as the original portfolio. Individual locks and exposure limits still apply to the optimiser. After loading, use “Lock weights &amp; set limits” to add them.</p>
-<button id="applyGroups" class="primary">Compare this structure</button> <button id="normal">Use standard mode</button></details><button id="load" class="primary">Compare funds</button>
+<p class="sub">After comparing, select “Lock weights &amp; set limits” to cap Australian shares or fix individual weights.</p>
+<button id="normal">Compare without groups</button></details></details><button id="load" class="primary">Compare funds</button>
 <button id="preset">Try 60% EXUS + 20% G200 with a 30% Australian cap</button><p class="sub">This five-fund example starts the remaining 20% at 10% DAVA, 5% DGSM and 5% DGVA. The optimiser can change those three weights.</p><p id="status" role="status"></p>
 <details id="extras"><summary>Other examples and your own data</summary>
 <button id="pair">Australian and global shares</button> <button id="five">EXUS, G200, DAVA, DGSM and DGVA</button> <button id="six">Same five plus DGPR</button>
@@ -78,9 +96,9 @@ main,header>div{max-width:860px}header>div{padding-block:24px}header p{margin-bo
 <button id="run" class="primary">Update results</button></details></div></div>
 <p role="alert" id="error"></p>
 <div id="output" hidden>
-<section><small id="periodLabel"></small><h2 id="duelTitle"></h2><p id="duelIntro"></p>
+<section><small id="periodLabel"></small><h2 id="duelTitle"></h2>
 <p id="ruleReport" class="notice"></p><div id="groupResult" hidden><b id="groupSummary"></b><p id="effect"></p><details><summary>Compare core-only and satellite weights</summary><p>Each row holds the mix inside each group constant. Reference rows fall outside your rules. These are monthly rebalanced historical comparisons. Fees are weighted directory estimates where available, already reflected in fund returns. Scroll across for more.</p><div id="groupTable"></div></details></div><button id="editGroups" hidden>Edit core and satellites</button> <button id="changeBounds">Lock weights &amp; set limits</button> <button id="jumpSplit">Edit original split</button>
-<div id="duel"></div><p class="notice" id="verdict"></p><p class="sub" id="past"></p>
+<div id="duel"></div><p class="notice" id="verdict"></p><details><summary>How we compared the portfolios</summary><p id="duelIntro"></p><p class="sub" id="past"></p></details><p class="sub">Historical results use hindsight. Future results may differ.</p>
 <h3>Did it still work on later data?</h3><div id="future"></div>
 <p class="sub">Educational examples only. The highest historical Sharpe ratio depends on the period, cash rate and limits you choose.</p>
 </section>
@@ -366,50 +384,65 @@ let groupNames=[],groupActive=false
 const feeMap=new Map()
 function prepareGroups(names){
  if(groupNames.join('|')===names.join('|'))return
+ const old=new Map(groupNames.map((n,i)=>[n,[$('role'+i).value,$('part'+i).value]]))
+ const keep=$('sleeves').open&&names.some(n=>old.has(n))
  groupActive=false;groupNames=names.slice()
- $('members').innerHTML=names.map((name,i)=>'<div class="member"><b>'+name+'</b><select aria-label="'+name+' group" id="role'+i+'"><option value="1">Core</option><option value="0">Satellite</option></select><input aria-label="'+name+' within group percent" id="part'+i+'" type="number" min="0" max="100" step="any"><strong id="whole'+i+'"></strong></div>').join('')
- names.forEach((name,i)=>$('role'+i).value=+(i<Math.min(2,names.length-1)))
- $('mix').value=80;$('scope').value='sat';$('maxSat').value=40
- evenGroups()
+ $('members').innerHTML=names.map((name,i)=>'<div class="member"><b>'+name+'</b><select aria-label="'+name+' group" id="role'+i+'"><option value="1">Core</option><option value="0">Satellite</option></select><input aria-label="'+name+' portfolio percent" id="part'+i+'" type="number" inputmode="decimal" min="0" max="100" step="any"><button id="drop'+i+'" aria-label="Remove '+name+'">×</button></div>').join('')
+ names.forEach((name,i)=>{
+ const prev=keep&&old.get(name)
+ $('role'+i).value=prev?prev[0]:+(keep?!i:i<Math.min(2,names.length-1))
+ $('part'+i).value=prev?prev[1]:0
+ $('drop'+i).onclick=()=>{selected=groupNames.filter(n=>n!==name);invalidate();list()}
+ })
+ if(!keep){$('scope').value='sat';$('maxSat').value=40;evenGroups()}else renderGroups()
 }
 function roles(){return groupNames.map((_,i)=>+$('role'+i).value)}
 function evenGroups(){
- const flags=roles()
- flags.forEach((f,i)=>$('part'+i).value=Number((100/flags.filter(x=>x===f).length).toFixed(6)))
+ const n=groupNames.length
+ groupNames.forEach((_,i)=>$('part'+i).value=(Math.floor(10000/n)+(i<10000%n?1:0))/100)
  renderGroups()
 }
+const amounts=()=>groupNames.map((_,i)=>$('part'+i).valueAsNumber)
+const tidy=x=>Number(x.toFixed(6))
 function readGroups(){
- const core=roles(),share=+$('mix').value/100,scope=$('scope').value
- const frac=groupNames.map((_,i)=>$('part'+i).valueAsNumber/100)
- for(const f of [1,0]){
- const total=sum(frac.filter((_,i)=>core[i]===f))
- check(Math.abs(total-1)<1e-6&&frac.every(x=>x>=0&&x<=1),'Each group needs at least one fund and must add to 100%.')
- frac.forEach((x,i)=>{if(core[i]===f)frac[i]/=total})
- }
+ const core=roles(),scope=$('scope').value,w=amounts()
+ check(w.length>=2,'Add at least two ETFs above.')
+ check(w.every(x=>x>=0&&x<=100),'Enter a percentage from 0 to 100 for each ETF.')
+ const diff=tidy(100-sum(w))
+ check(!diff,(diff>0?'Add ':'Remove ')+Math.abs(diff)+'% to reach 100%.')
+ check(core.includes(1)&&core.includes(0),'Choose at least one Core and one Satellite ETF.')
+ const totals=[0,0],counts=[0,0]
+ w.forEach((x,i)=>{totals[core[i]]+=x;counts[core[i]]++})
+ const share=totals[1]/sum(w)
+ const frac=w.map((x,i)=>totals[core[i]]?x/totals[core[i]]:1/counts[core[i]])
  const max=['ratio','all'].includes(scope)?$('maxSat').valueAsNumber/100:1-share
  check(max>=0&&max<=1,'Set a satellite maximum from 0% to 100%.')
  return {core,share,scope,frac,max}
 }
 function renderGroups(){
- const share=+$('mix').value,flags=roles()
- $('mixLabel').textContent='Core '+share+'%   ·   Satellites '+(100-share)+'%'
- $('coreBar').style.width=share+'%'
+ const w=amounts().map(x=>Math.max(0,x||0)),flags=roles(),total=sum(w)
+ const a=sum(w.filter((_,i)=>flags[i])),b=total-a
+ $('mixLabel').innerHTML='Core '+tidy(a)+'% <span>Satellites '+tidy(b)+'%</span>'
+ $('coreBar').style.width=a/Math.max(100,total)*100+'%'
+ $('satBar').style.width=b/Math.max(100,total)*100+'%'
  $('maxLabel').hidden=!['ratio','all'].includes($('scope').value)
- flags.forEach((x,i)=>$('whole'+i).textContent=pct((x?share:100-share)*Number($('part'+i).value)/10000))
- try{readGroups();$('groupMessage').textContent='Both groups add to 100%. The last column shows each fund’s share of the whole portfolio.'}
- catch(e){$('groupMessage').textContent=e.message}
+ const msg=$('groupMessage'),go=$('applyGroups')
+ go.disabled=true;msg.style.color='#953916'
+ $('whatChanges').textContent=$('scope').value==='sat'?(flags.filter(x=>!x).length===1?'Your core stays fixed. With one satellite there’s no weight to move. Add another satellite or change the comparison below.':'Your core stays fixed. We’ll test different ways to divide the satellite portion.'):$('scope').selectedOptions[0].textContent
+ try{
+ readGroups()
+ if(groupNames.includes('DGPR')&&!dataset){msg.textContent='Planning only. DGPR needs 12 months of data. Choose the 80/20 example below to compare five funds.';return}
+ msg.textContent='100% allocated';msg.style.color='#00695f';go.disabled=false
+ }catch(e){msg.textContent=e.message}
 }
-function showBuilder(){ $('sleeves').open=true;$('sleeves').scrollIntoView() }
-$('sleeves').oninput=e=>{
- if(groupActive)dirty()
- if(e.target.id.startsWith('role'))evenGroups();else renderGroups()
-}
+function showBuilder(){ $('sleeves').open=true;$('query').scrollIntoView({block:'start'}) }
+$('sleeves').oninput=()=>{if(groupActive)dirty();renderGroups()}
 $('match').onclick=()=>{if(groupActive)dirty();evenGroups()}
 function groupPreset(six){
  $(six?'six':'five').click()
- groupActive=false;$('mix').value=80;$('scope').value='sat'
- groupNames.forEach((_,i)=>$('role'+i).value=+(i<2))
- evenGroups();$('part0').value=75;$('part1').value=25;renderGroups()
+ groupActive=false;$('scope').value='sat'
+ groupNames.forEach((_,i)=>{$('role'+i).value=+(i<2);$('part'+i).value=[60,20,six?5:10,5,5,5][i]})
+ $('moreGroups').open=false;renderGroups()
 }
 $('groupFive').onclick=()=>groupPreset(false)
 $('groupSix').onclick=()=>groupPreset(true)
@@ -459,7 +492,7 @@ $('pair').onclick=()=>{invalidate();selected=['A200','VGS'];$('query').value='';
 $('five').onclick=()=>{invalidate();selected=['EXUS','G200','DAVA','DGSM','DGVA'];$('query').value='';list();$('extras').open=false}
 $('six').onclick=()=>{invalidate();selected=['EXUS','G200','DAVA','DGSM','DGVA','DGPR'];$('query').value='';list();$('extras').open=false}
 list()
-if(location.hash==='#sleeves')showBuilder()
+if(location.hash==='#sleeves'){groupPreset(false);showBuilder()}
 $('catalog').textContent='Loading fund catalogue…'
 fetch('/data/etf-universe.json').then(r=>r.json()).then(j=>{
  for(const f of j.funds)if(/^[A-Z0-9]{2,6}$/.test(f.ticker)){funds.set(f.ticker,String(f.name));feeMap.set(f.ticker,f.fee)}
@@ -471,7 +504,7 @@ function activate(s,label,preset=false,grouped=false){
  const {names,dates}=d
  $('csv').value=s;$('source').textContent=label+' · '+names.join(', ')+' · '+dates.length+' months · '+dates[0]+' to '+dates.at(-1)
  $('rules').hidden=false
- prepareGroups(names);groupActive=grouped;$('editSplit').hidden=groupActive
+ prepareGroups(names);renderGroups();groupActive=grouped;$('editSplit').hidden=groupActive
  initLimits(names)
  $('params').innerHTML=table(['Fund','Extra fee %','Forecast %'],names.map((name,i)=>[name,...[3,4].map(j=>'<input type="number" step="any" aria-label="'+name+(j===3?' fee':' forecast')+'" id="v'+i+'x'+j+'" value="'+(j===3?'0':'')+'">')]))
  $('originalInputs').innerHTML=names.map((name,i)=>'<label>'+name+' (%)<input type="number" step="any" min="0" max="100" id="v'+i+'x0"></label>').join('')
@@ -489,7 +522,7 @@ function activate(s,label,preset=false,grouped=false){
   ;[60,20,10,5,5].forEach((x,i)=>$('v'+i+'x0').value=x)
   total();refreshLimits()
  }
- if(grouped)syncGroups()
+ if(grouped)syncGroups();else $('sleeves').open=false
  $('advanced').open=false;$('extras').open=false
  calculate()
  if(!$('output').hidden)$('output').scrollIntoView()
@@ -710,7 +743,7 @@ function groupReport(rows,c,q,bench){
  $('groupResult').hidden=!g;$('editGroups').hidden=!g;$('jumpSplit').hidden=!!g
  if(!g)return
  const share=dot(q.pick.w,g.core)
- $('groupSummary').textContent='Model split · '+pct(share)+' core and '+pct(1-share)+' satellites. Original · '+pct(g.share)+' core and '+pct(1-g.share)+' satellites.'
+ $('groupSummary').textContent=Math.abs(share-g.share)<1e-8?'Both portfolios · '+tidy(share*100)+'% core and '+tidy(100-share*100)+'% satellites':'Model split · '+pct(share)+' core and '+pct(1-share)+' satellites. Original · '+pct(g.share)+' core and '+pct(1-g.share)+' satellites.'
  const header=['Core / satellite','Rules','Annual growth','Volatility','Sharpe','Sortino','Beta','Worst fall','Fee p.a.']
  const charges=dataset.names.map(t=>feeMap.get(t))
  const values=[...new Set([0,5,10,15,20,25,30,35,40,Math.round(100*(1-g.share))])].sort((a,b)=>a-b).map(s=>{
