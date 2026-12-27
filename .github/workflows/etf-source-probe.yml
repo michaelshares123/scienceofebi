@@ -1,0 +1,16 @@
+name: ETF exceptional return diagnostics
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/etf-source-probe.yml', 'scripts/etf_source_probe.py']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          python3 -m pip install beautifulsoup4==4.13.4 -q
+          python3 -u scripts/etf_source_probe.py
