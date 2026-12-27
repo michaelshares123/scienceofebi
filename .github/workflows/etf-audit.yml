@@ -1,0 +1,25 @@
+name: ETF data audit
+on:
+  workflow_dispatch:
+  push:
+    paths: ['scripts/check_etfs.py', '.github/workflows/etf-audit.yml']
+  schedule:
+    - cron: '23 11 19 * *'
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check source coverage and reconcile returns
+        run: |
+          python3 -m pip install --only-binary=:all: openpyxl==3.1.5 beautifulsoup4==4.13.4 pymupdf==1.26.5 -q
+          python3 -u scripts/check_etfs.py
+          if [ -f data/etf-checks.json ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add data/etf-checks.json
+            git diff --cached --quiet || (git commit -m 'Refresh independent ETF data checks' && git push)
+          fi
