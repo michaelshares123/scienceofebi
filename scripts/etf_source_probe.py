@@ -22,12 +22,25 @@ if __name__=='__main__':
     us=json.loads((root/'us-returns.json').read_text())['history']
     base=json.loads((root/'etf-checks.json').read_text())
     events=json.loads((root/'etf-events.json').read_text())
+    import openpyxl
+    for d in ['2026-10','2025-06']:
+        b=openpyxl.load_workbook(io.BytesIO(fetch(base['asxLinks'][d])),read_only=True,data_only=True)
+        print('SHEETS',d,b.sheetnames)
+        for i,row in enumerate(b['Spotlight ETP List'].values):
+            if i<6 or row[1] in ('A200','G200','MAET'):
+                print('FIELDS',i,[(n,str(v)[:46]) for n,v in enumerate(row) if v is not None][:36])
+            if i>1000:break
     for t in base['nav']:
         gaps=[m for m,x in events['us'][t].items() if abs(x.get('navGap',0))>.01]
         if not gaps:continue
         try:
             series,cash=y(t)
             rows=csv.DictReader(io.StringIO(fetch('https://accounts.profunds.com/etfdata/ByFund/'+t+'-historical_nav.csv').decode('utf-8-sig')))
+            rows=list(rows)
+            targets={'QLD':'2023-09-20','SH':'2022-09-21','TBT':'2019-09-25','UPRO':'2019-11-29'}
+            if t in targets:
+                for r in rows:
+                    if asdate(r['Date'])==targets[t]:print("NAVEX",t,r)
             nav={asdate(row['Date']):float(row['NAV']) for row in rows if row['Ticker']==t}
             for m in gaps:
                 start=max(d for d in nav if d[:7]<m)
@@ -53,6 +66,8 @@ if __name__=='__main__':
         try:
             html=BeautifulSoup(fetch(url),'html.parser')
             print('SITE',url)
+            for tag in html.select('script[type="application/json"]'):
+                if 'distribut' in tag.get_text().lower():print('TABLE',url,len(tag.get_text()))
             for a in html.select('a[href]'):
                 href=a['href']
                 if re.search(r'(\.csv|\.xlsx|distribution-history|historical_nav)',href,re.I):print('RESOURCE',href.split('?')[0][:150])
