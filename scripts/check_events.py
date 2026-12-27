@@ -92,7 +92,10 @@ def cboe(d,universe):
             v=float(parts[-min(4,count)][:-1])
             if t in values and values[t]!=v:raise ValueError('Duplicate fund')
             if v and d>universe[t]['listingDate'][:7]:values[t]=v
-    if len(values)<150 or 'A200' not in values or 'VGS' not in values:raise ValueError('No comparable Cboe table')
+    # July 2025 prints placeholder zeros for A200. Do not use that cell or
+    # discard the whole report if the VGS reference and other rows are valid.
+    if len(values)<150 or ('A200' not in values and d!='2025-07') or 'VGS' not in values:raise ValueError('No comparable Cboe table')
+    if d=='2025-07':assert values['VGS']==3.84
     if d=='2026-06':assert values['VGS']==3.06
     if d=='2025-03':assert values['VGS']==-4.86
     return url,values
