@@ -40,19 +40,22 @@ section:has(#sleeves[open]) :is(#chips,#intro,#load,#preset,#preset+p,#catalog),
 <div id="chips"></div>
 <details id="us"><summary>US ETFs · <span id="usState">Off</span></summary>
 <label><input id="includeUS" type="checkbox" autocomplete="off"> Include US ETFs</label>
-<p class="sub">Optional · 24 ProShares and Direxion funds. Switching off removes US funds and clears the US file. US comparisons need your own monthly returns.</p>
+<p class="sub">24 ProShares and Direxion funds. Returns load automatically in AUD. Switching off clears US selections and uploads.</p>
 <div id="usOptions" hidden>
+<button id="usTry">Compare UPRO, SOXL &amp; TECL</button>
 <p id="usChosen" class="sub"></p><label>Quick add<select id="usPick"></select></label>
 <p class="sub">Or search by code below. US funds end in .US. These funds target a daily move. A 3× fund can gain or lose very different amounts over longer periods. Negative targets move in the opposite direction.</p>
 <div id="usImport" hidden>
+<p class="sub" id="usRange" role="status"></p>
+<details id="usManual"><summary>Optional · use my own returns</summary>
 <label>Your US fund returns<select id="usUnit"><option value="aud">Already in Australian dollars</option><option value="usd">US dollars with currency changes</option></select></label>
 <p class="sub" id="usFx" hidden>In FX, enter the monthly percentage change in the AUD value of US$1. If US$1 went from A$1.50 to A$1.53, enter 2. We compound that change with each US return.</p>
 <p class="sub">Use at least 12 completed months of actual fund returns including distributions. Enter 2 for 2%. We’ll load Australian funds separately unless you include their AUD returns too.</p>
 <button id="usTemplate">Download blank CSV</button>
 <label>Open a CSV on this device<input type="file" id="usFile" accept=".csv,.txt,.tsv"></label>
 <label>Or paste monthly returns <code id="usHeader"></code><textarea id="usData" placeholder="YYYY-MM followed by each return" autocomplete="off"></textarea></label>
-<p class="sub">Your file stays in this browser. All results are in AUD.</p><p id="usError" role="alert"></p></div>
-<p class="sub">Check daily targets at <a href="https://www.proshares.com/resources/fund-fact-sheet-profile">ProShares</a> or <a href="https://www.direxion.com/etfs">Direxion</a>.</p>
+<p class="sub">Close this section to use automatic returns. Your file stays in this browser.</p></details><p id="usError" role="alert"></p></div>
+<p class="sub">US monthly returns come from <a href="https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets">SEC N-PORT</a> via a <a href="https://huggingface.co/datasets/trader298/sec-nport">public archive</a>. We convert fund returns at the last available <a href="https://fred.stlouisfed.org/series/DEXUSAL">Fed USD/AUD rate</a> each month. Filings lag by several months and can differ from exchange prices. Check daily targets at <a href="https://www.proshares.com/resources/fund-fact-sheet-profile">ProShares</a> or <a href="https://www.direxion.com/etfs">Direxion</a>.</p>
 </div></details>
 <label for="query">Add a fund</label><input id="query" type="search" placeholder="Search by name or code, e.g. VGS" autocomplete="off">
 <div id="hits"></div><p id="catalog"></p>
@@ -491,7 +494,55 @@ addUS('Direxion','Small caps',{TNA:3,TZA:-3})
 addUS('Direxion','Financials',{FAS:3,FAZ:-3})
 addUS('Direxion','20+ year US Treasury',{TMF:3,TMV:-3})
 const isUS=t=>usa.has(t)
+function automaticUS(history,tickers){
+ const maps=new Map()
+ for(const t of tickers.filter(isUS)){
+ const series=history[t.slice(0,-3)]
+ check(series,'No filing history available for '+t+'.')
+ const values=new Map()
+ for(const [date,row] of Object.entries(series)){
+ check(/^\d{4}-(0[1-9]|1[0-2])$/.test(date)&&Array.isArray(row)&&Number.isFinite(row[3])&&row[3]>=-100,'Invalid monthly return for '+t+'.')
+ values.set(date,row[3])
+ }
+ check(values.size>=12,t+' needs at least 12 reported months.')
+ maps.set(t,{values})
+ }
+ return maps
+}
+function usPanelHandlers(){
+$('usTry').onclick=()=>{
+ invalidate();selected=['UPRO.US','SOXL.US','TECL.US'];$('query').value=''
+ $('sleeves').open=false;$('usManual').open=false;list();loadHistory(false)
+}
+$('usManual').ontoggle=()=>{
+ if(dataset&&selected.some(isUS)&&$('usData').value.trim()){
+ invalidate();list()
+ }
+}
+}
+let usHistory
+async function getUS(){
+ if(!usHistory)usHistory=fetch('/data/us-returns.json',{cache:'no-cache',signal:AbortSignal.timeout(16000)}).then(async r=>{
+ check(r.ok,'US history temporarily unavailable. Please retry.')
+ const data=await r.json()
+ check(data.history,'US returns are temporarily unavailable.')
+ return data.history
+ }).catch(e=>{usHistory=null;throw e})
+ return usHistory
+}
 function usPanel(){
+ const range=$('usRange')
+ range.textContent=''
+ if(selected.some(isUS)){
+ const key=selected.join(',')
+ range.textContent='Looking up monthly returns…'
+ getUS().then(h=>{
+ if(selected.join(',')!==key)return
+ const maps=automaticUS(h,selected)
+ const latest=[...maps.values()].map(x=>[...x.values.keys()].sort().at(-1)).sort()[0]
+ range.textContent='US returns through '+latest+' · AUD. Compare uses only the months shared by all selected funds.'
+ }).catch(()=>{if(selected.join(',')===key)range.textContent='US data unavailable. Tap Compare to retry.'})
+ }
  const enabled=$('includeUS').checked,chosen=selected.filter(isUS)
  $('usState').textContent=enabled?'On · '+chosen.length+' selected':'Off'
  $('usChosen').textContent=chosen.length?'Selected US funds · '+chosen.map(x=>x.slice(0,-3)).join(', '):'Choose up to six ETFs across both markets.'
@@ -511,6 +562,7 @@ function usPanel(){
  $('usPick').disabled=selected.length>=6
  if(selected.length>=6)$('usPick').options[0].textContent='Six selected. Remove a fund first.'
 }
+usPanelHandlers()
 $('includeUS').checked=false
 $('includeUS').onchange=()=>{
  if(!$('includeUS').checked){
@@ -651,7 +703,7 @@ $('file').onchange=async()=>{
 }
 $('preset').onclick=()=>{$('five').click();loadHistory(true)}
 $('load').onclick=()=>{
- if(dataset&&(origin.startsWith('Yahoo Finance')||origin.startsWith('User data · AUD'))&&dataset.names.join(',')===selected.join(','))$('run').click()
+ if(dataset&&(origin.startsWith('Yahoo Finance')||origin.startsWith('User data · AUD')||origin.startsWith('SEC N-PORT'))&&dataset.names.join(',')===selected.join(','))$('run').click()
  else loadHistory(false)
 }
 async function loadHistory(preset,grouped=false){
@@ -659,14 +711,19 @@ async function loadHistory(preset,grouped=false){
  try{
  check(tickers.length>=2,'Select at least two funds.')
  const mixed=tickers.some(isUS),usd=$('usUnit').value==='usd'
+ const automatic=mixed&&!($('usManual').open&&$('usData').value.trim())
  let imported=new Map()
  if(mixed){
  $('usError').textContent=''
  try{
  check($('includeUS').checked,'Turn on US ETFs first.')
- check($('usData').value.trim(),'Add your monthly returns above to compare these US ETFs.')
- imported=readUS($('usData').value,tickers,usd)
- }catch(e){$('us').open=true;$('usError').textContent=e.message;$('usError').scrollIntoView({block:'center'});return}
+ if(automatic){
+ $('status').textContent='Loading US returns in AUD…'
+ const history=await getUS()
+ if(id!==serial)return
+ imported=automaticUS(history,tickers)
+ }else imported=readUS($('usData').value,tickers,usd)
+ }catch(e){if(id!==serial)return;$('status').textContent='';$('us').open=true;$('usError').textContent=e.message;$('usError').scrollIntoView({block:'center'});return}
  }
  $('status').textContent='Finding the dates shared by '+tickers.join(', ')+'…'
  const response=await Promise.allSettled(tickers.map(async ticker=>{
@@ -693,8 +750,8 @@ async function loadHistory(preset,grouped=false){
   runs.at(-1).dates.push(d);runs.at(-1).last=m
  }
  const dates=runs.filter(r=>r.dates.length>=12).at(-1)?.dates
- check(dates,'These funds need 12 months of returns over the same dates. Try removing the newest fund.')
- activate(['Month,'+tickers.join(','),...dates.map(d=>[d,...series.map(m=>m.get(d))].join(','))].join('\n'),(mixed?'User data · AUD'+(usd?' converted from USD using supplied FX':'')+(imported.size<tickers.length?' + Yahoo Finance for other Australian funds':'')+' · ':'Yahoo Finance · AUD adjusted closes · ')+(common.length===dates.length?'common months only':'most recent continuous sample of at least 12 months · '+(common.length-dates.length)+' observations excluded due to gaps'),preset,grouped)
+ check(dates,automatic?'Fewer than 12 consecutive months overlap. US filings end earlier than current prices. Try older funds or the US-only example.':'These funds need 12 months of returns over the same dates. Try removing the newest fund.')
+ activate(['Month,'+tickers.join(','),...dates.map(d=>[d,...series.map(m=>m.get(d))].join(','))].join('\n'),(automatic?'SEC N-PORT · AUD via Fed H.10'+(imported.size<tickers.length?' + Yahoo Finance Australian funds':'')+' · ':mixed?'User data · AUD'+(usd?' converted from USD using supplied FX':'')+(imported.size<tickers.length?' + Yahoo Finance for other Australian funds':'')+' · ':'Yahoo Finance · AUD adjusted closes · ')+(common.length===dates.length?'common months only':'most recent continuous sample of at least 12 months · '+(common.length-dates.length)+' observations excluded due to gaps'),preset,grouped)
  }catch(e){if(id===serial)$('status').textContent=e.message}
 }
 function initLimits(names){
@@ -840,7 +897,7 @@ function simpleResult(c,q,chosen,rows,start,n){
  const label=date=>new Intl.DateTimeFormat('en-AU',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'-01T00:00:00Z'))
  const a=label(dataset.dates[start]),b=label(dataset.dates[n-1])
  const demo=origin.startsWith('Fictional'),custom=origin.startsWith('User')
- $('periodLabel').textContent=(dataset.names.some(isUS)?'YOUR DATA · AUD · DAILY TARGET FUNDS':demo?'FICTIONAL EXAMPLE':custom?'YOUR DATA':'HISTORICAL DATA')+' · '+a+' to '+b
+ $('periodLabel').textContent=(origin.startsWith('SEC N-PORT')?'HISTORICAL · AUD · US DATA FROM SEC FILINGS':dataset.names.some(isUS)?'YOUR DATA · AUD · DAILY TARGET FUNDS':demo?'FICTIONAL EXAMPLE':custom?'YOUR DATA':'HISTORICAL DATA')+' · '+a+' to '+b
  $('title').textContent=({equal:'What if you split the money evenly?',min:'Which mix had the smallest swings?',sh:'Which mix earned the most above cash per unit of risk?'})[c.goal]||$('goal').selectedOptions[0].text
  if(c.mode!=='history')$('title').textContent='Modelled mix · '+$('goal').selectedOptions[0].text
  for(const [id,goal] of [['even','equal'],['steady','min'],['reward','sh']]){
