@@ -1,457 +1,2524 @@
 {
-  "asOf": "2026-12-28",
-  "basis": "Australian exchange ex-date, AUD per unit",
-  "funds": {
-    "A200": {
-      "2026-10-01": {
-        "cash": 1.673342,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2026-07-01": {
-        "cash": 0.98102,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2026-04-01": {
-        "cash": 1.195966,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2026-01-02": {
-        "cash": 1.153635,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2025-10-01": {
-        "cash": 1.51838,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2025-07-01": {
-        "cash": 1.075765,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2025-04-01": {
-        "cash": 0.883714,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2025-01-02": {
-        "cash": 1.381097,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2024-10-01": {
-        "cash": 1.257712,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2024-07-01": {
-        "cash": 0.897203,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2024-04-02": {
-        "cash": 1.086962,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      },
-      "2024-01-02": {
-        "cash": 1.053115,
-        "url": "https://www.betashares.com.au/fund/australia-200-etf/"
-      }
-    },
-    "G200": {
-      "2026-07-01": {
-        "cash": 0.122105,
-        "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
-      },
-      "2026-01-02": {
-        "cash": 0.4148,
-        "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
-      },
-      "2025-07-01": {
-        "cash": 0.186866,
-        "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
-      },
-      "2025-01-02": {
-        "cash": 0.43269,
-        "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
-      },
-      "2024-07-01": {
-        "cash": 0.157015,
-        "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
-      }
-    },
-    "EXUS": {
-      "2026-07-01": {
-        "cash": 0.372423,
-        "url": "https://www.betashares.com.au/fund/global-shares-ex-us-etf/"
-      },
-      "2026-01-02": {
-        "cash": 0.035467,
-        "url": "https://www.betashares.com.au/fund/global-shares-ex-us-etf/"
-      }
-    },
-    "NDQ": {
-      "2026-07-01": {
-        "cash": 0.901224,
-        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
-      },
-      "2025-07-01": {
-        "cash": 0.49022,
-        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
-      },
-      "2025-01-02": {
-        "cash": 0.028393,
-        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
-      },
-      "2024-07-01": {
-        "cash": 0.916846,
-        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
-      },
-      "2024-01-02": {
-        "cash": 0.029459,
-        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
-      },
-      "2025-10-01": {
-        "cash": 0,
-        "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/",
-        "dropIf": 0.4145
-      }
-    },
-    "ASAO": {
-      "2026-07-01": {
-        "cash": 0.198414,
-        "url": "https://announcements.asx.com.au/asxpdf/20260702/pdf/0718gsc088rjnx.pdf"
-      },
-      "2026-06-30": {
-        "cash": 0,
-        "url": "https://announcements.asx.com.au/asxpdf/20260702/pdf/0718gsc088rjnx.pdf",
-        "dropIf": 0.198414,
-        "exDate": "2026-07-01"
-      }
-    },
-    "MAET": {
-      "2024-07-01": {
-        "cash": 0.13474682,
-        "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06531991jkk9w0.pdf"
-      },
-      "2024-06-30": {
-        "cash": 0,
-        "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06531991jkk9w0.pdf",
-        "dropIf": 0.13474682,
-        "exDate": "2024-07-01"
-      },
-      "2025-07-01": {
-        "cash": 1.30684623,
-        "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kk5cmw2l07.pdf"
-      },
-      "2025-06-30": {
-        "cash": 0,
-        "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kk5cmw2l07.pdf",
-        "dropIf": 1.30684623,
-        "exDate": "2025-07-01"
-      },
-      "2026-07-01": {
-        "cash": 1.15600563,
-        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nd00nvbqtt.pdf"
-      },
-      "2026-06-30": {
-        "cash": 0,
-        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nd00nvbqtt.pdf",
-        "dropIf": 1.15600563,
-        "exDate": "2026-07-01"
-      }
-    },
-    "MCCL": {
-      "2025-07-01": {
-        "cash": 3.12980098,
-        "url": "https://www.gsfm.com.au/wp-content/uploads/2025/07/MCCL-Distribution-Notice-June-25.pdf"
-      },
-      "2025-06-30": {
-        "cash": 0,
-        "url": "https://www.gsfm.com.au/wp-content/uploads/2025/07/MCCL-Distribution-Notice-June-25.pdf",
-        "dropIf": 3.12980098,
-        "exDate": "2025-07-01"
-      },
-      "2026-07-01": {
-        "cash": 2.98916141,
-        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nj6rjslgln.pdf"
-      },
-      "2026-06-30": {
-        "cash": 0,
-        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nj6rjslgln.pdf",
-        "dropIf": 2.98916141,
-        "exDate": "2026-07-01"
-      }
-    },
-    "MCGG": {
-      "2025-07-01": {
-        "cash": 2.5326735,
-        "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kp971gqq9f.pdf"
-      },
-      "2025-06-30": {
-        "cash": 0,
-        "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kp971gqq9f.pdf",
-        "dropIf": 2.5326735,
-        "exDate": "2025-07-01"
-      },
-      "2026-07-01": {
-        "cash": 1.53207037,
-        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nndy969rj8.pdf"
-      },
-      "2026-06-30": {
-        "cash": 0,
-        "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nndy969rj8.pdf",
-        "dropIf": 1.53207037,
-        "exDate": "2026-07-01"
-      }
-    },
-    "VAS": {
-      "2026-07-01": {
-        "cash": 0.488299,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VAP": {
-      "2026-07-01": {
-        "cash": 1.470202,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VAF": {
-      "2026-07-01": {
-        "cash": 0.53365,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VGB": {
-      "2026-07-01": {
-        "cash": 0.570106,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VHY": {
-      "2026-07-01": {
-        "cash": 0.406508,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VLC": {
-      "2026-07-01": {
-        "cash": 0.266593,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VGE": {
-      "2026-07-01": {
-        "cash": 0.000235,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VGS": {
-      "2026-07-01": {
-        "cash": 0.815432,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VIF": {
-      "2026-07-01": {
-        "cash": 1.578041,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VCF": {
-      "2026-07-01": {
-        "cash": 1.469827,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VAE": {
-      "2026-07-01": {
-        "cash": 0.528959,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VEQ": {
-      "2026-07-01": {
-        "cash": 0.974878,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VACF": {
-      "2026-07-01": {
-        "cash": 0.609156,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VBND": {
-      "2026-07-01": {
-        "cash": 1.578951,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VDCO": {
-      "2026-07-01": {
-        "cash": 1.375599,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VDBA": {
-      "2026-07-01": {
-        "cash": 1.482512,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VDGR": {
-      "2026-07-01": {
-        "cash": 1.335087,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VDHG": {
-      "2026-07-01": {
-        "cash": 1.215619,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VESG": {
-      "2026-07-01": {
-        "cash": 0.644034,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VEFI": {
-      "2026-07-01": {
-        "cash": 0.314421,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VBLD": {
-      "2026-07-01": {
-        "cash": 0.475403,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VISM": {
-      "2026-07-01": {
-        "cash": 3.226337,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VETH": {
-      "2026-07-01": {
-        "cash": 0.343828,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VDAL": {
-      "2026-07-01": {
-        "cash": 0.580594,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VDIF": {
-      "2026-07-01": {
-        "cash": 1.300509,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VSO": {
-      "2026-07-01": {
-        "cash": 2.196947,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VGAD": {
-      "2026-07-01": {
-        "cash": 2.935078,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "V500": {
-      "2026-07-01": {
-        "cash": 0.114515,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "V5AH": {
-      "2026-07-01": {
-        "cash": 0.220378,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VIHY": {
-      "2026-07-01": {
-        "cash": 0.494872,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VTEK": {
-      "2026-07-01": {
-        "cash": 0.167177,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VTKH": {
-      "2026-07-01": {
-        "cash": 0.621638,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VMIN": {
-      "2026-07-01": {
-        "cash": 3.774155,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "VVLU": {
-      "2026-07-01": {
-        "cash": 6.199341,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
-      }
-    },
-    "GOOD": {
-      "2025-02-03": {
-        "cash": 0.183819,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-02909043-2A1576155"
-      },
-      "2025-09-01": {
-        "cash": 0.089353,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-02988181-2A1618716"
-      },
-      "2025-12-01": {
-        "cash": 0.266434,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03031766-2A1640228"
-      },
-      "2026-10-01": {
-        "cash": 0.023607,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03143719-2A1701428"
-      },
-      "2026-11-02": {
-        "cash": 0.092471,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03157421-2A1708034"
-      }
-    },
-    "JHPI": {
-      "2026-06-29": {
-        "cash": 4.899541,
-        "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/au/en/supplemental/fund-announcement/adhoc-distribution-notice-jpmorgan-etf-asx-20260630.pdf",
-        "supplement": true
-      }
-    },
-    "JPHQ": {
-      "2026-06-29": {
-        "cash": 5.704021,
-        "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/au/en/supplemental/fund-announcement/adhoc-distribution-notice-jpmorgan-etf-asx-20260630.pdf",
-        "supplement": true
-      }
-    },
-    "JHGA": {
-      "2026-06-29": {
-        "cash": 3.780491,
-        "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/au/en/supplemental/fund-announcement/adhoc-distribution-notice-jpmorgan-etf-asx-20260630.pdf",
-        "supplement": true
-      }
-    },
-    "QGFH": {
-      "2026-07-01": {
-        "cash": 0.09088938,
-        "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106746-2A1681640",
-        "onlyIfPresent": true
-      }
-    }
+ "asOf": "2026-12-28",
+ "basis": "Australian exchange ex-date, AUD per unit",
+ "funds": {
+  "A200": {
+   "2026-10-01": {
+    "cash": 1.673342,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.98102,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2026-04-01": {
+    "cash": 1.195966,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2026-01-02": {
+    "cash": 1.153635,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2025-10-01": {
+    "cash": 1.51838,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2025-07-01": {
+    "cash": 1.075765,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2025-04-01": {
+    "cash": 0.883714,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2025-01-02": {
+    "cash": 1.381097,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2024-10-01": {
+    "cash": 1.257712,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2024-07-01": {
+    "cash": 0.897203,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2024-04-02": {
+    "cash": 1.086962,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   },
+   "2024-01-02": {
+    "cash": 1.053115,
+    "url": "https://www.betashares.com.au/fund/australia-200-etf/"
+   }
+  },
+  "G200": {
+   "2026-07-01": {
+    "cash": 0.122105,
+    "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.4148,
+    "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.186866,
+    "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
+   },
+   "2025-01-02": {
+    "cash": 0.43269,
+    "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
+   },
+   "2024-07-01": {
+    "cash": 0.157015,
+    "url": "https://www.betashares.com.au/fund/australia-200-geared-etf/"
+   }
+  },
+  "EXUS": {
+   "2026-07-01": {
+    "cash": 0.372423,
+    "url": "https://www.betashares.com.au/fund/global-shares-ex-us-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.035467,
+    "url": "https://www.betashares.com.au/fund/global-shares-ex-us-etf/"
+   }
+  },
+  "NDQ": {
+   "2026-07-01": {
+    "cash": 0.901224,
+    "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.49022,
+    "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
+   },
+   "2025-01-02": {
+    "cash": 0.028393,
+    "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
+   },
+   "2024-07-01": {
+    "cash": 0.916846,
+    "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
+   },
+   "2024-01-02": {
+    "cash": 0.029459,
+    "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/"
+   },
+   "2025-10-01": {
+    "cash": 0,
+    "url": "https://www.betashares.com.au/fund/nasdaq-100-etf/",
+    "dropIf": 0.4145,
+    "onlyIfPresent": true
+   }
+  },
+  "ASAO": {
+   "2026-07-01": {
+    "cash": 0.198414,
+    "url": "https://announcements.asx.com.au/asxpdf/20260702/pdf/0718gsc088rjnx.pdf"
+   },
+   "2026-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20260702/pdf/0718gsc088rjnx.pdf",
+    "dropIf": 0.198414,
+    "exDate": "2026-07-01",
+    "onlyIfPresent": true
+   }
+  },
+  "MAET": {
+   "2024-07-01": {
+    "cash": 0.13474682,
+    "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06531991jkk9w0.pdf"
+   },
+   "2024-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06531991jkk9w0.pdf",
+    "dropIf": 0.13474682,
+    "exDate": "2024-07-01",
+    "onlyIfPresent": true
+   },
+   "2025-07-01": {
+    "cash": 1.30684623,
+    "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kk5cmw2l07.pdf"
+   },
+   "2025-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kk5cmw2l07.pdf",
+    "dropIf": 1.30684623,
+    "exDate": "2025-07-01",
+    "onlyIfPresent": true
+   },
+   "2026-07-01": {
+    "cash": 1.15600563,
+    "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nd00nvbqtt.pdf"
+   },
+   "2026-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nd00nvbqtt.pdf",
+    "dropIf": 1.15600563,
+    "exDate": "2026-07-01",
+    "onlyIfPresent": true
+   }
+  },
+  "MCCL": {
+   "2025-07-01": {
+    "cash": 3.12980098,
+    "url": "https://www.gsfm.com.au/wp-content/uploads/2025/07/MCCL-Distribution-Notice-June-25.pdf"
+   },
+   "2025-06-30": {
+    "cash": 0,
+    "url": "https://www.gsfm.com.au/wp-content/uploads/2025/07/MCCL-Distribution-Notice-June-25.pdf",
+    "dropIf": 3.12980098,
+    "exDate": "2025-07-01",
+    "onlyIfPresent": true
+   },
+   "2026-07-01": {
+    "cash": 2.98916141,
+    "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nj6rjslgln.pdf"
+   },
+   "2026-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nj6rjslgln.pdf",
+    "dropIf": 2.98916141,
+    "exDate": "2026-07-01",
+    "onlyIfPresent": true
+   }
+  },
+  "MCGG": {
+   "2025-07-01": {
+    "cash": 2.5326735,
+    "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kp971gqq9f.pdf"
+   },
+   "2025-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20250701/pdf/06l9kp971gqq9f.pdf",
+    "dropIf": 2.5326735,
+    "exDate": "2025-07-01",
+    "onlyIfPresent": true
+   },
+   "2026-07-01": {
+    "cash": 1.53207037,
+    "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nndy969rj8.pdf"
+   },
+   "2026-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20260701/pdf/0716nndy969rj8.pdf",
+    "dropIf": 1.53207037,
+    "exDate": "2026-07-01",
+    "onlyIfPresent": true
+   }
+  },
+  "VAS": {
+   "2026-07-01": {
+    "cash": 0.488299,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VAP": {
+   "2026-07-01": {
+    "cash": 1.470202,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VAF": {
+   "2026-07-01": {
+    "cash": 0.53365,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VGB": {
+   "2026-07-01": {
+    "cash": 0.570106,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VHY": {
+   "2026-07-01": {
+    "cash": 0.406508,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VLC": {
+   "2026-07-01": {
+    "cash": 0.266593,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VGE": {
+   "2026-07-01": {
+    "cash": 0.000235,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VGS": {
+   "2026-07-01": {
+    "cash": 0.815432,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VIF": {
+   "2026-07-01": {
+    "cash": 1.578041,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VCF": {
+   "2026-07-01": {
+    "cash": 1.469827,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VAE": {
+   "2026-07-01": {
+    "cash": 0.528959,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VEQ": {
+   "2026-07-01": {
+    "cash": 0.974878,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VACF": {
+   "2026-07-01": {
+    "cash": 0.609156,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VBND": {
+   "2026-07-01": {
+    "cash": 1.578951,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VDCO": {
+   "2026-07-01": {
+    "cash": 1.375599,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VDBA": {
+   "2026-07-01": {
+    "cash": 1.482512,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VDGR": {
+   "2026-07-01": {
+    "cash": 1.335087,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VDHG": {
+   "2026-07-01": {
+    "cash": 1.215619,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VESG": {
+   "2026-07-01": {
+    "cash": 0.644034,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VEFI": {
+   "2026-07-01": {
+    "cash": 0.314421,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VBLD": {
+   "2026-07-01": {
+    "cash": 0.475403,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VISM": {
+   "2026-07-01": {
+    "cash": 3.226337,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VETH": {
+   "2026-07-01": {
+    "cash": 0.343828,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VDAL": {
+   "2026-07-01": {
+    "cash": 0.580594,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VDIF": {
+   "2026-07-01": {
+    "cash": 1.300509,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VSO": {
+   "2026-07-01": {
+    "cash": 2.196947,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VGAD": {
+   "2026-07-01": {
+    "cash": 2.935078,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "V500": {
+   "2026-07-01": {
+    "cash": 0.114515,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "V5AH": {
+   "2026-07-01": {
+    "cash": 0.220378,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VIHY": {
+   "2026-07-01": {
+    "cash": 0.494872,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VTEK": {
+   "2026-07-01": {
+    "cash": 0.167177,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VTKH": {
+   "2026-07-01": {
+    "cash": 0.621638,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VMIN": {
+   "2026-07-01": {
+    "cash": 3.774155,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "VVLU": {
+   "2026-07-01": {
+    "cash": 6.199341,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   }
+  },
+  "GOOD": {
+   "2025-02-03": {
+    "cash": 0.183819,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-02909043-2A1576155"
+   },
+   "2025-09-01": {
+    "cash": 0.089353,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-02988181-2A1618716"
+   },
+   "2025-12-01": {
+    "cash": 0.266434,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03031766-2A1640228"
+   },
+   "2026-10-01": {
+    "cash": 0.023607,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03143719-2A1701428"
+   },
+   "2026-11-02": {
+    "cash": 0.092471,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03157421-2A1708034"
+   }
+  },
+  "JHPI": {
+   "2026-06-29": {
+    "cash": 4.899541,
+    "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/au/en/supplemental/fund-announcement/adhoc-distribution-notice-jpmorgan-etf-asx-20260630.pdf",
+    "supplement": true
+   }
+  },
+  "JPHQ": {
+   "2026-06-29": {
+    "cash": 5.704021,
+    "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/au/en/supplemental/fund-announcement/adhoc-distribution-notice-jpmorgan-etf-asx-20260630.pdf",
+    "supplement": true
+   }
+  },
+  "JHGA": {
+   "2026-06-29": {
+    "cash": 3.780491,
+    "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/au/en/supplemental/fund-announcement/adhoc-distribution-notice-jpmorgan-etf-asx-20260630.pdf",
+    "supplement": true
+   }
+  },
+  "QGFH": {
+   "2026-07-01": {
+    "cash": 0.09088938,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106746-2A1681640",
+    "onlyIfPresent": true
+   }
+  },
+  "A300": {
+   "2026-07-02": {
+    "cash": 0.56127451,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "ACDC": {
+   "2026-07-02": {
+    "cash": 16.33686152,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "AINF": {
+   "2026-07-02": {
+    "cash": 0.61642748,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "ATOM": {
+   "2026-07-02": {
+    "cash": 1.7184408,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "AYLD": {
+   "2026-07-02": {
+    "cash": 0.23802247,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "BANK": {
+   "2026-07-02": {
+    "cash": 0.17138062,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "BCOM": {
+   "2026-07-02": {
+    "cash": 0.72060438,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "BUGG": {
+   "2026-07-02": {
+    "cash": 0.41600404,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "CURE": {
+   "2026-07-02": {
+    "cash": 0,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html",
+    "verifyZero": true
+   }
+  },
+  "DRGN": {
+   "2026-07-02": {
+    "cash": 0.71177915,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "DTEC": {
+   "2026-07-02": {
+    "cash": 0.4713355,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "ESTX": {
+   "2026-07-02": {
+    "cash": 7.46617753,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "FANG": {
+   "2026-07-02": {
+    "cash": 2.35848005,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "FHNG": {
+   "2026-07-02": {
+    "cash": 1.25123245,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "GARP": {
+   "2026-07-02": {
+    "cash": 0.70764698,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "GHRP": {
+   "2026-07-02": {
+    "cash": 2.6953505,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "GMTL": {
+   "2026-07-02": {
+    "cash": 1.12436831,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "GRPA": {
+   "2026-07-02": {
+    "cash": 0.4904525,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "GXAI": {
+   "2026-07-02": {
+    "cash": 0.80455567,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "HGEN": {
+   "2026-07-02": {
+    "cash": 0.07769149,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "HMND": {
+   "2026-07-02": {
+    "cash": 0.095451,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "J100": {
+   "2026-07-02": {
+    "cash": 1.1386265,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "LNAS": {
+   "2026-07-02": {
+    "cash": 4.89179819,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   },
+   "2026-07-03": {
+    "cash": 0,
+    "url": "https://www.globalxetfs.com.au/funds/lnas/",
+    "dropIf": 2.068072,
+    "onlyIfPresent": true
+   }
+  },
+  "MOON": {
+   "2026-07-02": {
+    "cash": 0,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html",
+    "verifyZero": true
+   }
+  },
+  "NDIA": {
+   "2026-07-02": {
+    "cash": 1.27746489,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   },
+   "2026-07-03": {
+    "cash": 0,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html",
+    "dropIf": 1.242021,
+    "onlyIfPresent": true
+   }
+  },
+  "OZXX": {
+   "2026-07-02": {
+    "cash": 0.30222156,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "PAVE": {
+   "2026-07-02": {
+    "cash": 0.40226372,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "QYLD": {
+   "2026-07-02": {
+    "cash": 0.37479688,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "ROBO": {
+   "2026-07-02": {
+    "cash": 9.57682515,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "RSSL": {
+   "2026-07-02": {
+    "cash": 0.02360541,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "SEMI": {
+   "2026-07-02": {
+    "cash": 2.85351202,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "SLVM": {
+   "2026-07-02": {
+    "cash": 0.07501992,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "SNAS": {
+   "2026-07-02": {
+    "cash": 0,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html",
+    "verifyZero": true
+   }
+  },
+  "TECH": {
+   "2026-07-02": {
+    "cash": 3.82785407,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "U100": {
+   "2026-07-02": {
+    "cash": 1.90949123,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "USHY": {
+   "2026-07-02": {
+    "cash": 0.70965773,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "USIG": {
+   "2026-07-02": {
+    "cash": 0.33266338,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "USTB": {
+   "2026-07-02": {
+    "cash": 0.39588536,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "UYLD": {
+   "2026-07-02": {
+    "cash": 0.30383866,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "WIRE": {
+   "2026-07-02": {
+    "cash": 0.66487753,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "ZYAU": {
+   "2026-07-02": {
+    "cash": 0.12159934,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "ZYUS": {
+   "2026-07-02": {
+    "cash": 0.22677953,
+    "url": "https://www.listcorp.com/asx/lnas/global-x-ultra-long-nasdaq-100-complex-etf/news/final-distribution-announcement-june-2026-3372244.html"
+   }
+  },
+  "FUTR": {
+   "2025-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20250702/pdf/06lcbntptl42gw.pdf",
+    "dropIf": 1.759472,
+    "exDate": "2025-07-01",
+    "onlyIfPresent": true
+   },
+   "2025-07-01": {
+    "cash": 1.759472,
+    "url": "https://announcements.asx.com.au/asxpdf/20250702/pdf/06lcbntptl42gw.pdf"
+   },
+   "2026-06-30": {
+    "cash": 0,
+    "url": "https://www.listcorp.com/asx/futr/janus-henderson-global-sustainable-equity-active-etf/news/futr-june-2026-distribution-final-3372549.html",
+    "dropIf": 4.670827,
+    "exDate": "2026-07-01",
+    "onlyIfPresent": true
+   },
+   "2026-07-01": {
+    "cash": 4.670827,
+    "url": "https://www.listcorp.com/asx/futr/janus-henderson-global-sustainable-equity-active-etf/news/futr-june-2026-distribution-final-3372549.html"
+   }
+  },
+  "HYGG": {
+   "2026-06-30": {
+    "cash": 0,
+    "url": "https://www.listcorp.com/asx/hygg/hyperion-global-growth-companies-fund-managed-fund/news/final-distribution-details-3372978.html",
+    "dropIf": 0.7055212939,
+    "exDate": "2026-07-01",
+    "onlyIfPresent": true
+   },
+   "2026-07-01": {
+    "cash": 0.7055212939,
+    "url": "https://www.listcorp.com/asx/hygg/hyperion-global-growth-companies-fund-managed-fund/news/final-distribution-details-3372978.html",
+    "timetable": "https://www.listcorp.com/asx/hygg/hyperion-global-growth-companies-fund-managed-fund/news/quarterly-distribution-estimate-and-timetable-3369980.html"
+   }
+  },
+  "LHGG": {
+   "2025-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20250703/pdf/06lfk4qc5sjg32.pdf",
+    "dropIf": 0.271335,
+    "exDate": "2025-07-01",
+    "onlyIfPresent": true
+   },
+   "2025-07-01": {
+    "cash": 0.271335,
+    "url": "https://announcements.asx.com.au/asxpdf/20250703/pdf/06lfk4qc5sjg32.pdf"
+   }
+  },
+  "LPGD": {
+   "2025-06-30": {
+    "cash": 0,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-02963860-2A1606388",
+    "dropIf": 0.3333,
+    "exDate": "2025-07-01",
+    "onlyIfPresent": true
+   },
+   "2025-07-01": {
+    "cash": 0.3333,
+    "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-02963860-2A1606388"
+   }
+  },
+  "EAFZ": {
+   "2025-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20250707/pdf/06ljm4l152t8jp.pdf",
+    "dropIf": 0.85745027,
+    "exDate": "2025-07-01",
+    "onlyIfPresent": true
+   },
+   "2025-07-01": {
+    "cash": 0.85745027,
+    "url": "https://announcements.asx.com.au/asxpdf/20250707/pdf/06ljm4l152t8jp.pdf"
+   }
+  },
+  "MQWS": {
+   "2026-06-30": {
+    "cash": 0,
+    "url": "https://www.listcorp.com/asx/mqws/macquarie-walter-scott-global-equity-active-etf-managed-fund/news/final-distribution-and-drp-issue-price-3372888.html",
+    "dropIf": 1.025132,
+    "exDate": "2026-07-01",
+    "onlyIfPresent": true
+   },
+   "2026-07-01": {
+    "cash": 1.025132,
+    "url": "https://www.listcorp.com/asx/mqws/macquarie-walter-scott-global-equity-active-etf-managed-fund/news/final-distribution-and-drp-issue-price-3372888.html"
+   }
+  },
+  "ISLM": {
+   "2025-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20250704/pdf/06lhd28f7krhx3.pdf",
+    "dropIf": 0.102575,
+    "exDate": "2025-07-01",
+    "onlyIfPresent": true
+   },
+   "2025-07-01": {
+    "cash": 0.102575,
+    "url": "https://announcements.asx.com.au/asxpdf/20250704/pdf/06lhd28f7krhx3.pdf"
+   }
+  },
+  "SKUK": {
+   "2025-06-30": {
+    "cash": 0,
+    "url": "https://announcements.asx.com.au/asxpdf/20250704/pdf/06lgr4t1yr3f5j.pdf",
+    "dropIf": 0.065837,
+    "exDate": "2025-07-01",
+    "onlyIfPresent": true
+   },
+   "2025-07-01": {
+    "cash": 0.065837,
+    "url": "https://announcements.asx.com.au/asxpdf/20250704/pdf/06lgr4t1yr3f5j.pdf"
+   }
+  },
+  "MICH": {
+   "2026-06-30": {
+    "cash": 0,
+    "url": "https://wcsecure.weblink.com.au/pdf/V1A/03103789.pdf",
+    "dropIf": 0.35,
+    "exDate": "2026-07-01",
+    "onlyIfPresent": true
+   },
+   "2026-07-01": {
+    "cash": 0.35,
+    "url": "https://wcsecure.weblink.com.au/pdf/V1A/03103789.pdf"
+   }
+  },
+  "DAOR": {
+   "2026-06-30": {
+    "cash": 0,
+    "url": "https://www.marketindex.com.au/asx/baor/announcements/final-distribution-2A1682270",
+    "dropIf": 0.08827183,
+    "exDate": "2026-07-01",
+    "onlyIfPresent": true
+   },
+   "2026-07-01": {
+    "cash": 0.08827183,
+    "url": "https://www.marketindex.com.au/asx/baor/announcements/final-distribution-2A1682270"
+   }
+  },
+  "AASF": {
+   "2026-07-01": {
+    "cash": 0.18,
+    "url": "https://wcsecure.weblink.com.au/pdf/V1A/03103789.pdf"
+   }
+  },
+  "OPPT": {
+   "2026-07-01": {
+    "cash": 0.015,
+    "url": "https://wcsecure.weblink.com.au/pdf/V1A/03103789.pdf"
+   }
+  },
+  "V1AC": {
+   "2026-07-01": {
+    "cash": 0.05,
+    "url": "https://wcsecure.weblink.com.au/pdf/V1A/03103789.pdf"
+   }
+  },
+  "28BB": {
+   "2025-07-01": {
+    "cash": 0.084354,
+    "url": "https://www.betashares.com.au/fund/2028-fixed-term-bond-etf/"
+   },
+   "2025-08-01": {
+    "cash": 0.084354,
+    "url": "https://www.betashares.com.au/fund/2028-fixed-term-bond-etf/"
+   },
+   "2025-11-03": {
+    "cash": 0.084354,
+    "url": "https://www.betashares.com.au/fund/2028-fixed-term-bond-etf/"
+   },
+   "2025-12-01": {
+    "cash": 0.084354,
+    "url": "https://www.betashares.com.au/fund/2028-fixed-term-bond-etf/"
+   },
+   "2026-05-01": {
+    "cash": 0.084354,
+    "url": "https://www.betashares.com.au/fund/2028-fixed-term-bond-etf/"
+   },
+   "2026-06-01": {
+    "cash": 0.084354,
+    "url": "https://www.betashares.com.au/fund/2028-fixed-term-bond-etf/"
+   },
+   "2026-08-03": {
+    "cash": 0.084354,
+    "url": "https://www.betashares.com.au/fund/2028-fixed-term-bond-etf/"
+   },
+   "2026-09-01": {
+    "cash": 0.084354,
+    "url": "https://www.betashares.com.au/fund/2028-fixed-term-bond-etf/"
+   }
+  },
+  "29BB": {
+   "2025-06-02": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2025-08-01": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2025-10-01": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2025-11-03": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2025-12-01": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2026-02-02": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2026-03-02": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2026-05-01": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2026-06-01": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2026-08-03": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   },
+   "2026-11-02": {
+    "cash": 0.085699,
+    "url": "https://www.betashares.com.au/fund/2029-fixed-term-bond-etf/"
+   }
+  },
+  "30BB": {
+   "2025-06-02": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2025-09-01": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2025-10-01": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2026-02-02": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2026-03-02": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2026-05-01": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2026-06-01": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2026-08-03": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2026-09-01": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   },
+   "2026-11-02": {
+    "cash": 0.090429,
+    "url": "https://www.betashares.com.au/fund/2030-fixed-term-bond-etf/"
+   }
+  },
+  "AAA": {
+   "2025-10-01": {
+    "cash": 0.16244,
+    "url": "https://www.betashares.com.au/fund/high-interest-cash-etf/"
+   },
+   "2025-11-03": {
+    "cash": 0.157426,
+    "url": "https://www.betashares.com.au/fund/high-interest-cash-etf/"
+   }
+  },
+  "AEBD": {
+   "2024-12-02": {
+    "cash": 0.129,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2025-01-02": {
+    "cash": 0.165,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2025-02-03": {
+    "cash": 0.16125,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2025-03-03": {
+    "cash": 0.145625,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2025-08-01": {
+    "cash": 0.163654,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2025-09-01": {
+    "cash": 0.157315,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2025-10-01": {
+    "cash": 0.168839,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2025-11-03": {
+    "cash": 0.165345,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2026-03-02": {
+    "cash": 0.152898,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.180463,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.195285,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2026-08-03": {
+    "cash": 0.207715,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.205997,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   },
+   "2026-11-02": {
+    "cash": 0.214962,
+    "url": "https://www.betashares.com.au/fund/ethical-australian-composite-bond-etf/"
+   }
+  },
+  "AGVT": {
+   "2025-04-01": {
+    "cash": 0.130188,
+    "url": "https://www.betashares.com.au/fund/australian-government-bond-etf/"
+   },
+   "2025-05-01": {
+    "cash": 0.128054,
+    "url": "https://www.betashares.com.au/fund/australian-government-bond-etf/"
+   },
+   "2026-09-01": {
+    "cash": 0.169354,
+    "url": "https://www.betashares.com.au/fund/australian-government-bond-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.167252,
+    "url": "https://www.betashares.com.au/fund/australian-government-bond-etf/"
+   }
+  },
+  "AQLT": {
+   "2025-01-02": {
+    "cash": 0.371119,
+    "url": "https://www.betashares.com.au/fund/australian-quality-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.7867,
+    "url": "https://www.betashares.com.au/fund/australian-quality-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.468392,
+    "url": "https://www.betashares.com.au/fund/australian-quality-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.971508,
+    "url": "https://www.betashares.com.au/fund/australian-quality-etf/"
+   }
+  },
+  "ARMR": {
+   "2025-07-01": {
+    "cash": 0.535466,
+    "url": "https://www.betashares.com.au/fund/global-defence-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.467445,
+    "url": "https://www.betashares.com.au/fund/global-defence-etf/"
+   }
+  },
+  "ASIA": {
+   "2026-01-02": {
+    "cash": 0.066928,
+    "url": "https://www.betashares.com.au/fund/asia-technology-tigers-etf/"
+   }
+  },
+  "ATEC": {
+   "2025-01-02": {
+    "cash": 0.049772,
+    "url": "https://www.betashares.com.au/fund/sp-asx-australian-technology-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.621332,
+    "url": "https://www.betashares.com.au/fund/sp-asx-australian-technology-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.060523,
+    "url": "https://www.betashares.com.au/fund/sp-asx-australian-technology-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.352069,
+    "url": "https://www.betashares.com.au/fund/sp-asx-australian-technology-etf/"
+   }
+  },
+  "AUDS": {
+   "2026-07-01": {
+    "cash": 0.549865,
+    "url": "https://www.betashares.com.au/fund/strong-australian-dollar-fund/"
+   }
+  },
+  "AUST": {
+   "2025-01-02": {
+    "cash": 0.312385,
+    "url": "https://www.betashares.com.au/fund/managed-risk-australian-share-fund/"
+   },
+   "2025-07-01": {
+    "cash": 0.211959,
+    "url": "https://www.betashares.com.au/fund/managed-risk-australian-share-fund/"
+   },
+   "2026-01-02": {
+    "cash": 0.294335,
+    "url": "https://www.betashares.com.au/fund/managed-risk-australian-share-fund/"
+   },
+   "2026-07-01": {
+    "cash": 0.245382,
+    "url": "https://www.betashares.com.au/fund/managed-risk-australian-share-fund/"
+   }
+  },
+  "BBFD": {
+   "2026-07-01": {
+    "cash": 0.22052,
+    "url": "https://www.betashares.com.au/fund/geared-short-us-treasury-bond-fund/"
+   }
+  },
+  "BGBL": {
+   "2026-07-01": {
+    "cash": 0.607346,
+    "url": "https://www.betashares.com.au/fund/global-shares-etf/"
+   }
+  },
+  "BHYB": {
+   "2024-10-01": {
+    "cash": 0.043421,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2024-11-01": {
+    "cash": 0.043454,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2024-12-02": {
+    "cash": 0.040868,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2025-01-02": {
+    "cash": 0.04457,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2025-02-03": {
+    "cash": 0.043526,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2025-03-03": {
+    "cash": 0.039134,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2025-04-01": {
+    "cash": 0.042517,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2025-05-01": {
+    "cash": 0.040058,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2025-06-02": {
+    "cash": 0.040058,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.041789,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2025-10-01": {
+    "cash": 0.040987,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2025-11-03": {
+    "cash": 0.03898,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2025-12-01": {
+    "cash": 0.035529,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.041755,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2026-02-02": {
+    "cash": 0.038971,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2026-03-02": {
+    "cash": 0.036139,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.042536,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2026-05-01": {
+    "cash": 0.042053,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2026-06-01": {
+    "cash": 0.040158,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.043676,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2026-09-01": {
+    "cash": 0.041777,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.039817,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   },
+   "2026-11-02": {
+    "cash": 0.041349,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-hybrids-index-etf/"
+   }
+  },
+  "BNDS": {
+   "2024-10-01": {
+    "cash": 0.076171,
+    "url": "https://www.betashares.com.au/fund/australian-bond-fund/"
+   },
+   "2025-07-01": {
+    "cash": 0.081474,
+    "url": "https://www.betashares.com.au/fund/australian-bond-fund/"
+   },
+   "2025-08-01": {
+    "cash": 0.081156,
+    "url": "https://www.betashares.com.au/fund/australian-bond-fund/"
+   },
+   "2025-09-01": {
+    "cash": 0.076269,
+    "url": "https://www.betashares.com.au/fund/australian-bond-fund/"
+   },
+   "2025-10-01": {
+    "cash": 0.083874,
+    "url": "https://www.betashares.com.au/fund/australian-bond-fund/"
+   }
+  },
+  "BNKS": {
+   "2026-07-01": {
+    "cash": 0.652592,
+    "url": "https://www.betashares.com.au/fund/global-banks-etf-currency-hedged/"
+   }
+  },
+  "BSUB": {
+   "2024-10-01": {
+    "cash": 0.115943,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-subordinated-debt-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.109713,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-subordinated-debt-etf/"
+   },
+   "2026-05-01": {
+    "cash": 0.103129,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-subordinated-debt-etf/"
+   },
+   "2026-09-01": {
+    "cash": 0.117489,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-subordinated-debt-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.116058,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-subordinated-debt-etf/"
+   },
+   "2026-11-02": {
+    "cash": 0.121802,
+    "url": "https://www.betashares.com.au/fund/australian-major-bank-subordinated-debt-etf/"
+   }
+  },
+  "CFLO": {
+   "2025-01-02": {
+    "cash": 0.038614,
+    "url": "https://www.betashares.com.au/fund/global-cash-flow-kings-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.426372,
+    "url": "https://www.betashares.com.au/fund/global-cash-flow-kings-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.056403,
+    "url": "https://www.betashares.com.au/fund/global-cash-flow-kings-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.565178,
+    "url": "https://www.betashares.com.au/fund/global-cash-flow-kings-etf/"
+   }
+  },
+  "CRED": {
+   "2024-10-01": {
+    "cash": 0.092083,
+    "url": "https://www.betashares.com.au/fund/australian-investment-grade-corporate-bond-etf/"
+   },
+   "2026-11-02": {
+    "cash": 0.115157,
+    "url": "https://www.betashares.com.au/fund/australian-investment-grade-corporate-bond-etf/"
+   }
+  },
+  "DBBF": {
+   "2025-01-02": {
+    "cash": 0.171802,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-balanced-etf/"
+   },
+   "2025-04-01": {
+    "cash": 0.1016,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-balanced-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.219586,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-balanced-etf/"
+   },
+   "2025-10-01": {
+    "cash": 0.126642,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-balanced-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.220686,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-balanced-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.131869,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-balanced-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.327402,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-balanced-etf/"
+   }
+  },
+  "DGGF": {
+   "2025-01-02": {
+    "cash": 0.191221,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-growth-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.653097,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-growth-etf/"
+   },
+   "2025-10-01": {
+    "cash": 0.088151,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-growth-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.227253,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-growth-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.091716,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-growth-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.397586,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-growth-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.103292,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-growth-etf/"
+   }
+  },
+  "DHHF": {
+   "2024-10-01": {
+    "cash": 0.137612,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-etf/"
+   },
+   "2025-01-02": {
+    "cash": 0.290175,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-etf/"
+   },
+   "2025-04-01": {
+    "cash": 0.117284,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.27862,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-etf/"
+   },
+   "2025-10-01": {
+    "cash": 0.167391,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.304649,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.142501,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.21268,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.196246,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-etf/"
+   }
+  },
+  "DRIV": {
+   "2025-07-01": {
+    "cash": 0.127432,
+    "url": "https://www.betashares.com.au/fund/electric-vehicles-and-future-mobility-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.087807,
+    "url": "https://www.betashares.com.au/fund/electric-vehicles-and-future-mobility-etf/"
+   }
+  },
+  "DRUG": {
+   "2026-07-01": {
+    "cash": 0.312119,
+    "url": "https://www.betashares.com.au/fund/global-healthcare-etf-currency-hedged/"
+   }
+  },
+  "DZZF": {
+   "2025-01-02": {
+    "cash": 0.167755,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-high-growth-etf/"
+   },
+   "2025-04-01": {
+    "cash": 0.039346,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-high-growth-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.70749,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-high-growth-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.234297,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-high-growth-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.041163,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-high-growth-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.496982,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-high-growth-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.04611,
+    "url": "https://www.betashares.com.au/fund/ethical-diversified-high-growth-etf/"
+   }
+  },
+  "ETHI": {
+   "2026-07-01": {
+    "cash": 0.263413,
+    "url": "https://www.betashares.com.au/fund/global-sustainability-leaders-etf/"
+   }
+  },
+  "EX20": {
+   "2025-01-02": {
+    "cash": 0.255645,
+    "url": "https://www.betashares.com.au/fund/portfolio-diversifier-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.582385,
+    "url": "https://www.betashares.com.au/fund/portfolio-diversifier-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.272697,
+    "url": "https://www.betashares.com.au/fund/portfolio-diversifier-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.353778,
+    "url": "https://www.betashares.com.au/fund/portfolio-diversifier-etf/"
+   }
+  },
+  "F100": {
+   "2025-01-02": {
+    "cash": 0.161668,
+    "url": "https://www.betashares.com.au/fund/ftse-100-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.305742,
+    "url": "https://www.betashares.com.au/fund/ftse-100-etf/"
+   }
+  },
+  "FAIR": {
+   "2025-01-02": {
+    "cash": 0.23097,
+    "url": "https://www.betashares.com.au/fund/australian-sustainability-leaders-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.461763,
+    "url": "https://www.betashares.com.au/fund/australian-sustainability-leaders-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.285626,
+    "url": "https://www.betashares.com.au/fund/australian-sustainability-leaders-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.292719,
+    "url": "https://www.betashares.com.au/fund/australian-sustainability-leaders-etf/"
+   }
+  },
+  "FOOD": {
+   "2025-01-02": {
+    "cash": 0.057421,
+    "url": "https://www.betashares.com.au/fund/global-agriculture-etf/"
+   }
+  },
+  "FUEL": {
+   "2025-01-02": {
+    "cash": 0.118183,
+    "url": "https://www.betashares.com.au/fund/global-energy-companies-etf/"
+   }
+  },
+  "GAME": {
+   "2026-07-01": {
+    "cash": 0.359106,
+    "url": "https://www.betashares.com.au/fund/video-games-and-esports-etf/"
+   }
+  },
+  "GBND": {
+   "2025-04-01": {
+    "cash": 0.15459,
+    "url": "https://www.betashares.com.au/fund/green-bond-etf/"
+   }
+  },
+  "GEAR": {
+   "2025-01-02": {
+    "cash": 0.304085,
+    "url": "https://www.betashares.com.au/fund/geared-australian-equity-fund/"
+   },
+   "2025-07-01": {
+    "cash": 0.189215,
+    "url": "https://www.betashares.com.au/fund/geared-australian-equity-fund/"
+   },
+   "2026-01-02": {
+    "cash": 0.445676,
+    "url": "https://www.betashares.com.au/fund/geared-australian-equity-fund/"
+   },
+   "2026-07-01": {
+    "cash": 0.204839,
+    "url": "https://www.betashares.com.au/fund/geared-australian-equity-fund/"
+   }
+  },
+  "GGAB": {
+   "2025-07-01": {
+    "cash": 0.642229,
+    "url": "https://www.betashares.com.au/fund/geared-long-australian-government-bond-fund/"
+   }
+  },
+  "GGBL": {
+   "2026-07-01": {
+    "cash": 0.087471,
+    "url": "https://www.betashares.com.au/fund/global-shares-geared-etf/"
+   }
+  },
+  "GGOV": {
+   "2025-07-01": {
+    "cash": 0.103928,
+    "url": "https://www.betashares.com.au/fund/us-treasury-bond-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.110789,
+    "url": "https://www.betashares.com.au/fund/us-treasury-bond-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.128242,
+    "url": "https://www.betashares.com.au/fund/us-treasury-bond-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.149508,
+    "url": "https://www.betashares.com.au/fund/us-treasury-bond-etf/"
+   }
+  },
+  "GHHF": {
+   "2025-01-02": {
+    "cash": 0.192336,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-geared-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.50929,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-geared-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.207727,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-geared-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.481163,
+    "url": "https://www.betashares.com.au/fund/diversified-all-growth-geared-etf/"
+   }
+  },
+  "GNDQ": {
+   "2025-07-01": {
+    "cash": 0.31616,
+    "url": "https://www.betashares.com.au/fund/nasdaq-100-geared-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.579803,
+    "url": "https://www.betashares.com.au/fund/nasdaq-100-geared-etf/"
+   }
+  },
+  "H100": {
+   "2025-01-02": {
+    "cash": 0.144125,
+    "url": "https://www.betashares.com.au/fund/ftse-100-currency-hedged-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.357072,
+    "url": "https://www.betashares.com.au/fund/ftse-100-currency-hedged-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.317971,
+    "url": "https://www.betashares.com.au/fund/ftse-100-currency-hedged-etf/"
+   }
+  },
+  "HACK": {
+   "2026-07-01": {
+    "cash": 0.615682,
+    "url": "https://www.betashares.com.au/fund/global-cybersecurity-etf/"
+   }
+  },
+  "HBRD": {
+   "2024-10-01": {
+    "cash": 0.049907,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2024-11-01": {
+    "cash": 0.050039,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2024-12-02": {
+    "cash": 0.046322,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2025-01-02": {
+    "cash": 0.051696,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2025-02-03": {
+    "cash": 0.048686,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2025-03-03": {
+    "cash": 0.043509,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2025-04-01": {
+    "cash": 0.04713,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2025-05-01": {
+    "cash": 0.045538,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2025-06-02": {
+    "cash": 0.045538,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2025-07-01": {
+    "cash": 0.047389,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2025-10-01": {
+    "cash": 0.044862,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2025-11-03": {
+    "cash": 0.043217,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2026-01-02": {
+    "cash": 0.046582,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2026-03-02": {
+    "cash": 0.040064,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2026-04-01": {
+    "cash": 0.047286,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2026-05-01": {
+    "cash": 0.045617,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2026-06-01": {
+    "cash": 0.04483,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2026-07-01": {
+    "cash": 0.050462,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2026-09-01": {
+    "cash": 0.047908,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2026-10-01": {
+    "cash": 0.046277,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   },
+   "2026-11-02": {
+    "cash": 0.050179,
+    "url": "https://www.betashares.com.au/fund/active-australian-hybrids-fund/"
+   }
+  },
+  "HCRD": {
+   "2024-12-02": {
+    "cash": 0.091914,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2025-01-02": {
+    "cash": 0.101476,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2025-03-03": {
+    "cash": 0.094073,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2025-04-01": {
+    "cash": 0.104342,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2025-06-02": {
+    "cash": 0.097268,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2025-08-01": {
+    "cash": 0.105378,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2025-09-01": {
+    "cash": 0.094973,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.112489,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2026-02-02": {
+    "cash": 0.113229,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2026-03-02": {
+    "cash": 0.095714,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.113406,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   },
+   "2026-11-02": {
+    "cash": 0.124297,
+    "url": "https://www.betashares.com.au/fund/interest-rate-hedged-australian-investment-grade-corporate-bond-etf/"
+   }
+  },
+  "HETH": {
+   "2025-07-01": {
+    "cash": 0.390121,
+    "url": "https://www.betashares.com.au/fund/global-sustainability-leaders-etf-currency-hedged/"
+   },
+   "2026-07-01": {
+    "cash": 0.318974,
+    "url": "https://www.betashares.com.au/fund/global-sustainability-leaders-etf-currency-hedged/"
+   }
+  },
+  "HEUR": {
+   "2026-07-01": {
+    "cash": 0.784359,
+    "url": "https://www.betashares.com.au/fund/europe-etf-currency-hedged/"
+   }
+  },
+  "HGBL": {
+   "2025-07-01": {
+    "cash": 1.036576,
+    "url": "https://www.betashares.com.au/fund/global-shares-currency-hedged-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.35535,
+    "url": "https://www.betashares.com.au/fund/global-shares-currency-hedged-etf/"
+   }
+  },
+  "HNDQ": {
+   "2026-07-01": {
+    "cash": 1.201646,
+    "url": "https://www.betashares.com.au/fund/nasdaq-100-etf-currency-hedged/"
+   }
+  },
+  "HQLT": {
+   "2025-01-02": {
+    "cash": 0.075821,
+    "url": "https://www.betashares.com.au/fund/global-quality-leaders-etf-currency-hedged/"
+   },
+   "2026-07-01": {
+    "cash": 1.354352,
+    "url": "https://www.betashares.com.au/fund/global-quality-leaders-etf-currency-hedged/"
+   }
+  },
+  "HQUS": {
+   "2025-01-02": {
+    "cash": 0.184522,
+    "url": "https://www.betashares.com.au/fund/sp-500-equal-weight-currency-hedged-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.800389,
+    "url": "https://www.betashares.com.au/fund/sp-500-equal-weight-currency-hedged-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.275497,
+    "url": "https://www.betashares.com.au/fund/sp-500-equal-weight-currency-hedged-etf/"
+   }
+  },
+  "HVST": {
+   "2024-10-01": {
+    "cash": 0.0665,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2024-11-01": {
+    "cash": 0.0665,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2024-12-02": {
+    "cash": 0.0665,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-01-02": {
+    "cash": 0.0648,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-02-03": {
+    "cash": 0.0648,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-03-03": {
+    "cash": 0.0648,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-04-01": {
+    "cash": 0.0648,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-05-01": {
+    "cash": 0.0648,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-06-02": {
+    "cash": 0.0648,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-07-01": {
+    "cash": 0.0648,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-08-01": {
+    "cash": 0.0652,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-09-01": {
+    "cash": 0.0652,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-10-01": {
+    "cash": 0.0652,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2025-12-01": {
+    "cash": 0.0652,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-01-02": {
+    "cash": 0.060929,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-02-02": {
+    "cash": 0.060929,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-03-02": {
+    "cash": 0.060929,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-04-01": {
+    "cash": 0.060929,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-05-01": {
+    "cash": 0.060929,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-06-01": {
+    "cash": 0.060929,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-07-01": {
+    "cash": 0.060929,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-08-03": {
+    "cash": 0.060842,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-09-01": {
+    "cash": 0.060842,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-10-01": {
+    "cash": 0.060842,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   },
+   "2026-11-02": {
+    "cash": 0.060842,
+    "url": "https://www.betashares.com.au/fund/australian-dividend-harvester-fund/"
+   }
+  },
+  "HYLD": {
+   "2025-10-01": {
+    "cash": 0.119194,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2025-11-03": {
+    "cash": 0.119194,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2025-12-01": {
+    "cash": 0.119194,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.119194,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2026-02-02": {
+    "cash": 0.119194,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.117019,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2026-06-01": {
+    "cash": 0.117019,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.117018,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2026-08-03": {
+    "cash": 0.127209,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2026-09-01": {
+    "cash": 0.127209,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.127209,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   },
+   "2026-11-02": {
+    "cash": 0.127209,
+    "url": "https://www.betashares.com.au/fund/australian-shares-high-yield-etf/"
+   }
+  },
+  "INCM": {
+   "2026-07-01": {
+    "cash": 0.582564,
+    "url": "https://www.betashares.com.au/fund/global-income-leaders-etf/"
+   }
+  },
+  "JNDQ": {
+   "2025-07-01": {
+    "cash": 0.445938,
+    "url": "https://www.betashares.com.au/fund/nasdaq-next-gen-100-etf/"
+   },
+   "2026-07-01": {
+    "cash": 1.076409,
+    "url": "https://www.betashares.com.au/fund/nasdaq-next-gen-100-etf/"
+   }
+  },
+  "MMKT": {
+   "2024-10-01": {
+    "cash": 0.201973,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2024-12-02": {
+    "cash": 0.179977,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2025-01-02": {
+    "cash": 0.212177,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2025-02-03": {
+    "cash": 0.204234,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2025-03-03": {
+    "cash": 0.183609,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2025-06-02": {
+    "cash": 0.188599,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2025-08-01": {
+    "cash": 0.167827,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2025-09-01": {
+    "cash": 0.176543,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2026-01-02": {
+    "cash": 0.167574,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2026-02-02": {
+    "cash": 0.169606,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2026-08-03": {
+    "cash": 0.198562,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   },
+   "2026-09-01": {
+    "cash": 0.207122,
+    "url": "https://www.betashares.com.au/fund/australian-cash-plus-fund/"
+   }
+  },
+  "MNRS": {
+   "2025-01-02": {
+    "cash": 0.024039,
+    "url": "https://www.betashares.com.au/fund/global-gold-miners-etf/"
+   },
+   "2026-07-01": {
+    "cash": 1.127623,
+    "url": "https://www.betashares.com.au/fund/global-gold-miners-etf/"
+   }
+  },
+  "MTUM": {
+   "2025-01-02": {
+    "cash": 0.17713,
+    "url": "https://www.betashares.com.au/fund/australian-momentum-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.156935,
+    "url": "https://www.betashares.com.au/fund/australian-momentum-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.344315,
+    "url": "https://www.betashares.com.au/fund/australian-momentum-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.26375,
+    "url": "https://www.betashares.com.au/fund/australian-momentum-etf/"
+   }
+  },
+  "OOO": {
+   "2026-07-01": {
+    "cash": 0.32807,
+    "url": "https://www.betashares.com.au/fund/oil-etf-betashares/"
+   }
+  },
+  "OZBD": {
+   "2024-12-02": {
+    "cash": 0.13611,
+    "url": "https://www.betashares.com.au/fund/australian-composite-bond-etf/"
+   },
+   "2025-01-02": {
+    "cash": 0.152198,
+    "url": "https://www.betashares.com.au/fund/australian-composite-bond-etf/"
+   },
+   "2025-06-02": {
+    "cash": 0.144025,
+    "url": "https://www.betashares.com.au/fund/australian-composite-bond-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.152527,
+    "url": "https://www.betashares.com.au/fund/australian-composite-bond-etf/"
+   },
+   "2025-10-01": {
+    "cash": 0.15546,
+    "url": "https://www.betashares.com.au/fund/australian-composite-bond-etf/"
+   },
+   "2025-11-03": {
+    "cash": 0.152117,
+    "url": "https://www.betashares.com.au/fund/australian-composite-bond-etf/"
+   },
+   "2026-06-01": {
+    "cash": 0.161491,
+    "url": "https://www.betashares.com.au/fund/australian-composite-bond-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.179948,
+    "url": "https://www.betashares.com.au/fund/australian-composite-bond-etf/"
+   }
+  },
+  "QAU": {
+   "2025-07-01": {
+    "cash": 0.448342,
+    "url": "https://www.betashares.com.au/fund/gold-etf-currency-hedged/"
+   },
+   "2026-07-01": {
+    "cash": 1.660736,
+    "url": "https://www.betashares.com.au/fund/gold-etf-currency-hedged/"
+   }
+  },
+  "QFN": {
+   "2025-01-02": {
+    "cash": 0.286515,
+    "url": "https://www.betashares.com.au/fund/financials-sector-etf-betashares/"
+   },
+   "2025-07-01": {
+    "cash": 0.211765,
+    "url": "https://www.betashares.com.au/fund/financials-sector-etf-betashares/"
+   },
+   "2026-01-02": {
+    "cash": 0.275285,
+    "url": "https://www.betashares.com.au/fund/financials-sector-etf-betashares/"
+   },
+   "2026-07-01": {
+    "cash": 0.106833,
+    "url": "https://www.betashares.com.au/fund/financials-sector-etf-betashares/"
+   }
+  },
+  "QLTY": {
+   "2026-01-02": {
+    "cash": 0.087633,
+    "url": "https://www.betashares.com.au/fund/global-quality-leaders-etf/"
+   },
+   "2026-07-01": {
+    "cash": 1.028757,
+    "url": "https://www.betashares.com.au/fund/global-quality-leaders-etf/"
+   }
+  },
+  "QMAX": {
+   "2024-10-01": {
+    "cash": 0.453047,
+    "url": "https://www.betashares.com.au/fund/nasdaq-yield-maximiser-fund/"
+   },
+   "2025-04-01": {
+    "cash": 0.495536,
+    "url": "https://www.betashares.com.au/fund/nasdaq-yield-maximiser-fund/"
+   },
+   "2025-10-01": {
+    "cash": 0.414475,
+    "url": "https://www.betashares.com.au/fund/nasdaq-yield-maximiser-fund/"
+   },
+   "2026-04-01": {
+    "cash": 0.166971,
+    "url": "https://www.betashares.com.au/fund/nasdaq-yield-maximiser-fund/"
+   },
+   "2026-05-01": {
+    "cash": 0.196914,
+    "url": "https://www.betashares.com.au/fund/nasdaq-yield-maximiser-fund/"
+   },
+   "2026-06-01": {
+    "cash": 0.173993,
+    "url": "https://www.betashares.com.au/fund/nasdaq-yield-maximiser-fund/"
+   },
+   "2026-10-01": {
+    "cash": 0.166351,
+    "url": "https://www.betashares.com.au/fund/nasdaq-yield-maximiser-fund/"
+   }
+  },
+  "QNDQ": {
+   "2025-07-01": {
+    "cash": 0.252138,
+    "url": "https://www.betashares.com.au/fund/nasdaq-100-equal-weight-etf/"
+   }
+  },
+  "QOZ": {
+   "2025-01-02": {
+    "cash": 0.332098,
+    "url": "https://www.betashares.com.au/fund/australia-200-fundamental-value-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.380672,
+    "url": "https://www.betashares.com.au/fund/australia-200-fundamental-value-etf/"
+   },
+   "2026-01-02": {
+    "cash": 0.310237,
+    "url": "https://www.betashares.com.au/fund/australia-200-fundamental-value-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.428582,
+    "url": "https://www.betashares.com.au/fund/australia-200-fundamental-value-etf/"
+   }
+  },
+  "QPON": {
+   "2025-12-01": {
+    "cash": 0.079323,
+    "url": "https://www.betashares.com.au/fund/australian-bank-senior-floating-rate-bond-etf/"
+   }
+  },
+  "QRE": {
+   "2025-01-02": {
+    "cash": 0.115402,
+    "url": "https://www.betashares.com.au/fund/resources-sector-etf-betashares/"
+   },
+   "2025-07-01": {
+    "cash": 0.101811,
+    "url": "https://www.betashares.com.au/fund/resources-sector-etf-betashares/"
+   },
+   "2026-01-02": {
+    "cash": 0.106539,
+    "url": "https://www.betashares.com.au/fund/resources-sector-etf-betashares/"
+   },
+   "2026-07-01": {
+    "cash": 0.11954,
+    "url": "https://www.betashares.com.au/fund/resources-sector-etf-betashares/"
+   }
+  },
+  "QUS": {
+   "2026-07-01": {
+    "cash": 1.110814,
+    "url": "https://www.betashares.com.au/fund/sp-500-equal-weight-etf/"
+   }
+  },
+  "RBTZ": {
+   "2025-07-01": {
+    "cash": 0.287814,
+    "url": "https://www.betashares.com.au/fund/global-robotics-and-artificial-intelligence-etf/"
+   }
+  },
+  "ROYL": {
+   "2025-01-02": {
+    "cash": 0.056399,
+    "url": "https://www.betashares.com.au/fund/global-royalties-etf/"
+   },
+   "2025-02-03": {
+    "cash": 0.056399,
+    "url": "https://www.betashares.com.au/fund/global-royalties-etf/"
+   },
+   "2025-03-03": {
+    "cash": 0.056399,
+    "url": "https://www.betashares.com.au/fund/global-royalties-etf/"
+   },
+   "2025-05-01": {
+    "cash": 0.056399,
+    "url": "https://www.betashares.com.au/fund/global-royalties-etf/"
+   },
+   "2025-06-02": {
+    "cash": 0.056399,
+    "url": "https://www.betashares.com.au/fund/global-royalties-etf/"
+   },
+   "2026-02-02": {
+    "cash": 0.06139,
+    "url": "https://www.betashares.com.au/fund/global-royalties-etf/"
+   },
+   "2026-03-02": {
+    "cash": 0.06139,
+    "url": "https://www.betashares.com.au/fund/global-royalties-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.06139,
+    "url": "https://www.betashares.com.au/fund/global-royalties-etf/"
+   },
+   "2026-05-01": {
+    "cash": 0.06139,
+    "url": "https://www.betashares.com.au/fund/global-royalties-etf/"
+   },
+   "2026-08-03": {
+    "cash": 0.064623,
+    "url": "https://www.betashares.com.au/fund/global-royalties-etf/"
+   }
+  },
+  "SMLL": {
+   "2025-01-02": {
+    "cash": 0.052237,
+    "url": "https://www.betashares.com.au/fund/australian-small-companies-select-fund-managed-fund/"
+   },
+   "2025-07-01": {
+    "cash": 0.053827,
+    "url": "https://www.betashares.com.au/fund/australian-small-companies-select-fund-managed-fund/"
+   },
+   "2026-01-02": {
+    "cash": 0.052592,
+    "url": "https://www.betashares.com.au/fund/australian-small-companies-select-fund-managed-fund/"
+   },
+   "2026-07-01": {
+    "cash": 0.078569,
+    "url": "https://www.betashares.com.au/fund/australian-small-companies-select-fund-managed-fund/"
+   }
+  },
+  "TOLL": {
+   "2026-07-01": {
+    "cash": 0.295762,
+    "url": "https://www.betashares.com.au/fund/global-infrastructure-shares-etf/"
+   }
+  },
+  "UMAX": {
+   "2025-04-01": {
+    "cash": 0.349171,
+    "url": "https://www.betashares.com.au/fund/yield-maximiser-fund/"
+   },
+   "2026-08-03": {
+    "cash": 0.103994,
+    "url": "https://www.betashares.com.au/fund/yield-maximiser-fund/"
+   },
+   "2026-09-01": {
+    "cash": 0.112869,
+    "url": "https://www.betashares.com.au/fund/yield-maximiser-fund/"
+   },
+   "2026-10-01": {
+    "cash": 0.104837,
+    "url": "https://www.betashares.com.au/fund/yield-maximiser-fund/"
+   }
+  },
+  "URNM": {
+   "2025-07-01": {
+    "cash": 0.197322,
+    "url": "https://www.betashares.com.au/fund/global-uranium-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.217147,
+    "url": "https://www.betashares.com.au/fund/global-uranium-etf/"
+   }
+  },
+  "US10": {
+   "2024-10-01": {
+    "cash": 0.296556,
+    "url": "https://www.betashares.com.au/fund/us-treasury-bond-7-10-year-etf/"
+   },
+   "2025-07-01": {
+    "cash": 0.532689,
+    "url": "https://www.betashares.com.au/fund/us-treasury-bond-7-10-year-etf/"
+   },
+   "2026-07-01": {
+    "cash": 1.059827,
+    "url": "https://www.betashares.com.au/fund/us-treasury-bond-7-10-year-etf/"
+   },
+   "2026-10-01": {
+    "cash": 0.535501,
+    "url": "https://www.betashares.com.au/fund/us-treasury-bond-7-10-year-etf/"
+   }
+  },
+  "USD": {
+   "2025-07-01": {
+    "cash": 0.377182,
+    "url": "https://www.betashares.com.au/fund/us-dollar-etf-betashares/"
+   }
+  },
+  "UTIP": {
+   "2024-10-01": {
+    "cash": 0.127272,
+    "url": "https://www.betashares.com.au/fund/inflation-protected-us-treasury-bond-etf/"
+   },
+   "2025-10-01": {
+    "cash": 0.189355,
+    "url": "https://www.betashares.com.au/fund/inflation-protected-us-treasury-bond-etf/"
+   }
+  },
+  "WBND": {
+   "2025-10-01": {
+    "cash": 0.29625,
+    "url": "https://www.betashares.com.au/fund/global-aggregate-bond-currency-hedged-etf/"
+   },
+   "2026-04-01": {
+    "cash": 0.451031,
+    "url": "https://www.betashares.com.au/fund/global-aggregate-bond-currency-hedged-etf/"
+   }
+  },
+  "XMET": {
+   "2025-01-02": {
+    "cash": 0.022516,
+    "url": "https://www.betashares.com.au/fund/critical-minerals-etf/"
+   },
+   "2026-07-01": {
+    "cash": 0.543692,
+    "url": "https://www.betashares.com.au/fund/critical-minerals-etf/"
+   }
+  },
+  "YANK": {
+   "2025-07-01": {
+    "cash": 0.475409,
+    "url": "https://www.betashares.com.au/fund/strong-us-dollar-fund/"
+   }
+  },
+  "YMAX": {
+   "2024-10-01": {
+    "cash": 0.154416,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2025-01-02": {
+    "cash": 0.180863,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2025-04-01": {
+    "cash": 0.121752,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2025-10-01": {
+    "cash": 0.171482,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2026-01-02": {
+    "cash": 0.13247,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2026-02-02": {
+    "cash": 0.035221,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2026-03-02": {
+    "cash": 0.0507,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2026-04-01": {
+    "cash": 0.043779,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2026-05-01": {
+    "cash": 0.047623,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2026-06-01": {
+    "cash": 0.040251,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2026-07-01": {
+    "cash": 0.035108,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2026-08-03": {
+    "cash": 0.050236,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2026-09-01": {
+    "cash": 0.056704,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   },
+   "2026-11-02": {
+    "cash": 0.048259,
+    "url": "https://www.betashares.com.au/fund/equity-yield-maximiser-fund/"
+   }
   }
+ },
+ "revision": 2
 }
