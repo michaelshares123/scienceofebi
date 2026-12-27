@@ -11,17 +11,20 @@
 <p>Comparisons are provisional. A calculation can pass every arithmetic check while using inaccurate inputs. No fund here has a fully verified history.</p>
 <div id="counts"></div><div id="summary" role="status">Loading source checks…</div>
 <details><summary>What does a gap mean?</summary><p>If the data feed reports 2.10% and another source reports 2.00%, the gap is +0.10 percentage points. We flag Australian exchange differences greater than 0.01 percentage points. This is a review threshold, not a guarantee for smaller differences.</p>
-<p>Distributions, tax assumptions, different closing times, rounding, fund values and traded prices can all produce differences. Exchange reports can share data suppliers. Comparing them cannot establish full independence. The explorer withholds automatic comparisons if a second reference is unavailable, for unresolved split treatment, for an Australian exchange or distribution rebuild gap over 5 percentage points, or a US NAV rebuild gap over 0.10 percentage points. These conservative cutoffs are site settings. Smaller differences can still matter.</p></details></section>
+<p>Distributions, tax assumptions, different closing times, rounding, fund values and traded prices can all produce differences. Exchange reports can share data suppliers. Comparing them cannot establish full independence. The explorer withholds automatic comparisons if a second reference is unavailable, for unresolved payment conflicts or split treatment, for an Australian exchange or distribution rebuild gap over 5 percentage points, or a US NAV rebuild gap over 0.10 percentage points. These conservative cutoffs are site settings. Smaller differences can still matter.</p></details></section>
 <section><small>FUND LOOKUP</small><h2>Check an ETF</h2>
 <label for="ticker">Exchange code</label><form id="find"><input id="ticker" maxlength="12" autocomplete="off" value="A200" list="codes"><datalist id="codes"></datalist><button>Check fund</button></form>
 <div id="quick"></div><div id="result" aria-live="polite"></div>
 <details><summary>Browse the full fund list</summary><p>Review flags count Australian ASX gaps above the threshold. US checks use separate measures.</p><div id="all"></div></details>
 </section>
+<section id="sources"><small>DATA CHECKS</small><h2>How much does the source matter?</h2>
+<div id="impact"></div><div id="reconcile"></div><div id="usReview"></div></section>
 <section><small>CALCULATION AUDIT</small><h2>Can we reproduce the results?</h2>
 <div id="pairs"></div><div id="math" role="status">Checking the latest test record…</div>
 <p><a href="/data/etf-maths.json">Calculation record (JSON)</a> · <a href="https://github.com/michaelshares123/scienceofebi/blob/main/tests/check_calculations.py">Independent Python checks</a> · <a href="https://github.com/michaelshares123/scienceofebi/actions/workflows/etf-calculations.yml">Test runs</a></p></section>
 <section><small>METHODS AND EVIDENCE</small><h2>Where the figures come from</h2>
 <details><summary>Australian ETFs and corporate actions</summary>
+<p>For selected payments we match the ex-date and dollars per unit to a dated issuer notice. We reinvest that amount once at the closing market price on the ex-date. A repeated payment is removed only when the date and amount match the record. The original market return stays in the audit. The reinvestment price in a fund plan can differ. We do not add personal tax credits. Unresolved payment conflicts stop the comparison. A correction over 1 percentage point also needs a matching source snapshot and an ASX gap no larger than 0.01 points. <a href="/data/etf-payments.json">View payment sources</a>.</p>
 <p>Yahoo Finance adjusted closing prices approximate market total returns in AUD. The service rebuilds returns from closing prices and reported distributions reinvested on the ex-date. Both come from the same vendor. A missing event can affect both. We also compare monthly returns against <a href="https://www.asx.com.au/issuers/investment-products/asx-investment-products-monthly-report">ASX reports</a>, selected Cboe measures and dated issuer figures. Placeholder zeros are excluded from Cboe comparisons.</p>
 <p>Returns before the first full month following listing are excluded. Month-end closes more than four calendar days early and unresolved extreme price jumps are withheld. This does not prove that every trading day is present.</p>
 <p>We corrected two unit consolidations when the feed still showed the price jump. <a href="https://www.marketindex.com.au/asx/snas/announcements/completion-of-unit-consolidation-for-snas-2A1564930">SNAS consolidated 20 units into one</a> in November 2024 and <a href="https://www.betashares.com.au/files/FinancialStatements/Dec2025/6.pdf">BBUS consolidated 10 into one</a> in December 2025. Already adjusted changes stay unchanged.</p></details>
@@ -39,6 +42,50 @@ const table=(h,r)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+h.map(x
 const gap=(g,margin=.01)=>'<span class="'+(Math.abs(g)>margin?'flag':'')+'">'+(g>0?'+':'')+g.toFixed(5)+'</span>'
 const link=(url,text)=>/^https:\/\/[\w.-]+\/[\w\/.%()-]+$/.test(url)?'<a href="'+url+'">'+text+'</a>':text
 const url=t=>'<a href="#'+t+'">'+t+'</a>'
+const pct=(x,n=4)=>Number.isFinite(x)?x.toFixed(n)+'%':'—'
+const actions={match:'Matched',remove:'Removed',replace:'Amount revised',insert:'Added',conflict:'Withheld',reinvest:'Cash reinvested'}
+function paymentRows(a){
+ const payments=Object.entries(a.payments||{})
+ if(!payments.length)return ''
+ const corrected=payments.filter(([,x])=>x.corrected).length
+ const conflicts=payments.filter(([,x])=>x.findings.some(y=>y.change==='conflict')).length
+ let html='<h3>Issuer payments</h3><p>'+corrected+' of '+payments.length+' reviewed months recalculated. '+conflicts+' with unresolved payment conflicts. Each date links to its evidence. Cash is in AUD per unit and gaps are in percentage points.</p>'
+ html+=table(['Date checked','Decision','Feed cash','Issuer cash on date','Original return','Return used','Old ASX gap','New ASX gap'],payments.reverse().flatMap(([m,x])=>x.findings.map(y=>[link(y.source,y.day)+(y.timetable?' · '+link(y.timetable,'Dates'):''),actions[y.change]+(y.exDate?' · ex '+y.exDate:''),y.actual,y.amount,pct(x.original),y.change==='conflict'?'Withheld':pct(x.value),Number.isFinite(x.beforeGap)?gap(x.beforeGap):'—',Number.isFinite(x.afterGap)?gap(x.afterGap):'—'])))
+ return html
+}
+function investigate(d,extra,matched){
+ const a=Object.entries(d.au).filter(([,x])=>x.end),suspect=[],pay=[],offsets=[]
+ for(const [t,x] of a){
+  for(const [m,v] of Object.entries(x.asx))if(Math.abs(v)>.01)suspect.push([t,m,v,matched?extra.exchanges[t]?.[m]:null])
+  for(const [m,p] of Object.entries(x.payments||{}))pay.push([t,m,p])
+  for(const [m,v] of Object.entries(x.offsets||{}))offsets.push([t,m,v])
+ }
+ const checked=pay.filter(([,m,x])=>x.corrected&&Number.isFinite(x.afterGap))
+ const resolved=checked.filter(([,m,x])=>Math.abs(x.beforeGap)>.01&&Math.abs(x.afterGap)<=.01)
+ const newFlags=checked.filter(([,m,x])=>Math.abs(x.beforeGap)<=.01&&Math.abs(x.afterGap)>.01)
+ const changed=pay.filter(([,m,x])=>x.corrected)
+ const conflicts=pay.filter(([,m,x])=>x.findings.some(y=>y.change==='conflict'))
+ const amount=changed.filter(([,m,x])=>x.findings.some(y=>['remove','replace','insert'].includes(y.change)))
+ let html='<h3>Australian distributions</h3><p>We checked '+pay.length+' fund months against issuer notices. We recalculated '+changed.length+' months across '+new Set(changed.map(x=>x[0])).size+' funds. '+amount.length+' involved a payment date or amount. The rest used the confirmed cash figure and our ex-date reinvestment rule.</p>'
+ html+='<p>Of '+checked.length+' recalculations with an ASX comparison, '+resolved.length+' moved within 0.01 percentage points and '+newFlags.length+' moved outside it. '+conflicts.length+' payment conflicts remain on hold. We keep issuer evidence even when a gap gets larger.</p>'
+ html+='<details><summary>Which returns changed?</summary>'+table(['Fund','Month','Original','Recalculated','Old gap','New gap'],changed.sort((a,b)=>Math.abs(b[2].original-b[2].value)-Math.abs(a[2].original-a[2].value)).map(([t,m,x])=>[url(t),m,pct(x.original),pct(x.value),Number.isFinite(x.beforeGap)?gap(x.beforeGap):'—',Number.isFinite(x.afterGap)?gap(x.afterGap):'—']))+'</details>'
+ const groups=[0,0,0,0]
+ for(const [t,m,v,e] of suspect)groups[!Number.isFinite(e)?3:Math.abs(e)<=.01?0:Math.abs(v-e)<=.010000001?1:2]++
+ const count=k=>a.reduce((n,[,x])=>n+(x[k]?.length||0),0)
+ html+='<details><summary>Why do '+f(suspect.length)+' monthly returns still differ?</summary><p>These rows compare the same fund and month. Agreement here means a difference of at most 0.01 percentage points. A second source can share a supplier or use a different definition of return.</p>'
+ if(matched)html+=table(['Among the returns flagged against ASX','Count'],['ASX and Cboe agree','Only the site and Cboe agree','All three differ','No Cboe check'].map((v,i)=>[v,f(groups[i])]))
+ html+='<p>'+f(count('cashMonths'))+' flagged months contain a reported cash event. '+f(count('priceOnly'))+' match the ASX return if all cash is ignored. '+f(count('closeGaps'))+' show different month-end price moves that match each source’s return within the threshold. In '+f(offsets.length)+' adjacent pairs, opposite gaps cancel to within the threshold over two months. These clues overlap and cannot establish which return is right.</p>'
+ html+=table(['Fund','Month','Gap vs ASX','Gap vs Cboe'],suspect.sort((a,b)=>Math.abs(b[2])-Math.abs(a[2])).slice(0,20).map(([t,m,v,e])=>[url(t),m,gap(v),Number.isFinite(e)?gap(v-e):'—']))+'</details>'
+ if(d.paymentDate)$('reconcile').innerHTML=html
+ const q=d.sensitivity
+ if(q){
+  $('impact').innerHTML='<p>We changed just the return source and repeated the highest Sharpe search. Of '+f(q.defined)+' Australian fund pairs with a clear result, <b>'+f(q.large)+' shifted by 5 percentage points or more</b>. For '+f(q.unstableCorrelation)+' pairs, the correlation moved by at least 0.05.</p><details><summary>Examples and test settings</summary><p>Each row uses the latest uninterrupted period shared by both funds and sources, with at least 12 months. The weight is the share of the first fund. A 1% grid, 3% annual cash rate and no extra costs or limits apply to both. Ties and undefined scores are excluded. We tested flagged histories too, so these examples are for checking the data only.</p>'+table(['Pair','From','To','Site correlation','ASX correlation','Site weight','ASX weight'],q.examples.map(x=>[x.pair.join(' / '),x.start,x.end,x.feed.rho.toFixed(4),x.asx.rho.toFixed(4),x.feed.firstPct+'%',x.asx.firstPct+'%']))+'<p>Of '+f(q.eligible)+' eligible pairs, '+f(q.different)+' changed weight and '+f(q.unchanged)+' kept the same weight among the clear results. These windows can be shorter than the explorer history.</p></details>'
+ }
+ if(extra?.annual&&matched){
+  const ranges=Object.values(extra.us).flatMap(x=>Object.values(x)).filter(x=>x.rounding)
+  $('usReview').innerHTML='<h3>US filing checks</h3><p>'+ranges.filter(x=>x.rounding.fits).length+' of '+ranges.length+' flagged 2019 returns fit within a possible rounding range. This is a possible explanation only.</p><details><summary>Why SH and QLD need further review</summary><p>The filed column compounds the twelve monthly returns for each year. Rebuilding the year from daily fund values and vendor payments gives a different result. The annual check alone cannot confirm a particular payment.</p>'+table(['Fund','Year','Filed months','Published','Rebuilt'],Object.entries(extra.annual).map(([t,x])=>[url(t+'.US'),x.year,pct(x.filed),link(x.url,pct(x.published,2)),pct(x.rebuilt)]))+'</details>'
+ }
+}
 const load=async p=>{const r=await fetch('/data/'+p+'.json',{cache:'no-cache'});if(!r.ok)throw Error();return r.json()}
 Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,extra])=>{
  const au=Object.values(d.au),ok=au.filter(x=>x.end),vals=ok.flatMap(x=>Object.values(x.asx))
@@ -52,6 +99,7 @@ Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,ex
   $('pairs').innerHTML='<h3>Every pair in the available histories</h3><p>On '+d.asOf+', we tested all '+f(pairs.attempted)+' pairs from '+pairs.funds+' available histories. '+f(pairs.eligible)+' had 12 or more consecutive shared months in the latest run. '+f(pairs.missing)+' pairs fell short.</p>'+table(['Eligible pairs','Count'],[['Australia only',f(pairs.au)],['US only',f(pairs.us)],['Australia and US',f(pairs.mixed)]])+'<p>Across '+f(pairs.grids)+' allocations, we reproduced '+f(pairs.correlations)+' defined correlations and '+f(pairs.defined)+' highest Sharpe results. '+f(pairs.short)+' eligible pairs had under 36 months. We included flagged feeds to test the code. The calculator still blocks major discrepancies.</p><details><summary>Scope and precision of the pair test</summary><p>For each eligible pair, JavaScript and independent Python arithmetic checked the same unrounded monthly AUD series. The search used 101 weights from 0% to 100% in 1% steps with an assumed annual 3% cash rate and no additional costs or constraints. The largest correlation difference was '+pairs.maxCorrError.toExponential(2)+' and the largest Sharpe difference was '+pairs.maxSharpeError.toExponential(2)+'. The test excludes portfolios of three or more funds, other settings and missing histories. It does not verify source accuracy.</p><a href="https://github.com/michaelshares123/scienceofebi/blob/main/scripts/etf_pairs.py">Pair test implementation</a></details>'
  }
  const matched=extra?.parent===d.asOf
+ investigate(d,extra,matched)
  if(extra){
   const us=Object.values(extra.us).flatMap(x=>Object.values(x)),nav=us.filter(x=>Number.isFinite(x.navGap)),ex=Object.values(extra.exchanges).flatMap(x=>Object.values(x))
   $('summary').innerHTML+='<p>The additional review on '+extra.asOf+' covered '+f(us.length)+' US market comparisons, including '+f(nav.length)+' NAV rebuilds with reported payments. '+f(nav.filter(r=>Math.abs(r.navGap)>.01).length)+' rebuilt returns differed from the filing by more than 0.01 percentage points. The Australian review compared '+f(ex.length)+' entries across '+Object.keys(extra.links).length+' pairs of Cboe and ASX reports.</p>'
@@ -59,7 +107,7 @@ Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,ex
  }
  const codes=[...Object.keys(d.au),...Object.keys(d.usDates).map(x=>x+'.US')].sort()
  $('codes').innerHTML=codes.map(t=>'<option value="'+t+'"></option>').join('')
- $('quick').innerHTML=['A200','VGS','EXUS','G200','DGPR','UPRO.US','SOXL.US','TECL.US'].map(url).join('')
+ $('quick').innerHTML=['A200','VGS','EXUS','G200','DGPR','MAET','FUTR','UPRO.US','SOXL.US','TECL.US','SH.US','QLD.US'].map(url).join('')
  $('all').innerHTML=table(['Code','Latest month','ASX flags'],codes.map(t=>[url(t),d.au[t]?.end||d.usDates[t.split('.')[0]]||'Unavailable',d.au[t]?.asx?Object.values(d.au[t].asx).filter(g=>Math.abs(g)>.01).length:'—']))
  function show(){
   let t=location.hash.slice(1).toUpperCase()||'A200'
@@ -73,9 +121,11 @@ Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,ex
    const gaps=Object.entries(a.asx),flags=gaps.filter(([,v])=>Math.abs(v)>.01)
    html+='<p>'+a.observations+' market return months since '+a.start+'. '+flags.length+' of '+gaps.length+' ASX comparisons exceeded 0.01 percentage points. '+a.priceWarnings+' months had price or event flags, including '+a.rebuildWarnings+' rebuild differences above the threshold. '+a.omitted+' month-end checks failed.</p>'
    if(!gaps.length)html+='<p class="note">No matching monthly exchange comparison.</p>'
-   if(gaps.length)html+='<details><summary>Monthly exchange gaps</summary><p>All gaps are percentage points. The third column compares the exchanges directly. The final column uses their difference to compare the feed with Cboe. Rounded numbers can differ in the last digit.</p>'+table(['ASX report','Feed − ASX','Cboe − ASX','Feed − Cboe','Cboe report'],gaps.reverse().map(([m,v])=>{
+   html+=paymentRows(a)
+   const clue=m=>[a.closeGaps?.includes(m)?'Closing prices':null,a.cashMonths?.includes(m)?'Cash reported':null,a.priceOnly?.includes(m)?'Price alone agrees':null,a.offsets?.[m]!=null?'Gap offsets next month':null].filter(Boolean).join(' · ')||'—'
+   if(gaps.length)html+='<details><summary>Monthly exchange gaps</summary><p>All gaps are percentage points. The third column compares the exchanges directly. The fourth column uses their difference to compare the feed with Cboe. Rounded numbers can differ in the last digit.</p>'+table(['ASX report','Feed − ASX','Cboe − ASX','Feed − Cboe','Cboe report','Clue'],gaps.reverse().map(([m,v])=>{
     const e=matched?extra.exchanges[t]?.[m]:null
-    return [link(d.asxLinks[m],m),gap(v),Number.isFinite(e)?gap(e):'—',Number.isFinite(e)?gap(v-e):'—',Number.isFinite(e)?link(extra.links[m],m):'—']
+    return [link(d.asxLinks[m],m),gap(v),Number.isFinite(e)?gap(e):'—',Number.isFinite(e)?gap(v-e):'—',Number.isFinite(e)?link(extra.links[m],m):'—',clue(m)]
    }))+'</details>'
   }else html+='<p>SEC fund returns in USD. Last available month in the filing dataset shown above. Currency conversion is tested separately.</p>'
   const refs=a?.other||d.issuer[key]||[]
@@ -84,6 +134,9 @@ Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,ex
   const events=!a&&extra?.usSource?.[key]===d.usSource?.[key]&&extra?.us?.[key]
   if(events){
    const z=Object.entries(events).reverse(),rebuilt=z.filter(([,x])=>Number.isFinite(x.navGap)),anomalies=rebuilt.filter(([,x])=>Math.abs(x.navGap)>.01)
+   const annual=extra.annual?.[key],bounds=anomalies.filter(([,x])=>x.rounding)
+   if(annual)html+='<h3>'+annual.year+' full-year check</h3><p>The monthly filings compound to '+pct(annual.filed)+' in USD. The '+link(annual.url,'published annual figure')+' is '+pct(annual.published,2)+'. Daily fund values plus vendor payments give '+pct(annual.rebuilt)+'. A matching year cannot verify each month.</p>'
+   if(bounds.length)html+='<details><summary>Could rounding explain the 2019 differences?</summary><p>We reverse later unit changes and allow half a cent either way for daily values that fit whole cents, or half the last digit for four decimal places. We keep cash fixed. Each month is tested separately. A fit leaves the flag in place.</p>'+table(['Month','Lowest possible','Filed','Highest possible','Fits'],bounds.map(([m,{rounding:x}])=>[m,pct(x.low,6),pct(x.filed,6),pct(x.high,6),x.fits?'Yes':'No']))+'</details>'
    html+='<p>'+z.length+' market comparisons · '+z.filter(([,x])=>x.cash).length+' payment months · '+z.filter(([,x])=>x.splits).length+' split months. '+(rebuilt.length?anomalies.length+' of '+rebuilt.length+' NAV rebuilds differed by more than 0.01 percentage points.':'No independent daily NAV rebuild available.')+'</p>'
    html+='<details><summary>Cash payments, splits and US market prices</summary><p>The filing is compared with adjusted market returns and, where available, NAV with cash reinvested on the ex-date. Market prices can move differently from the assets in the fund. Market rebuild checks compare two calculations using the same vendor. All gaps are percentage points in USD.</p>'+table(['Month','Cash ex-dates','Split factor','Filing − market','Filing − rebuilt NAV','Market rebuild gap'],z.map(([m,v])=>[m,v.cash?.join(', ')||'—',v.splits?Object.values(v.splits).join(', '):'—',gap(v.marketGap,1),Number.isFinite(v.navGap)?gap(v.navGap):'—',Number.isFinite(v.rebuildGap)?gap(v.rebuildGap):'—']))+'</details>'
   }
