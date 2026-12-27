@@ -44,11 +44,19 @@ def get_asx(url):
         return month, data,url
     except Exception as e:
         print('WARN ASX',url,str(e)[:60])
+directory={f['ticker']:f for f in universe['funds']}
+# Dated NAV total return checkpoints, including reinvestment. Issuer pages roll forward.
+issuer_au={
+ 'A200':([.55,-.46,3.99,7.40],'https://www.betashares.com.au/fund/australia-200-etf/'),
+ 'G200':([.56,-1.53,4.47,8.19],'https://www.betashares.com.au/fund/australia-200-geared-etf/'),
+ 'EXUS':([2.84,1.04,5.68,8.60],'https://www.betashares.com.au/fund/global-shares-ex-us-etf/'),
+ 'VGS':([3.08,2.95,5.77,7.33],'https://fund-docs.vanguard.com/ETF-Vanguard_MSCI_Index_International_Shares_ETF_8212_FS_VGS.pdf')
+}
 def get_au(t):
     try:
-        url='https://scienceofebi.pages.dev/api/etf-history?frequency=daily&ticker='+t
+        url='https://scienceofebi.pages.dev/api/etf-history?review=2&frequency=daily&ticker='+t
         j=json.loads(fetch(url))
-        if j['ticker']!=t:return
+        assert j['ticker']==t and j['reviewVersion']==2
         points={r['date']:r['returnPct'] for r in j['monthly']}
         months=sorted(set(points)&set(asx))
         diffs={d:round(points[d]-asx[d][t],5) for d in months if t in asx[d]}
@@ -57,9 +65,28 @@ def get_au(t):
                  'actionMonths':sum(bool(x.get('events')) for x in j['monthly']),
                  'priceWarnings':sum(bool(x.get('issues')) for x in j['monthly']),
                  'eventFeed':j.get('reviewVersion',0)}
+        summary['omitted']=len(j.get('omitted',[]))
+        summary['rebuildWarnings']=sum(abs(x.get('rebuildGapPP') or 0)>.01 for x in j['monthly'])
+        summary['other']=[]
+        def compare(end,n,v,basis,url):
+            dates=[ym(i) for i in range(key(end)-n+1,key(end)+1)]
+            if v is None or not all(m in points for m in dates):return
+            value=compound([points[m] for m in dates])
+            summary['other'].append(dict(end=end,months=n,gap=round(value-v,6),basis=basis,url=url))
+        for n,field in [(1,'return1mPct'),(12,'return1yPct')]:
+            v=directory[t].get(field)
+            if v:compare(universe['asOf'],n,v,'Cboe report',universe['source'])
+        if t in issuer_au:
+            values,url=issuer_au[t]
+            for n,v in zip([1,3,6,12],values):compare('2026-11',n,v,'Issuer NAV',url)
+        if t in ('SNAS','BBUS'):
+            dt0='2024-11' if t=='SNAS' else '2025-12'
+            print('CHECK consolidation',t,dt0,points.get(dt0),diffs.get(dt0))
         return t,summary
+    except urllib.error.HTTPError as e:
+        return t,{'error':'Fewer than 12 completed months' if e.code==422 else 'Feed unavailable · '+str(e.code)}
     except Exception as e:
-        return t,{'error':str(e)[:65]}
+        return t,{'error':str(e)[:65] or 'Unexpected response'}
 links=[urljoin(ASX,a['href']) for a in BeautifulSoup(fetch(ASX),'html.parser').select('a[href]') if '.xlsx' in a['href'] and 'products' in a['href'] and urljoin(ASX,a['href']).startswith('https://www.asx.com.au/')]
 asx,urls={},{}
 with ThreadPoolExecutor(2) as pool:
@@ -75,7 +102,9 @@ with ThreadPoolExecutor(3) as pool:
     au=dict(x for x in pool.map(get_au,funds) if x)
 print('COVER AU',len(au),sum('end' in row for row in au.values()),sum(len(row.get('asx',{})) for row in au.values()))
 print('CHECK A200',str(au.get('A200'))[:410])
-assert sum('end' in row for row in au.values())>100
+assert sum('end' in row for row in au.values())>300
+assert len(au)==len(funds)==len(directory)
+for symbol in ['A200','VGS','EXUS','G200','SNAS','BBUS']:assert au[symbol].get('asx'),symbol
 # Issuer check points are performance facts (NAV total return in USD).
 anchors=[
  ('UPRO','2025-12',12,32.04,'https://www.proshares.com/globalassets/proshares/fact-sheet/prosharesfactsheetupro.pdf'),
@@ -140,6 +169,11 @@ for t in 'UPRO SSO SH SDS SPXU TQQQ QLD PSQ QID SQQQ TBT UBT'.split():
         pro[t]={'navGap':gaps,'split':eventChecks}
     except Exception as e:print('WARN NAV',t,str(e)[:80])
 print('COVER NAV',len(pro),'issuer reports',len(refs))
-report=dict(asOf=today.isoformat(),asxLinks=urls,au=au,issuer=refs,nav=pro,usDates={t:max(series) for t,series in us['history'].items()})
+report=dict(asOf=today.isoformat(),usSource={t:digest({d:r[2] for d,r in series.items()}) for t,series in us['history'].items()},asxLinks=urls,au=au,issuer=refs,nav=pro,usDates={t:max(series) for t,series in us['history'].items()})
 print('SUMMARY sources',len(au),len(refs),len(pro))
+assert len(pro)>=8 and len(refs)>=3
+if dest.exists():
+    old=json.loads(dest.read_text())
+    assert len(asx)>=len(old['asxLinks'])*.85
+    assert sum('end' in x for x in au.values())>=sum('end' in x for x in old['au'].values())*.90
 dest.write_text(json.dumps(report,sort_keys=True,separators=(',',':'))+'\n')
