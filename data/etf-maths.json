@@ -1,9 +1,9 @@
 {
   "asOf": "2026-12-27",
-  "source": "233a2887c0d07e2cdebadfb910d47ae106b6a9ca",
+  "source": "69f44acffad4980b0da4c9fc4bf6dda5698a0ac1",
   "files": {
     "labs/explorer.html": "536a87034b3c4cd12b56618b7290ed5c0b7872e06c12479ccf2fb83653a8c920",
-    "labs/etf-audit.js": "63c66300e42819fbc6f0b53a9be4d4101f1cb3456fefbfb22c9bc67b209dac8b",
+    "labs/etf-audit.js": "ec6ddd1a05ea2d7b1d9ecec2e39be2cb4d682067f0cc4e4efac57538ca5f5b99",
     "data/us-returns.json": "686605f252911d8700d3411c91a6c2f26f39a65ceda954f12c86c7e5b5736e42"
   },
   "pairs": 276,
@@ -19,7 +19,7 @@
     "down": 2.220446049250313e-16,
     "sort": 1.3322676295501878e-15,
     "beta": 3.9968028886505635e-15,
-    "alpha": 7.771561172376096e-16,
+    "alpha": 8.881784197001252e-16,
     "r2": 1.1102230246251565e-15,
     "omega": 1.3322676295501878e-15,
     "calmar": 5.551115123125783e-16,
@@ -58,7 +58,7 @@
       0.0,
       1.0
     ],
-    "original": 32814.11180457639,
+    "original": 32814.11180457638,
     "model": 29659.759118018173,
     "walkStart": "2022-02",
     "folds": 5,
@@ -102,7 +102,7 @@
   "auExample": {
     "start": "2018-06",
     "end": "2026-11",
-    "corr": 0.6591711416290041,
+    "corr": 0.6591173673630154,
     "grid": [
       0,
       1
