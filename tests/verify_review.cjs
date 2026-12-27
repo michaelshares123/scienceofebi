@@ -1,0 +1,48 @@
+// Exercise dated training, input guards, resampling, edge cases and realistic sample data.
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const engine=fs.readFileSync('labs/explorer.html','utf8').split('<script>')[1].split('const funds=new Map')[0]
+const review=fs.readFileSync('labs/etf-audit.js','utf8')
+const {api,size,validate,sample,parse}=new Function(engine+'\n'+review+'\nreturn {api:ETFReview,size:trainingSize,validate,sample,parse}')()
+const db=JSON.parse(fs.readFileSync('data/us-returns.json','utf8'))
+const h=db.history,t=['UPRO','SOXL','TECL'],dates=Object.keys(h.UPRO).filter(d=>h.TECL[d]).sort()
+const rows=dates.map(m=>t.map(s=>h[s][m][3]/100)),c={dates,release:dates.map(d=>t.map(s=>h[s][d][0]).sort().at(-1)),lo:[0,0,0],hi:[1,1,1],step:1,rf:.03,fees:[0,0,0],mode:'history',au:[0,0,0],cap:1,intl:1,policy:'hold',cost:.001,current:t.map(()=>1/3),goal:'sh',block:3}
+api.checkUS(h,db.fx)
+const bad=structuredClone(h)
+bad.TECL[dates[0]][0]='2024-02-31'
+assert.throws(()=>api.checkUS(bad,db.fx))
+assert.throws(()=>api.checkUS(h,{...db.fx,[dates[0]]:0}))
+assert.throws(()=>api.checkUS(h,{...db.fx,[dates[0]]:db.fx[dates[0]]+.00001}))
+const cut=Math.floor(dates.length*2/3),n=size(c,cut)
+assert(n<cut&&c.release.slice(0,n).every(d=>d<c.dates[cut]+'-01'))
+assert.equal(size({...c,release:c.release.map((d,i)=>i===7?dates[cut]+'-01':d)},cut),7)
+assert.equal(validate(rows,{...c,release:[]}).length,0)
+assert.equal(validate(rows,{...c,mode:'forward'}).length,0)
+const changed=rows.map((r,i)=>i<n?r:[.9,-.34,-.18])
+assert.deepEqual(validate(rows,c)[0].w,validate(changed,c)[0].w)
+const plan=api.walk(rows,c).plan
+for(const fold of plan){
+ const z=rows.map((r,i)=>i<fold.n?r:[.56,-.6,.04])
+ assert.deepEqual(api.walk(z,c).plan.find(x=>x.from===fold.from).w,fold.w)
+}
+assert.equal(api.walk(rows,{...c,mode:'forward'}),null)
+assert.equal(api.walk(rows,{...c,release:[]}),null)
+assert.equal(api.corr([[1,3],[1,7]],0,1),null)
+assert.equal(api.corr([[1,3],[3,1]],0,1),-1)
+assert.equal(api.intervals(rows.slice(0,35),c,[],[]),null)
+const pairs=api.rolling(rows,t,dates)
+assert.equal(pairs[0].windows[36].length,dates.length-35)
+assert.deepEqual(api.intervals(rows,c,pairs,[c.current],50),api.intervals(rows,c,pairs,[c.current],50))
+assert(api.variants(rows,c).length>=8)
+const example=parse(sample)
+api.init(example,null,false)
+assert(example.release.every(d=>d===null))
+assert.throws(()=>parse(sample.replace('2019-12','2020-01')))
+;(async()=>{
+ const locked={...c,lo:[.203,0,0],hi:[.203,1,1],step:5}
+ const s=await api.stability(rows,locked)
+ assert.equal(s.used,300)
+ assert(s.weights[0].range.every(v=>v===.203))
+ assert.deepEqual(s,await api.stability(rows,locked))
+ assert.equal(await api.stability(rows,c,()=>false),null)
+ console.log('PASS release lags, holdout, annual walk, FX, correlation, sensitivity and 300 seeded block allocations')
+})().catch(e=>{console.error(e);process.exitCode=1})
