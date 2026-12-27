@@ -13,26 +13,31 @@ def fetch(url):
     time.sleep(.6)
     req=urllib.request.Request(url,headers={'User-Agent':'ScienceOfEBI ETF research (github.com/michaelshares123/scienceofebi)'})
     with urllib.request.urlopen(req,timeout=25) as f:return f.read()
-for url in [ASX,PRO+'ByFund/UPRO-historical_nav.csv',PRO+'etf_splits.csv',PRO+'etf_performance.csv',DIREX,'https://www.proshares.com/our-etfs/leveraged-and-inverse/upro','https://www.direxion.com/uploads/SOXL-SOXS-Fact-Sheet.pdf']:
+for u in [ASX,PRO+'ByFund/UPRO-historical_nav.csv',DIREX,'https://www.proshares.com/our-etfs/leveraged-and-inverse/upro','https://www.direxion.com/uploads/SOXL-SOXS-Fact-Sheet.pdf','https://scienceofebi.pages.dev/api/etf-history?frequency=daily&ticker=A200']:
     try:
-        data=fetch(url)
-        print('CHECK',url,len(data))
-        if url==ASX:
-            links=[urljoin(ASX,a.get('href','')) for a in BeautifulSoup(data,'html.parser').select('a[href]') if '.xls' in a['href'] and 'products' in a['href']]
-            print('CHECK',links[:2])
+        b=fetch(u)
+        print('CHECK',u,len(b))
+        if u==ASX:
+            links=[urljoin(ASX,a['href']) for a in BeautifulSoup(b,'html.parser').select('a[href]') if '.xls' in a['href'] and 'products' in a['href']]
+            print('CHECK',[x.split('/')[-1] for x in links[0:96:11]])
             book=openpyxl.load_workbook(io.BytesIO(fetch(links[0])),read_only=True,data_only=True)
-            print('CHECK',book.sheetnames[:15])
             for sheet in book:
                 if 'ETP' in sheet.title:
                     for i,row in enumerate(sheet.values):
-                        if 'A200' in row: print('CHECK',i,str(row)[:350]);break
-        elif url.endswith('csv'):print('CHECK',data[:210])
-        elif url.endswith('pdf'):
-            text=fitz.open(stream=data,filetype='pdf')[0].get_text()
-            print('CHECK',repr(text[text.find('Performance'):][:250]))
+                        if 'A200' in row: print('CHECK',sheet.title,i)
+                        if i<14 and 'total return' in str(row).lower():print('CHECK',sheet.title,i,[(j,str(c)[:36]) for j,c in enumerate(row) if 'return' in str(c).lower()][:6])
+                        if i>100: break
+        elif u.endswith('csv'):
+            rows=list(csv.DictReader(io.StringIO(b.decode())))
+            for i in range(len(rows)-1):
+                r=rows[i]
+                if r['Date'].endswith('2025') and abs(float(r['Prior NAV'])-float(rows[i+1]['NAV']))>.005:print('CHECK',r['Date'],r['NAV'],r['Prior NAV'],rows[i+1]['NAV'])
+        elif u.endswith('pdf'):
+            t=fitz.open(stream=b,filetype='pdf')[0].get_text()
+            print('CHECK',repr(t[t.find('YTD')-30:t.find('YTD')+200]))
+        elif 'api/' in u:print('CHECK',len(json.loads(b)['monthly']))
         else:
-            soup=BeautifulSoup(data,'html.parser')
-            print('CHECK',[a.get('href') for a in soup.select('a[href]') if 'csv' in a['href'] or 'xls' in a['href']][:8])
-            print('CHECK',[t.get_text(' ',strip=True)[:120] for t in soup.select('table') if 'Dividend' in t.text or 'Ex Date' in t.text][:3])
-            print('CHECK',[t[:130] for t in data.decode(errors='ignore').splitlines() if 'historical' in t.lower() and ('nav' in t.lower() or 'data-' in t)][:3])
-    except Exception as e:print('WARN',url,str(e)[:110])
+            html=b.decode(errors='ignore')
+            print('CHECK',[(len(line),line.strip()[:100]) for line in html.splitlines() if 'ividend' in line or 'istributions' in line or ('NAV' in line and len(line)>5000)][-10:])
+            print('CHECK',[line.strip()[:130] for line in html.splitlines() if 'split' in line.lower() and 'href' in line][:4])
+    except Exception as e: print('WARN',u,str(e)[:100])
