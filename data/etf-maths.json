@@ -1,11 +1,11 @@
 {
   "asOf": "2026-12-28",
-  "source": "9108a4312fc1b66dc2fc9a5009939c8925371ce9",
+  "source": "f905f88ccc93ec14bd2c74196085518848d4548e",
   "files": {
-    "labs/explorer.html": "064ad5c47217a48c6b6b49bd4ed804bf3c3d314d421dc0426be3f84d8fbdcf47",
+    "labs/explorer.html": "d97c99709d2bd7d43fa0e1423c23b85cb6fa2f20533230c4532ac9494fb2f21a",
     "labs/etf-audit.js": "66432be65129bb08b3eddd4dd294fd67e5fb4a8018dc5d1af31785a23b0c8364",
     "functions/api/etf-history.js": "e0c2bf323681d5f6839b4601bc826031b2a9ef60b2943fc446b16cd7b5943028",
-    "data/etf-payments.json": "cb657a39ed8ebfdaaa13c70993db013bb4be2fd5ef6cc1f1b4523851aac7b23b",
+    "data/etf-payments.json": "8bd02b08c7b2e9446275a89fb0ab81b2d85a28e6776a792e4729b9dc93dc2be0",
     "data/us-returns.json": "686605f252911d8700d3411c91a6c2f26f39a65ceda954f12c86c7e5b5736e42"
   },
   "pairs": 276,
@@ -104,7 +104,7 @@
   "auExample": {
     "start": "2018-06",
     "end": "2026-11",
-    "corr": 0.6591177878732501,
+    "corr": 0.6591181889635022,
     "grid": [
       0,
       1
