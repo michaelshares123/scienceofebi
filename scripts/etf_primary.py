@@ -1,5 +1,5 @@
 """Independent spot and series checks against public agency data. Never overwrite returns."""
-import ast,calendar,csv,datetime as dt,io,json,math,pathlib,re,time,urllib.request,zipfile
+import ast,calendar,csv,datetime as dt,io,json,re,time,urllib.request,zipfile
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
@@ -77,6 +77,27 @@ def verify(z,expected,ids):
             found.add(k)
     assert len(found)==sum(len(x) for x in expected.values()),(len(found),'incomplete class and month coverage')
     return len(found)
+def check_index(cik,expected):
+    """Verify filing identities and release months even if return tables are unavailable."""
+    def reader(name):
+        if not re.fullmatch(r'CIK[0-9]{10}(-submissions-[0-9]+)?\.json',name):raise ValueError('Unexpected index name')
+        with request('https://data.sec.gov/submissions/'+name) as f:return json.load(f)
+    doc=reader('CIK'+cik+'.json')
+    assert int(doc['cik'])==int(cik)
+    found=set()
+    def examine(batch):
+        for acc,filing,end,form in zip(*(batch[k] for k in ['accessionNumber','filingDate','reportDate','form']),strict=True):
+            if acc not in expected:continue
+            assert form in ('NPORT-P','NPORT-P/A'),(acc,form)
+            assert filing==expected[acc][0],(acc,'Filing date changed')
+            assert end[:7]==expected[acc][1],(acc,end,'Reporting period changed')
+            found.add(acc)
+    examine(doc['filings']['recent'])
+    for file in doc['filings']['files']:
+        if not any(file['filingFrom']<=expected[a][0]<=file['filingTo'] for a in expected.keys()-found):continue
+        examine(reader(file['name']))
+    print('AGENCY INDEX',doc['name'],len(found),'of',len(expected),'accessions with matching form, period and filing date')
+    return found
 def main():
     db=json.loads(Path('data/us-returns.json').read_text(),parse_float=Decimal)
     with request(fxurl) as res:
@@ -101,6 +122,14 @@ def main():
             grouped[quarter][acc][t,m]=date,usd
             count+=1
     print('FRED',len(required),'monthly fixings',min(required),max(required),count,'converted fund months checked against independent decimal arithmetic')
+    first=set('UPRO SSO SH SDS SPXU TQQQ QLD PSQ QID SQQQ TBT UBT'.split())
+    for cik,items in [('0001174610',first),('0001424958',set(db['history'])-first)]:
+        lookup={}
+        for t in items:
+            for m,(date,acc,usd,aud) in db['history'][t].items():
+                lookup[acc]=(date,max(m,lookup.get(acc,(date,''))[1]))
+        try:check_index(cik,lookup)
+        except (OSError,ValueError,KeyError) as e:print('UNAVAILABLE agency index',cik,str(e)[:140])
     done=0
     for q in sorted(grouped,key=lambda x:(x not in ['2023q1','2024q1'],x)):
         try:
