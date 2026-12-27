@@ -62,6 +62,33 @@ function intervals(rows,c,pairs,weights,B=1000){
  return {B,block:c.block,corr:res.map(x=>range(x)),portfolio:stats.map(obj=>Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,range(v)])))}
 }
 function pick(rows,c){return makePair(rows,c,search(rows,c,true))[1]?.w||null}
+// Measure input sensitivity on the same months with the visitor's limits.
+// Do not remove isolated months or reconstruct a gap without a matching snapshot.
+function compareSources(items,rows,c){
+ if(c.mode!=='history'||!items.every(x=>x.kind==='au')||critical(items,c.dates))return null
+ const eligible=d=>items.every(x=>x.matches?.[d]&&Number.isFinite(x.asx[d]))
+ let end=c.dates.length
+ while(end&&!eligible(c.dates[end-1]))end--
+ let start=end
+ while(start&&eligible(c.dates[start-1]))start--
+ if(end-start<12)return null
+ const values=rows.slice(start,end)
+ const dates=c.dates.slice(start,end)
+ const exchange=values.map((r,i)=>r.map((v,j)=>v-items[j].asx[dates[i]]/100))
+ if(exchange.some(r=>r.some(x=>!Number.isFinite(x)||x<=-1)))return null
+ const score=z=>{
+  const searchResult=search(z,c,true)
+  const [original,modelled]=makePair(z,c,searchResult)
+  return {weights:modelled?.w||null,originalSharpe:original.sh,originalRisk:original.sd}
+ }
+ const feed=score(values),asx=score(exchange)
+ const shift=feed.weights&&asx.weights?Math.max(...feed.weights.map((x,i)=>Math.abs(x-asx.weights[i]))):null
+ const pairs=[]
+ for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+  pairs.push({i,j,feed:corr(values,i,j),asx:corr(exchange,i,j)})
+ }
+ return {from:dates[0],to:dates.at(-1),months:dates.length,feed,asx,shift,pairs}
+}
 function variants(rows,c){
  const list=[]
  function test(label,z,opts={}){
@@ -264,6 +291,20 @@ function render(d,c,rows,chosen){
  const settings=Object.fromEntries(['mode','goal','rf','step','lo','hi','fees','cap','intl','policy','cost','block','lvr','loan','target','gross','au','exposure','forecast','group','current','dates','release'].map(k=>[k,c[k]]))
  if(c.cap===Infinity)settings.cap='unlimited'
  const report={version:2,status:demo?'Fictional':'Provisional, incomplete source verification',units:'Returns and weights in decimals. Reference and event gaps in percentage points. US source rows are [filing date, accession, USD percent, AUD percent].',names,settings,rows,flags,sources:items,selected:chosen.w,gridCount:c.result.count,reference:$('reference').selectedOptions[0].text,metrics:c.duel.stats,later:c.later??null,tests:'Not run'}
+ const panel=$('sourceImpact')
+ if(panel)panel.hidden=true
+ panel?.replaceChildren()
+ if(panel&&!stopReason&&!demo&&items.every(x=>x.kind==='au')&&c.mode==='history'){
+  const effect=compareSources(items,rows,c)
+  report.sourceComparison=effect
+  panel.hidden=false
+  if(!effect)panel.textContent='A second calculation needs 12 consecutive months that match the audit for every fund. There is no such recent run here.'
+  else{
+   const {feed,asx,shift,pairs,from,to,months}=effect
+   const outcome=shift==null?'One source gave no feasible result.':shift<1e-8?'The model picked the same weights.':'The biggest weight change was '+(100*shift).toFixed(2)+' percentage points.'
+   panel.innerHTML='<b>Does the source change the result?</b><p>'+outcome+' We compared '+months+' months from '+from+' to '+to+'.</p><details><summary>Compare weights, risk and correlations</summary><p>We kept your rules, objective and original weights fixed. Both runs use the latest continuous overlap with matching inputs. That can be shorter than your chosen history. ASX returns are estimated from the recorded gaps, rounded to five decimal places in percentage points. Small differences can change close results.</p>'+table(['Model weight','Site','ASX estimate'],names.map((x,i)=>[x,pct(feed.weights?.[i]),pct(asx.weights?.[i])]))+table(['Original mix','Site','ASX estimate'],[['Annual volatility',pct(feed.originalRisk),pct(asx.originalRisk)],['Sharpe',fmt(feed.originalSharpe),fmt(asx.originalSharpe)]])+table(['Correlation','Site','ASX estimate'],pairs.map(x=>[names[x.i]+' / '+names[x.j],fmt(x.feed),fmt(x.asx)]))+'<p>This checks sensitivity to the data. Neither result is a forecast.</p></details>'
+  }
+ }
  c.review=report
  const live=()=>c.review===report&&config===c&&!$('output').hidden
  const run=$('runChecks')
@@ -302,5 +343,5 @@ function render(d,c,rows,chosen){
   }catch(e){if(live())$('reviewResults').textContent=e.message}finally{if(live())run.disabled=false}
  }
 }
-return {critical,init,render,checkUS,evidence,diagnose,rolling,intervals,variants,walk,stability,month,corr,draw,validMonth}
+return {critical,init,render,checkUS,evidence,diagnose,rolling,intervals,variants,walk,stability,month,corr,draw,validMonth,compareSources}
 })()
