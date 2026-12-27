@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio optimisation | Science of Evidence-Based Investing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:#132d42;font:16px/1.55 system-ui}main,header>div{max-width:1000px;margin:auto;padding:20px}header{background:#10273d;color:white}header a,header small{color:#92ead9}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:14px 0 0}h2{font-size:22px;line-height:1.25;margin:8px 0}p{margin:8px 0 16px}section,details{margin:16px 0;background:white;border:1px solid #d4e1e6;padding:clamp(14px,3vw,26px);border-radius:16px}a,small{color:#00675f}small,summary,label,button{font-weight:650}button,input,select,textarea{font:inherit;border:1px solid #91a7b4;padding:10px;border-radius:8px;max-width:100%;background:white;color:inherit}button,summary{cursor:pointer}button{font-weight:600;margin:4px 0}button.primary{background:#00695f;color:white;border-color:#00695f}textarea{width:100%;height:128px;font:14px/1.5 monospace;white-space:pre}label{display:block;margin:10px 0}input,select{display:block;width:100%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px}.limit{display:grid;grid-template-columns:minmax(0,1fr) 27% 27%;gap:8px;align-items:center;overflow-wrap:anywhere;margin:6px 0}.notice{background:#e2f5f1;border-radius:10px;padding:14px}#error{color:#a52d17;font-weight:bold}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 7px;border-bottom:1px solid #e0e8eb;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:14px}.bar{display:flex;height:16px;border-radius:6px;overflow:hidden;margin:10px 0}.key{display:inline-block;margin-right:14px;overflow-wrap:anywhere}svg{width:100%;max-height:330px}#report{overflow-wrap:anywhere}summary{color:#00675f}strong{font-weight:700}
+@media print{header,button,#inputs,details,footer{display:none}section{break-inside:avoid;padding:8px}.scroll{overflow:visible}body{font-size:11px;background:white}th,td{white-space:normal;font-size:11px}svg{height:190px}}
+</style>
+<header><div><a href="./">← Research laboratories</a><h1>Portfolio optimisation</h1>
+<p>How much would you put in each fund? Compare two to four funds, then see how the mix held up in later months.</p>
+<small>LAB 04 &nbsp; / &nbsp; Educational use only · No personal financial advice</small></div></header>
+<main>
+<div id="inputs">
+<section><small>01 &nbsp; / &nbsp; MONTHLY RETURNS</small><h2>Start with an example or your own data</h2>
+<p>Use monthly total returns including distributions, in the same currency, oldest first. Enter 2.5 for a gain of 2.5% and -3 for a loss of 3%. Use at least 12 consecutive months, or 36 for a separate test.</p>
+<button id="demo">Load fictional example</button> <button id="template">Download example CSV</button>
+<label>Open a CSV on this device<input type="file" id="file" accept=".csv,text/csv"></label>
+<label for="data">Or paste a table with month and fund names in the first row</label>
+<textarea id="data" spellcheck="false" placeholder="Month,Fund A,Fund B&#10;2020-01,2.5,-3"></textarea>
+<div id="source" class="notice"></div>
+<p>Use YYYY-MM dates and simple comma-separated or tab-separated columns. Fund names are labels only. Check that the figures are returns, not prices. Your data stays in this browser.</p>
+</section>
+<section><small>02 &nbsp; / &nbsp; INVESTMENT RULES</small><h2>Choose the limits</h2>
+<p>For example, set a fund’s maximum to 30 to keep its starting weight at or below 30%. All starting weights must add to 100%.</p>
+<div class="limit"><strong>Fund</strong><strong>Min %</strong><strong>Max %</strong></div><div id="limits"></div>
+<div class="grid">
+<label>Focus<select id="focus"><option value="best">Highest Sharpe ratio</option><option value="min">Lowest volatility</option><option value="balanced">Similar risk contributions</option></select></label>
+<label>Risk-free rate (% p.a.)<input type="number" id="rf" value="3" step="any"></label>
+<label>Weight increments<select id="step"><option>1</option><option>5</option><option>10</option></select></label>
+<label>Later test period<select id="policy"><option value="hold">Buy and hold</option><option value="monthly">Rebalance monthly</option><option value="annual">Rebalance annually</option></select></label>
+<label>Trading cost (% per buy or sell)<input type="number" id="cost" value="0.10" step="any"></label>
+</div>
+<p>The risk-free rate is an assumed annual cash return. Sharpe measures extra return above cash per unit of volatility. Smaller increments test more combinations. Rebalancing and costs apply only to the later test.</p>
+<button class="primary" id="run">Compare portfolios</button> <span role="alert" id="error"></span></section>
+</div>
+<div id="report" aria-live="polite"></div>
+<details><summary>How the numbers work and where they can mislead</summary>
+<p>The search checks every fully invested mix on your grid, without borrowing or short selling. Limits between grid points round inward. The full-history model assumes monthly resets to target weights before costs. Buy and hold changes the later test only. Tied scores can produce several equally good mixes. The first encountered is shown.</p>
+<p>We multiply the average monthly return by 12 and the sample covariance matrix by 12. Annual volatility is the square root of weighted portfolio variance. Sharpe divides the difference between annual arithmetic return and the assumed cash rate by annual volatility. These conventions assume no serial correlation for volatility scaling. A dash means the ratio cannot be calculated. A negative Sharpe means the mix lagged assumed cash. Ranking negative ratios can favour riskier portfolios.</p>
+<p>Each risk share is its weight times its covariance with the portfolio divided by portfolio variance. A negative share means the holding offsets some risk. The similar-risk mix minimises squared distances from equal risk shares. The equal-money benchmark ignores limits and grid size.</p>
+<p>The later test trains on the first two thirds, rounded down. The last third starts with $10,000 already invested. A reset charges the cost rate on buys plus sells before the month’s return. There is no initial or exit fee. Annual resets occur every 12 test months. Between resets, weights can drift outside your limits. Worst fall measures the largest month-end decline from an earlier peak, including starting wealth. Annual growth compounds the actual path.</p>
+<p>One historical split is weak evidence. Trying many settings after viewing results can overfit the test. Short samples, missing failed funds, tax, changing cash rates and future market shifts can all change the outcome. Fund fees are reflected only if included in your data.</p>
+<h2>Research behind the comparisons</h2>
+<p><a href="https://doi.org/10.1111/j.1540-6261.1952.tb01525.x">Markowitz (1952), Portfolio Selection</a> explains why how investments move together matters. <a href="https://web.stanford.edu/~wfsharpe/art/sr/SR.htm">Sharpe (1994), The Sharpe Ratio</a> explains risk-adjusted comparisons. <a href="https://doi.org/10.1093/rfs/hhm075">DeMiguel, Garlappi &amp; Uppal (2009)</a> found that estimated strategies struggled to consistently beat equal weights on new data. These papers motivate the methods. They do not validate this software.</p></details>
+<footer><p>Also available &nbsp; <a href="workbench.html?mode=optimise">Two-fund assumptions calculator</a> · <a href="workbench.html?mode=multiopt">Advanced workbench with rolling tests</a></p></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const sum=a=>a.reduce((s,x)=>s+x,0), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0)
+const fmt=x=>x==null?'—':x.toFixed(3), pct=x=>x==null?'—':(100*x).toFixed(2)+'%'
+const money=x=>x.toLocaleString('en-AU',{style:'currency',currency:'AUD'})
+const colours=['#00695f','#3066ac','#ae500b','#82488a']
+function check(ok,msg){if(!ok)throw Error(msg)}
+function number(s){
+ check(/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s.trim())&&Number.isFinite(+s),'Enter a number in every cell. Use a decimal point.')
+ return +s
+}
+function parse(raw){
+ const lines=raw.trimEnd().replace(/^\uFEFF/,'').split(/\r?\n/), sep=lines[0].includes('\t')?'\t':','
+ const [, ...names]=lines.shift().split(sep).map(s=>s.trim())
+ check(names.length>=2&&names.length<=4&&names.every(x=>/^[\p{L}\d][\p{L}\d ._()%-]{0,49}$/u.test(x))&&new Set(names.map(x=>x.toLowerCase())).size===names.length,'Use 2–4 unique fund names starting with a letter or digit. Use simple labels without quotes or commas.')
+ check(lines.length>=12&&lines.length<=2400,'Provide 12 to 2,400 months.')
+ let last
+ const dates=[],rows=lines.map((line,i)=>{
+ const [date,...values]=line.split(sep).map(x=>x.trim())
+ check(/^\d{4}-(0[1-9]|1[0-2])$/.test(date)&&values.length===names.length,'Check date and column count on row '+(i+2)+'.')
+ const t=12*Number(date.slice(0,4))+Number(date.slice(-2))
+ check(!i||t===last+1,'Missing, repeated or out-of-order month at '+date+'.')
+ last=t;dates.push(date)
+ return values.map(v=>{const x=number(v.replace(/%$/,''));check(x>=-100&&x<=100000,'Check return at '+date+'.');return x/100})
+ })
+ return {names,rows,dates}
+}
+function optimise(rows,rf,step,lo,hi){
+ const n=rows.length,k=rows[0].length
+ const mean=rows[0].map((_,i)=>sum(rows.map(r=>r[i]))/n)
+ const cov=mean.map((x,i)=>mean.map((y,j)=>12*sum(rows.map(r=>(r[i]-x)*(r[j]-y)))/(n-1)))
+ function score(w){
+ const c=cov.map(r=>dot(w,r)),v=dot(w,c),mu=12*dot(w,mean)
+ const sd=Math.sqrt(Math.max(0,v)),valid=sd>1e-10
+ const risk=w.map((x,i)=>valid?x*c[i]/v:null)
+ return {w,mu,sd,sh:valid?(mu-rf)/sd:null,risk,loss:valid?sum(risk.map(x=>(x-1/k)**2)):Infinity}
+ }
+ let best=null,min=null,balanced=null,count=0
+ const points=[]
+ function visit(w,left){
+ const i=w.length
+ if(i===k){
+ if(left)return
+ const p=score(w);count++
+ points.push([p.sd,p.mu])
+ if(!min||p.sd<min.sd)min=p
+ if(p.sh!==null&&(!best||p.sh>best.sh))best=p
+ if(p.loss<Infinity&&(!balanced||p.loss<balanced.loss))balanced=p
+ return
+ }
+ for(let b=i===k-1?left:0;b<=left;b+=step)if(b>=lo[i]&&b<=hi[i])visit([...w,b/100],left-b)
+ }
+ visit([],100)
+ check(count,'No mix fits these limits. Check the minimums and maximums or try a smaller increment.')
+ return {best,min,balanced,equal:score(mean.map(()=>1/k)),count,points}
+}
+function testPath(rows,w,policy,cost){
+ let wealth=10000,peak=wealth,dd=0,current=w.slice(),fees=0
+ rows.forEach((r,i)=>{
+ if(!wealth)return
+ if(i&&(policy==='monthly'||policy==='annual'&&i%12===0)){
+ const charge=wealth*cost*sum(w.map((x,j)=>Math.abs(x-current[j])))
+ fees+=charge;wealth-=charge;current=w.slice()
+ }
+ const next=current.map((x,j)=>x*(1+r[j])),g=sum(next)
+ wealth*=g
+ check(Number.isFinite(wealth),'Growth is too large. Check your monthly percentage units.')
+ if(g)current=next.map(x=>x/g)
+ peak=Math.max(peak,wealth);dd=Math.min(dd,wealth/peak-1)
+ })
+ return {wealth,dd,fees,growth:(wealth/10000)**(12/rows.length)-1}
+}
+const sample=['Month,Australian shares,Global shares,Bonds,Cash',...Array.from({length:72},(_,i)=>{
+ const shock=i===20?-18:i===50?-14:i===51?-8:0
+ return [2019+Math.floor(i/12)+'-'+String(i%12+1).padStart(2,'0'),...[
+ 1+5*Math.sin(i*1.37)+shock,1.2+4*Math.cos(i*2.1)+2*Math.sin(i*1.37)+shock*1.1,
+ .3+1.3*Math.cos(i*.8)-shock*.09,.21+.07*Math.sin(i*.15)].map(x=>x.toFixed(3))].join(',')
+})].join('\n')
+function download(name,body){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/csv;charset=utf-8'}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function clearResults(){$('report').replaceChildren();$('error').textContent=''}
+let previous=''
+function refresh(){
+ clearResults()
+ const example=$('data').value.trim()===sample
+ $('source').textContent=example?'Fictional example only · 72 simulated months. These are invented returns, including two market falls.':'Custom data · Check the source, units and currency before using the results.'
+ try{
+ const {names}=parse($('data').value)
+ if(JSON.stringify(names)!==previous){
+ previous=JSON.stringify(names)
+ $('limits').innerHTML=names.map((name,i)=>'<div class="limit"><span>'+name+'</span>'+['min','max'].map((x,j)=>'<input aria-label="'+name+' '+x+' percent" type="number" step="any" id="'+x+i+'" value="'+(j?100:0)+'">').join('')+'</div>').join('')
+ }
+ }catch(e){$('error').textContent=e.message;$('limits').innerHTML='';previous=''}
+}
+function table(head,rows){
+ return '<div class="scroll" tabindex="0"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+function chart(q,p){
+ const pts=q.points.sort((a,b)=>a[0]-b[0]||b[1]-a[1])
+ let low=Infinity,high=-Infinity,top=-Infinity
+ const front=pts.filter(([,y])=>{low=Math.min(low,y);high=Math.max(high,y);if(y<=top)return false;top=y;return true})
+ const max=pts[pts.length-1][0],X=x=>80+385*x/(max||1),Y=y=>190-155*(y-low)/(high-low||1)
+ return '<svg role="img" aria-label="Annual return vertically against annual volatility horizontally. The green line joins efficient grid points." viewBox="0 0 510 245"><g fill="#18334a" font-size="14"><text x="10" y="16">Annual return</text><text x="2" y="42">'+pct(high)+'</text><text x="2" y="191">'+pct(low)+'</text><text x="75" y="212">0%</text><text x="424" y="212">'+pct(max)+'</text><text x="205" y="234">Annual volatility</text></g><path d="M80 30V190H470" stroke="#91a7b4" fill="none"/>'+
+ pts.filter((_,i)=>i%Math.ceil(pts.length/800)===0).map(([x,y])=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="2" fill="#96b6d3"/>').join('')+
+ '<polyline fill="none" stroke="#00695f" stroke-width="3" points="'+front.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>'+
+ (p?'<circle cx="'+X(p.sd)+'" cy="'+Y(p.mu)+'" r="6" fill="#bc4a08"/>':'')+'</svg>'
+}
+const labels={best:'Highest Sharpe',min:'Lowest volatility',balanced:'Similar risk',equal:'Equal money'}
+function run(){
+ clearResults()
+ try{
+ const {rows,names,dates}=parse($('data').value),n=rows.length
+ const limits=x=>names.map((_,i)=>number($(x+i).value))
+ const lo=limits('min'),hi=limits('max'),rf=number($('rf').value)/100,cost=number($('cost').value)/100,step=+$('step').value
+ check(lo.every((x,i)=>x>=0&&hi[i]<=100&&x<=hi[i]),'Each minimum must be between zero and its maximum, up to 100%.')
+ check(cost>=0&&cost<.5&&rf>=-1&&rf<=10,'Use a trading cost from 0 to below 50% and a cash rate between -100% and 1,000%.')
+ const q=optimise(rows,rf,step,lo,hi),mode=$('focus').value,p=q[mode],policy=$('policy').value
+ const desc=$('source').textContent+' '+dates[0]+' to '+dates.at(-1)+' · '+n+' months · '+q.count.toLocaleString('en-AU')+' mixes · '+step+'% increments · cash rate '+pct(rf)
+ const keys=Object.keys(labels)
+ const allocation=w=>w.map((x,i)=>names[i]+' '+pct(x)).join(' · ')
+ const setup=names.map((x,i)=>x+' '+lo[i]+'–'+hi[i]+'%').join(' · ')
+ let html='<section><small>03 &nbsp; / &nbsp; FULL HISTORY · BEFORE COSTS</small><h2>'+labels[mode]+'</h2><p>'+desc+'</p><p>Limits · '+setup+'</p>'
+ if(p){
+ html+='<div class="bar">'+p.w.map((x,i)=>'<span style="width:'+x*100+'%;background:'+colours[i]+'"></span>').join('')+'</div>'+
+ p.w.map((x,i)=>'<span class="key" style="color:'+colours[i]+'">'+names[i]+' <b>'+pct(x)+'</b></span>').join('')+
+ '<p class="notice">'+(mode==='best'?'This mix had the highest return above assumed cash per unit of volatility on the grid.':mode==='min'?'This mix had the smallest swings in monthly returns on the grid.':'This mix came closest to giving each fund an equal share of risk on the grid.')+' Its annualised volatility was '+pct(p.sd)+', compared with '+pct(q.equal.sd)+' for equal amounts in every fund. This uses hindsight.</p>'+
+ table(['Fund','Money share','Risk share'],names.map((name,i)=>[name,pct(p.w[i]),pct(p.risk[i])]))+'<p>Money share shows how much you invest. Risk share shows how much each fund contributes to the portfolio’s fluctuations.</p>'
+ }else html+='<p>All feasible mixes have effectively zero volatility. Risk shares and Sharpe ratios are undefined.</p>'
+ if(q.best&&q.best.sh<=0)html+='<p>Even the highest defined Sharpe ratio is zero or negative. Treat this ranking with caution.</p>'
+ if(n<60)html+='<p>Short history. A few unusual months could dominate the result.</p>'
+ const head=['Mix',...names,'Annual average','Volatility','Sharpe']
+ const result=keys.filter(k=>q[k]).map(k=>[labels[k],...q[k].w.map(pct),pct(q[k].mu),pct(q[k].sd),fmt(q[k].sh)])
+ html+='<h2>Compare the mixes</h2>'+table(head,result)+'<p>Annual average uses simple arithmetic. Equal money ignores your limits. Scroll across for all columns.</p>'
+ if(q.points.length>1&&q.points.some(a=>a[0]>1e-10))html+='<h2>Efficient frontier</h2>'+chart(q,p)+'<p>Higher means more return. Further left means less volatility. The green line joins grid choices where no other mix offered more return at the same or lower risk. Blue dots show a sample of mixes. Orange marks your focus when available.</p>'
+ html+='</section><section><small>04 &nbsp; / &nbsp; LATER MONTHS · AFTER TRADING COSTS</small><h2>Did it hold up?</h2>'
+ const csv=[[desc],[setup],head,...result,[]]
+ if(n>=36){
+ const cut=Math.floor(2*n/3),train=optimise(rows.slice(0,cut),rf,step,lo,hi)
+ const info='Selected using '+dates[0]+' to '+dates[cut-1]+'. Tested on '+dates[cut]+' to '+dates.at(-1)+'. '+$('policy').selectedOptions[0].text+' · '+pct(cost)+' per buy or sell.'
+ const tests=keys.filter(k=>train[k]).map(k=>({k,...testPath(rows.slice(cut),train[k].w,policy,cost)}))
+ const header=['Starting mix','Final balance','Annual growth','Worst fall','Costs paid',...names]
+ const values=tests.map(t=>[labels[t.k],money(t.wealth),pct(t.growth),pct(t.dd),money(t.fees),...train[t.k].w.map(pct)])
+ html+='<p>'+info+'</p><p>We selected fresh weights using only the earlier months. Each mix started with $10,000. The test period was left out of that decision.</p>'+table(header,values)
+ const a=tests.find(t=>t.k===mode),b=tests.find(t=>t.k==='equal')
+ html+=a?'<p class="notice">'+labels[mode]+' started at '+allocation(train[mode].w)+'. It finished '+(Math.abs(a.wealth-b.wealth)<.005?'level with':money(Math.abs(a.wealth-b.wealth))+(a.wealth>b.wealth?' ahead of':' behind'))+' equal money. One test cannot establish which mix will win next time.</p>':'<p>The selected strategy was undefined in the training months.</p>'
+ csv.push([info],header,...values)
+ }else html+='<p>Add '+(36-n)+' more months to run the separate test. No later performance has been estimated.</p>'
+ html+='<p>Historical illustration only. Tax and initial purchase costs excluded. Annual volatility measures fluctuations, not the maximum you could lose.</p><button id="export">Download results CSV</button> <button id="print">Print / PDF</button></section>'
+ $('report').innerHTML=html
+ $('export').onclick=()=>download('portfolio-results.csv',csv.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'))
+ $('print').onclick=()=>window.print()
+ }catch(e){$('error').textContent=e.message}
+}
+$('inputs').oninput=e=>e.target===$('data')?refresh():clearResults()
+$('run').onclick=()=>{run();if(!$('error').textContent)$('report').scrollIntoView()}
+$('template').onclick=()=>download('example.csv',sample)
+$('demo').onclick=()=>{$('data').value=sample;$('file').value='';refresh()}
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return
+ try{check(f.size<1000000,'Choose a CSV smaller than 1 MB.');const s=await f.text();if(f===$('file').files[0]){$('data').value=s;refresh()}}
+ catch(e){$('data').value='';refresh();$('error').textContent=e.message}
+}
+$('demo').click();run()
+</script></html>
