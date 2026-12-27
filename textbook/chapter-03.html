@@ -1311,7 +1311,7 @@ Return to original chapter: master p. 52 | Prior technical note: p. 77.
 
 
 
-ACADEMIC EVIDENCE &amp; MASTERY EDITION / DECEMBER 2026                                                                   MASTER 1,296</pre></details><details><summary>Original supplementary evidence — master page 1385</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       CHAPTER 03 / VALUATION RECONCILIATION
+ACADEMIC EVIDENCE &amp; MASTERY EDITION / DECEMBER 2026                                                                   MASTER 1,296</pre></details><details id="p1385"><summary>Original supplementary evidence — master page 1385</summary><pre>THE SCIENCE OF EVIDENCE-BASED INVESTING                                       CHAPTER 03 / VALUATION RECONCILIATION
 
 
 
@@ -1369,8 +1369,8 @@ not fully replicated.
 
 FOUNDATIONS-REVIEWED EDITION / DECEMBER 2026                                                              MASTER 1,385</pre></details><p><a href="references.html">Original academic source register</a></p></section></main><footer>Educational and research purposes only. <a href="../index.html#disclaimer">Full notice</a> · <a href="index.html">Textbook directory</a></footer><script>const p=document.getElementById('page'),s=document.getElementById('status');function go(n){if(document.getElementById('p'+n)){p.value=n;document.getElementById('p'+n).scrollIntoView()}}p.onchange=()=>go(p.value);document.getElementById('save').onclick=()=>{try{localStorage.setItem('ebi-ch03-bookmark',p.value);s.textContent='Bookmarked selected page '+p.value}catch{s.textContent='Bookmark storage unavailable'}};document.getElementById('resume').onclick=()=>{try{const n=localStorage.getItem('ebi-ch03-bookmark');if(n)go(n);else s.textContent='No bookmark saved'}catch{s.textContent='Bookmark storage unavailable'}};let size=18;for(const [id,d] of [['smaller',-1],['larger',1]])document.getElementById(id).onclick=()=>{size=Math.max(14,Math.min(26,size+d));document.querySelector('main').style.fontSize=size+'px'}</script><script>const modes=['full','notes','short'];for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{for(const m of modes)document.getElementById(m+'-mode').hidden=m!==b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b))});</script><script>document.getElementById('calc-wacc').onclick=()=>{const a=['we','ce','cd','tx'].map(id=>document.getElementById(id).valueAsNumber);const out=document.getElementById('wacc-result');if(a.some(v=>!Number.isFinite(v)||v<0||v>100)){out.textContent='Enter four percentages from 0 to 100.';return}const [w,e,d,t]=a;out.textContent=(w/100*e+(1-w/100)*d*(1-t/100)).toFixed(2)+'% illustrative WACC'}</script><script>
 function revealTopic(){
-  if(location.hash!=='#wacc')return;
-  const target=document.getElementById('wacc');
+  if(!['#wacc','#p1385'].includes(location.hash))return;
+  const target=document.getElementById(location.hash.slice(1));
   target.open=true;
   target.style.scrollMarginTop=(document.querySelector('nav').offsetHeight+24)+'px';
   target.scrollIntoView({block:'start'});
