@@ -1,9 +1,9 @@
 {
   "asOf": "2026-12-27",
-  "source": "a06034fd6c33668c5fdbcac3a70fc2dad6d5650b",
+  "source": "8d1144ac56754bc1da6f1a67fd29ed576805ed46",
   "files": {
-    "labs/explorer.html": "08ef6cf3c840f14713fcbf42d0d07feaee745bd955ffd6cda31cf0c3b2a96c3b",
-    "labs/etf-audit.js": "e516be7faee3ddfd81f885770bf74163e8bd041083a0eb23d2aadc020caf7811",
+    "labs/explorer.html": "c70951d11a9fc73e5e253ade7e0bd4cddfb060a326627d45a604058af2700e4b",
+    "labs/etf-audit.js": "872a999f9643dd7e050ef6288014978c6a732ec4cc0a075436ed3edef5811bf2",
     "data/us-returns.json": "686605f252911d8700d3411c91a6c2f26f39a65ceda954f12c86c7e5b5736e42"
   },
   "pairs": 276,
@@ -102,7 +102,7 @@
   "auExample": {
     "start": "2018-06",
     "end": "2026-11",
-    "corr": 0.6591707516108057,
+    "corr": 0.6591706137574521,
     "grid": [
       0,
       1
