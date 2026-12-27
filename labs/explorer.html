@@ -120,9 +120,9 @@ section:has(#sleeves[open]) :is(#chips,#intro,#load,#preset,#preset+p,#catalog),
 <details><summary>Check dates, unusual moves and distributions</summary>
 <p id="checkStamp"></p><div id="coverage"></div>
 <p>Australian figures approximate reinvested market returns. US figures are reported fund total returns, converted from US dollars. NAV means the value of the fund’s underlying assets per unit. It can differ from the price you paid on the exchange.</p>
-<div id="warningTable"></div><p>A flag means something needs checking. Differences can come from distribution timing, pricing, tax treatment, foreign exchange or missing information.</p>
+<div id="warningTable"></div><p>A flag means something needs checking. We withhold results for unresolved splits, Australian exchange or rebuild gaps above 5 percentage points, and US fund versus rebuilt NAV gaps above 0.10 percentage points. These are screening rules. Smaller differences still need review. Differences can come from distribution timing, pricing, tax treatment, foreign exchange or missing information.</p>
 <details><summary>Independent reference periods</summary><p>Gaps are the source series minus the reference in percentage points, before converting US returns to AUD. Some comparisons use a different basis. These checkpoints can extend beyond your selected dates.</p><div id="externalTable"></div></details>
-<details><summary>Month-by-month evidence</summary><p>Rebuild compares adjusted closes with reported distributions reinvested at the ex-date close. The Australian reference is the ASX monthly report. For covered US funds it is the issuer’s split-adjusted NAV change before cash distributions. A dash means no check. Check the AUD return and US filing date separately.</p><div id="evidenceTable"></div></details>
+<details><summary>Month-by-month evidence</summary><p>Rebuild compares adjusted closes with reported distributions reinvested at the ex-date close. The Australian reference is the ASX monthly report. For covered US funds the reference gap is the reported USD fund return less the issuer NAV return rebuilt using reported payments. Market rebuild gaps compare two price-based calculations. Both gaps are in percentage points. A dash means no check. Check the AUD return and US filing date separately.</p><div id="evidenceTable"></div></details>
 <a href="/labs/etf-audit">View the full public audit and sources</a></details>
 <button id="reveal" class="primary">Show provisional results</button></section>
 <div id="provisional" hidden>
@@ -180,7 +180,7 @@ section:has(#sleeves[open]) :is(#chips,#intro,#load,#preset,#preset+p,#catalog),
 <p>Uncertainty ranges resample a fixed monthly rebalanced mix using observed data, independently of forecasts and shrinkage. Moving blocks preserve short historical runs. Normal Monte Carlo assumes independent Gaussian monthly returns. Optional shaded boxes show the two marginal ranges together, teal for blocks and purple for normal simulations. These are not joint confidence levels. Resampling repeats the optimisation on 300 new block histories at your chosen grid size and averages feasible solutions. The average can fall between grid points. The ranges describe estimation variability under these assumptions, not future outcomes. They omit selection error. Comparing many settings can overfit even a later test.</p>
 <p>The later test sets aside the last third of the window. Weights use only earlier months eligible by the decision date. Remaining months start at $10,000 invested. Resets charge buys plus sells before returns. Extra annual fees are divided by 12. No initial or sale costs, tax or external borrowing. Worst fall uses month-end peaks. Weights can drift outside limits between resets.</p>
 <p><a href="https://doi.org/10.1111/j.1540-6261.1952.tb01525.x">Markowitz (1952)</a> · <a href="https://web.stanford.edu/~wfsharpe/art/sr/SR.htm">Sharpe (1994)</a> · <a href="https://ledoit.net/honey_abstract.htm">Ledoit &amp; Wolf on covariance estimation</a> · <a href="https://doi.org/10.1093/rfs/hhm075">DeMiguel and colleagues on equal weights</a> · <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-2">CFA Institute on the CAL and CML</a>.</p></details>
-</main><script src="/labs/etf-audit.js?v=2"></script><script>
+</main><script src="/labs/etf-audit.js?v=3"></script><script>
 'use strict'
 const $=id=>document.getElementById(id)
 
@@ -742,7 +742,8 @@ async function loadHistory(preset,grouped=false){
  check(tickers.length>=2,'Select at least two funds.')
  const mixed=tickers.some(isUS),usd=$('usUnit').value==='usd'
  const automatic=mixed&&!($('usManual').open&&$('usData').value.trim())
- const audit=fetch('/data/etf-checks.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.json():null).catch(()=>null)
+ const reportFile=name=>fetch('/data/'+name+'.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.json():null).catch(()=>null)
+ const audit=Promise.all([reportFile('etf-checks'),mixed?reportFile('etf-events'):null]).then(([base,events])=>base?{...base,events}:null)
  let imported=new Map()
  if(mixed){
  $('usError').textContent=''
