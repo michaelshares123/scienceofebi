@@ -75,3 +75,47 @@ if __name__=='__main__':
                 content=' '.join(table.stripped_strings)
                 if re.search(r'Ex.Date|Ex-distribution|Ex Date|Distribution per|Payment.Date|Ex date',content,re.I):print('INCOME',content[:280])
         except Exception as exc:print('WARN',url,exc)
+
+    # Cross-check Australian product pages directly. Output only exceptions, for review.
+    from urllib.parse import urljoin
+    origin='https://www.betashares.com.au/fund/'
+    listings=BeautifulSoup(fetch(origin),'html.parser')
+    source={}
+    for a in listings.select('a[href]'):
+        t=a.get_text(strip=True)
+        link=urljoin(origin,a['href']).split('?')[0]
+        if t in base['au'] and base['au'][t].get('end') and link.startswith(origin) and re.fullmatch('[a-z0-9-]+/',link[len(origin):]):
+            source[t]=link
+    print('ISSUERS',len(source))
+    for t,link in sorted(source.items()):
+        try:
+            soup=BeautifulSoup(fetch(link),'html.parser')
+            amounts={}
+            for table in soup.select('table'):
+                header=' '.join(table.stripped_strings)[:110]
+                if 'Ex Date' not in header or 'Distribution Unit' not in header:continue
+                for tr in table.select('tr'):
+                    v=[c.get_text(strip=True) for c in tr.select('td')]
+                    if len(v)<4 or not re.fullmatch(r'\d\d?-[a-zA-Z]{3}-\d\d',v[0]):continue
+                    k=dt.datetime.strptime(v[0],'%d-%b-%y').date().isoformat()
+                    if not re.fullmatch(r'\$\d+(\.\d+)?',v[3]):continue
+                    amt=float(v[3][1:])
+                    if k in amounts and amounts[k]!=amt:raise ValueError('Conflicting amounts')
+                    amounts[k]=amt
+            if not amounts:print('EMPTY',t);continue
+            if not any(t+'_' in a['href'] or '/'+t+'.' in a['href'] for a in soup.select('a[href]')):print('IDENTITY',t);continue
+            series,cash=y(t+'.AX')
+            print('COVERAGE',t,min(amounts),max(amounts),len(amounts))
+            for d in sorted(set(amounts)|set(cash)):
+                if d[:7] not in base['au'][t]['asx'] or d<min(amounts) or d[:7]<'2024-10':continue
+                v=amounts.get(d,0)
+                if abs(cash.get(d,0)-v)>.00000051 or (v and abs(base['au'][t]['asx'][d[:7]])>.01):
+                    print('DIFF',t,d,v,cash.get(d,0),base['au'][t]['asx'][d[:7]],link)
+        except Exception as e:print('EXCEPTION',t,str(e)[:60])
+    for t,row in base['au'].items():
+        critical=[m for m,g in row.get('asx',{}).items() if abs(g)>5 or (m=='2026-07' and abs(g)>1)]
+        if not critical:continue
+        try:
+            series,cash=y(t+'.AX')
+            for m in critical:print('LARGE',t,m,row['asx'][m],[(d,v) for d,v in cash.items() if d[:7]==m])
+        except Exception as e:print('EXCEPTION',t,str(e)[:60])
