@@ -27,3 +27,18 @@ assert.equal(run(base).monthly.length,0)
 base=sample();base.timestamp[11]=NaN
 assert.throws(()=>run(base))
 console.log('PASS corporate actions, price gaps, missing and incomplete months')
+
+for(const [t,year,m,f] of [['SNAS',2024,11,20],['BBUS',2025,12,10]]){
+ const ts=[Date.UTC(year,m-1,0,4)/1000,Date.UTC(year,m,0,4)/1000]
+ const r={meta:{symbol:t+'.AX'},timestamp:ts,indicators:{quote:[{close:[100,96*f]}],adjclose:[{adjclose:[100,96*f]}]}}
+ const one=()=>reconcile(r,'2026-01').monthly[0]
+ assert(Math.abs(one().returnPct+4)<1e-8)
+ assert(Math.abs(one().rebuildGapPP)<1e-8)
+ r.indicators.adjclose[0].adjclose[1]=96
+ assert(Math.abs(one().returnPct+4)<1e-8)
+ assert.equal(reconcile(r,'2026-01',year+'-'+m+'-01').monthly.length,0)
+ r.meta.symbol='OTHER.AX'
+ r.indicators.adjclose[0].adjclose[1]=96*f
+ assert.equal(reconcile(r,'2026-01').monthly.length,0)
+}
+console.log('PASS both known consolidations, pre-adjusted series, listing dates and extreme moves')
