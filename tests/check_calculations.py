@@ -1,4 +1,5 @@
 import numpy as np,itertools,json,subprocess,datetime,hashlib,os
+from zoneinfo import ZoneInfo
 from pathlib import Path
 data=json.load(open('data/us-returns.json'))
 db=data['history']; symbols=list(db)
@@ -128,8 +129,8 @@ for a in out:
                      walkOriginal=a['walk']['original']['wealth'],walkModel=previous.sum(),inSample=bestw.tolist(),
                      correlations=[dict(pair=p['label'],rho=p['overall'],interval=a['ci']['corr'][i]) for i,p in enumerate(a['pairs'])])
 def identity(name):return hashlib.sha256(Path(name).read_bytes()).hexdigest()
-report=dict(asOf=datetime.datetime.now(datetime.timezone.utc).date().isoformat(),source=os.environ.get('GITHUB_SHA','local'),
-            files={x:identity(x) for x in ['labs/explorer.html','labs/etf-audit.js','data/us-returns.json']},
+report=dict(asOf=datetime.datetime.now(ZoneInfo('Australia/Adelaide')).date().isoformat(),source=os.environ.get('GITHUB_SHA','local'),
+            files={x:identity(x) for x in ['labs/explorer.html','labs/etf-audit.js','functions/api/etf-history.js','data/etf-payments.json','data/us-returns.json']},
             pairs=len(out)-1,portfolios=len(out),comparisons=nchecks,errors=maxerr,rolling=rolling,holdouts=holdouts,example=summary)
 print('PASS',report['pairs'],'pairs,',nchecks,'portfolio values,',rolling,'rolling correlations,',holdouts,'later balances and',summary['folds'],'walk-forward folds')
 print('CHECK',summary)
@@ -138,9 +139,9 @@ if os.environ.get('TEST_AU'):
     aussie={}
     for ticker in ('A200','VGS','EXUS','G200','DGVA','DGSM','DAVA'):
         time.sleep(.6)
-        req=urllib.request.Request('https://scienceofebi.pages.dev/api/etf-history?review=2&frequency=daily&ticker='+ticker,headers={'User-Agent':'ScienceOfEBI ETF research (github.com/michaelshares123/scienceofebi)'})
+        req=urllib.request.Request('https://scienceofebi.pages.dev/api/etf-history?review=payments2&frequency=daily&ticker='+ticker,headers={'User-Agent':'ScienceOfEBI ETF research (github.com/michaelshares123/scienceofebi)'})
         with urllib.request.urlopen(req,timeout=25) as res:data=json.load(res)
-        assert data['reviewVersion']==2 and data['ticker']==ticker
+        assert data['reviewVersion']==2 and data['revision']>=2 and data['cashReview'] and data['ticker']==ticker
         aussie[ticker]={r['date']:r['returnPct'] for r in data['monthly']}
     code=js.split('const hist=JSON')[0]+"""
 const history=JSON.parse(require('fs').readFileSync(0,'utf8')),list=Object.keys(history)
