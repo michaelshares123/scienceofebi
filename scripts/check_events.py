@@ -220,10 +220,10 @@ for m,u in sorted(books.items(),reverse=True):
             if t in METALS and price_col is not None and isinstance(row[price_col],(float,int)) and row[price_col]>0:
                 if t in prices and prices[t]!=row[price_col]:raise ValueError('Ambiguous price '+t)
                 prices[t]=row[price_col]
-            if t in cv and isinstance(row[col],(int,float)):
+            if (t in cv or t in METALS) and isinstance(row[col],(int,float)):
                 if t in monthly and monthly[t]!=100*row[col]:raise ValueError('Ambiguous monthly return '+t)
                 monthly[t]=100*row[col]
-                pairs[t]=round(cv[t]-monthly[t],5)
+                if t in cv:pairs[t]=round(cv[t]-monthly[t],5)
         book.close()
         if len(pairs)<100:raise ValueError('Too few shared codes')
         by_month[m]=cv
