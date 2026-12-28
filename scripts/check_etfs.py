@@ -25,13 +25,23 @@ def ym(k): return f'{k//12:04}-{k%12+1:02}'
 def compound(values):return 100*(math.prod(1+x/100 for x in values)-1)
 def digest(points):
     return hashlib.sha256('|'.join(m+'='+format(v,'.4f') for m,v in sorted(points.items())).encode()).hexdigest()
+def workbook_month(url):
+    name=url.split('/')[-1].split('?')[0].lower()
+    match=re.fullmatch(r'asx-investment-products-([a-z]+)[-_](20\d\d)(?:[-_]abs)?\.xlsx',name)
+    if match:
+        m=dt.datetime.strptime(match[1][:3]+match[2],'%b%Y')
+        if match[1] not in (m.strftime('%b').lower(),m.strftime('%B').lower(),'sept'):raise ValueError('Unsupported month')
+    else:
+        digits=re.fullmatch(r'asx-investment-products-(20\d{2}(?:0[1-9]|1[0-2]))\.xlsx',name)
+        if not digits:raise ValueError('Unsupported ASX filename')
+        m=dt.datetime.strptime(digits[1],'%Y%m')
+    if '/'+str(m.year)+'/' not in url:raise ValueError('ASX folder disagrees with workbook year')
+    return m.strftime('%Y-%m')
 def get_asx(url):
     try:
-        match=re.search(r'products-([a-z]+)-(20\d\d)',url.lower())
-        if not match:return None
-        month=dt.datetime.strptime(match[1][:3]+match[2],'%b%Y').strftime('%Y-%m')
+        month=workbook_month(url)
         book=openpyxl.load_workbook(io.BytesIO(fetch(url)),read_only=True,data_only=True)
-        sheet=book['Spotlight ETP List']
+        sheet=book['ETPs' if month=='2021-06' and 'ETPs' in book.sheetnames else 'Spotlight ETP List']
         col=None
         code_col=None
         data={}
@@ -58,6 +68,8 @@ def get_asx(url):
         anchor='VGS' if month<'2018-06' else 'A200'
         if len(data)<100 or anchor not in data or abs(data[anchor])>50:raise ValueError('inconsistent table')
         if month=='2024-01':assert abs(data['VGS']-5.883471)<.00001 and abs(data['A200']-1.484857)<.00001
+        tests={'2018-01':1.34,'2019-01':4.74828,'2021-06':4.47343,'2021-07':3.37042}
+        if month in tests:assert abs(data['VGS']-tests[month])<.00002,'Unexpected month or return units'
         return month, data,url,prices
     except Exception as e:
         print('WARN ASX',url,str(e)[:60])
@@ -148,7 +160,7 @@ print('COVER ASX',len(asx),sorted(asx))
 print('ASX price checks',len([d for d in asx_prices.values() if d]),asx_prices.get('2026-10',{}).get('A200'))
 assert len([d for d in asx_prices.values() if len(d)>100])>=min(24,len(asx)), 'Missing ASX last-price columns'
 if asx_prices.get('2026-10'):assert abs(asx_prices['2026-10']['A200']-148.76)<1e-7
-assert len(asx)>=34
+assert len(asx)>=93
 funds=[f['ticker'] for f in universe['funds'] if re.fullmatch('[A-Z0-9]{2,6}',f['ticker'])]
 with ThreadPoolExecutor(3) as pool:
     au=dict(x for x in pool.map(get_au,funds) if x)
@@ -284,6 +296,12 @@ def compare_inputs(histories,asx,au):
 
 report['paymentDate']=payments['asOf']
 report['revision']=payments['revision']
+report['workbooks']=len(links)
+report['monthlyReview']={}
+for month in sorted(asx):
+    gaps=[abs(r['asx'][month]) for r in au.values() if month in r.get('asx',{})]
+    count=len(gaps)
+    report['monthlyReview'][month]=dict(number=count,flags=sum(g>.01 for g in gaps),large=sum(g>5 for g in gaps),close=sum(month in r.get('closeGaps',[]) for r in au.values()))
 report['sensitivity']=compare_inputs(histories,asx,au)
 short_window={m:x for m,x in asx.items() if '2024-10'<=m<='2026-11'}
 if len(short_window)==26 and len(asx)>26:
