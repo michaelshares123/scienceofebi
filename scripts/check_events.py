@@ -159,7 +159,14 @@ for t,h in us['history'].items():
         print('CHECK US',t,len(o),sum('cash' in x for x in o.values()),sum('splits' in x for x in o.values()),maximum([x['navGap'] for x in o.values() if 'navGap' in x]))
     except Exception as e:
         print('WARN US',t,str(e)[:90])
-# Check the complete calendar year before considering any change to a filing.
+# ProShares distribution tables, reviewed by selecting the specified calendar
+# years on 28 Dec 2026. Amounts are displayed in the issuer's units. Use the
+# payment dates only. Never apply cash on an unverified split basis.
+calendar_checks={
+    'SH':('2022-09-21','2022-12-22',.203924),
+    'QLD':('2023-09-20','2023-12-20',.039111),
+}
+# Check the complete calendar year before considering any change to a rebuild.
 annual={}
 for t,year,ref,url in [
     ('SH',2022,17.98,'https://www.sec.gov/Archives/edgar/data/1174610/000168386323006682/f36293d1.htm'),
@@ -173,6 +180,22 @@ for t,year,ref,url in [
     if all('navGap' in reports.get(t,{}).get(m,{}) for m in periods):
         rebuilt=compound([history[m][2]-reports[t][m]['navGap'] for m in periods])
     annual[t]=dict(year=year,published=ref,filed=filed,rebuilt=rebuilt,agrees=abs(filed-ref)<=.005,url=url)
+    vendor,december,amount=calendar_checks[t]
+    m=vendor[:7]
+    row=reports.get(t,{}).get(m,{})
+    if rebuilt is not None and row.get('cash')==[vendor] and not row.get('splits'):
+        site='https://www.proshares.com/our-etfs/leveraged-and-inverse/'+t.lower()
+        dates=sorted(d for k in periods for d in reports[t][k].get('cash',[]))
+        price_gap=base['nav'][t]['navGap'].get(m)
+        if dates==[vendor,december] and price_gap is not None and abs(price_gap)<=.01:
+            checked=compound([history[k][2]-(price_gap if k==m else reports[t][k]['navGap']) for k in periods])
+            # Keep both gaps. Change only the cash adjustment in the secondary
+            # NAV check, and only if both annual returns agree at published precision.
+            if annual[t]['agrees'] and abs(checked-ref)<=.005:
+                row.update(vendorNavGap=row['navGap'],navGap=price_gap,
+                    calendar=dict(reviewed='2026-12-28',url=site,excluded=vendor,listed=december,amount=amount))
+                annual[t].update(calendarRebuilt=checked,month=m,calendar=row['calendar'])
+                print('CALENDAR',t,m,row)
     print('ANNUAL',t,annual[t])
 # Compare issuer performance in the US with distribution and split-adjusted market histories.
 # For Australia, compare the exchange reports to each other independently of the vendor.
