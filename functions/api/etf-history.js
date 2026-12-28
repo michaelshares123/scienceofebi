@@ -78,7 +78,7 @@ export function reconcile(r, current, listing, notices={}){
    }
    // Documented consolidations. Apply once only when the feed still shows the unit jump.
    // Global X SNAS 1:20 Nov 2024 and Betashares BBUS 1:10 Dec 2025.
-   const factor=({'SNAS.AX/2024-11':20,'BBUS.AX/2025-12':10})[r.meta?.symbol+'/'+m]
+   const factor=({'SNAS.AX/2024-11':20,'BBUS.AX/2025-12':10,'BBOZ.AX/2024-05':10})[r.meta?.symbol+'/'+m]
    let growth=end.p/last.p
    if(factor&&growth>factor*.6&&growth<factor*1.4){
     growth/=factor
@@ -102,14 +102,18 @@ export function reconcile(r, current, listing, notices={}){
     let change='match'
     const extra=b.events.some(a=>a.kind!=='splits'&&a.day!==day&&!notices[a.day])
     const suspect=extra&&!e.supplement
-    const unsafe=!ok||!good(b.points.get(day)?.raw)||b.events.some(a=>a.ratio)||splitDates.some(d=>d>day)||b.issues.has('Few daily observations')
+    // A distribution reported on a non-trading day never entered the close-based rebuild.
+    const displaced=Boolean(!amount&&e.dropIf&&e.exDate&&notices[e.exDate]?.cash===e.dropIf&&!b.points.has(day))
+    // Use an independent historical close to establish the pre-consolidation unit basis.
+    const anchored=e.priorPrice!=null&&good(last.close)&&Math.abs(last.close-e.priorPrice)<.00001
+    const unsafe=!ok||(!displaced&&!good(b.points.get(day)?.raw))||b.events.some(a=>a.ratio)||(e.priorPrice!=null?!anchored:splitDates.some(d=>d>day))||b.issues.has('Few daily observations')
     if(suspect||e.verifyZero&&actual)change='conflict'
     else if(Math.abs(actual-amount)>.00000051){
      const known=!e.dropIf||Math.abs(actual-e.dropIf)<=.0001
      if(!known||unsafe)change='conflict'
      else change=amount===0?'remove':actual?'replace':'insert'
     }else if(actual&&!unsafe&&Math.abs(gap)>.00001)change='reinvest'
-    findings.push({day,actual,amount,change,source:e.url,exDate:e.exDate,timetable:e.timetable})
+    findings.push({day,actual,amount,change,source:e.url,exDate:e.exDate,timetable:e.timetable,priorPrice:e.priorPrice,priceSource:e.priceSource,...(displaced?{offMarket:true}:{})})
    }
    if(findings.length){
     paymentReview={findings,original:returnPct,corrected:false}
@@ -118,7 +122,7 @@ export function reconcile(r, current, listing, notices={}){
      // Rebuild from daily closes once. No cash is added to adjusted closes.
      let revised=rebuilt
      for(const x of findings){
-      if(x.change==='match')continue
+      if(x.change==='match'||x.offMarket)continue
       const raw=b.points.get(x.day).raw
       revised*=(raw+x.amount)/(raw+x.actual)
      }
