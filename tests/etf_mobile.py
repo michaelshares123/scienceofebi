@@ -291,5 +291,39 @@ with sync_playwright() as p:
    visit('etf-audit?cash='+key+'#'+key,'#issuerDates')
    assert row['calendar']['excluded'] in live.inner_text('#issuerDates')
    assert live.evaluate('document.body.scrollWidth')==375
+  # Exercise real 503 responses and the corroborated monthly fallback.
+  available=eventfile.json()['coverage']['review']
+  metals=[t for t in ('PMGOLD','ETPMPD','ETPMPM','ETPMPT') if available.get(t,{}).get('priceReturns')]
+  if metals:
+   visit('explorer?check=metals','#load')
+   live.click('button[aria-label="Remove VGS"]')
+   for ticker in metals:
+    live.fill('#query',ticker)
+    live.click('#hits button:has-text("'+ticker+'")')
+   compare()
+   assert live.is_visible('#reveal') and not live.is_visible('#duel')
+   live.click('#reveal')
+   live.click('#checks>summary')
+   with live.expect_download() as record:live.click('#auditFile')
+   proof=json.load(open(record.value.path()))
+   months=proof['settings']['dates']
+   assert len(months)==12 and proof['names']==['A200']+metals
+   for j,t in enumerate(metals,start=1):
+    source=proof['sources'][j]
+    assert source['exchangeOnly'] and source['matched']
+    for i,m in enumerate(months):
+     assert abs(proof['rows'][i][j]*100-available[t]['priceReturns'][m])<1e-8
+     if m in available[t]['missing']:assert 'Cboe monthly reference unavailable' in source['per'][m]['issues']
+    print('LIVE MONTHLY CLOSES',t,months[0],months[-1],source['review']['annualCloseGap'])
+   assert live.evaluate('document.body.scrollWidth')==375
+  if 'AEAE' in available:
+   visit('explorer?check=withheld','#load')
+   live.fill('#query','AEAE')
+   live.click('#hits button:has-text("AEAE")')
+   live.click('#load')
+   live.wait_for_selector('#status a:visible')
+   assert not live.is_visible('#duel') and not live.is_visible('#reveal')
+   assert live.locator('#status a').first.get_attribute('href')=='/labs/etf-audit#AEAE'
+   print('LIVE MISSING',live.inner_text('#status'))
   assert not issues,issues
   print('PASS deployed audit, mobile explorer, Australian holds, issuer evidence and US cash checks')
