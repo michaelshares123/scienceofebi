@@ -12,6 +12,7 @@
 <div id="counts"></div><div id="summary" role="status">Loading source checks…</div>
 <details><summary>What does a gap mean?</summary><p>If the site shows 2.10% and another source reports 2.00%, the gap is +0.10 percentage points. We flag Australian exchange differences greater than 0.01 percentage points. This is a review threshold, not a guarantee for smaller differences.</p>
 <p>Distributions, tax assumptions, different closing times, rounding, fund values and traded prices can all produce differences. Exchange reports can share data suppliers. Comparing them cannot establish full independence. The explorer withholds automatic comparisons if a second reference is unavailable, for unresolved payment conflicts or split treatment, for an Australian exchange or distribution rebuild gap over 5 percentage points, or a US NAV rebuild gap over 0.10 percentage points. These conservative cutoffs are site settings. Smaller differences can still matter.</p></details></section>
+<section id="missing" hidden></section>
 <section><small>FUND LOOKUP</small><h2>Check an ETF</h2>
 <label for="ticker">Exchange code</label><form id="find"><input id="ticker" maxlength="12" autocomplete="off" value="A200" list="codes"><datalist id="codes"></datalist><button>Check fund</button></form>
 <div id="quick"></div><div id="result" aria-live="polite"></div>
@@ -116,6 +117,15 @@ Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,ex
   $('pairs').innerHTML='<h3>Every pair in the available histories</h3><p>On '+d.asOf+', we tested all '+f(pairs.attempted)+' pairs from '+pairs.funds+' available histories. '+f(pairs.eligible)+' had 12 or more consecutive shared months in the latest run. '+f(pairs.missing)+' pairs fell short.</p>'+table(['Eligible pairs','Count'],[['Australia only',f(pairs.au)],['US only',f(pairs.us)],['Australia and US',f(pairs.mixed)]])+'<p>Across '+f(pairs.grids)+' allocations, we reproduced '+f(pairs.correlations)+' defined correlations and '+f(pairs.defined)+' highest Sharpe results. '+f(pairs.short)+' eligible pairs had under 36 months. We included flagged feeds to test the code. The calculator still blocks major discrepancies.</p><details><summary>Scope and precision of the pair test</summary><p>For each eligible pair, JavaScript and independent Python arithmetic checked the same unrounded monthly AUD series. The search used 101 weights from 0% to 100% in 1% steps with an assumed annual 3% cash rate and no additional costs or constraints. The largest correlation difference was '+pairs.maxCorrError.toExponential(2)+' and the largest Sharpe difference was '+pairs.maxSharpeError.toExponential(2)+'. The test excludes portfolios of three or more funds, other settings and missing histories. It does not verify source accuracy.</p><a href="https://github.com/michaelshares123/scienceofebi/blob/main/scripts/etf_pairs.py">Pair test implementation</a></details>'
  }
  const matched=extra?.parent===d.asOf&&Object.entries(extra?.sourcebooks||{}).every(([m,u])=>!d.asxLinks[m]||d.asxLinks[m]===u)
+ const audit=matched?extra?.coverage:null
+ const missing=Object.entries(audit?.review||{}).filter(([t])=>au.length&&d.au[t]?.error?.includes('503'))
+ const describeGap=r=>r.annual?(r.annual.fits?'Within rounding':'Outside rounding'):'Incomplete'
+ const detail=r=>r.priceReturns?'12 closing returns available':r.listing.slice(0,7)>=audit.months[0]?'Less than 12 full months':r.missing.length?'Missing or unclear cells':r.annual?.fits?'Needs a second source':'Annual figures disagree'
+ if(missing.length){
+  const complete=missing.filter(([,x])=>x.annual),available=missing.filter(([,x])=>x.priceReturns)
+  $('missing').hidden=false
+  $('missing').innerHTML='<small>DATA COVERAGE</small><h2>What if a fund has no daily prices?</h2><p>We checked '+missing.length+' missing feeds against Cboe Australia reports from '+audit.months[0]+' to '+audit.end+'. '+complete.length+' had 12 usable monthly figures and a one-year figure. For '+complete.filter(([,x])=>x.annual.fits).length+' of those, the compounded months could match the year after rounding.</p><p>This checks consistency within one source. It cannot verify each return. '+available.length+' funds passed the separate ASX closing-price test.</p><details id="coverageList"><summary>Check all '+missing.length+' codes</summary><p>We exclude missing and ambiguous rows and potential zero placeholders. The annual gap is the compounded monthly result minus the reported year, in percentage points. Each published figure is allowed half a unit in the last decimal place.</p>'+table(['Fund','Listed on','Usable months','Annual gap','Same report series','Compare ETFs'],missing.map(([t,r])=>[url(t),r.exchange==='CXA'?'Cboe':r.exchange,12-r.missing.length,Number.isFinite(r.annual?.gap)?gap(r.annual.gap,Infinity):'—',describeGap(r),detail(r)]))+'<p>For four ASX metal products we separately compare 12 consecutive changes in ASX closing prices with every monthly ASX total return, Cboe’s one-year figure and the available Cboe months. Every gap must be at most 0.01 percentage points. Only the missing December 2025 commodities reference is allowed. No missing return is filled from an annual figure.</p></details>'
+ }
  investigate(d,extra,matched)
  if(extra){
   const us=Object.values(extra.us).flatMap(x=>Object.values(x)),nav=us.filter(x=>Number.isFinite(x.navGap)),ex=Object.values(extra.exchanges).flatMap(x=>Object.values(x))
@@ -125,14 +135,24 @@ Promise.all([load('etf-checks'),load('etf-events').catch(()=>null)]).then(([d,ex
  const codes=[...Object.keys(d.au),...Object.keys(d.usDates).map(x=>x+'.US')].sort()
  $('codes').innerHTML=codes.map(t=>'<option value="'+t+'"></option>').join('')
  $('quick').innerHTML=['A200','VGS','EXUS','G200','DGPR','MAET','FUTR','UPRO.US','SOXL.US','TECL.US','SH.US','QLD.US'].map(url).join('')
- $('all').innerHTML=table(['Code','Latest month','ASX flags'],codes.map(t=>[url(t),d.au[t]?.end||d.usDates[t.split('.')[0]]||'Unavailable',d.au[t]?.asx?Object.values(d.au[t].asx).filter(g=>Math.abs(g)>.01).length:'—']))
+ $('all').innerHTML=table(['Code','Latest month','ASX flags'],codes.map(t=>[url(t),d.au[t]?.end||(audit?.review[t]?.priceReturns?audit.end+' · closes':null)||d.usDates[t.split('.')[0]]||'Unavailable',d.au[t]?.asx?Object.values(d.au[t].asx).filter(g=>Math.abs(g)>.01).length:'—']))
  function show(){
   let t=location.hash.slice(1).toUpperCase()||'A200'
   if(!codes.includes(t)&&codes.includes(t+'.US'))t+='.US'
   if(!codes.includes(t)){$('result').textContent='No record for this code. Try a code in the fund list.';return}
   $('ticker').value=t
   const a=d.au[t],key=t.split('.')[0]
-  if(a?.error){$('result').textContent=t+' · '+a.error+'. Results withheld.';return}
+  if(a?.error){
+   const r=audit?.review?.[t]
+   if(!r){$('result').textContent=t+' · '+a.error+'. Results withheld.';return}
+   let text='<h3>'+t+' · '+detail(r)+'</h3><p>The daily feed was unavailable. '+(r.priceReturns?'A provisional comparison using monthly ASX closing prices is available.':'Portfolio results are withheld.')+'</p>'
+   if(r.annual)text+='<p>Cboe monthly returns compounded to a result '+gap(r.annual.gap,Infinity)+' percentage points away from the published year. '+describeGap(r)+'. An annual match cannot confirm the individual months.</p>'
+   if(r.missing.length)text+='<p>Missing or unusable Cboe months include '+r.missing.map(m=>link(extra.links[m],m)).join(', ')+'.</p>'
+   if(r.closeChecks)text+='<p>The closing price test also checks against the reported year. The annual gap is '+(Number.isFinite(r.annualCloseGap)?gap(r.annualCloseGap)+' percentage points.':'unavailable.')+'</p>'
+   text+=table(['Month','Cboe report','Close − ASX (pp)','Close − Cboe (pp)'],audit.months.map(m=>[r.closeChecks?link(d.asxLinks[m],m):m,link(extra.links[m],r.missing.includes(m)?'No usable cell':'Checked'),...['asx','cboe'].map(k=>Number.isFinite(r.closeChecks?.[m]?.[k])?gap(r.closeChecks[m][k]):'—')]))
+   $('result').innerHTML=text
+   return
+  }
   let html='<h3>'+t+' · through '+(a?.end||d.usDates[key])+'</h3>'
   if(a){
    const gaps=Object.entries(a.asx),flags=gaps.filter(([,v])=>Math.abs(v)>.01)
