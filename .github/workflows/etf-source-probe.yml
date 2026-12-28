@@ -12,5 +12,5 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: |
-          python3 -m pip install beautifulsoup4==4.13.4 openpyxl==3.1.5 -q
-          python3 -u scripts/etf_source_probe.py --layouts
+          python3 -m pip install beautifulsoup4==4.13.4 openpyxl==3.1.5 pymupdf==1.26.5 -q
+          python3 -u scripts/etf_source_probe.py --coverage
