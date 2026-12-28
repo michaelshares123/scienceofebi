@@ -47,6 +47,23 @@ reference[1].sensitivityMatches={[dates.at(-11)]:true}
 const estimate=api.compareSources(reference,rows,c)
 assert.equal(estimate.months,12)
 assert.deepEqual(estimate.approximate,[dates.at(-11)])
+const two=rows.slice(-12).map(r=>r.slice(0,2)),saved=structuredClone(two)
+const options={...c,dates:dates.slice(-12),lo:[0,0],hi:[1,1],fees:[0,0],current:[.5,.5],au:[0,1]}
+const pair=structuredClone(reference.slice(0,2))
+const single=api.compareSources(pair,two,options)
+assert.equal(single.individual.length,1)
+assert.equal(single.individual[0].date,dates.at(-1))
+assert.deepEqual(single.individual[0].weights,single.asx.weights)
+pair[1].asx[dates.at(-11)]=-1.4
+pair[0].asx[dates.at(-3)]=.01
+const singles=api.compareSources(pair,two,options)
+assert.equal(singles.individual.length,2)
+assert.equal(singles.individual.find(x=>x.date===dates.at(-11)).approximate,true)
+assert.deepEqual(singles.individual.find(x=>x.date===dates.at(-1)),single.individual[0])
+assert.deepEqual(saved,two)
+const fixed=api.compareSources(pair,two,{...options,lo:[.6,.4],hi:[.6,.4]})
+assert(fixed.individual.every(x=>Math.abs(x.firstChange)<1e-12))
+console.log('PASS per-month source checks keep other dates, original data and locked weights unchanged')
 assert(api.critical([{...amended,matches:{[one]:false},sensitivityMatches:{[one]:true}}],[one]))
 console.log('PASS source sensitivity, matching periods, same allocation inputs and no stitching over gaps')
 assert.equal(api.critical([amended],[one]),null)
