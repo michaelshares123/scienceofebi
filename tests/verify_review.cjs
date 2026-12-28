@@ -113,3 +113,37 @@ assert.throws(()=>parse(sample.replace('2019-12','2020-01')))
  assert.equal(await api.stability(rows,c,()=>false),null)
  console.log('PASS release lags, holdout, annual walk, FX, correlation, sensitivity and 300 seeded block allocations')
 })().catch(e=>{console.error(e);process.exitCode=1})
+
+// Recreate the three-source comparison with a known rounding boundary.
+{
+ const d=options.dates
+ const values=d.map((m,i)=>[(i%5-1)/100,(i%4-2)/100])
+ const refs=pair.map(r=>({...r,per:{},matches:Object.fromEntries(d.map(m=>[m,true])),
+  asx:Object.fromEntries(d.map(m=>[m,0])),cboe:Object.fromEntries(d.map(m=>[m,.12]))}))
+ const result=api.compareSources(refs,values,options).recent
+ assert.equal(result.months.length,12)
+ assert(Math.abs(result.months[0].cboe[0]+.0088)<1e-10)
+ assert(Math.abs(result.cboe.growth[0]-(values.reduce((s,r)=>s*(1+r[0]+.0012),1)-1))<1e-10)
+ refs[0].cboe[d[2]]=.1239
+ assert.equal(api.compareSources(refs,values,options).recent,null)
+ delete refs[0].cboe[d[2]]
+ assert.equal(api.compareSources(refs,values,options).recent,null)
+ console.log('PASS same dates and rounded Cboe estimates, missing and inconsistent cells blocked')
+}
+{
+ const end=api.month(new Date().toISOString().slice(0,7),-1)
+ const months=Array.from({length:12},(_,i)=>api.month(end,i-11))
+ const series=v=>Object.fromEntries(months.map(m=>[m,v]))
+ const r={exchange:'ASX',listing:'2009-01-30',failed:[],missing:[],annual:{fits:true},annualCloseGap:.001,priceReturns:series(1.23),closeChecks:series({asx:.0001,cboe:.0002})}
+ const fixture={au:{PMGOLD:{error:'Feed unavailable · 503'}},asOf:end,asxLinks:series('a'),events:{parent:end,sourcebooks:series('a'),links:series('c'),exchanges:{PMGOLD:series(-.0001)},coverage:{end,months,review:{PMGOLD:r}}}}
+ assert.equal(api.exchangeHistory(fixture,'PMGOLD').values.size,12)
+ r.annualCloseGap=.0101
+ assert.equal(api.exchangeHistory(fixture,'PMGOLD'),null)
+ r.annualCloseGap=.001
+ r.missing=[months[3]=== '2025-12'?months[4]:months[3]]
+ assert.equal(api.exchangeHistory(fixture,'PMGOLD'),null)
+ r.missing=[]
+ r.closeChecks[months[1]]={asx:.001,cboe:.02}
+ assert.equal(api.exchangeHistory(fixture,'PMGOLD'),null)
+ console.log('PASS closing-price fallback rejects annual and monthly mismatches and unapproved gaps')
+}
