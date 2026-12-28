@@ -223,6 +223,19 @@ function critical(items,dates){
  }
  return null
 }
+function recentWindow(items,dates){
+ // Offer only a contiguous suffix ending on the original date. Never splice out
+ // a bad observation or look for a period with more attractive performance.
+ if(!dates.length||critical(items,[]))return null
+ for(let i=dates.length-1;i>=0;i--){
+  const reason=critical(items,[dates[i]])
+  if(!reason)continue
+  const length=dates.length-i-1
+  if(length<12)return null
+  return {length,from:dates[i+1],to:dates.at(-1),excludedFrom:dates[0],excludedTo:dates[i],reason}
+ }
+ return null
+}
 function diagnose(items,dates,rows){
  const flags=[],details=[]
  for(const [i,x] of items.entries()){
@@ -273,6 +286,34 @@ function render(d,c,rows,chosen){
   $('qualityText').textContent=stopReason+' Check the source details or remove the affected fund.'
   d.revealed=false
  }
+ const choice=$('dateChoice')
+ if(choice){
+  choice.replaceChildren()
+  const recent=stopReason?recentWindow(items,dates):null
+  const explanation=document.createElement('p'),button=document.createElement('button')
+  if(recent){
+   explanation.textContent='You can test the last '+recent.length+' consecutive months. This leaves out everything from '+recent.excludedFrom+' through '+recent.excludedTo+'. The shorter period can give a different result.'
+   button.textContent='Check '+recent.from+' to '+recent.to
+   button.onclick=()=>{
+    stop()
+    const select=$('window')
+    if(![...select.options].some(o=>Number(o.value)===recent.length))select.add(new Option(recent.length+' months',String(recent.length)))
+    select.value=String(recent.length)
+    $('end').min=recent.length
+    d.exclusion=recent;d.revealed=false
+    paint()
+   }
+   choice.append(explanation,button)
+  }else if(d.exclusion||stopReason&&dates.length!==d.dates.length){
+   if(d.exclusion&&dates[0]>=d.exclusion.from){
+    explanation.textContent='Earlier data excluded through '+d.exclusion.excludedTo+'. '+d.exclusion.reason
+    choice.append(explanation)
+   }
+   button.textContent='Check full history again'
+   button.onclick=()=>{d.revealed=false;d.exclusion=null;$('reset').click()}
+   choice.append(button)
+  }
+ }
  $('provisional').hidden=Boolean(stopReason)||(!demo&&!d.revealed)
  $('reveal').hidden=Boolean(stopReason)||!$('provisional').hidden
  $('reveal').onclick=()=>{if(stopReason)return;d.revealed=true;$('provisional').hidden=false;$('reveal').hidden=true}
@@ -299,6 +340,7 @@ function render(d,c,rows,chosen){
  const settings=Object.fromEntries(['mode','goal','rf','step','lo','hi','fees','cap','intl','policy','cost','block','lvr','loan','target','gross','au','exposure','forecast','group','current','dates','release'].map(k=>[k,c[k]]))
  if(c.cap===Infinity)settings.cap='unlimited'
  const report={version:2,status:demo?'Fictional':'Provisional, incomplete source verification',units:'Returns and weights in decimals. Reference and event gaps in percentage points. US source rows are [filing date, accession, USD percent, AUD percent].',names,settings,rows,flags,sources:items,selected:chosen.w,gridCount:c.result.count,reference:$('reference').selectedOptions[0].text,metrics:c.duel.stats,later:c.later??null,tests:'Not run'}
+ if(d.exclusion&&dates[0]>=d.exclusion.from)report.excludedPeriod=d.exclusion
  const panel=$('sourceImpact')
  if(panel)panel.hidden=true
  panel?.replaceChildren()
@@ -351,5 +393,5 @@ function render(d,c,rows,chosen){
   }catch(e){if(live())$('reviewResults').textContent=e.message}finally{if(live())run.disabled=false}
  }
 }
-return {critical,init,render,checkUS,evidence,diagnose,rolling,intervals,variants,walk,stability,month,corr,draw,validMonth,compareSources}
+return {critical,init,render,checkUS,evidence,diagnose,rolling,intervals,variants,walk,stability,month,corr,draw,validMonth,compareSources,recentWindow}
 })()
