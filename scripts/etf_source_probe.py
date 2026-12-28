@@ -25,20 +25,33 @@ if __name__=='__main__':
     import openpyxl
     import sys
     if '--layouts' in sys.argv:
-        for d in ['2024-01','2023-12','2021-12','2020-12','2019-12','2018-12','2017-12']:
+        from urllib.parse import urljoin
+        directory='https://www.asx.com.au/issuers/investment-products/asx-investment-products-monthly-report'
+        links=[urljoin(directory,a['href']) for a in BeautifulSoup(fetch(directory),'html.parser').select('a[href]') if '.xlsx' in a['href'].lower() and 'products' in a['href'].lower() and urljoin(directory,a['href']).startswith('https://www.asx.com.au/')]
+        old=set(base['asxLinks'].values())
+        missing=[u for u in links if u not in old]
+        print('MISSING', [u.split('/')[-1] for u in missing])
+        for url in dict.fromkeys(missing+[base['asxLinks'][m] for m in ['2017-01','2017-02','2021-05','2021-08','2024-06']]):
             try:
-                year,mo=d.split('-')
-                url=base['asxLinks']['2026-10'].replace('/2026/', '/'+year+'/').replace('-oct-2026-',('-jan-' if mo=='01' else '-dec-')+year+'-')
-                b=openpyxl.load_workbook(io.BytesIO(fetch(url)),read_only=True,data_only=True)
-                print('LAYOUT',d,b.sheetnames[:7])
-                sheet=next(x for x in b if x.title.strip().lower()=='spotlight etp list')
-                for i,r in enumerate(sheet.values):
-                    if i<16 and any('return' in str(x).lower() for x in r) or any(x=='A200' or x=='VGS' for x in r):print('COLUMNS',d,i,[(k,str(x).strip()[:36])for k,x in enumerate(r) if x is not None][:34])
-            except Exception as exc:print('FORMAT',d,str(exc)[:100])
-        for t in ['XALG','BAOR','MCGG','MAET','JHLO','GOOD','VAE','QMAX','NNWH','MKAX']:
+                name=url.split('/')[-1]
+                book=openpyxl.load_workbook(io.BytesIO(fetch(url)),read_only=True,data_only=True)
+                print('LAYOUT',name,book.sheetnames[:6])
+                sheet=next((x for x in book if 'etp' in x.title.lower() and 'list' in x.title.lower()),book.worksheets[0])
+                for i,row in enumerate(sheet.values):
+                    if i<9 and any(row):print('DATE',name,i,[str(v)[:43] for v in row if v is not None][:4])
+                    if i<20 and any('return' in str(x).lower() for x in row):print('CODE',name,[(j,str(v)[:32]) for j,v in enumerate(row) if v and (j<=2 or 'return' in str(v).lower() or 'last' in str(v).lower())][:9])
+                    if any(x in ('VGS','A200','MAET') for x in row):print('SAMPLE',name,row[:2],[(j,round(v,7)) for j,v in enumerate(row) if isinstance(v,(int,float)) and j>14][:10])
+                book.close()
+            except Exception as exc:print('FORMAT',name,str(exc)[:100])
+        for t in ['BBOZ','GPEQ','MCGG','OZF','QAU','VNGS','XALG','BAOR','MAET','VGS','SSO','GEAR']:
             try:
                 prices,amounts=y(t+'.AX')
-                print('RECHECK',t,[(d,v) for d,v in amounts.items() if d>='2024-01'])
+                outliers={d for d,v in base['au'][t].get('asx',{}).items() if abs(v)>5}
+                if t=='MAET':outliers.add('2024-06')
+                for m in sorted(outliers):
+                    end=max(d for d in prices if d.startswith(m))
+                    start=max(d for d in prices if d[:7]<m)
+                    print('EXTREME',t,m,start,end,prices[start],prices[end],[(d,v) for d,v in amounts.items() if d.startswith(m)])
             except Exception as exc:print('FORMAT',t,str(exc)[:100])
         sys.exit()
     for d in ['2026-10','2025-06']:
