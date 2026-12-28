@@ -28,7 +28,7 @@ base=sample();base.timestamp[11]=NaN
 assert.throws(()=>run(base))
 console.log('PASS corporate actions, price gaps, missing and incomplete months')
 
-for(const [t,year,m,f] of [['SNAS',2024,11,20],['BBUS',2025,12,10]]){
+for(const [t,year,m,f] of [['SNAS',2024,11,20],['BBUS',2025,12,10],['BBOZ',2024,'05',10]]){
  const ts=[Date.UTC(year,m-1,0,4)/1000,Date.UTC(year,m,0,4)/1000]
  const r={meta:{symbol:t+'.AX'},timestamp:ts,indicators:{quote:[{close:[100,96*f]}],adjclose:[{adjclose:[100,96*f]}]}}
  const one=()=>reconcile(r,'2026-01').monthly[0]
@@ -41,7 +41,7 @@ for(const [t,year,m,f] of [['SNAS',2024,11,20],['BBUS',2025,12,10]]){
  r.indicators.adjclose[0].adjclose[1]=96*f
  assert.equal(reconcile(r,'2026-01').monthly.length,0)
 }
-console.log('PASS both known consolidations, pre-adjusted series, listing dates and extreme moves')
+console.log('PASS three known consolidations, pre-adjusted series, listing dates and extreme moves')
 
 const book=JSON.parse(fs.readFileSync(new URL('../data/etf-payments.json',import.meta.url)))
 for(const [t,series] of Object.entries(book.funds))for(const [day,e] of Object.entries(series)){
@@ -76,3 +76,22 @@ assert.equal(correction(r,0,{verifyZero:true}).paymentReview.findings[0].change,
 r.events.splits={s:{date:d(3,31),numerator:2,denominator:1}}
 assert.equal(reconcile(r,'2024-04',undefined,{'2024-02-07':{cash:3,url:'https://example.org'}}).monthly[0].paymentReview.findings[0].change,'conflict')
 console.log('PASS issuer reinvestment, unexpected cash and later unit changes')
+{
+ const s=sample()
+ delete s.events.splits
+ s.events.dividends={cash:{date:d(2,26),amount:2}}
+ const rules={'2024-02-26':{cash:0,dropIf:2,onlyIfPresent:true,exDate:'2024-03-01',url:'https://example.org'},'2024-03-01':{cash:2,url:'https://example.org'}}
+ const m=reconcile(s,'2024-03',undefined,rules).monthly[0]
+ assert(m.paymentReview.corrected&&m.paymentReview.findings[0].offMarket)
+ assert(Math.abs(m.returnPct+2)<1e-9)
+ s.events.dividends.cash.amount=5
+ assert.equal(reconcile(s,'2024-03',undefined,rules).monthly[0].paymentReview.findings[0].change,'conflict')
+}
+{
+ const s=sample()
+ s.events.splits={later:{date:d(3,31),numerator:1,denominator:10}}
+ const anchored=priorPrice=>reconcile(s,'2024-04',undefined,{'2024-02-07':{cash:.2,priorPrice,url:'https://example.org'}}).monthly[0]
+ assert(Math.abs(anchored(100).returnPct+1.8)<1e-9)
+ assert.equal(anchored(10).paymentReview.findings[0].change,'conflict')
+}
+console.log('PASS non-trading day cash, amount guards and pre-consolidation price checks')
