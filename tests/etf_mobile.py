@@ -31,6 +31,19 @@ def check_pair_download(report):
   trial=[r.copy() for r in values]
   trial[k][j]=exchange[k][j]
   assert abs(best(trial)-base-x['firstChange'])<1e-9
+ if report['names']==['EXUS','G200']:
+  q=s['recent']
+  assert q['dates']==dates[-12:]==[x['date'] for x in q['months']]
+  for key in ('site','asx','cboe'):
+   z=[x[key] for x in q['months']]
+   assert abs(best(z)-q[key]['weights'][0])<1e-9
+   assert abs(statistics.correlation(*zip(*z))-q[key]['rho'])<1e-10
+   for j,seq in enumerate(zip(*z)):
+    assert abs(math.prod(1+x for x in seq)-1-q[key]['growth'][j])<1e-10
+   print('LIVE THIRD',key,q[key])
+  if dates[-1]=='2026-11':
+   # Published monthly cells as checked separately in the Cboe PDFs.
+   assert [round(x['cboe'][1]*100,2) for x in q['months']]==[1.80,2.47,6.22,-10.52,2.66,1.16,1.44,3.01,1.95,-3.71,1.64,.76]
  print('LIVE PAIR CHECK',report['names'],s['from'],s['to'],len(expected),s['feed'],s['asx'],s['pairs'],s['individual'][:2])
 def check_locked_download(report):
  s=report['settings']
@@ -177,6 +190,10 @@ with sync_playwright() as p:
   assert live.locator('#byMonth tbody tr a').count()==published_months
   print('LIVE WORKBOOKS',published_months,live.locator('#byMonth p').first.inner_text()[:180])
   assert live.evaluate('document.body.scrollWidth')==375
+  live.click('#coverageList summary')
+  assert live.locator('#coverageList tbody tr').count()>=1
+  print('LIVE COVERAGE',live.inner_text('#missing')[:510])
+  assert live.evaluate('document.body.scrollWidth')==375
   visit('explorer','#load')
   compare()
   assert 'A200' in live.inner_text('#qualityNames') and 'VGS' in live.inner_text('#qualityNames')
@@ -231,6 +248,7 @@ with sync_playwright() as p:
   assert 'EXUS' in live.inner_text('#qualityNames') and 'G200' in live.inner_text('#qualityNames')
   live.click('#reveal')
   live.click('#sourceImpact summary')
+  assert live.is_visible('#threeSources')
   assert live.is_visible('#singleMonth') and live.evaluate('document.body.scrollWidth')==375
   live.click('#checks>summary')
   with live.expect_download() as data:live.click('#auditFile')
