@@ -181,7 +181,7 @@ section:has(#sleeves[open]) :is(#chips,#intro,#load,#preset,#preset+p,#catalog),
 <p>Uncertainty ranges resample a fixed monthly rebalanced mix using observed data, independently of forecasts and shrinkage. Moving blocks preserve short historical runs. Normal Monte Carlo assumes independent Gaussian monthly returns. Optional shaded boxes show the two marginal ranges together, teal for blocks and purple for normal simulations. These are not joint confidence levels. Resampling repeats the optimisation on 300 new block histories at your chosen grid size and averages feasible solutions. The average can fall between grid points. The ranges describe estimation variability under these assumptions, not future outcomes. They omit selection error. Comparing many settings can overfit even a later test.</p>
 <p>The later test sets aside the last third of the window. Weights use only earlier months eligible by the decision date. Remaining months start at $10,000 invested. Resets charge buys plus sells before returns. Extra annual fees are divided by 12. No initial or sale costs, tax or external borrowing. Worst fall uses month-end peaks. Weights can drift outside limits between resets.</p>
 <p><a href="https://doi.org/10.1111/j.1540-6261.1952.tb01525.x">Markowitz (1952)</a> · <a href="https://web.stanford.edu/~wfsharpe/art/sr/SR.htm">Sharpe (1994)</a> · <a href="https://ledoit.net/honey_abstract.htm">Ledoit &amp; Wolf on covariance estimation</a> · <a href="https://doi.org/10.1093/rfs/hhm075">DeMiguel and colleagues on equal weights</a> · <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-2">CFA Institute on the CAL and CML</a>.</p></details>
-</main><script src="/labs/etf-audit.js?v=10"></script><script>
+</main><script src="/labs/etf-audit.js?v=11"></script><script>
 'use strict'
 const $=id=>document.getElementById(id)
 
@@ -745,7 +745,7 @@ async function loadHistory(preset,grouped=false){
  const mixed=tickers.some(isUS),usd=$('usUnit').value==='usd'
  const automatic=mixed&&!($('usManual').open&&$('usData').value.trim())
  const reportFile=name=>fetch('/data/'+name+'.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.json():null).catch(()=>null)
- const audit=Promise.all([reportFile('etf-checks'),mixed?reportFile('etf-events'):null]).then(([base,events])=>base?{...base,events}:null)
+ const audit=Promise.all([reportFile('etf-checks'),reportFile('etf-events')]).then(([base,events])=>base?{...base,events}:null)
  let imported=new Map()
  if(mixed){
  $('usError').textContent=''
@@ -765,6 +765,16 @@ async function loadHistory(preset,grouped=false){
  if(imported.has(ticker))return imported.get(ticker).values
  const res=await fetch('/api/etf-history?review=payments6&frequency=daily&ticker='+ticker,{signal:AbortSignal.timeout(22000)})
  const j=await res.json()
+ if(res.status===503){
+  const report=await audit
+  const other=ETFReview.exchangeHistory(report,ticker)
+  if(other){records.set(ticker,other.record);return other.values}
+  const entry=report?.events?.coverage?.review?.[ticker]
+  if(entry){
+   const why=entry.missing.length?'The Cboe reports lack usable returns for '+entry.missing.length+' of the last 12 months.':entry.annual?.fits?'The Cboe figures need a second source.':'The Cboe figures could not be reconciled with the annual return.'
+   throw Error('Daily prices unavailable. '+why)
+  }
+ }
  check(res.ok&&j.ticker===ticker&&Array.isArray(j.monthly),j.error||'Data unavailable')
  const m=new Map()
  check(j.reviewVersion===2&&j.listing&&j.cashReview&&j.revision>=6,'Current split and listing checks unavailable. Refresh and retry.')
@@ -778,7 +788,17 @@ async function loadHistory(preset,grouped=false){
  }))
  if(serial!==id)return
  const issues=response.flatMap((x,i)=>x.status==='rejected'?[tickers[i]+' — '+x.reason.message]:[])
- check(!issues.length,issues.join('. ')+'. Remove the affected fund or import monthly returns. No funds were silently dropped.')
+ if(issues.length){
+  $('status').textContent=issues.join(' ')+' No funds were dropped. '
+  response.forEach((x,i)=>{
+   if(x.status!=='rejected'||isUS(tickers[i]))return
+   const a=document.createElement('a')
+   a.href='/labs/etf-audit#'+encodeURIComponent(tickers[i])
+   a.textContent='Check '+tickers[i]
+   $('status').append(a,' ')
+  })
+  return
+ }
  const series=response.map(x=>x.value)
  const evidence=await ETFReview.evidence(tickers,series,records,await audit)
  if(serial!==id)return
@@ -792,7 +812,8 @@ async function loadHistory(preset,grouped=false){
  const dates=runs.at(-1)?.dates
  check(!dates||dates.length>=12,'Only '+(dates?.length||0)+' consecutive months in the latest shared period. We won’t fill gaps or use an older period automatically.')
  check(dates,automatic?'Fewer than 12 consecutive months overlap. US filings end earlier than current prices. Try older funds or the US-only example.':'These funds need 12 months of returns over the same dates. Try removing the newest fund.')
- activate(['Month,'+tickers.join(','),...dates.map(d=>[d,...series.map(m=>m.get(d))].join(','))].join('\n'),(automatic?'SEC N-PORT · AUD via Fed H.10'+(imported.size<tickers.length?' + Yahoo Finance Australian funds':'')+' · ':mixed?'User data · AUD'+(usd?' converted from USD using supplied FX':'')+(imported.size<tickers.length?' + Yahoo Finance for other Australian funds':'')+' · ':'Yahoo Finance · AUD market returns with issuer checks · ')+(common.length===dates.length?'common months only':'most recent continuous sample of at least 12 months · '+(common.length-dates.length)+' observations excluded due to gaps'),preset,grouped,evidence)
+ const auLabel=evidence.some(x=>x.exchangeOnly)?'Australian returns including ASX closing prices':'Yahoo Finance Australian funds'
+ activate(['Month,'+tickers.join(','),...dates.map(d=>[d,...series.map(m=>m.get(d))].join(','))].join('\n'),(automatic?'SEC N-PORT · AUD via Fed H.10'+(imported.size<tickers.length?' + '+auLabel:'')+' · ':mixed?'User data · AUD'+(usd?' converted from USD using supplied FX':'')+(imported.size<tickers.length?' + '+auLabel:'')+' · ':auLabel+' · AUD · ')+(common.length===dates.length?'common months only':'most recent continuous sample of at least 12 months · '+(common.length-dates.length)+' observations excluded due to gaps'),preset,grouped,evidence)
  }catch(e){if(id===serial)$('status').textContent=e.message}
 }
 function initLimits(names){
