@@ -88,7 +88,23 @@ function compareSources(items,rows,c){
   pairs.push({i,j,feed:corr(values,i,j),asx:corr(exchange,i,j)})
  }
  const approximate=dates.filter(d=>items.some(x=>!x.matches?.[d]))
- return {from:dates[0],to:dates.at(-1),months:dates.length,approximate,feed,asx,shift,pairs}
+ // For a pair, isolate one input at a time. Keep the month, the other
+ // asset and all user constraints exactly as they were in the base case.
+ const individual=[]
+ if(items.length===2&&feed.weights)for(const [i,date] of dates.entries()){
+  for(let j=0;j<2;j++){
+   const gap=items[j].asx[date]
+   if(Math.abs(gap)<=.01)continue
+   const trial=values.slice()
+   trial[i]=values[i].slice()
+   trial[i][j]=exchange[i][j]
+   const w=score(trial).weights
+   individual.push({date,fund:items[j].name,site:values[i][j],estimate:exchange[i][j],gap,weights:w,
+    firstChange:w?w[0]-feed.weights[0]:null,approximate:!items[j].matches?.[date]})
+  }
+ }
+ individual.sort((a,b)=>(b.firstChange==null?Infinity:Math.abs(b.firstChange))-(a.firstChange==null?Infinity:Math.abs(a.firstChange))||Math.abs(b.gap)-Math.abs(a.gap))
+ return {from:dates[0],to:dates.at(-1),months:dates.length,approximate,feed,asx,shift,pairs,individual}
 }
 function variants(rows,c){
  const list=[]
@@ -354,6 +370,15 @@ function render(d,c,rows,chosen){
    const outcome=shift==null?'One source gave no feasible result.':shift<1e-8?'The model picked the same weights.':'The biggest weight change was '+(100*shift).toFixed(2)+' percentage points.'
    panel.innerHTML='<b>Does the source change the result?</b><p>'+outcome+' We compared '+months+' months from '+from+' to '+to+'.</p><details><summary>Compare weights, risk and correlations</summary><p>We kept your rules, objective and original weights fixed. Both runs use the latest continuous overlap with matching inputs. That can be shorter than your chosen history. We estimate ASX returns by subtracting the recorded gaps. Small differences can change close results.</p>'+table(['Model weight','Site','ASX estimate'],names.map((x,i)=>[x,pct(feed.weights?.[i]),pct(asx.weights?.[i])]))+table(['Original mix','Site','ASX estimate'],[['Annual volatility',pct(feed.originalRisk),pct(asx.originalRisk)],['Sharpe',fmt(feed.originalSharpe),fmt(asx.originalSharpe)]])+table(['Correlation','Site','ASX estimate'],pairs.map(x=>[names[x.i]+' / '+names[x.j],fmt(x.feed),fmt(x.asx)]))+'<p>Gaps use five decimals in percentage points. '+effect.approximate.length+' months matched only to three decimals for at least one fund. This estimate never clears a warning. Neither result is a forecast.</p></details>'
   }
+ }
+ const sensitivity=report.sourceComparison
+ if(sensitivity?.individual?.length){
+  const list=sensitivity.individual
+  const change=x=>x.firstChange==null?'No feasible mix':(x.firstChange>1e-8?'+':'')+(100*x.firstChange).toFixed(2)+' pp'
+  const details=document.createElement('div')
+  details.id='singleMonth'
+  details.innerHTML='<h4>Which months move the result?</h4><p>We replaced one return at a time with the ASX estimate and kept every other input fixed. The last column shows the change in the weight of '+escapeText(names[0])+' in percentage points (pp). These changes do not add up. A difference alone cannot tell us which source is right.</p>'+table(['Fund','Month','Site','ASX estimate',escapeText(names[0])+' change'],list.slice(0,5).map(x=>[escapeText(x.fund),x.date,pct(x.site),pct(x.estimate),change(x)]))+'<p>Showing '+Math.min(5,list.length)+' of '+list.length+' gaps above 0.01 percentage points, largest weight effects first. The audit download includes every test.</p>'
+  panel.querySelector('details').append(details)
  }
  c.review=report
  const live=()=>c.review===report&&config===c&&!$('output').hidden
