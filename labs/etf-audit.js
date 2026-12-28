@@ -277,11 +277,12 @@ function diagnose(items,dates,rows){
    }else if(x.kind==='sec'){
     const events=x.actions?.[d],nav=events?.navGap
     if(x.matched&&Math.abs(nav)>.01)notes(d,'Rebuilt NAV differs by '+fmt(nav)+' pp after reported payments')
+    if(events?.calendar)notes(d,'Vendor cash on '+events.calendar.excluded+' is absent from the issuer calendar. Omitted from the NAV check only. Filed return unchanged.')
     if(events?.rounding?.fits)notes(d,'Rounding could explain this gap. It remains unverified.')
     if(x.matched&&Math.abs(events?.rebuildGap)>.01)notes(d,'Market rebuild gap '+fmt(events.rebuildGap)+' pp')
     if(x.matched&&Math.abs(events?.marketGap)>1)notes(d,'Fund and market differ by '+fmt(events.marketGap)+' pp')
     if(events?.review)notes(d,events.review)
-    const eventsText=[...(events?.cash||[]).map(v=>'Payment ex '+v),...(events?.splits?Object.keys(events.splits).map(v=>'Split '+v):[]),x.nav?.split?.[d]].filter(Boolean).join(', ')
+    const eventsText=[...(events?.cash||[]).map(v=>(events.calendar?.excluded===v?'Excluded from NAV check ':'Payment ex ')+v),...(events?.splits?Object.keys(events.splits).map(v=>'Split '+v):[]),x.nav?.split?.[d]].filter(Boolean).join(', ')
     details.push([x.name,d,pct(value),row[0],eventsText||'—',x.matched?fmt(events?.rebuildGap):'—',x.matched?fmt(nav):'—'])
    }
   }
