@@ -1,5 +1,37 @@
 from playwright.sync_api import sync_playwright
-import json,math,shutil
+import json,math,shutil,statistics
+
+def check_pair_download(report):
+ # Recompute each trial from raw monthly returns using direct portfolio
+ # arithmetic, without calling the browser's covariance or optimiser code.
+ dates=report['settings']['dates']
+ s=report['sourceComparison']
+ included=[i for i,m in enumerate(dates) if s['from']<=m<=s['to']]
+ values=[report['rows'][i] for i in included]
+ assert len(included)==s['months']>=12
+ assert report['settings']['step']==1 and report['settings']['fees']==[0,0]
+ rate=report['settings']['rf']
+ def best(z):
+  def objective(k):
+   series=[(a*k+b*(100-k))/100 for a,b in z]
+   return (12*statistics.fmean(series)-rate)/(statistics.stdev(series)*math.sqrt(12))
+  return max(range(101),key=objective)/100
+ base=best(values)
+ assert abs(base-s['feed']['weights'][0])<1e-9
+ sources=report['sources']
+ exchange=[[x-sources[j]['asx'][dates[i]]/100 for j,x in enumerate(report['rows'][i])] for i in included]
+ assert abs(best(exchange)-s['asx']['weights'][0])<1e-9
+ for key,z in [('feed',values),('asx',exchange)]:
+  assert abs(statistics.correlation(*zip(*z))-s['pairs'][0][key])<1e-10
+ expected={(dates[i],v['name']) for i in included for v in sources if abs(v['asx'][dates[i]])>.01}
+ assert expected=={(x['date'],x['fund']) for x in s['individual']}
+ for x in s['individual']:
+  k=included.index(dates.index(x['date']))
+  j=report['names'].index(x['fund'])
+  trial=[r.copy() for r in values]
+  trial[k][j]=exchange[k][j]
+  assert abs(best(trial)-base-x['firstChange'])<1e-9
+ print('LIVE PAIR CHECK',report['names'],s['from'],s['to'],len(expected),s['feed'],s['asx'],s['pairs'],s['individual'][:2])
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
  t=b.new_page(viewport=dict(width=375,height=800))
@@ -10,7 +42,7 @@ with sync_playwright() as p:
   u=r.request.url.split('local.test/')[-1]
   if 'ticker=' in u:
    key=u.split('ticker=')[1]
-   r.fulfill(json=dict(ticker=key,reviewVersion=2,cashReview='2026-12-28',revision=5,listing='2018-05-03',monthly=[dict(date=f'{2020+i//12}-{i%12+1:02}',returnPct=1+4*math.sin(i+ord(key[-1])),issues=[],events=[]) for i in range(48)]))
+   r.fulfill(json=dict(ticker=key,reviewVersion=2,cashReview='2026-12-28',revision=6,listing='2018-05-03',monthly=[dict(date=f'{2020+i//12}-{i%12+1:02}',returnPct=1+4*math.sin(i+ord(key[-1])),issues=[],events=[]) for i in range(48)]))
   elif u.endswith('.json'):r.fulfill(path=u,content_type='application/json')
   elif '.js?' in u:r.fulfill(path=u.split('?')[0],content_type='text/javascript')
   elif 'etf-audit' in u:r.fulfill(path='labs/etf-audit.html',content_type='text/html')
@@ -116,7 +148,8 @@ with sync_playwright() as p:
   assert 'Australian fund pairs' in live.inner_text('#impact')
   live.click('#byMonth summary')
   published_months=live.locator('#byMonth tbody tr').count()
-  assert published_months==len(checked.json()['monthlyReview']) and published_months>93
+  assert published_months==len(checked.json()['monthlyReview']) and published_months>=119
+  assert '2019-09' in checked.json()['monthlyReview']
   assert live.locator('#byMonth tbody tr a').count()==published_months
   print('LIVE WORKBOOKS',published_months,live.locator('#byMonth p').first.inner_text()[:180])
   assert live.evaluate('document.body.scrollWidth')==375
@@ -132,7 +165,11 @@ with sync_playwright() as p:
   if live.locator('#sourceImpact summary').count():
    live.click('#sourceImpact summary')
    assert 'ASX estimate' in live.inner_text('#sourceImpact')
+   assert live.is_visible('#singleMonth')
    assert live.evaluate('document.body.scrollWidth')==375
+   live.click('#checks>summary')
+   with live.expect_download() as data:live.click('#auditFile')
+   check_pair_download(json.load(open(data.value.path())))
   live.click('button[aria-label="Remove A200"]')
   assert not live.is_visible('#duel')
   live.fill('#query','MAET')
@@ -149,6 +186,14 @@ with sync_playwright() as p:
     if month in maet['per'] and month in maet['asx']:
      assert abs(maet['asx'][month])<=.01 and maet['matches'][month]
      print('LIVE MAET',month,maet['per'][month]['returnPct'],maet['asx'][month])
+  visit('explorer?check=pair#exus-g200','#qualityTitle:visible')
+  assert 'EXUS' in live.inner_text('#qualityNames') and 'G200' in live.inner_text('#qualityNames')
+  live.click('#reveal')
+  live.click('#sourceImpact summary')
+  assert live.is_visible('#singleMonth') and live.evaluate('document.body.scrollWidth')==375
+  live.click('#checks>summary')
+  with live.expect_download() as data:live.click('#auditFile')
+  check_pair_download(json.load(open(data.value.path())))
   visit('explorer?check=us#us','#includeUS')
   live.check('#includeUS')
   live.select_option('#usPick','SH.US')
