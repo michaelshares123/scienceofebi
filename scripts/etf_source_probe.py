@@ -40,7 +40,9 @@ if __name__=='__main__':
                 for table in soup.select('table'):
                     if 'Distribution Unit' in table.get_text():print('PAY',t,' '.join(table.stripped_strings)[:350])
             except Exception as exc:print('WARN issuer',t,str(exc)[:90])
-        for m in ['2023-11','2024-01','2024-08']+sorted(events['links'],reverse=True):
+        from etf_reports import parse_prices,period
+        months=period(directory['asOf'])
+        for m in ['2024-08']+months:
             urls=[events['links'][m]] if m in events['links'] else ['https://cdn.cboe.com/resources/au/reports/funds_monthly/'+style+m+'.pdf' for style in ['MonthlyFunds_','MonthlyFunds-','Monthly-Funds-Report-']]
             for u in urls:
                 try:pdf=fitz.open(stream=fetch(u),filetype='pdf');break
@@ -49,6 +51,7 @@ if __name__=='__main__':
             heading=' '.join(pdf[0].get_text().split())
             verbose=m in ('2023-11','2024-01','2024-08','2024-09','2024-10','2025-07','2026-06','2026-07','2026-11')
             if verbose:print('HEADING',m,heading[:105])
+            official=parse_prices(pdf,m,names)
             seen=set()
             for page in pdf:
                 rows=collections.defaultdict(list)
@@ -62,20 +65,32 @@ if __name__=='__main__':
                         print('ROW',m,t,[(round((w[0]+w[2])/2),w[4]) for w in line[-9:]])
                     if t in seen:print('REPEAT',m,t)
                     seen.add(t)
-                    count=4 if m>='2026-07' else 3
+                    count=3 if '2026-04'<=m<='2026-06' else 4
                     if len(v)<12 or not v[-count].endswith('%'):continue
                     try:r=float(v[-count][:-1])
                     except ValueError:continue
-                    if t in absent or t in ('A200','VGS','EXUS','G200'):returns[t][m]=r
+                    if t in absent or t in ('A200','VGS','EXUS','G200'):
+                        if t in official:assert r==official[t],(m,t,r,official[t])
+                        if r and t in official:returns[t][m]=r
+                        if r and t not in official:print('UNREAD',t,m,r)
             print('COVERAGE',m,len(seen))
             pdf.close()
-        dates=sorted(events['links'])[-12:]
+        dates=months
         for t in sorted(absent|{'EXUS','G200','A200','VGS'}):
             z=returns[t]
             missing=[m for m in dates if not z.get(m)]
             actual=None if missing else round(100*(math.prod(1+z[m]/100 for m in dates)-1),4)
             print('ANNUAL',t,len(z),names[t]['return1yPct'],actual,missing)
             if t in ('G200','EXUS'):print('FOCUS',t,[z.get(m) for m in dates])
+        # Inspect only discrepancies for the two-fund example.
+        for t in ('EXUS','G200'):
+            series,cash=y(t+'.AX')
+            for m in months:
+                rec=base['au'][t]
+                if abs(rec['asx'].get(m,0))<=.01:continue
+                b=max(d for d in series if d[:7]<m);e=max(d for d in series if d.startswith(m))
+                paid=[(d,v,series.get(d,[None])[0]) for d,v in cash.items() if d.startswith(m)]
+                print('REVIEW',t,m,b,round(series[b][0],5),e,round(series[e][0],5),paid,rec['asx'][m],returns[t].get(m))
         sys.exit()
     if '--layouts' in sys.argv:
         from urllib.parse import urljoin
