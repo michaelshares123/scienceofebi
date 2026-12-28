@@ -43,11 +43,14 @@ if __name__=='__main__':
                     if any(x in ('VGS','A200','MAET') for x in row):print('SAMPLE',name,row[:2],[(j,round(v,7)) for j,v in enumerate(row) if isinstance(v,(int,float)) and j>14][:10])
                 book.close()
             except Exception as exc:print('FORMAT',name,str(exc)[:100])
-        for t in ['BBOZ','GPEQ','MCGG','OZF','QAU','VNGS','XALG','BAOR','MAET','VGS','SSO','GEAR']:
+        focus=['MAET','VGS','BBOZ','GPEQ','MCGG','OZF','QAU','VNGS','XALG','BAOR','SSO','GEAR']
+        for t in dict.fromkeys(focus+[t for t,x in base['au'].items() if any(d>'2017-01' and abs(v)>5 for d,v in x.get('asx',{}).items())]):
             try:
                 prices,amounts=y(t+'.AX')
                 outliers={d for d,v in base['au'][t].get('asx',{}).items() if abs(v)>5}
                 if t=='MAET':outliers.add('2024-06')
+                if t in ('MAET','VGS','MCGG','XALG'):
+                    print('CASHDATES',t,sorted(amounts.items()))
                 for m in sorted(outliers):
                     end=max(d for d in prices if d.startswith(m))
                     start=max(d for d in prices if d[:7]<m)
