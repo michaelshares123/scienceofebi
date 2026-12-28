@@ -1,9 +1,9 @@
 {
   "asOf": "2026-12-28",
-  "source": "80d0436068f4e9e7bbc37b6432d7f41379de3073",
+  "source": "474d251825f2c68ed67bd6a41f31d454fa2e958b",
   "files": {
-    "labs/explorer.html": "42d3511248b6e3ab233ba10e8e4d847a51c595f05aeefe80467e312e5fbc244c",
-    "labs/etf-audit.js": "b0ccdace8ffe8fabb15f6ee9c7a8d7975fecb8fedee4682f5b74b6e38ad8c5b6",
+    "labs/explorer.html": "16cb840ec1920b3bfc43ad457b15adb133e2866863d8865af60584f0a713c666",
+    "labs/etf-audit.js": "df4f2a69d740400e5a2085dae0685420935fd02bd4f80933eb77c7cdb6e93640",
     "functions/api/etf-history.js": "6fef8dccfe88cb28951e5c7f58a60ee630645c22ad0a3864a3f5852628a8a1dd",
     "data/etf-payments.json": "149ac230ab9631a9e530ccb894b6ed22e2549b71e6d112d375635426892e3720",
     "data/us-returns.json": "686605f252911d8700d3411c91a6c2f26f39a65ceda954f12c86c7e5b5736e42"
@@ -21,7 +21,7 @@
     "down": 2.220446049250313e-16,
     "sort": 1.3322676295501878e-15,
     "beta": 3.9968028886505635e-15,
-    "alpha": 8.881784197001252e-16,
+    "alpha": 7.771561172376096e-16,
     "r2": 1.1102230246251565e-15,
     "omega": 1.3322676295501878e-15,
     "calmar": 5.551115123125783e-16,
@@ -60,7 +60,7 @@
       0.0,
       1.0
     ],
-    "original": 32814.11180457638,
+    "original": 32814.11180457639,
     "model": 29659.759118018173,
     "walkStart": "2022-02",
     "folds": 5,
@@ -104,7 +104,7 @@
   "auExample": {
     "start": "2018-06",
     "end": "2026-11",
-    "corr": 0.6591179977708598,
+    "corr": 0.6591176952373483,
     "grid": [
       0,
       1
