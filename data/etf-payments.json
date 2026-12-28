@@ -158,6 +158,17 @@
     "dropIf": 0.13474682,
     "exDate": "2024-07-01",
     "onlyIfPresent": true
+   },
+   "2021-06-30": {
+    "cash": 0,
+    "url": "https://www.gsfm.com.au/wp-content/uploads/2023/10/MAET-Distribution-Notice-June-2021.pdf",
+    "dropIf": 0.49004934,
+    "exDate": "2021-07-01",
+    "onlyIfPresent": true
+   },
+   "2021-07-01": {
+    "cash": 0.49004934,
+    "url": "https://www.gsfm.com.au/wp-content/uploads/2023/10/MAET-Distribution-Notice-June-2021.pdf"
    }
   },
   "MCCL": {
@@ -265,6 +276,10 @@
    "2026-07-01": {
     "cash": 0.815432,
     "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03106808-2A1681670"
+   },
+   "2017-01-03": {
+    "cash": 0.355383,
+    "url": "https://announcements.asx.com.au/asxpdf/20170104/pdf/43f3zhpltlyrc7.pdf"
    }
   },
   "VIF": {
@@ -2652,5 +2667,5 @@
    }
   }
  },
- "revision": 5
+ "revision": 6
 }
