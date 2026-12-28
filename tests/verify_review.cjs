@@ -10,6 +10,18 @@ api.checkUS(h,db.fx)
 const one=dates[0]
 const exampleAU={name:'A',kind:'au',per:{[one]:{issues:[]}},asx:{[one]:-6}}
 assert(api.critical([exampleAU],dates))
+const span=api.recentWindow([exampleAU],dates)
+assert.equal(span.length,dates.length-1)
+assert.equal(span.from,dates[1])
+assert.equal(span.to,dates.at(-1))
+assert.equal(api.recentWindow([exampleAU],dates.slice(0,12)),null)
+assert.equal(api.recentWindow([exampleAU],dates.slice(0,13)).length,12)
+assert.equal(api.recentWindow([exampleAU],dates.slice(1)),null)
+assert.equal(api.recentWindow([{...exampleAU,asx:{}}],dates),null)
+const lastHold={...exampleAU,asx:{...exampleAU.asx,[dates.at(-14)]:5.001}}
+assert.equal(api.recentWindow([exampleAU,lastHold],dates).length,13)
+assert.equal(api.recentWindow([exampleAU,{...lastHold,asx:{[dates.at(-1)]:-8}}],dates),null)
+console.log('PASS explicit shorter window follows the most recent hold, with no skipped months')
 assert.equal(api.critical([exampleAU],dates.slice(1)),null)
 assert(api.critical([{...exampleAU,asx:{}}],dates))
 const amended={...exampleAU,asx:{[one]:.01},matches:{[one]:true},per:{[one]:{returnPct:2,paymentReview:{corrected:true,original:18,findings:[{change:'remove'}]}}},cashReview:'2026-12-28',paymentDate:'2026-12-28',revision:2,paymentRevision:2,priorGaps:{[one]:{corrected:true}}}
