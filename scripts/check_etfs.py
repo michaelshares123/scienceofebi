@@ -41,7 +41,7 @@ def get_asx(url):
     try:
         month=workbook_month(url)
         book=openpyxl.load_workbook(io.BytesIO(fetch(url)),read_only=True,data_only=True)
-        sheet=book['ETPs' if month=='2021-06' and 'ETPs' in book.sheetnames else 'Spotlight ETP List']
+        sheet=book['ETPs' if month in ('2019-09','2021-06') and 'ETPs' in book.sheetnames else 'Spotlight ETP List']
         col=None
         code_col=None
         data={}
@@ -68,6 +68,9 @@ def get_asx(url):
         anchor='VGS' if month<'2018-06' else 'A200'
         if len(data)<100 or anchor not in data or abs(data[anchor])>50:raise ValueError('inconsistent table')
         if month=='2024-01':assert abs(data['VGS']-5.883471)<.00001 and abs(data['A200']-1.484857)<.00001
+        if month=='2019-09':
+            assert abs(data['VGS']-1.64849)<.00002 and abs(data['A200']-1.8705)<.00002
+            assert prices['A200']==113.28 and prices['VGS']==78.31
         tests={'2018-01':1.34,'2019-01':4.74828,'2021-06':4.47343,'2021-07':3.37042}
         if month in tests:assert abs(data['VGS']-tests[month])<.00002,'Unexpected month or return units'
         return month, data,url,prices
