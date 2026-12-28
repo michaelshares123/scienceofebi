@@ -104,7 +104,29 @@ function compareSources(items,rows,c){
   }
  }
  individual.sort((a,b)=>(b.firstChange==null?Infinity:Math.abs(b.firstChange))-(a.firstChange==null?Infinity:Math.abs(a.firstChange))||Math.abs(b.gap)-Math.abs(a.gap))
- return {from:dates[0],to:dates.at(-1),months:dates.length,approximate,feed,asx,shift,pairs,individual}
+ // Use identical dates for all three sources. Recover Cboe's published
+ // two-decimal cell only if the saved gap ties back to the same ASX report.
+ let recent=null
+ if(items.length===2&&dates.at(-1)===c.dates.at(-1)&&!items.some(x=>x.exchangeOnly)){
+  const period=dates.slice(-12),site=values.slice(-12),market=exchange.slice(-12)
+  const third=market.map((row,i)=>row.map((v,j)=>{
+   const estimate=100*v+items[j].cboe?.[period[i]]
+   const cell=Math.round(estimate*100)/100
+   return Number.isFinite(estimate)&&Math.abs(estimate-cell)<.0011&&cell!==0&&cell>-100&&cell<=300?cell/100:null
+  }))
+  if(third.every(r=>r.every(Number.isFinite))){
+   const describe=z=>({...score(z),rho:corr(z,0,1),growth:items.map((_,j)=>z.reduce((acc,r)=>acc*(1+r[j]),1)-1)})
+   const panels=[site,market,third].map(describe)
+   const margin=c.goal==='sh'&&panels.every(r=>r.weights)?[site,market,third].map((z,i)=>{
+    const {score}=model(z,c)
+    const scores=panels.map(r=>score(r.weights).sh)
+    return scores.every(Number.isFinite)?scores[i]-Math.min(...scores):null
+   }):null
+   recent={dates:period,site:panels[0],asx:panels[1],cboe:panels[2],margin,
+    approximate:period.filter(d=>approximate.includes(d)),months:period.map((date,i)=>({date,site:site[i],asx:market[i],cboe:third[i]}))}
+  }
+ }
+ return {from:dates[0],to:dates.at(-1),months:dates.length,approximate,feed,asx,shift,pairs,individual,recent}
 }
 function variants(rows,c){
  const list=[]
@@ -185,6 +207,29 @@ function checkUS(history,fx){
   check([prev,now].every(x=>Number.isFinite(x)&&x>0)&&Math.abs((100+usd)*prev/now-100-aud)<1e-7,t+' failed the independent AUD conversion at '+m+'.')
  }
 }
+function exchangeHistory(report,t){
+ const e=report?.events,c=e?.coverage,r=c?.review?.[t]
+ const codes=['ETPMPD','ETPMPT','ETPMPM','PMGOLD']
+ if(!codes.includes(t)||!report?.au?.[t]?.error?.includes('503')||!report.asOf||e?.parent!==report.asOf||!r?.priceReturns||r.exchange!=='ASX')return null
+ if(!validMonth(c.end)||c.end>=today().slice(0,7)||c.end<month(today().slice(0,7),-2)||c.months?.length!==12||r.failed?.length!==0||!Array.isArray(r.missing))return null
+ if(!Number.isFinite(r.annualCloseGap)||Math.abs(r.annualCloseGap)>.01||!r.listing||r.listing.slice(0,7)>=c.months[0])return null
+ if(r.missing.length?!(r.missing.length===1&&r.missing[0]==='2025-12'&&c.months.includes('2025-12')):!r.annual?.fits)return null
+ const per={},values=new Map(),asx={},matches={}
+ for(const [i,d] of c.months.entries()){
+  if(d!==month(c.end,i-11)||!e.sourcebooks?.[d]||e.sourcebooks[d]!==report.asxLinks?.[d]||!e.links?.[d])return null
+  const v=r.priceReturns[d],g=r.closeChecks?.[d]
+  if(!Number.isFinite(v)||v<=-85||v>300||!Number.isFinite(g?.asx)||Math.abs(g.asx)>.01)return null
+  if(!r.missing.includes(d)){
+   const cross=e.exchanges?.[t]?.[d]
+   if(!Number.isFinite(g.cboe)||Math.abs(g.cboe)>.01||!Number.isFinite(cross)||Math.abs(g.asx-g.cboe-cross)>.000006)return null
+  }
+  per[d]={date:d,returnPct:v,issues:r.missing.includes(d)?['Cboe monthly reference unavailable']:[],events:[],asxReport:e.sourcebooks[d],cboeReport:e.links[d]}
+  asx[d]=g.asx
+  values.set(d,v)
+  matches[d]=true
+ }
+ return {values,record:{kind:'au',exchangeOnly:true,version:'exchange',asx,matches,per,review:r,listing:r.listing}}
+}
 async function evidence(names,maps,raw,report){
  const out=[]
  for(const [i,name] of names.entries()){
@@ -193,6 +238,12 @@ async function evidence(names,maps,raw,report){
   const latest=dates.at(-1),first=dates[0],gaps=[]
   check(dates.length>=12&&dates.every(d=>validMonth(d)&&d<today().slice(0,7)&&series.get(d)>-100&&series.get(d)<=100000),'Invalid, incomplete or future month for '+name+'.')
   for(let m=first;m<latest;m=month(m,1))if(!series.has(m))gaps.push(m)
+  if(r.exchangeOnly){
+   const vetted=exchangeHistory(report,name)
+   check(vetted&&dates.length===12&&dates.every(d=>series.get(d)===vetted.values.get(d)),'Exchange history changed for '+name+'. Reload the comparison.')
+   out.push({...vetted.record,name,t,first,latest,gaps,matched:true,checked:report.asOf,other:[],actionCheck:report.events.asOf,source:'ASX month-end price changes · checked against ASX total returns and Cboe reports'})
+   continue
+  }
   const ref=au?report?.au?.[t]:null,asx=ref?.asx||{}
   const points=sec?Object.fromEntries(dates.map(d=>[d,r.per[d][2]])):Object.fromEntries(Object.keys(asx).map(d=>[d,series.get(d)]))
   const expected=sec?report?.usSource?.[t]:ref?.digest
@@ -207,9 +258,11 @@ async function evidence(names,maps,raw,report){
    if((await digest({[d]:v},3)).slice(0,16)===ref.sensitivityChecks[d])sensitivityMatches[d]=true
   }))
   const other=sec?report?.issuer?.[t]:ref?.other
+  const e=report?.events
+  const cboe=au&&e?.parent&&e.parent===report?.asOf?Object.fromEntries(Object.entries(e.exchanges?.[t]||{}).filter(([d,v])=>Number.isFinite(v)&&e.links?.[d]&&e.sourcebooks?.[d]&&e.sourcebooks[d]===report.asxLinks?.[d])):{}
   const actions=sec&&report?.events?.usSource?.[t]===expected?report?.events?.us?.[t]:null
   out.push({...r,name,t,first,latest,gaps,matches,actions,actionCheck:report?.events?.asOf,kind:r.kind||'input',matched,asx,checked:report?.asOf||null,other:other||[],nav:sec?report?.nav?.[t]:null,
-   sensitivityMatches,paymentDate:au?report?.paymentDate:null,paymentRevision:au?report?.revision:null,priorGaps:au?ref?.payments:null,
+   sensitivityMatches,cboe,paymentDate:au?report?.paymentDate:null,paymentRevision:au?report?.revision:null,priorGaps:au?ref?.payments:null,
    source:au?'Yahoo Finance · AUD market prices with selected issuer checks':sec?'SEC N-PORT · fund total return (USD) → AUD via Fed H.10':'Your file · unverified'})
  }
  return out
@@ -258,6 +311,7 @@ function diagnose(items,dates,rows){
   const notes=(d,why)=>flags.push([x.name,d,why])
   if(x.kind!=='demo'&&x.latest<month(today().slice(0,7),-1))notes(x.latest,'History ends before the last completed month')
   if(x.kind==='sec'&&!x.matched)notes('—','No matching US snapshot. Open the dated fund audit for the last comparison.')
+  if(x.exchangeOnly)notes('—','Limited to 12 ASX closing-price changes. The two exchanges may share data suppliers.')
   if(x.kind==='au'&&!x.matched)notes('—','One or more source observations could not be matched. The table excludes comparison gaps on changed inputs.')
   if(x.kind==='au'&&!x.version)notes('—','Event feed unavailable')
   for(const d of x.gaps)notes(d,'Missing month in source history')
@@ -361,7 +415,7 @@ function render(d,c,rows,chosen){
  const panel=$('sourceImpact')
  if(panel)panel.hidden=true
  panel?.replaceChildren()
- if(panel&&!stopReason&&!demo&&items.every(x=>x.kind==='au')&&c.mode==='history'){
+ if(panel&&!stopReason&&!demo&&items.every(x=>x.kind==='au'&&!x.exchangeOnly)&&c.mode==='history'){
   const effect=compareSources(items,rows,c)
   report.sourceComparison=effect
   panel.hidden=false
@@ -373,6 +427,20 @@ function render(d,c,rows,chosen){
   }
  }
  const sensitivity=report.sourceComparison
+ if(sensitivity?.recent){
+  const q=sensitivity.recent,choices=[q.site,q.asx,q.cboe],labels=['Site','ASX estimate','Cboe']
+  const area=document.createElement('div')
+  area.id='threeSources'
+  const toText=x=>Number.isFinite(x)?x.toFixed(4):'—'
+  const diffs=q.months.flatMap(r=>names.map((name,i)=>[name,r.date,r.site[i],r.asx[i],r.cboe[i]]))
+  diffs.sort((a,b)=>Math.abs(b[2]-b[3])-Math.abs(a[2]-a[3]))
+  area.innerHTML='<h4>What does a third source show?</h4><p>Same 12 months, '+q.dates[0]+' to '+q.dates.at(-1)+'. The weights use your current rules. A single year is a short sample. ASX and Cboe can share suppliers.</p>'+table(['Input',...names,'Correlation'],choices.map((x,i)=>[labels[i],...names.map((_,j)=>pct(x.weights?.[j])),toText(x.rho)]))+
+   (q.margin?.every(Number.isFinite)?'<p>Using the site returns, the Sharpe ratio changes by at most '+toText(q.margin[0])+' across those three mixes. Small score differences can produce very different weights.</p>':'')+
+   table(['12-month growth',...labels],names.map((name,j)=>[name,...choices.map(x=>pct(x.growth[j]))]))+
+   '<p>Largest gaps between the site and ASX for these dates</p>'+table(['Fund','Month','Site','ASX estimate','Cboe'],diffs.slice(0,4).map(([name,date,...values])=>[name,date,...values.map(x=>pct(x))]))+
+   '<p>We use recorded differences from the same ASX workbook to recover Cboe’s rounded monthly figures. '+q.approximate.length+' months matched only at three decimals. The audit download includes all 12 months.</p>'
+  panel.querySelector('details').append(area)
+ }
  if(sensitivity?.individual?.length){
   const list=sensitivity.individual
   const change=x=>x.firstChange==null?'No feasible mix':(x.firstChange>1e-8?'+':'')+(100*x.firstChange).toFixed(2)+' pp'
@@ -419,5 +487,5 @@ function render(d,c,rows,chosen){
   }catch(e){if(live())$('reviewResults').textContent=e.message}finally{if(live())run.disabled=false}
  }
 }
-return {critical,init,render,checkUS,evidence,diagnose,rolling,intervals,variants,walk,stability,month,corr,draw,validMonth,compareSources,recentWindow}
+return {exchangeHistory,critical,init,render,checkUS,evidence,diagnose,rolling,intervals,variants,walk,stability,month,corr,draw,validMonth,compareSources,recentWindow}
 })()
