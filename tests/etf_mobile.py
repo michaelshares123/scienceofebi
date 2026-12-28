@@ -32,6 +32,30 @@ def check_pair_download(report):
   trial[k][j]=exchange[k][j]
   assert abs(best(trial)-base-x['firstChange'])<1e-9
  print('LIVE PAIR CHECK',report['names'],s['from'],s['to'],len(expected),s['feed'],s['asx'],s['pairs'],s['individual'][:2])
+def check_locked_download(report):
+ s=report['settings']
+ assert report['names']==['EXUS','G200','DAVA','DGSM','DGVA']
+ assert s['lo'][:2]==s['hi'][:2]==[.6,.2] and s['cap']==.3
+ assert s['exposure']==[0,1,1,0,0] and not s['gross']
+ assert s['current']==[.6,.2,.1,.05,.05]
+ assert s['fees']==[0]*5 and s['step']==1
+ dates=s['dates']
+ assert len(dates)==len(report['rows'])>=12
+ candidates=[[60,20,a,b,20-a-b] for a in range(11) for b in range(21-a)]
+ assert len(candidates)==report['gridCount']==176
+ def ratio(w,values):
+  z=[math.fsum(x*k/100 for x,k in zip(m,w)) for m in values]
+  return (statistics.fmean(z)*12-s['rf'])/(statistics.stdev(z)*math.sqrt(12))
+ def check(values,w):
+  result=max(candidates,key=lambda k:ratio(k,values))
+  assert all(abs(a/100-b)<1e-10 for a,b in zip(result,w)),(result,w)
+  return result,ratio(result,values)
+ print('LIVE LOCKS',dates[0],dates[-1],len(candidates),'original',ratio([60,20,10,5,5],report['rows']),'best',check(report['rows'],report['selected']))
+ audit=report.get('sourceComparison')
+ if audit:
+  indices=[i for i,m in enumerate(dates) if audit['from']<=m<=audit['to']]
+  exchange=[[x-report['sources'][j]['asx'][dates[i]]/100 for j,x in enumerate(report['rows'][i])] for i in indices]
+  print('LIVE LOCKS ASX',audit['from'],audit['to'],check(exchange,audit['asx']['weights']))
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
  t=b.new_page(viewport=dict(width=375,height=800))
@@ -194,6 +218,16 @@ with sync_playwright() as p:
   live.click('#checks>summary')
   with live.expect_download() as data:live.click('#auditFile')
   check_pair_download(json.load(open(data.value.path())))
+  visit('explorer?check=locks','#preset')
+  live.click('#preset')
+  live.wait_for_selector('#qualityTitle:visible')
+  print('LIVE PRESET',live.inner_text('#qualityText'))
+  assert live.is_visible('#reveal') and not live.is_visible('#duel')
+  live.click('#reveal')
+  assert live.evaluate('document.body.scrollWidth')==375
+  live.click('#checks>summary')
+  with live.expect_download() as record:live.click('#auditFile')
+  check_locked_download(json.load(open(record.value.path())))
   visit('explorer?check=us#us','#includeUS')
   live.check('#includeUS')
   live.select_option('#usPick','SH.US')
