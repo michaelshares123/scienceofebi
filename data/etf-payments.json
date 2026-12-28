@@ -2628,7 +2628,29 @@
     "cash": 0.4291,
     "url": "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX%3AMKA%3A2A1647267/pdf/inline/mkax-distribution-31-december-2025"
    }
+  },
+  "BAOR": {
+   "2024-06-30": {
+    "cash": 0,
+    "dropIf": 0.21719639,
+    "exDate": "2024-07-01",
+    "onlyIfPresent": true,
+    "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06546fv0qj4djq.pdf"
+   },
+   "2024-07-01": {
+    "cash": 0.21719639,
+    "url": "https://announcements.asx.com.au/asxpdf/20240701/pdf/06546fv0qj4djq.pdf"
+   }
+  },
+  "BBOZ": {
+   "2022-07-01": {
+    "cash": 0.129909,
+    "url": "https://www.betashares.com.au/fund/australian-equities-strong-bear-fund/",
+    "priorPrice": 4.94,
+    "priceSource": "https://www.asx.com.au/content/dam/asx/issuers/asx-investment-products-reports/2022/pdf/asx-investment-products-jun-2022.pdf",
+    "timetable": "https://announcements.asx.com.au/asxpdf/20240607/pdf/064d777zzpsdbb.pdf"
+   }
   }
  },
- "revision": 4
+ "revision": 5
 }
