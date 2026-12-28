@@ -200,16 +200,33 @@ with sync_playwright() as p:
   live.click('#hits button:has-text("MAET")')
   compare()
   assert 'MAET' in live.inner_text('#qualityNames')
-  if live.is_visible('#reveal'):
+  assert 'Comparison withheld' in live.inner_text('#qualityTitle')
+  assert 'MAET' in live.inner_text('#qualityText') and not live.is_visible('#reveal')
+  assert live.is_visible('#dateChoice button'),live.inner_text('#qualityText')
+  if live.is_visible('#dateChoice button'):
+   print('LIVE PERIOD',live.inner_text('#dateChoice')[:260])
+   live.click('#dateChoice button')
+   assert not live.is_visible('#duel') and live.is_visible('#reveal')
    live.click('#reveal')
+   live.wait_for_selector('#duel:visible')
    live.click('#checks>summary')
-   with live.expect_download() as item:live.click('#auditFile')
-   evidence=json.load(open(item.value.path()))
-   maet=next(x for x in evidence['sources'] if x['name']=='MAET')
+   with live.expect_download() as record:live.click('#auditFile')
+   output=json.load(open(record.value.path()))
+   dates=output['settings']['dates']
+   assert dates[0]>='2024-07' and dates[0]==output['excludedPeriod']['from']
+   assert len(dates)==len(output['rows'])==output['excludedPeriod']['length']
+   maet=next(x for x in output['sources'] if x['name']=='MAET')
    for month in ('2025-06','2026-06'):
-    if month in maet['per'] and month in maet['asx']:
+    if month in dates:
      assert abs(maet['asx'][month])<=.01 and maet['matches'][month]
      print('LIVE MAET',month,maet['per'][month]['returnPct'],maet['asx'][month])
+   live.locator('details').filter(has=live.locator('#raw')).last.locator('summary').first.click()
+   with live.expect_download() as core:live.click('#raw')
+   lines=open(core.value.path()).read().splitlines()[1:]
+   assert [line.split(',')[0] for line in lines]==dates
+   live.click('#dateChoice button')
+   assert not live.is_visible('#duel') and 'Comparison withheld' in live.inner_text('#qualityTitle')
+   print('PASS explicit date exclusion, CSV and audit exports and restoration of the original hold')
   visit('explorer?check=pair#exus-g200','#qualityTitle:visible')
   assert 'EXUS' in live.inner_text('#qualityNames') and 'G200' in live.inner_text('#qualityNames')
   live.click('#reveal')
@@ -228,31 +245,33 @@ with sync_playwright() as p:
   live.click('#checks>summary')
   with live.expect_download() as record:live.click('#auditFile')
   check_locked_download(json.load(open(record.value.path())))
+  for trial in range(14):
+   eventfile=live.request.get('https://scienceofebi.pages.dev/data/etf-events.json',headers={'Cache-Control':'no-cache'})
+   if eventfile.ok and all(eventfile.json()['annual'].get(t,{}).get('calendar') for t in ('SH','QLD')):break
+   if trial<13:time.sleep(20)
+  else:raise AssertionError('US issuer checks unavailable')
   visit('explorer?check=us#us','#includeUS')
   live.check('#includeUS')
   live.select_option('#usPick','SH.US')
   compare()
-  assert 'Comparison withheld' in live.inner_text('#qualityTitle')
-  assert 'SH.US' in live.inner_text('#qualityText') and not live.is_visible('#reveal')
-  assert live.is_visible('#dateChoice button'),live.inner_text('#qualityText')
-  if live.is_visible('#dateChoice button'):
-   print('LIVE PERIOD',live.inner_text('#dateChoice')[:260])
-   live.click('#dateChoice button')
-   assert not live.is_visible('#duel') and live.is_visible('#reveal')
-   live.click('#reveal')
-   live.wait_for_selector('#duel:visible')
-   live.click('#checks>summary')
-   with live.expect_download() as record:live.click('#auditFile')
-   output=json.load(open(record.value.path()))
-   dates=output['settings']['dates']
-   assert dates[0]>='2022-10' and dates[0]==output['excludedPeriod']['from']
-   assert len(dates)==len(output['rows'])==output['excludedPeriod']['length']
-   live.locator('details').filter(has=live.locator('#raw')).last.locator('summary').first.click()
-   with live.expect_download() as core:live.click('#raw')
-   lines=open(core.value.path()).read().splitlines()[1:]
-   assert [line.split(',')[0] for line in lines]==dates
-   live.click('#dateChoice button')
-   assert not live.is_visible('#duel') and 'Comparison withheld' in live.inner_text('#qualityTitle')
-   print('PASS explicit date exclusion, CSV and audit exports and restoration of the original hold')
+  assert 'SH.US' in live.inner_text('#qualityNames')
+  assert live.is_visible('#reveal') and not live.is_visible('#duel')
+  live.select_option('#usPick','QLD.US')
+  compare()
+  assert live.is_visible('#reveal') and not live.is_visible('#duel')
+  live.click('#reveal')
+  live.click('#checks>summary')
+  with live.expect_download() as record:live.click('#auditFile')
+  output=json.load(open(record.value.path()))
+  for key,m in [('SH.US','2022-09'),('QLD.US','2023-09')]:
+   fund=next(x for x in output['sources'] if x['name']==key)
+   row=fund['actions'][m]
+   assert row['calendar']['excluded'] in row['cash']
+   assert abs(row['vendorNavGap'])>.10 and abs(row['navGap'])<=.01
+   assert m in output['settings']['dates']
+   print('LIVE US CASH',key,m,row)
+   visit('etf-audit?cash='+key+'#'+key,'#issuerDates')
+   assert row['calendar']['excluded'] in live.inner_text('#issuerDates')
+   assert live.evaluate('document.body.scrollWidth')==375
   assert not issues,issues
-  print('PASS deployed audit, mobile explorer, Australian pair, issuer evidence and US hold')
+  print('PASS deployed audit, mobile explorer, Australian holds, issuer evidence and US cash checks')
