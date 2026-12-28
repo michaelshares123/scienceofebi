@@ -3,6 +3,7 @@ import datetime as dt,math,io,urllib.request,csv,calendar,time,json,re,collectio
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import fitz
+from etf_reports import parse_prices,coverage,METALS
 def fetch(url):
     time.sleep(.6)
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'ScienceOfEBI ETF research (github.com/michaelshares123/scienceofebi)'}),timeout=25) as res:
@@ -106,30 +107,8 @@ def cboe(d,universe):
     if d<'2024-10':
         expected=dt.datetime.strptime(d,'%Y-%m')
         assert expected.strftime('%B').lower() in heading and str(expected.year) in heading, 'Unrecognised report period'
-    # Reconstruct printed rows by horizontal baseline, not text extraction order.
-    values={}
-    for page in pdf:
-        lines=collections.defaultdict(list)
-        for w in page.get_text('words'):
-            lines[round(w[1])].append(w)
-        for words in lines.values():
-            words.sort(key=lambda w:w[0])
-            parts=[w[4] for w in words]
-            t=parts[0]
-            if t not in universe or not any(x in parts for x in ('ASX','CXA')):continue
-            # Older editions printed three or four return horizons, with the spread
-            # before the price columns. Newer editions put the spread just before 1M.
-            count=0
-            for x in reversed(parts):
-                if x not in ('-','–','—') and not re.fullmatch(r'-?\d+(?:\.\d+)?%',x):break
-                count+=1
-            if len(parts)<12 or count not in (3,4,5):continue
-            if (d>='2026-07')!=(count==5):continue
-            cell=parts[-min(4,count)]
-            if not cell.endswith('%'):continue
-            v=float(cell[:-1])
-            if t in values and values[t]!=v:raise ValueError('Duplicate fund')
-            if v and d>universe[t]['listingDate'][:7]:values[t]=v
+    values=parse_prices(pdf,d,universe)
+    pdf.close()
     # July 2025 prints placeholder zeros for A200. Do not use that cell or
     # discard the whole report if the VGS reference and other rows are valid.
     if len(values)<150 or ('A200' not in values and d!='2025-07') or 'VGS' not in values:raise ValueError('No comparable Cboe table')
@@ -201,6 +180,7 @@ for t,year,ref,url in [
 # For Australia, compare the exchange reports to each other independently of the vendor.
 from openpyxl import load_workbook
 cboelinks,exchanges,sourcebooks={},{},{}
+by_month,closes,asx_returns={},{},{}
 books=base['asxLinks'].copy()
 # Source reports are independent of feed returns. Read historical links directly,
 # retaining only comparisons for precisely the same ASX workbook editions.
@@ -225,15 +205,30 @@ for m,u in sorted(books.items(),reverse=True):
         book=load_workbook(io.BytesIO(fetch(u)),read_only=True,data_only=True)
         col=None
         pairs={}
+        price_col=None
+        prices={}
+        monthly={}
         for row in book['Spotlight ETP List'].values:
             if col is None:
                 col=next((i for i,v in enumerate(row) if ' '.join(str(v).lower().split())=='1 month total return'),None)
+                if col is not None:
+                    ix=[i for i,v in enumerate(row) if re.search(r'\b(price|close|last)\b',str(v),re.I) and not re.search(r'nav|high|low|change|average|premium|discount|spread',str(v),re.I)]
+                    if len(ix)==1:price_col=ix[0]
                 code=next((i for i,v in enumerate(row) if ''.join(str(v).lower().split()) in ('asxcode','code','asxticker','ticker')),1 if m>='2024-02' else 0)
                 continue
             t=str(row[code]).strip(' ^*#')
-            if t in cv and isinstance(row[col],(int,float)):pairs[t]=round(cv[t]-100*row[col],5)
+            if t in METALS and price_col is not None and isinstance(row[price_col],(float,int)) and row[price_col]>0:
+                if t in prices and prices[t]!=row[price_col]:raise ValueError('Ambiguous price '+t)
+                prices[t]=row[price_col]
+            if t in cv and isinstance(row[col],(int,float)):
+                if t in monthly and monthly[t]!=100*row[col]:raise ValueError('Ambiguous monthly return '+t)
+                monthly[t]=100*row[col]
+                pairs[t]=round(cv[t]-monthly[t],5)
         book.close()
         if len(pairs)<100:raise ValueError('Too few shared codes')
+        by_month[m]=cv
+        closes[m]=prices
+        asx_returns[m]=monthly
         cboelinks[m]=url
         sourcebooks[m]=u
         for t,g in pairs.items():exchanges.setdefault(t,{})[m]=g
@@ -247,4 +242,5 @@ if path.exists():
     prior=json.loads(path.read_text())
     assert len(reports)>=.9*len(prior.get('us',{})) and len(cboelinks)>=.85*len(prior.get('links',{}))
 result=dict(asOf=dt.datetime.now(ZoneInfo('Australia/Adelaide')).date().isoformat(),parent=base['asOf'],usSource=base['usSource'],annual=annual,us=reports,links=cboelinks,exchanges=exchanges,sourcebooks=sourcebooks)
+result['coverage']=coverage(base,directory,by_month,closes,asx_returns)
 path.write_text(json.dumps(result,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n')
