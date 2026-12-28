@@ -10,7 +10,7 @@ with sync_playwright() as p:
   u=r.request.url.split('local.test/')[-1]
   if 'ticker=' in u:
    key=u.split('ticker=')[1]
-   r.fulfill(json=dict(ticker=key,reviewVersion=2,cashReview='2026-12-28',revision=4,listing='2018-05-03',monthly=[dict(date=f'{2020+i//12}-{i%12+1:02}',returnPct=1+4*math.sin(i+ord(key[-1])),issues=[],events=[]) for i in range(48)]))
+   r.fulfill(json=dict(ticker=key,reviewVersion=2,cashReview='2026-12-28',revision=5,listing='2018-05-03',monthly=[dict(date=f'{2020+i//12}-{i%12+1:02}',returnPct=1+4*math.sin(i+ord(key[-1])),issues=[],events=[]) for i in range(48)]))
   elif u.endswith('.json'):r.fulfill(path=u,content_type='application/json')
   elif '.js?' in u:r.fulfill(path=u.split('?')[0],content_type='text/javascript')
   elif 'etf-audit' in u:r.fulfill(path='labs/etf-audit.html',content_type='text/html')
@@ -114,6 +114,11 @@ with sync_playwright() as p:
   print('LIVE AUDIT',live.inner_text('#stamp'),live.inner_text('#counts'),live.inner_text('#impact')[:220],live.inner_text('#reconcile')[:280])
   assert 'Australian distributions' in live.inner_text('#reconcile')
   assert 'Australian fund pairs' in live.inner_text('#impact')
+  live.click('#byMonth summary')
+  published_months=live.locator('#byMonth tbody tr').count()
+  assert published_months==len(checked.json()['monthlyReview']) and published_months>93
+  assert live.locator('#byMonth tbody tr a').count()==published_months
+  print('LIVE WORKBOOKS',published_months,live.locator('#byMonth p').first.inner_text()[:180])
   assert live.evaluate('document.body.scrollWidth')==375
   visit('explorer','#load')
   compare()
@@ -150,5 +155,25 @@ with sync_playwright() as p:
   compare()
   assert 'Comparison withheld' in live.inner_text('#qualityTitle')
   assert 'SH.US' in live.inner_text('#qualityText') and not live.is_visible('#reveal')
+  assert live.is_visible('#dateChoice button'),live.inner_text('#qualityText')
+  if live.is_visible('#dateChoice button'):
+   print('LIVE PERIOD',live.inner_text('#dateChoice')[:260])
+   live.click('#dateChoice button')
+   assert not live.is_visible('#duel') and live.is_visible('#reveal')
+   live.click('#reveal')
+   live.wait_for_selector('#duel:visible')
+   live.click('#checks>summary')
+   with live.expect_download() as record:live.click('#auditFile')
+   output=json.load(open(record.value.path()))
+   dates=output['settings']['dates']
+   assert dates[0]>='2022-10' and dates[0]==output['excludedPeriod']['from']
+   assert len(dates)==len(output['rows'])==output['excludedPeriod']['length']
+   live.locator('details').filter(has=live.locator('#raw')).last.locator('summary').first.click()
+   with live.expect_download() as core:live.click('#raw')
+   lines=open(core.value.path()).read().splitlines()[1:]
+   assert [line.split(',')[0] for line in lines]==dates
+   live.click('#dateChoice button')
+   assert not live.is_visible('#duel') and 'Comparison withheld' in live.inner_text('#qualityTitle')
+   print('PASS explicit date exclusion, CSV and audit exports and restoration of the original hold')
   assert not issues,issues
   print('PASS deployed audit, mobile explorer, Australian pair, issuer evidence and US hold')
