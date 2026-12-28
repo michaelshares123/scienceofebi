@@ -24,6 +24,59 @@ if __name__=='__main__':
     events=json.loads((root/'etf-events.json').read_text())
     import openpyxl
     import sys
+    if '--coverage' in sys.argv:
+        import fitz,collections
+        directory=json.loads((root/'etf-universe.json').read_text())
+        names={r['ticker']:r for r in directory['funds']}
+        absent={t for t,x in base['au'].items() if '503' in x.get('error','')}
+        returns=collections.defaultdict(dict)
+        for t in ['EXUS','G200']:
+            url=base['au'][t]['other'][-1]['url']
+            try:
+                soup=BeautifulSoup(fetch(url),'html.parser')
+                print('ISSUER',t,url)
+                for a in soup.select('a[href]'):
+                    if re.search(r'\.csv|\.xlsx|NAV history|unit prices|\.xls|historical',a['href']+a.get_text(),re.I):print('LINK',a['href'].split('?')[0][:175])
+                for table in soup.select('table'):
+                    if 'Distribution Unit' in table.get_text():print('PAY',t,' '.join(table.stripped_strings)[:350])
+            except Exception as exc:print('WARN issuer',t,str(exc)[:90])
+        for m in ['2023-11','2024-01','2024-08']+sorted(events['links'],reverse=True):
+            urls=[events['links'][m]] if m in events['links'] else ['https://cdn.cboe.com/resources/au/reports/funds_monthly/'+style+m+'.pdf' for style in ['MonthlyFunds_','MonthlyFunds-','Monthly-Funds-Report-']]
+            for u in urls:
+                try:pdf=fitz.open(stream=fetch(u),filetype='pdf');break
+                except Exception:pass
+            else:print('SKIP',m);continue
+            heading=' '.join(pdf[0].get_text().split())
+            verbose=m in ('2023-11','2024-01','2024-08','2024-09','2024-10','2025-07','2026-06','2026-07','2026-11')
+            if verbose:print('HEADING',m,heading[:105])
+            seen=set()
+            for page in pdf:
+                rows=collections.defaultdict(list)
+                for w in page.get_text('words'):rows[round(w[1])].append(w)
+                for line in rows.values():
+                    line.sort(key=lambda w:w[0])
+                    v=[w[4] for w in line]
+                    t=v[0]
+                    if t not in names or not set(v).intersection({'ASX','CXA'}):continue
+                    if verbose and t in ('G200','A200','PMGOLD','AEAE','ETPMPD'):
+                        print('ROW',m,t,[(round((w[0]+w[2])/2),w[4]) for w in line[-9:]])
+                    if t in seen:print('REPEAT',m,t)
+                    seen.add(t)
+                    count=4 if m>='2026-07' else 3
+                    if len(v)<12 or not v[-count].endswith('%'):continue
+                    try:r=float(v[-count][:-1])
+                    except ValueError:continue
+                    if t in absent or t in ('A200','VGS','EXUS','G200'):returns[t][m]=r
+            print('COVERAGE',m,len(seen))
+            pdf.close()
+        dates=sorted(events['links'])[-12:]
+        for t in sorted(absent|{'EXUS','G200','A200','VGS'}):
+            z=returns[t]
+            missing=[m for m in dates if not z.get(m)]
+            actual=None if missing else round(100*(math.prod(1+z[m]/100 for m in dates)-1),4)
+            print('ANNUAL',t,len(z),names[t]['return1yPct'],actual,missing)
+            if t in ('G200','EXUS'):print('FOCUS',t,[z.get(m) for m in dates])
+        sys.exit()
     if '--layouts' in sys.argv:
         from urllib.parse import urljoin
         directory='https://www.asx.com.au/issuers/investment-products/asx-investment-products-monthly-report'
