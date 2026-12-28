@@ -19,6 +19,10 @@ def parse_prices(pdf,month,funds):
             v=[w[4] for w in line]
             code=v[0]
             if len(v)<12 or code not in funds or funds[code]['exchange'] not in v:continue
+            # Some editions print a footnote just after the last percentage.
+            if v[-1]=='1' and v[-2].endswith('%'):
+                v=v[:-1]
+                line=line[:-1]
             n=0
             for x in reversed(v):
                 if not (x in ('-','–','—') or re.fullmatch(r'-?\d+(?:\.\d+)?%',x)):break
@@ -67,13 +71,14 @@ def coverage(base,directory,by_month,closes,asx_returns):
         rec=dict(exchange=f['exchange'],listing=f['listingDate'],missing=missing)
         result[t]=rec
         annual=f.get('return1yPct')
-        if missing or not annual or f['listingDate'][:7]>=months[0]:continue
-        z=[by_month[m][t] for m in months]
-        # Allow the full rounding interval of 12 two-decimal percentage
-        # returns and of the comparison figure. This is an internal check only.
-        lo,hi=(growth([v+offset for v in z]) for offset in (-.005,.005))
-        rec['annual']=dict(gap=round(growth(z)-annual,6),fits=lo-.005<=annual<=hi+.005,
-                           low=round(lo-annual-.005,6),high=round(hi-annual+.005,6))
+        if not annual or f['listingDate'][:7]>=months[0]:continue
+        if not missing:
+            z=[by_month[m][t] for m in months]
+            # Allow the full rounding interval of 12 two-decimal percentage
+            # returns and of the comparison figure. This is an internal check only.
+            lo,hi=(growth([v+offset for v in z]) for offset in (-.005,.005))
+            rec['annual']=dict(gap=round(growth(z)-annual,6),fits=lo-.005<=annual<=hi+.005,
+                               low=round(lo-annual-.005,6),high=round(hi-annual+.005,6))
         if t not in METALS or f['exchange']!='ASX':continue
         gaps={}
         series={}
@@ -84,13 +89,20 @@ def coverage(base,directory,by_month,closes,asx_returns):
             if a is None or not begin or not finish:continue
             value=100*(finish/begin-1)
             if not isfinite(value) or value<=-85 or value>300:continue
-            gaps[m]={'asx':round(value-a,7),'cboe':round(value-z[i],7)}
+            gaps[m]={'asx':round(value-a,7)}
+            if m not in missing:gaps[m]['cboe']=round(value-by_month[m][t],7)
             series[m]=round(value,9)
         rec['closeChecks']=gaps
         bad=[m for m in months if m not in gaps or max(abs(x) for x in gaps[m].values())>.01]
         rec['failed']=bad
-        if not bad and rec['annual']['fits'] and abs(growth(series.values())-annual)<=.01:
+        if len(series)==12:rec['annualCloseGap']=round(growth(series.values())-annual,7)
+        # The December 2025 Cboe report omitted the commodities table. Use
+        # actual closes throughout and show that missing reference explicitly.
+        # All 12 ASX total returns, all available Cboe months and the Cboe
+        # trailing year must tie. No monthly return is inferred from the year.
+        if (not bad and missing in ([],['2025-12']) and abs(rec['annualCloseGap'])<=.01
+                and (missing or rec['annual']['fits'])):
             rec['priceReturns']=series
-        print('METAL',t,rec['annual'],len(gaps),bad,[(m,gaps.get(m)) for m in bad][:4],bool(rec.get('priceReturns')))
+        print('METAL',t,rec.get('annualCloseGap'),len(gaps),bad,[(m,gaps.get(m)) for m in bad][:4],bool(rec.get('priceReturns')))
     print('COVERAGE',len(result),'complete',sum('annual' in x for x in result.values()),'consistent',sum(x.get('annual',{}).get('fits',False) for x in result.values()))
     return dict(end=end,months=months,review=result)
