@@ -116,7 +116,7 @@ section:has(#sleeves[open]) :is(#chips,#intro,#load,#preset,#preset+p,#catalog),
 <button id="run" class="primary">Update results</button></details></div></div>
 <p role="alert" id="error"></p>
 <div id="output" hidden><section id="quality"><small>DATA CHECK</small><h2 id="qualityTitle"></h2><p id="qualityText"></p>
-<div id="qualityNames"></div>
+<div id="dateChoice" aria-live="polite"></div><div id="qualityNames"></div>
 <details><summary>Check dates, unusual moves and distributions</summary>
 <p id="checkStamp"></p><div id="coverage"></div>
 <p>Australian figures approximate reinvested market returns. US figures are reported fund total returns, converted from US dollars. NAV means the value of the fund’s underlying assets per unit. It can differ from the price you paid on the exchange.</p>
@@ -172,7 +172,7 @@ section:has(#sleeves[open]) :is(#chips,#intro,#load,#preset,#preset+p,#catalog),
 <details><summary>Why CAL instead of CML?</summary><p>The capital allocation line (CAL) combines assumed risk-free cash and a risky mix. We draw it to the highest positive Sharpe mix found on your grid. The capital market line (CML) specifically uses the theoretical market portfolio. Your shortlist is a limited opportunity set. A fund below this frontier can still be useful because it moves differently from other funds.</p></details></details>
 <details><summary>What does each fund add?</summary><div id="leave"></div><p>Risk share shows each holding’s contribution to the chosen mix’s variance. A negative share offsets fluctuations. A locked holding cannot be removed. For other funds, each removal sets the holding to zero, waives its minimum and keeps the other limits. Compare maximum Sharpe on the same dates. A dash means no defined result.</p><p id="gear"></p></details>
 <details><summary>Would the mix hold up in other periods?</summary><div id="uncertainty"></div><h3>Later months</h3><div id="test"></div>
-</details><details><summary>Data sources and downloads</summary><p id="source"></p><button id="export">Export portfolios CSV</button> <button id="raw">Download monthly inputs</button> <button onclick="window.print()">Print / PDF</button></details>
+</details><details><summary>Data sources and downloads</summary><p id="source"></p><button id="export">Export portfolios CSV</button> <button id="raw">Download months used</button> <button onclick="window.print()">Print / PDF</button></details>
 </div></div>
 <details><summary>Methods, limitations and academic sources</summary>
 <p>Australian monthly returns generally use adjusted Yahoo Finance prices in AUD. For selected dates we use daily closing prices and issuer distributions reinvested once on the ex-date. This estimates a market return before personal taxes. The audit links to the notices and records both figures. Each window uses common completed months only. A short shared history, exposure to surviving funds and a changing cash rate can distort results.</p>
@@ -181,7 +181,7 @@ section:has(#sleeves[open]) :is(#chips,#intro,#load,#preset,#preset+p,#catalog),
 <p>Uncertainty ranges resample a fixed monthly rebalanced mix using observed data, independently of forecasts and shrinkage. Moving blocks preserve short historical runs. Normal Monte Carlo assumes independent Gaussian monthly returns. Optional shaded boxes show the two marginal ranges together, teal for blocks and purple for normal simulations. These are not joint confidence levels. Resampling repeats the optimisation on 300 new block histories at your chosen grid size and averages feasible solutions. The average can fall between grid points. The ranges describe estimation variability under these assumptions, not future outcomes. They omit selection error. Comparing many settings can overfit even a later test.</p>
 <p>The later test sets aside the last third of the window. Weights use only earlier months eligible by the decision date. Remaining months start at $10,000 invested. Resets charge buys plus sells before returns. Extra annual fees are divided by 12. No initial or sale costs, tax or external borrowing. Worst fall uses month-end peaks. Weights can drift outside limits between resets.</p>
 <p><a href="https://doi.org/10.1111/j.1540-6261.1952.tb01525.x">Markowitz (1952)</a> · <a href="https://web.stanford.edu/~wfsharpe/art/sr/SR.htm">Sharpe (1994)</a> · <a href="https://ledoit.net/honey_abstract.htm">Ledoit &amp; Wolf on covariance estimation</a> · <a href="https://doi.org/10.1093/rfs/hhm075">DeMiguel and colleagues on equal weights</a> · <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-2">CFA Institute on the CAL and CML</a>.</p></details>
-</main><script src="/labs/etf-audit.js?v=7"></script><script>
+</main><script src="/labs/etf-audit.js?v=8"></script><script>
 'use strict'
 const $=id=>document.getElementById(id)
 
@@ -762,11 +762,11 @@ async function loadHistory(preset,grouped=false){
  const records=new Map([...imported].map(([t,r])=>[t,r.kind==='sec'?{kind:'sec',per:r.per,fx:usRates}:{kind:'input'}]))
  const response=await Promise.allSettled(tickers.map(async ticker=>{
  if(imported.has(ticker))return imported.get(ticker).values
- const res=await fetch('/api/etf-history?review=payments4&frequency=daily&ticker='+ticker,{signal:AbortSignal.timeout(22000)})
+ const res=await fetch('/api/etf-history?review=payments5&frequency=daily&ticker='+ticker,{signal:AbortSignal.timeout(22000)})
  const j=await res.json()
  check(res.ok&&j.ticker===ticker&&Array.isArray(j.monthly),j.error||'Data unavailable')
  const m=new Map()
- check(j.reviewVersion===2&&j.listing&&j.cashReview&&j.revision>=4,'Current split and listing checks unavailable. Refresh and retry.')
+ check(j.reviewVersion===2&&j.listing&&j.cashReview&&j.revision>=5,'Current split and listing checks unavailable. Refresh and retry.')
  records.set(ticker,{kind:'au',version:j.reviewVersion,cashReview:j.cashReview,revision:j.revision,listing:j.listing,omitted:j.omitted,per:Object.fromEntries(j.monthly.map(r=>[r.date,r]))})
  for(const {date,returnPct} of j.monthly){
  check(date>j.listing.slice(0,7)&&returnPct>-85&&returnPct<=300,'Check the listing date or an extreme movement in '+date+'.')
@@ -1138,6 +1138,7 @@ function paint(){
  }
  showDuel(rows,c,q,start,n,span)
  ETFReview.render(d,c,rows,chosen)
+ if(c.review?.excludedPeriod)results.unshift(['Earlier data excluded through '+c.review.excludedPeriod.excludedTo,c.review.excludedPeriod.reason])
  results.unshift([origin.startsWith('Fictional')?'Fictional':'Provisional results · source coverage incomplete'],...d.evidence.map(x=>[x.name,x.source,x.latest,x.checked||'No source comparison']))
  $('output').hidden=false;$('error').textContent=''
  }catch(e){dirty();$('error').textContent=e.message}
@@ -1155,7 +1156,7 @@ $('rules').oninput=()=>{dirty();$('targetBox').hidden=!['vol','return'].includes
 $('run').onclick=()=>{calculate();if(!$('output').hidden){$('advanced').open=false;$('output').scrollIntoView()}}
 $('end').oninput=$('exclude').onchange=()=>{stop();paint()}
 $('window').onchange=()=>{stop();$('end').min=+$('window').value||12;paint()}
-$('reset').onclick=()=>{stop();$('window').value=0;$('end').min=12;$('end').value=dataset.rows.length;paint()}
+$('reset').onclick=()=>{stop();dataset.exclusion=null;$('window').value=0;$('end').min=12;$('end').value=dataset.rows.length;paint()}
 $('play').onclick=()=>{
  if(timer){stop();return}
  const end=$('end')
@@ -1169,7 +1170,7 @@ function download(name,body,type='text/csv;charset=utf-8'){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 $('export').onclick=()=>download('explorer.csv',results.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'))
-$('raw').onclick=()=>download('monthly-returns.csv',['Month,'+dataset.names.join(','),...dataset.rows.map((r,i)=>[dataset.dates[i],...r.map(x=>(100*x).toFixed(10))].join(','))].join('\r\n'))
+$('raw').onclick=()=>download('monthly-returns.csv',['Month,'+dataset.names.join(','),...config.review.rows.map((r,i)=>[config.dates[i],...r.map(x=>(100*x).toFixed(10))].join(','))].join('\r\n'))
 $('chartPanel').ontoggle=()=>{if(!$('chartPanel').open)stop()}
 for(const [id,goal] of [['even','equal'],['steady','min'],['reward','sh']]){
  $(id).onclick=()=>{stop();$('goal').value=goal;$('targetBox').hidden=true;calculate()}
