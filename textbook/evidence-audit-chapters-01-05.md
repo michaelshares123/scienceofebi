@@ -222,3 +222,23 @@ This is a useful independent specification check against the paper's description
 
 **Implication for the textbook.** Explain BAB as a leveraged low-beta / de-leveraged high-beta spread with funding-liquidity crash exposure. Do not describe it as a free defensive premium or imply that a low-beta ETF necessarily captures the academic factor. An implementation comparison must account for leverage, financing, shorting/borrow, turnover, rebalancing, taxes, fees and the fund's actual beta construction. Source: full author-hosted paper https://pages.stern.nyu.edu/~afrazzin/pdf/Betting%20Against%20Beta%20-%20Frazzini%20and%20Pedersen.pdf and AQR dataset page above.
 
+
+
+### Replication protocol refinement: AQR BAB original data and permitted use — 29 December 2026
+
+**Original-series scope confirmed from AQR's own page.** The original Frazzini–Pedersen (2014) data set contains long/short BAB factors through March 2012 for US equities, 19 international equity markets and an international aggregate, plus Treasury, credit, equity-index futures, bond-futures, FX-forward and commodity-futures BAB series. This is the correct AQR dataset family to target for a paper-period check; the updated daily/monthly BAB pages are separate extended datasets and must not be substituted without explicitly labelling the analysis as updated-data robustness.
+
+**Important licensing and provenance limitation.** AQR's data-library terms state that datasets may be downloaded, stored and analysed for personal, non-commercial research and educational purposes, including replication and historical backtesting. They do not grant permission to redistribute or sell the data, incorporate it into commercial products/services, or use it outside the spreadsheet's own terms. AQR also explains that its files are hypothetical academic portfolio return series, not live fund/product returns. Updated datasets can differ from original-paper series because providers revise historical data and some construction choices vary; even original files may contain small discrepancies. The site therefore must cite AQR and display the relevant terms, and should not host a redistributed copy of the workbook or factor series without separate permission. Sources: https://www.aqr.com/Insights/Datasets/About-the-AQR-Data-Library and https://www.aqr.com/Insights/Datasets/Betting-Against-Beta-Original-Paper-Data.
+
+**Independent validation plan defined (not yet executed).** Once the workbook is lawfully downloaded and its sheet definitions inspected, the reproducible analysis should:
+1. Identify the exact US-equity BAB return column, return frequency, units (percent versus decimal), date range, missing-value codes and whether returns are excess or total.
+2. Restrict to the paper's sample endpoint (March 2012) and exact start date shown in the workbook/paper; do not silently extend the sample.
+3. Calculate arithmetic mean, sample standard deviation, annualised Sharpe using the correct frequency conversion, geometric compound return, maximum drawdown, worst month, skewness and kurtosis. State whether volatility/Sharpe are arithmetic and whether the risk-free adjustment is already embedded.
+4. Reconcile the calculated Sharpe with the paper's reported US equity BAB Sharpe (0.78), allowing only documented differences in sample dates, return definitions, annualisation and missing observations.
+5. Estimate time-series regressions on matched-period Fama–French factors (and momentum where the paper's specification requires it), with Newey–West/HAC standard errors and an explicitly stated lag rule. Report alpha in monthly and annualised terms, factor loadings, t-statistics, sample count and R-squared.
+6. Run subperiod checks only at the exact boundaries used in the paper; do not choose breakpoints after inspecting returns.
+7. Independently verify selected international and asset-class series as separate analyses, not pooled into the US equity result.
+8. Record file name, sheet, column, download date, SHA-256 hash, units, transformations and code version so another analyst can rerun it.
+
+**Current status:** the primary AQR source confirms that a static original dataset exists and defines the scope; AQR's general terms and methodology caveats have been reviewed. The actual workbook binary has not been downloaded, hashed or analysed in this environment. No Sharpe, alpha, drawdown or regression statistic has yet been independently recalculated from the factor file. Therefore this remains **replication protocol prepared; dataset analysis pending**, not a completed replication.
+
