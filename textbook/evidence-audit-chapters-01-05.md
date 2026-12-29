@@ -726,3 +726,48 @@ The factor-replication discussion must distinguish different samples, estimands 
 **No new 9.5/10 certification is issued by this website-wide structural pass.** The master PDF's internal 9.50 scorecard is recorded as an existing editorial claim, not independently endorsed by this audit.
 
 The next acceptance gate is a chapter-by-chapter source-to-website review: (1) compare every expanded summary with its full master chapter; (2) map factual claims to exact page-level references; (3) independently recalculate every material numerical example; (4) distinguish reproduced, source-reported, hypothetical and unverified results; (5) test assessment answers; and (6) run browser, mobile, keyboard and accessibility checks. Fixes must be committed and re-fetched before being marked complete.
+
+
+## Website implementation and editorial-status reconciliation — Chapters 1–5 (29 December 2026)
+
+### Repository checks
+
+The five live HTML chapter files were fetched from the repository, edited, committed individually and fetched again. The following checks were run on the post-edit versions:
+
+| Check | Ch. 1 | Ch. 2 | Ch. 3 | Ch. 4 | Ch. 5 |
+|---|---:|---:|---:|---:|---:|
+| Chapter file fetched | Pass | Pass | Pass | Pass | Pass |
+| Full reading-mode control and panel | Pass | Pass | Pass | Pass | Pass |
+| Cliff Notes control and panel | Pass | Pass | Pass | Pass | Pass |
+| Expanded control and panel | Pass | Pass | Pass | Pass | Pass |
+| 60-second control and panel | Pass | Pass | Pass | Pass | Pass |
+| Duplicate HTML IDs | None | None | None | None | None |
+| Broken same-page fragment targets | None | None | None | None | None |
+| Empty/unlabelled button text | None | None | None | None | None |
+| Education/no-advice notice | Present | Present | Present | Present | Present |
+| Current editorial-status note | Added and re-fetched | Added and re-fetched | Added and re-fetched | Added and re-fetched | Added and re-fetched |
+
+These are static source checks. They do not prove JavaScript works in all browsers, that external links resolve, or that the pages pass mobile, keyboard, screen-reader or other accessibility testing.
+
+### Editorial-status consistency correction
+
+A visible status note was added to each chapter page. It records the **9.50/10 internal score shown in the master edition's final acceptance register (pp. 1,467–1,468)** and explicitly distinguishes that editorial judgement from external peer review or complete empirical replication.
+
+This also resolves a presentation inconsistency for readers of Chapters 4 and 5: older provisional assessments remain in the historical source-text record, but the new status note identifies the later final register as the current internal editorial position. The historical source text was not silently rewritten.
+
+### Chapter 1–5 source and calculation review
+
+The existing source-to-summary reconciliations for master pp. 5–141 were reviewed alongside the expanded-summary panels and the existing claim-level evidence ledger. The review confirms the documented topic coverage and the arithmetic checks already recorded above. It does **not** upgrade partially verified literature claims to independently reproduced results.
+
+Material boundaries retained:
+- Chapter 1: Ritter's reported (r=-0.37), (n=16), 1900–2002 and reported (p=0.16) are distinguished from the separately calculated approximate Fisher interval. The finance-and-growth literature remains selectively reviewed, not a systematic review.
+- Chapter 2: the $26 / 43.33 bp execution shortfall is a hypothetical order-book calculation. ASIC's quarterly average depth is not executable depth for a particular investor or security.
+- Chapter 3: Harbour Tools and stable-growth valuations are hypothetical, conditional calculations. Accounting measures and academic factor definitions are not interchangeable.
+- Chapter 4: historical return and wealth-creation studies remain source-reported unless a raw-data replication is explicitly documented. Annual observations do not establish intrayear drawdowns or future probabilities.
+- Chapter 5: the conflicting idiosyncratic-volatility findings are presented as different empirical designs and estimands. The Pástor–Stambaugh, Parker–Julliard and other published results are not represented as security-level replications performed by this website.
+
+### Acceptance decision
+
+The five chapters now display the master edition's current internal 9.50/10 score consistently, with a clear scope and limitation statement. This implementation change is complete and verified in the repository.
+
+**The independent quality audit remains open.** The score is not upgraded by this implementation pass. Outstanding gates include complete reference-link validation, all figure/caption and source-page checks, browser execution tests, responsive/mobile review, keyboard and screen-reader accessibility, independent academic review and learner testing. Keep reported empirical findings distinct from independently reproduced results.
