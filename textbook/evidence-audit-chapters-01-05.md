@@ -41,6 +41,7 @@
 | C5-05 | 5 | Sequence example: $100,000, $10,000 start-of-year withdrawals, −20% then +25% versus reverse order; ending balances $77,500 and $82,000 | **Verified (arithmetic)** | Loss-first: (100−10)×0.8−10, then ×1.25 = $77,500; gain-first: (100−10)×1.25−10, then ×0.8 = $82,000 (amounts in thousands). Withdrawals are applied at start of each year. |
 | C5-06 | 5 | Tail example: 95 outcomes +1%, four −10%, one −50%; worst 5% average loss 18% | **Verified (discrete-tail convention stated)** | Mean loss among the five worst equally likely outcomes = (4×10%+50%)/5 = 18%. VaR boundary is −10% under the specified worst-five convention; discrete probability mass requires an explicit convention. |
 | C5-07 | 5 | Maya's reserve example after a 35% equity fall: $90,000 reserve + $210,000×65% = $226,500 | **Verified (arithmetic; hypothetical case)** | 90,000 + 136,500 = 226,500. This is a scenario balance, not a recommendation or probability estimate. |
+| C5-08 | 5 | Pástor–Stambaugh (2003): high versus low aggregate-liquidity-sensitivity stocks earned 7.5 percentage points annually, 1966–1999, adjusted for market, size, value and momentum | **Verified (published abstract; not independently replicated)** | The University of Chicago Press abstract confirms the 34-year sample, 7.5% annual spread and stated factor adjustments. This is a historical cross-sectional result, not a current expected premium or retail-investable net return. |
 
 ## Primary sources checked in this pass
 
