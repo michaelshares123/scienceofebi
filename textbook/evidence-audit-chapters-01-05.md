@@ -360,3 +360,61 @@ The chapter files also contain later research supplements in the compiled textbo
 ## Outstanding checks and acceptance decision
 
 **Expanded-summary mode added; Chapters 11–15 are not certified at 9.5/10.** The arithmetic checks above are limited to displayed examples and stated assumptions. Outstanding work includes primary-paper table verification for BJS, Fama–MacBeth, Fama–French (1993), Odean and LSV; independent regeneration of the chapter's historical switching-rule, beta-error, bond-factor and convergence-path supplements; a complete SPIVA/persistence source audit; checking all citations and source links; and browser-level validation of mode switching, mobile layout, accessibility and live GitHub Pages deployment. A summary being present is not evidence that its underlying empirical data are fully reproduced.
+
+
+# Expanded-summary audit — Chapters 16–20
+
+## Scope and chapter mapping
+
+| Chapter | Title | Master pages | Website file |
+|---|---|---:|---|
+| 16 | What actually constitutes a factor? | 393–410 | `textbook/chapter-16.html` |
+| 17 | The Fama–French three-factor model | 411–428 | `textbook/chapter-17.html` |
+| 18 | The economic foundations of the five-factor model | 429–445 | `textbook/chapter-18.html` |
+| 19 | The market factor (MKT-RF) | 446–462 | `textbook/chapter-19.html` |
+| 20 | The size factor (SMB) | 463–478 | `textbook/chapter-20.html` |
+
+The original chapter HTML contained the full extracted text, Cliff Notes and 60-second mode, but no expanded-summary panel at the start of this pass. Each now has a separate expanded mode. The existing full text was retained.
+
+## Selected claim and calculation checks
+
+| ID | Claim/calculation | Status | Audit note |
+|---|---|---|---|
+| C16-01 | Distinction among characteristic, factor return, regression loading and expected premium | **Conceptually verified** | The summary keeps these as separate statistical/economic objects. A characteristic is not a traded factor return; a loading is conditional on the regressors; a historical mean is not a known expected premium. |
+| C16-02 | Simple value slope 0.80 versus market-controlled slope 0.40 | **Partially verified** | Correctly identified as a constructed illustration. Without the original underlying synthetic observations/covariance matrix, the estimates cannot be independently regenerated. |
+| C16-03 | Core/satellite capital weights 56%, 24%, 20% | **Verified (arithmetic)** | Replacing 20% of a 70/30 core proportionally gives 80%×70%=56%, 80%×30%=24%, and 20% satellite. This does not itself establish factor loadings. |
+| C17-01 | FF3 construction of SMB and HML | **Primary-source definition checked** | Fama and French (1993) describe SMB as the average of three small portfolios less three big portfolios; HML as the average of high-B/M portfolios less low-B/M portfolios, with size balanced. Source: original paper and official French data-library definitions. |
+| C17-02 | Small-value monthly alpha falls from 0.54 pp to zero at displayed precision after adding SMB and HML | **Partially verified** | Retained as a rounded chapter-reported comparison, not an independently regenerated estimate. Raw monthly returns, exact sample and covariance matrix are needed for inference. |
+| C17-03 | Factor return attribution example | **Verified (arithmetic)** | FF3 model: 1.00×2 + 0.50×(−1) + 0.40×3 − 0.10 = 2.10 pp fitted excess return if the stated alpha is −0.10 pp. The chapter's separate worked residual comparison uses the specified coefficient and factor inputs; no skill conclusion follows from one month. |
+| C18-01 | Project valuation: cost $10, next-year payoff $12, discount rate 8% | **Verified (arithmetic)** | PV = 12/1.08 = $11.111…; NPV = $1.111… . Conditional on the stated cash flow and discount rate. |
+| C18-02 | FF5 factor identities and definitions | **Primary-source definition checked** | Fama and French (2015) define market, size, value, profitability and investment dimensions. The summary correctly distinguishes RMW/CMA and notes that five-factor SMB averages size spreads from B/M, profitability and investment sorts. |
+| C18-03 | Small weak-profitability/high-investment pricing problem and conditional HML redundancy | **Primary-source abstract and paper text checked** | The original paper explicitly reports the model's difficulty with small firms that invest a lot despite low profitability, and that HML is redundant for describing average returns in their US sample. This is not general proof of no value premium in every market or period. |
+| C19-01 | $100 +20%, then −10% versus cash +4%, +4% | **Verified (arithmetic)** | Risky wealth = 100×1.20×0.90 = $108. Cash wealth = 100×1.04² = $108.16. |
+| C19-02 | 1928–2025 market excess return mean 8.44 pp, SD 19.70 pp, n=98 | **Partially verified** | The arithmetic standard error under independent-year assumptions is 19.70/√98 ≈1.99 pp. The source series/vintage and annual risk-free proxy are identified in the chapter, but the raw source file was not downloaded and independently recomputed in this pass. |
+| C19-03 | 35% LVR example: $30 equity finances $46.15 gross assets | **Verified (arithmetic)** | If LVR = debt/gross assets = 35%, equity is 65% of gross assets; gross assets = $30/0.65 ≈$46.15. This excludes fees, interest and margin requirements. |
+| C20-01 | Market equity and split invariance | **Verified (definition)** | Price×shares is unchanged by a pure share split when price and share count adjust inversely; enterprise value is a different measure. |
+| C20-02 | FF3 versus FF5 SMB construction | **Primary-source definition checked** | The official French data library describes FF3 SMB using three small and three big size/BM portfolios. FF5 SMB averages size spreads across B/M, operating-profitability and investment sorts. These series must not be treated as identical. |
+| C20-03 | Factor attribution: 1.05×3% + 0.65×(−2%) | **Verified (arithmetic)** | Fitted excess return = 3.15%−1.30%=1.85%, with other factor contributions and alpha set to zero. |
+| C20-04 | FF5 SMB mean 0.29% monthly, SD 3.07%, t=2.31 over 1963–2013 | **Partially verified** | Retained as the chapter's reported historical result, not an independently regenerated factor series. The monthly mean/SD imply a simple independent-month t-statistic of roughly 2.31 only under the corresponding sample-size and assumptions; autocorrelation and HAC treatment must be checked against the source method. |
+| C20-05 | Satellite loading change from −0.10 to +0.70 at 20% weight | **Verified (arithmetic)** | Change in portfolio loading = 0.20×[0.70−(−0.10)] = +0.16 under common definitions and fixed weights. Actual ETF loading requires estimation from returns. |
+
+## Primary sources consulted in this pass
+
+- Fama and French (1993), “Common Risk Factors in the Returns on Stocks and Bonds,” *Journal of Financial Economics* 33, 3–56. Original-paper copy and publisher record consulted.
+- Fama and French (2015), “A Five-Factor Asset Pricing Model,” *Journal of Financial Economics* 116, 1–22. Full-paper copy, publisher record and abstract consulted.
+- Banz (1981), “The Relationship Between Return and Market Value of Common Stocks,” *Journal of Financial Economics* 9, 3–18. Publisher record and paper abstract consulted.
+- Kenneth French Data Library, official FF3 and FF5 factor descriptions, including the exact SMB portfolio constructions.
+
+## Changes made
+
+1. Added expanded-summary panels to Chapters 16–20.
+2. Added the expanded-mode buttons and included the new mode in each chapter's mode controller.
+3. Corrected the document title metadata, which had incorrectly said “Chapter 1” in each of these five files.
+4. Kept the source text, existing notes and 60-second summaries intact.
+5. Added chapter-specific evidence boundaries and avoided upgrading chapter-reported historical figures to independent replications.
+
+## Structural verification and acceptance decision
+
+**Expanded summaries added; Chapters 16–20 are not certified at 9.5/10.** The HTML checks confirm one expanded panel and one expanded control per file, all four reading modes in the mode controller, no duplicate HTML IDs, and correct master-page ranges. This is not browser-level validation.
+
+Open work includes reproducing the FF3/FF5 factor series and the Chapter 19/20 historical premium calculations from exact archived data vintages; verifying all chapter-reported alpha/t-statistic tables and covariance tests; independently regenerating the synthetic loading experiment; checking all citations and links; and testing reading-mode behaviour, keyboard access, mobile presentation and live GitHub Pages deployment. Factor definitions checked against official sources do not substitute for raw-data replication or a complete academic review.
