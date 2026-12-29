@@ -102,3 +102,18 @@
 
 **Chapter 3 reconciliation status:** source coverage and structural/conceptual reconciliation completed for master pages 52–77. This is not a full Chapter 3 certification: all cited research, definitions and reference links still require source-by-source verification; figures, page anchors, accessibility and live desktop/mobile rendering remain open.
 
+
+
+## Chapter 4 source-to-summary reconciliation — 29 December 2026
+
+**Source inspected:** complete Chapter 4 text, master pages 78–109, and the technical return-measurement extension at master p. 110. The expanded-summary HTML was separately fetched and its 13 numbered themes, Australian historical-return example, case study, key terms and assessment prompts were inspected.
+
+- The expanded summary covers the source's 13 topics: nominal/real returns; price/total returns; arithmetic/compound returns; historical/expected/required/realised/excess returns; income/capital appreciation; historical-performance bias; distributions; skewness/tails; exceptional stocks; Bessembinder evidence; and implications for diversification and missed winners.
+- It retains key distinctions: real versus nominal purchasing power; total-return versus price-only indices; cash-flow timing and TWR versus MWR; a factor spread versus a long-only fund return; observed excess returns versus expected risk premiums; and individual-stock return distributions versus portfolio wealth creation.
+- Independently recalculated examples: 2022–23 cumulative CPI factor 1.078×1.041 = 1.121178 against hypothetical investment factor 1.05² = 1.1025, giving a real purchasing-power loss of about 1.76%; US-dollar currency conversion examples are internally consistent; $10,000×1.30×0.80 = $10,400 and CAGR ≈1.98%; the ten-stock example gives mean +20% and median −30%; the 20-year binary model gives expected wealth ≈$265.33 and median ≈$148.02; the 100-stock example ends at $15,400 from $10,000; and the master p. 110 cash-flow extension yields TWR 8% and MWR ≈1.194% per equal period.
+- The source itself explicitly states that the CRSP and international security-level datasets were not obtained and that Bessembinder's results were not independently replicated. This limitation must not be lost when the summary cites those findings.
+- The source's own acceptance note says external peer review, fuller paper-by-paper verification and reader testing remain outstanding. The current audit does not override that disclosure.
+- **Open empirical work:** Bessembinder (2018/2023), Farago & Hjalmarsson, Fama & French (2018), Pástor & Stambaugh, Jorion & Goetzmann, Barber & Odean, and the cited ABS/Damodaran/RBA series require source-by-source full-text or dataset-level review and, where feasible, independent reproduction. The arithmetic checks above do not independently reproduce the underlying empirical studies.
+
+**Chapter 4 reconciliation status:** source coverage and structural/conceptual reconciliation completed for master pages 78–110. This is not a full Chapter 4 certification: full empirical replication, reference-link verification, figure/data provenance audit, accessibility and live desktop/mobile rendering remain open.
+
