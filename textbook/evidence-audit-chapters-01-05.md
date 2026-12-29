@@ -242,3 +242,62 @@ This is a useful independent specification check against the paper's description
 
 **Current status:** the primary AQR source confirms that a static original dataset exists and defines the scope; AQR's general terms and methodology caveats have been reviewed. The actual workbook binary has not been downloaded, hashed or analysed in this environment. No Sharpe, alpha, drawdown or regression statistic has yet been independently recalculated from the factor file. Therefore this remains **replication protocol prepared; dataset analysis pending**, not a completed replication.
 
+
+
+---
+
+# Expanded-summary audit — Chapters 6–10
+
+**Scope:** Reconcile the existing expanded-mode summaries in `textbook/chapter-06.html` through `chapter-10.html` against the corresponding chapters in the 1,469-page master PDF. Recalculate selected deterministic examples and record provenance limitations. This is a focused content audit, not full academic peer review or a 9.5/10 certification.
+
+## Chapter mapping and source coverage
+
+| Chapter | Subject | Master pages | Expanded summary | Audit status |
+|---|---|---:|---|---|
+| 6 | Expected returns and the price of risk | 142–188 | 12 sections | **Content reconciled; selected arithmetic verified** |
+| 7 | The science of diversification | 189–221 | 12 sections | **Content reconciled; correlation arithmetic verified** |
+| 8 | Harry Markowitz and modern portfolio theory | 222–250 | 11 sections | **Content reconciled; selected arithmetic verified; historical results not independently replicated** |
+| 9 | The market portfolio and global diversification | 251–276 | 12 sections | **Content reconciled; selected currency and allocation arithmetic verified** |
+| 10 | The development of CAPM | 277–294 | 11 sections | **Content reconciled with material source limitation disclosed** |
+
+## Selected claim and calculation checks
+
+| ID | Chapter | Item | Result | Qualification / remaining work |
+|---|---|---|---|---|
+| C6-01 | 6 | Standard error of a sample mean under the chapter's illustrative IID normal model: annual standard deviation 18%, sample lengths 5, 20 and 100 years | **Verified (arithmetic)** | 18%/√5 = 8.0498%; 18%/√20 = 4.0249%; 18%/√100 = 1.8%. These are model-implied sampling standard deviations, not empirical confidence intervals for actual equity returns. |
+| C6-02 | 6 | Expected, required and realised return distinctions | **Verified (conceptual)** | The summary correctly separates an unobservable conditional expectation, an investor's required compensation and an observed outcome. Historical average is not relabelled as a directly observed forward expectation. |
+| C6-03 | 6 | Australian equity versus long-government-bond geometric return difference in Mathews (2019) | **Partially verified** | The chapter reports 10.0% versus 6.3%, a 3.7 percentage-point geometric difference, and explicitly says this is not a matched equity-minus-bill premium. Underlying RBA table/data vintage and calculation should be rechecked before any stronger acceptance claim. |
+| C6-04 | 6 | Mehra–Prescott equity premium puzzle and competing explanations | **Partially verified** | Summary preserves the puzzle as a challenge to a restricted calibrated model class, not a proof that all rational explanations fail. Full paper-level audit of every alternative explanation remains outstanding. |
+| C7-01 | 7 | Two equal-weight assets, each with 20% volatility, combined volatility at correlations +1, +0.5, 0, −0.5 and −1 | **Verified (arithmetic)** | Applying the two-asset variance identity gives 20.00%, 17.32%, 14.14%, 10.00% and 0.00%. The zero-volatility endpoint requires equal volatility, fixed equal weights and perfectly stable −1 correlation; the summary states the restrictive assumptions. |
+| C7-02 | 7 | Currency conversion: foreign asset +8%, foreign currency −10% or +10% against AUD | **Verified (arithmetic)** | 1.08×0.90−1 = −2.8%; 1.08×1.10−1 = +18.8%. Multiplicative conversion is correctly explained. |
+| C7-03 | 7 | Australian share weight approximately 1.6% in the cited global benchmark example; 30% domestic allocation | **Partially verified** | The summary correctly distinguishes a deliberate home-country overweight from a neutral global market allocation. The exact index snapshot date, investable universe and country-weight source need fresh issuer-document verification before treating 1.6% as a current figure. |
+| C8-01 | 8 | Mean–variance framework, opportunity set, global minimum variance and efficient frontier | **Verified (conceptual alignment)** | The summary correctly treats these as conditional model outputs and identifies estimation error, constraints, turnover and implementation frictions. Markowitz (1952) is a theoretical portfolio-choice contribution, not a backtest. |
+| C8-02 | 8 | Walk-forward asset-class comparison, 1973–2022 estimation/test design and reported CAGRs/volatilities | **Partially verified (design and arithmetic interpretation only)** | The summary correctly distinguishes the initial 1973–1982 estimation window from the 1983–2022 test period and labels the exercise a historical asset-class proxy experiment, not an ETF backtest or replication of DeMiguel et al. The reported 60/40, equal-weight, mean–variance and minimum-variance statistics have not been independently regenerated from the raw annual series. |
+| C8-03 | 8 | Optimisation and turnover/cost interpretation | **Verified (interpretive qualification)** | The summary reports mean–variance's higher gross CAGR alongside higher volatility and turnover, and explicitly notes that taxes and transaction costs were excluded. No net-of-cost outperformance claim is made. |
+| C9-01 | 9 | Cash/risky-asset example: 50% risky asset with 8% expected return and 16% volatility; cash at 3% | **Verified (arithmetic under assumptions)** | Expected one-year wealth on $100 = $50×1.08 + $50×1.03 = $105.50; volatility = 8% if cash is certain and the risky exposure is halved. |
+| C9-02 | 9 | Leveraged example: invest $150 in risky fund, borrow $50 at 3% | **Verified (arithmetic under assumptions)** | $150×1.08 − $50×1.03 = $110.50; volatility = 24% under the linear, frictionless assumptions. At a 6% borrowing rate, expected wealth is $109.00. |
+| C9-03 | 9 | Global benchmark comparison: 30% of $100,000 versus 1.6% benchmark weight | **Verified (arithmetic)** | Domestic allocation = $30,000; 1.6% benchmark reference = $1,600. This quantifies relative overweight, not a required allocation. |
+| C9-04 | 9 | Currency example: +8% local asset return and ±10% foreign-currency move | **Verified (arithmetic)** | −10% currency move: −2.8% AUD return; +10% currency move: +18.8% AUD return. |
+| C10-01 | 10 | Four-outcome beta example: correlation 0.80, company volatility 20%, market volatility 16% | **Verified (arithmetic)** | Beta = correlation × relative volatility = 0.80×(20/16) = 1.00. Market-linked share of variance in the constructed one-factor example = 0.80² = 64%. These are properties of the hypothetical four-outcome construction, not empirical estimates. |
+| C10-02 | 10 | CAPM expected returns at risk-free rate 3%, market expectation 8%, beta 0.7, 1.5 and −0.4 | **Verified (arithmetic)** | 6.5%, 10.5% and 1.0%, respectively. The market premium is an assumed input, not generated by CAPM. |
+| C10-03 | 10 | Manager return 12%, market 10%, cash 3%, beta 1.4 or 1.1 | **Verified (arithmetic)** | CAPM comparison at beta 1.4 is 12.8% (−0.8 percentage-point residual); at beta 1.1 it is 10.7% (+1.3 points). These are illustrations conditional on the beta estimate, not measured alpha. |
+| C10-04 | 10 | Fama–French (2004) historical beta-pricing comparison | **Partially verified** | Summary correctly treats the reported flatter realised beta-return relation as a challenge to the simple CAPM, not proof that every beta application is useless. The exact portfolio construction, sample and endpoint values require a full-paper/table-level check before independent verification. |
+| C10-05 | 10 | Source integrity of the chapter itself | **Material limitation disclosed** | Master p. 277 explicitly says this is a reconstructed reading edition because the original embedded chapter PDF could not be transferred into the compilation workspace; illustrations were recreated from documented examples. The expanded summary now places this limitation at the start. Line-by-line fidelity to the unavailable embedded source cannot be certified. |
+
+## Corrections and changes made in this pass
+
+1. **Chapter 8:** Added an explicit statement that the walk-forward statistics are reported chapter calculations and have not been independently rebuilt from the underlying annual return series.
+2. **Chapter 10:** Promoted the reconstructed-source limitation into the opening of the expanded summary, rather than leaving the limitation only in the closing discussion.
+3. No other text was changed where the targeted source and arithmetic checks did not establish a specific error. Avoiding unnecessary rewrites preserves the already-present chapter-specific work.
+
+## Structural and publication checks
+
+- Confirmed the correct master PDF is the 1,469-page *The Science of Evidence-Based Investing* equities textbook, not the separate fixed-income textbook.
+- Confirmed chapter titles and master-page ranges against the master PDF contents/opening pages.
+- Confirmed each of the five website files contains an expanded-summary panel and that the chapter title and master-page citation correspond to the correct equity chapter.
+- GitHub content updates succeeded for Chapter 8 and Chapter 10. The resulting commits are recorded in the conversation's tool result; the latest content SHA must be fetched before any further edit.
+- **Not checked in this pass:** live GitHub Pages rendering, every reading-mode interaction, all internal links and image accessibility, every chapter calculation, every citation's primary source, all empirical data series, or the complete six-criterion academic review.
+
+## Acceptance decision
+
+**Expanded summaries present and selectively audited; Chapters 6–10 are not certified at 9.5/10.** The selected deterministic calculations above pass. The largest open evidence tasks are (i) reproduce Chapter 8's historical walk-forward outputs from its exact source data and code, (ii) verify Chapter 9's historical global-index country weight against the dated MSCI source, (iii) complete full-paper/table checks for the key empirical claims in Chapters 6 and 10, and (iv) recover or otherwise independently reconcile Chapter 10's unavailable embedded original. A structural or arithmetic pass alone is not an academic quality grade.
