@@ -683,3 +683,46 @@ Outstanding work: independently reconstruct the manager and ETF comparisons from
 **Expanded summaries added; Chapters 41–42 are not certified at 9.5/10.** Post-write verification confirms one expanded panel and one expanded control per file, four modes in the controller, correct page ranges and title metadata, and no duplicate HTML IDs.
 
 Outstanding work: independently reproduce the factor evidence and source chapter portfolio experiments; reconstruct the 46-month ETF total-return panel and all CAPM/FF3/FF5/momentum regressions from archived data; verify paired intervals and all assessment answers; audit all 42 expanded summaries against the full master source; validate references and page mapping; conduct browser, mobile, keyboard, screen-reader and live-deployment testing.
+
+
+# Website-wide quality audit — 29 December 2026
+
+## Scope and evidence reviewed
+
+This is a separate audit of the live website chapter files, not a retroactive claim that the entire textbook has passed source-level validation.
+
+- Retrieved all 42 website chapter HTML files from the repository default branch.
+- Confirmed all 42 files contain exactly one expanded-summary panel and one control each for Full, Cliff Notes, Expanded and 60-second modes.
+- Confirmed no chapter file was missing during retrieval.
+- Retrieved the 1,469-page December 2026 master editorial-review PDF from the user's Library and inspected the opening pages of Chapter 1 and the final acceptance register (PDF pp. 5–10 and 1467–1469).
+- Inspected the complete Chapter 1 expanded-summary panel in the website HTML.
+- Reviewed the existing chapter audit entries and the competing factor-replication evidence cited in the final chapters.
+
+## Findings
+
+| Area | Result | Interpretation |
+|---|---|---|
+| Chapter file coverage | 42/42 retrieved | All expected chapter files exist in the default branch. |
+| Reading-mode structure | 42/42 pass the four-control structural check | This confirms markup presence only; it does not prove that the controls work in a browser. |
+| Chapter 1 expanded-summary fidelity | Initial spot-check broadly consistent with the source chapter's 12-section structure and central distinctions | A complete line-by-line source comparison has not yet been completed. |
+| Research extensions and page anchors | Chapter 1 summary points to additional research pages outside its core chapter range | The audit must follow those references and validate the exact supporting page, not only the chapter's main page span. |
+| Final acceptance register | Master PDF reports 42/42 at 9.50/10 under an internal equal-weighted six-criterion editorial standard | The PDF itself states these are bounded editorial judgements, not university grades or proof of exhaustive source validation. |
+| Earlier chapter assessments | The final register records prior scores below 9.5 for Chapters 36–42 before raising them to 9.5 | The final score should be treated as an editorial decision requiring transparent criterion-level evidence, not as an independently reproduced empirical result. |
+| Source authentication | Existing audit records several source-reported results and unrebuilt datasets/regressions | These limitations must remain visible; a numerical editorial score cannot erase them. |
+| Browser and accessibility testing | Not yet evidenced by this audit | No claim of live interaction, mobile, keyboard, screen-reader or deployment verification is made here. |
+
+## Chapter 1 spot-check
+
+The website's expanded summary preserves the key distinctions visible in the master source pages inspected: investing versus buying a security; saving versus national-account investment; primary versus secondary markets; equity versus debt; expected, required and realised returns; economic growth versus shareholder returns; and price paid versus future payoff. It also retains qualifications around Ritter (2005), Sharpe (1991), Bessembinder (2018), and hypothetical teaching examples.
+
+This is a positive initial result, not a completed audit. The full source chapter, its later research extensions and every numerical exhibit still require claim-by-claim mapping and independent checks.
+
+## Cross-literature correction standard
+
+The factor-replication discussion must distinguish different samples, estimands and inferential methods. Hou, Xue and Zhang (2020), Harvey, Liu and Zhu (2016), and Jensen, Kelly and Pedersen (2023) do not estimate one interchangeable quantity. The latter's Bayesian framework reports substantially more favourable replication results, including a 93-country dataset; this should be presented as a competing methodology and evidence base, not as a simple universal pass/fail verdict.
+
+## Acceptance status
+
+**No new 9.5/10 certification is issued by this website-wide structural pass.** The master PDF's internal 9.50 scorecard is recorded as an existing editorial claim, not independently endorsed by this audit.
+
+The next acceptance gate is a chapter-by-chapter source-to-website review: (1) compare every expanded summary with its full master chapter; (2) map factual claims to exact page-level references; (3) independently recalculate every material numerical example; (4) distinguish reproduced, source-reported, hypothetical and unverified results; (5) test assessment answers; and (6) run browser, mobile, keyboard and accessibility checks. Fixes must be committed and re-fetched before being marked complete.
