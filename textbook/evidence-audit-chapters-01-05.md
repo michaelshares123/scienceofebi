@@ -301,3 +301,62 @@ This is a useful independent specification check against the paper's description
 ## Acceptance decision
 
 **Expanded summaries present and selectively audited; Chapters 6–10 are not certified at 9.5/10.** The selected deterministic calculations above pass. The largest open evidence tasks are (i) reproduce Chapter 8's historical walk-forward outputs from its exact source data and code, (ii) verify Chapter 9's historical global-index country weight against the dated MSCI source, (iii) complete full-paper/table checks for the key empirical claims in Chapters 6 and 10, and (iv) recover or otherwise independently reconcile Chapter 10's unavailable embedded original. A structural or arithmetic pass alone is not an academic quality grade.
+
+
+# Expanded-summary audit — Chapters 11–15
+
+## Scope and source mapping
+
+The five website chapter files contained the full extracted chapter text and Cliff Notes / 60-second modes, but did **not** contain an expanded-summary mode at the start of this pass. The expanded summaries below have now been added as a separate reading-depth option. They are grounded in the chapter text and its embedded research supplements; they do not replace the full chapter.
+
+| Chapter | Title | Original chapter master pages | Website file |
+|---|---|---:|---|
+| 11 | Testing CAPM against reality | 295–312 | `textbook/chapter-11.html` |
+| 12 | Beyond a single source of risk | 313–331 | `textbook/chapter-12.html` |
+| 13 | The Efficient Market Hypothesis | 332–351 | `textbook/chapter-13.html` |
+| 14 | Behavioural finance and limits to arbitrage | 352–372 | `textbook/chapter-14.html` |
+| 15 | The evidence on active versus passive investing | 373–392 | `textbook/chapter-15.html` |
+
+The chapter files also contain later research supplements in the compiled textbook's evidence-review section (master pages 1,406–1,415). These are distinguished in the summaries from the original chapter narrative.
+
+## Selected claim and arithmetic checks
+
+| ID | Claim or calculation | Status | Audit note |
+|---|---|---|---|
+| C11-01 | Black, Jensen and Scholes high-minus-low monthly excess return: 2.13% − 0.91% = 1.22 pp; CAPM comparison approximately 1.51 pp | **Arithmetic verified; primary table check pending** | The difference is correct from the chapter's rounded values. The chapter correctly labels the comparison as a rounded-summary reconstruction. Full table transcription and portfolio-beta conventions remain to be checked against the original paper. |
+| C11-02 | Four-month Fama–MacBeth teaching example: slopes +2, −2, +2, +1 pp; mean 0.75 pp | **Verified (arithmetic)** | Sample SD ≈1.893 pp; illustrative standard error = SD/√4 ≈0.946 pp. Independence is an explicit simplifying assumption; four months are not a credible empirical inference sample. |
+| C11-03 | Twenty independent 5% tests: probability of at least one false positive | **Verified (arithmetic)** | 1−0.95²⁰ ≈64.15%. The chapter correctly labels independence as an illustration and warns that real tests are often dependent. |
+| C11-04 | Fama–French (1993) comparison of mean absolute monthly intercepts: 0.2604 to 0.0884 pp | **Partially verified** | The summary preserves the chapter's corrected reported figures and says this is not proof of universal superiority. Underlying 25-portfolio monthly data and the paper's exact alpha construction have not been independently regenerated in this pass. The reported joint tests still reject both specifications at 5% in the chapter's 32-asset comparison. |
+| C11-05 | Noisy-beta simulation and GRS joint test | **Methodology qualified; replication pending** | The summary distinguishes a controlled errors-in-variables mechanism from an explanation of any specific anomaly. A GRS statistic cannot be rebuilt from printed alpha cells alone; monthly residual and factor-return matrices are required. |
+| C12-01 | Two-factor attribution example: 0.1 − 0.2×6% + 0.8×3% = +1.3%; actual −2% implies residual −3.3 pp | **Verified (arithmetic)** | Correct under the stated market and Treasury excess returns and loadings. It is an ex-post attribution example, not a forecast. |
+| C12-02 | Expected premiums of 5% market and 0% term with loadings 0.2 and 0.8 | **Verified (arithmetic)** | Expected factor contribution is 0.2×5% + 0.8×0% = 1.0% before intercept. Zero term premium does not imply zero term exposure or hedging value. |
+| C12-03 | Fama–French (1993) stock/bond factor definitions | **Conceptual distinction checked; full paper audit pending** | The summary correctly distinguishes TERM and DEF in the original 1993 stock/bond paper, including DEF as corporate-bond less long-government-bond returns, from the later equity-only five-factor model. Full series reproduction is outstanding. |
+| C13-01 | EMH weak, semi-strong and strong forms; joint-hypothesis problem | **Conceptually aligned; full citation audit pending** | The summary avoids claiming that efficiency means stable or intrinsically correct prices. It distinguishes information sets and notes that abnormal-return tests depend on a normal-return model. |
+| C13-02 | Challenger event-study example: raw return −11.86%; hypothetical market return −2%, beta 1.2; market-model residual −9.46 pp | **Verified (arithmetic; illustration only)** | −11.86% − [1.2×(−2%)] = −9.46 pp. The chapter explicitly distinguishes this hypothetical market-model adjustment from its historical raw-return standardisation. |
+| C13-03 | Historical switching-rule threshold/cost sensitivity | **Partially verified** | The supplement states a 1929–1977 training period and 1978–2025 holdout, with specified transaction-cost assumptions. This is retrospective and sensitive to threshold selection; the full 97-year return series and trading logic have not been independently regenerated here. |
+| C14-01 | Disposition-effect reconstruction: PGR 14.84%, PLR 9.76%; December 10.83%, 12.79% | **Arithmetic verified; source-data audit pending** | Full-year difference is 5.08 pp from rounded displayed values (reported 5.09 pp before rounding); December difference is −1.96 pp. The chapter properly avoids inferring individual utility or causality from aggregate counts. |
+| C14-02 | Full-year realised-to-paper gain/loss odds ratio | **Verified (arithmetic)** | Using displayed PGR and PLR gives approximately 1.61. Exact reported ratio depends on unrounded counts. |
+| C14-03 | Convergence path: 6% borrow fee, 20% maintenance, required initial equity $80.69 | **Partially verified** | The summary accurately presents this as a conditional path result from the stated hypothetical assumptions, not an estimated liquidation probability. Re-running the complete monthly path from the archived inputs remains necessary. |
+| C15-01 | Active/passive exact fee hurdle: index 8% gross, 0.10% fee; active 1.00% fee | **Verified (arithmetic)** | (1.08×0.999)/0.99−1 = 8.9818% gross active return to tie, under the stated fee timing. This is slightly more than the simple 0.90 pp fee gap. |
+| C15-02 | Australian persistence cohort: 20 of 67 repeat; 10 close/merge | **Verified (arithmetic from reported counts)** | Original-cohort repeat = 20/67 = 29.85%; survivor-only repeat = 20/57 = 35.09%. These are peer-rank transitions, not benchmark outperformance or investor wealth outcomes. |
+| C15-03 | Capacity example: A$2m gross value added, 1% fee, A$100m / A$400m assets | **Verified (arithmetic under fixed-opportunity assumption)** | Gross value added is 2% / 0.5%; net value is +A$1m / −A$2m; break-even assets = A$200m. This is a stylised fixed-dollar-opportunity model, not a universal capacity estimate. |
+| C15-04 | Value tilt: 0.40 loading and 0.70 pp extra annual cost | **Verified (arithmetic under assumptions)** | Break-even expected value premium = 0.70/0.40 = 1.75% per year. The summary correctly calls this a conditional hurdle, not a forecast. |
+
+## Changes made
+
+1. Added a dedicated **Expanded summary** reading mode to each of Chapters 11–15, leaving the full chapter, Cliff Notes and 60-second modes intact.
+2. Wrote chapter-specific teaching summaries that explain the central argument, methods, examples, practical implications and evidence boundaries.
+3. Distinguished original chapter pages from the later research supplements where relevant.
+4. Corrected the HTML document title metadata from “Chapter 1” to the actual chapter number in each of the five files.
+5. Did not assign any 9.5/10 score or mark the chapters academically complete.
+
+## Structural checks completed
+
+- Confirmed the five chapter files now contain one expanded-summary panel, one expanded-mode control, and the mode controller includes `expanded`.
+- Confirmed the five original chapter page ranges and the five document headings.
+- Confirmed that the new summaries sit alongside, rather than overwrite, the original chapter text and existing reading modes.
+- GitHub writes succeeded. The individual commit and blob SHAs are recorded in the tool results for this pass; fetch the current blob SHA before any subsequent edit.
+
+## Outstanding checks and acceptance decision
+
+**Expanded-summary mode added; Chapters 11–15 are not certified at 9.5/10.** The arithmetic checks above are limited to displayed examples and stated assumptions. Outstanding work includes primary-paper table verification for BJS, Fama–MacBeth, Fama–French (1993), Odean and LSV; independent regeneration of the chapter's historical switching-rule, beta-error, bond-factor and convergence-path supplements; a complete SPIVA/persistence source audit; checking all citations and source links; and browser-level validation of mode switching, mobile layout, accessibility and live GitHub Pages deployment. A summary being present is not evidence that its underlying empirical data are fully reproduced.
