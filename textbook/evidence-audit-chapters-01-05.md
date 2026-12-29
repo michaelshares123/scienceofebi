@@ -472,3 +472,56 @@ Open work includes reproducing the FF3/FF5 factor series and the Chapter 19/20 h
 **Expanded summaries added; Chapters 21–25 are not certified at 9.5/10.** The post-write checks confirm the correct source-page ranges, one expanded panel and control per file, four reading modes in the controller, and no duplicate HTML IDs.
 
 Outstanding work includes raw-data reconstruction of HML/RMW/CMA and momentum series from exact archived vintages; full primary-paper table and statistical inference checks; reproduction of the Chapter 23 and 25 simulations; validation of the Chapter 22 erratum's complete corrected table against the recovered published source; full citation/link audit; and browser testing for reading-mode interaction, mobile layout, accessibility and live deployment. A correct factor definition is not the same as independent empirical replication.
+
+
+# Expanded-summary audit — Chapters 26–30
+
+## Scope and source mapping
+
+| Chapter | Title | Master pages | Website file |
+|---|---|---:|---|
+| 26 | Quality, defensive equities and alternative factors | 607–644 | `textbook/chapter-26.html` |
+| 27 | Competing modern asset-pricing models | 645–684 | `textbook/chapter-27.html` |
+| 28 | How to read and evaluate an academic finance paper | 685–709 | `textbook/chapter-28.html` |
+| 29 | Empirical asset pricing and statistical testing | 710–737 | `textbook/chapter-29.html` |
+| 30 | The factor zoo and the replication crisis | 738–767 | `textbook/chapter-30.html` |
+
+## Claim checks and evidence boundaries
+
+| ID | Claim or issue | Status | Audit note |
+|---|---|---|---|
+| C26-01 | QMJ is broader than RMW | **Definition checked** | QMJ combines profitability, growth and safety dimensions; it is not interchangeable with the FF operating-profitability factor. |
+| C26-02 | Beta, volatility, drawdown and minimum variance differ | **Conceptually verified** | Distinct risk measures and estimation dependence are explained. |
+| C26-03 | BAB is beta-balanced low-beta long/high-beta short | **Primary-paper concept checked** | Frazzini and Pedersen (2014) define a leveraged long-low-beta/short-high-beta strategy. It has financing, shorting, funding-liquidity and estimation risks; not a low-volatility guarantee. Full return-series replication remains outstanding. |
+| C27-01 | q-factor model differs from FF5 | **Primary-paper concept checked** | Hou, Xue and Zhang's q-factor model uses market, size, investment and profitability factors with its own construction rules. It is not FF5 with renamed variables. |
+| C27-02 | PCA and machine learning limitations | **Methodological qualification checked** | PCA explains covariance directions, not automatically priced risk; forecasting requires chronological holdouts and realistic costs. |
+| C27-03 | Competing model comparison | **Conceptually verified** | Matched assets, periods, return definitions and criteria are necessary; model rankings depend on evaluation metrics. |
+| C28-01 | Paper evaluation and replication distinctions | **Conceptually verified** | Summary separates author-reported results, reproduction with original data, and independent replication in new data or periods. |
+| C28-02 | Claim-to-evidence ledger | **Process recommendation** | The summary recommends recording exact table/page, data vintage, assumptions, replication status and falsifying evidence. |
+| C29-01 | OLS alpha, beta and R-squared interpretation | **Conceptually verified** | Distinct statistical quantities; high R-squared does not imply zero alpha. |
+| C29-02 | Robust standard errors and resampling | **Methodologically qualified** | Dependence, heteroskedasticity, matched resampling and block-length sensitivity are described; chapter numerical results are not recalculated. |
+| C29-03 | Fama–MacBeth estimated-beta uncertainty | **Conceptually verified** | Two-pass tests face noisy first-stage exposures and errors-in-variables concerns. |
+| C30-01 | Independent 20-test false-positive example | **Arithmetic checked** | Under 20 independent true nulls tested at 5%, family-wise probability is 1−0.95^20 = 64.15%. Independence is an explicit simplifying assumption. |
+| C30-02 | Hou, Xue and Zhang 452-anomaly replication | **Primary source checked** | Published 2019 RFS paper reports 158/452 (35%) significant in sorts at |t|≥1.96 using NYSE breakpoints and value-weighted returns; the multiple-testing hurdle reduces the success rate. This is their protocol and sample, not a universal failure rate. |
+| C30-03 | Publication decay mechanisms | **Conceptually qualified** | Selection and post-publication trading are both possible explanations; decay alone does not identify causality. |
+
+## Primary sources consulted
+
+- Frazzini, A. and Pedersen, L.H. (2014), “Betting Against Beta,” *Journal of Financial Economics* 111(1), 1–25. <https://doi.org/10.1016/j.jfineco.2013.10.005>
+- Hou, K., Xue, C. and Zhang, L. (2015), “Digesting Anomalies: An Investment Approach,” *Review of Financial Studies* 28(3), 650–705. <https://doi.org/10.1093/rfs/hhu068>
+- Hou, K., Xue, C. and Zhang, L. (2020), “Replicating Anomalies,” *Review of Financial Studies* 33(5), 2019–2133. <https://doi.org/10.1093/rfs/hhy131>. The authors' published version reports 452 anomaly variables, 158 significant in value-weighted NYSE-breakpoint sorts at the conventional |t|≥1.96 threshold (35%), with a materially lower pass rate under their multiple-testing hurdle. See also the NBER working-paper record: <https://www.nber.org/papers/w23394>.
+- Harvey, C.R., Liu, Y. and Zhu, H. (2016), “... and the Cross-Section of Expected Returns,” *Review of Financial Studies* 29(1), 5–68. <https://doi.org/10.1093/rfs/hhv059>.
+
+## Changes made
+
+1. Added expanded-summary reading mode to Chapters 26–30.
+2. Added one expanded-mode button per file and registered it in the four-mode controller.
+3. Corrected HTML title metadata from “Chapter 1” to the actual chapter number and title.
+4. Preserved original chapter text, Cliff Notes and 60-second takeaways.
+5. Added this audit section and explicitly recorded which empirical claims have not been independently replicated.
+
+## Structural checks and acceptance decision
+
+**Expanded summaries added; Chapters 26–30 are not certified at 9.5/10.** Post-write checks confirm correct source-page ranges, one expanded panel and control per file, the four-mode controller, correct title metadata and no duplicate HTML IDs.
+
+Outstanding work: reproduce the BAB, QMJ, q-factor and anomaly replication results from exact source datasets and vintage; inspect full statistical tables and supplements; reproduce the chapter's worked resampling examples; validate all citations and hyperlinks; and perform browser, mobile, keyboard, screen-reader and live-deployment tests. The 452-anomaly statistic is attributed to the published authors' design and must not be represented as our own independent replication.
