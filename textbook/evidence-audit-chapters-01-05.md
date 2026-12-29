@@ -582,3 +582,58 @@ Outstanding work: reproduce the BAB, QMJ, q-factor and anomaly replication resul
 **Expanded summaries added; Chapters 31–35 are not certified at 9.5/10.** Structural verification after write confirms one expanded panel and one control per file, four modes in the controller, correct page ranges and title metadata, and no duplicate HTML IDs.
 
 Outstanding work: reconstruct the international factor panels from archived regional data; independently verify the 750-month premium estimates and all shrinkage/valuation experiments; reproduce drawdown and paired-bootstrap results; calculate actual product-level implementation costs and capacity with dated holdings/trades; refresh ETF issuer data and tax documents; validate all citations and links; and conduct browser, mobile, keyboard, screen-reader and live-deployment testing.
+
+
+# Expanded-summary audit — Chapters 36–40
+
+## Scope and source mapping
+
+| Chapter | Title | Master pages | Website file |
+|---|---|---:|---|
+| 36 | Academically driven active investment managers | 931–966 | `textbook/chapter-36.html` |
+| 37 | The global ETF research laboratory | 967–1008 | `textbook/chapter-37.html` |
+| 38 | Portfolio construction for real investors | 1009–1046 | `textbook/chapter-38.html` |
+| 39 | Reproducing academic factor research | 1047–1082 | `textbook/chapter-39.html` |
+| 40 | Evaluating actual investment funds with asset-pricing models | 1083–1122 | `textbook/chapter-40.html` |
+
+## Claim checks and evidence boundaries
+
+| ID | Claim or issue | Status | Audit note |
+|---|---|---|---|
+| C36-01 | Active-investor arithmetic and cap-weighted baseline | **Conceptual qualification checked** | Aggregate active dollars sum to the market portfolio before costs under the defined market universe; after costs aggregate active management is negative-sum. This does not identify which individual managers will outperform. |
+| C36-02 | SPIVA methodology | **Official methodology checked** | S&P DJI describes category-appropriate benchmarks, survivorship-bias correction, asset-weighted and equal-weighted returns, and style consistency. SPIVA is a historical category-level base rate, not a direct test of every systematic factor strategy. |
+| C36-03 | Manager laboratory, 2010–2025 and paired circular bootstrap | **Source-reported; not rebuilt** | The fictional strategy laboratory must not be described as actual manager track records. |
+| C37-01 | Global ETF issuer exhibit dated 31 July 2026 | **Source date checked** | Preserve date label; not a live quote or current holdings snapshot. |
+| C37-02 | Total-return and common-period comparisons | **Methodology checked** | Use monthly returns including distributions, aligned dates, currency and cash conventions; distinguish NAV from market-price returns. |
+| C37-03 | Direct paired test of factor-loading differences | **Methodology checked** | A difference in separate significance labels does not establish a significant difference. The chapter's 36/60/120-month paired experiment is fictional. |
+| C38-01 | 35% LVR example: $30 net capital | **Arithmetic checked** | $30/(1−0.35) = $46.1538 gross assets; borrowing approximately $16.1538 before costs. |
+| C38-02 | Look-through holdings and portfolio architectures | **Conceptual check** | Multiple ETF tickers do not guarantee diversification; factor loadings and holdings dates must be compatible. |
+| C38-03 | Household tax and gearing | **General guidance only** | Actual Australian tax outcomes depend on structure, distributions, investor circumstances and current law; the example excludes funding, tax and transaction costs. |
+| C39-01 | 606 monthly observations, July 1963–December 2013 | **Source-reported reconstruction; not independently rebuilt** | Complete replication requires archived data vintage, all component series, code and exact portfolio construction conventions. |
+| C39-02 | HML–CMA correlation approximately 0.698 versus rounded published 0.70 | **Source-reported reconstruction; independent check outstanding** | Agreement to rounded value is not full validation of all tables. |
+| C39-03 | FF5 SMB reconstruction | **Known data limitation** | FF5 SMB combines three size spreads; incomplete component data prevents complete reconstruction from partial cells. |
+| C40-01 | AVUV/DFSV comparison, 46 matched months ending December 2025 | **Source-reported; raw data not rebuilt** | Must align market-price/NAV choice, distributions, currency, cash and dates. |
+| C40-02 | Paired 95% intervals for five factor-loading differences include zero | **Source-reported; not independently rebuilt** | Failure to establish a difference is not proof of equal exposures or equivalence. |
+| C40-03 | Regression R-squared and alpha interpretation | **Definition checked** | R-squared is in-sample variation explained, not wealth attribution; alpha is conditional on model and sample, not proof of skill. |
+
+## Primary sources consulted
+
+- S&P Dow Jones Indices, SPIVA methodology. <https://www.spglobal.com/spdji/en/research-insights/spiva/about-spiva/>. The methodology addresses survivorship bias, appropriate benchmarks, asset-weighted versus equal-weighted returns and style consistency.
+- Li, F., Chow, T.-M., Pickard, A. and Garg, Y. (2019), “Transaction Costs of Factor Investing Strategies,” *Financial Analysts Journal* 75(2). CFA Institute summary: <https://rpc.cfainstitute.org/research/financial-analysts-journal/2019/ip-transaction-costs-of-factor-investing-strategies>. The study's 49,867 trades and US$56.6bn sample is specific to its 2009–2016 investible-index universe and methodology; not a universal cost schedule.
+- MSCI, *Foundations of Factor Investing* (2013). <https://www.msci.com/documents/1296102/1336482/Foundations_of_Factor_Investing.pdf>. Discusses the distinction between academic long–short factor portfolios and investable index implementation, including liquidity, transaction costs and capacity.
+- Griffin, J.M. (2002), “Are the Fama and French Factors Global or Country Specific?”, *Review of Financial Studies* 15(3), 783–803. <https://doi.org/10.1093/rfs/15.3.783>. Relevant background on domestic versus global factor benchmarks; not a direct validation of the chapter's later four-region dataset.
+- Fama and French, *Data Library*. <https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html>. Official source for factor definitions and downloadable historical data; exact data vintage must be archived for replication.
+
+## Changes made
+
+1. Added expanded-summary reading mode to Chapters 36–40.
+2. Added expanded-mode control and registered it in the four-mode controller in each file.
+3. Corrected document title metadata from “Chapter 1” to the actual chapter number and title.
+4. Preserved full text, Cliff Notes and 60-second takeaway modes.
+5. Added this audit section, with a clear distinction between arithmetic checks, methodology checks and empirical results still requiring raw-data reconstruction.
+
+## Structural checks and acceptance decision
+
+**Expanded summaries added; Chapters 36–40 are not certified at 9.5/10.** Post-write verification confirms one expanded panel and one expanded control per file, four modes in the controller, correct page ranges and title metadata, and no duplicate HTML IDs.
+
+Outstanding work: independently reconstruct the manager and ETF comparisons from archived total-return series; verify the chapter's 2010–2025 bootstrap and 36/60/120-month coefficient experiments; fully reproduce the 606-month factor tables from exact archived factor files and all component series; independently rebuild AVUV/DFSV regressions and paired intervals; validate current issuer holdings, fees and tax documentation; and conduct browser, mobile, keyboard, screen-reader and live-deployment tests.
