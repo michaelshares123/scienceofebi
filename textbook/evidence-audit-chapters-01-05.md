@@ -418,3 +418,57 @@ The original chapter HTML contained the full extracted text, Cliff Notes and 60-
 **Expanded summaries added; Chapters 16–20 are not certified at 9.5/10.** The HTML checks confirm one expanded panel and one expanded control per file, all four reading modes in the mode controller, no duplicate HTML IDs, and correct master-page ranges. This is not browser-level validation.
 
 Open work includes reproducing the FF3/FF5 factor series and the Chapter 19/20 historical premium calculations from exact archived data vintages; verifying all chapter-reported alpha/t-statistic tables and covariance tests; independently regenerating the synthetic loading experiment; checking all citations and links; and testing reading-mode behaviour, keyboard access, mobile presentation and live GitHub Pages deployment. Factor definitions checked against official sources do not substitute for raw-data replication or a complete academic review.
+
+
+# Expanded-summary audit — Chapters 21–25
+
+## Scope and source mapping
+
+| Chapter | Title | Master pages | Website file |
+|---|---|---:|---|
+| 21 | The value factor (HML) | 479–494 | `textbook/chapter-21.html` |
+| 22 | The profitability factor (RMW) | 495–511 | `textbook/chapter-22.html` |
+| 23 | The investment factor (CMA) | 512–541 | `textbook/chapter-23.html` |
+| 24 | Integrating the five factors | 542–572 | `textbook/chapter-24.html` |
+| 25 | Momentum and trend following | 573–606 | `textbook/chapter-25.html` |
+
+## Claim checks and evidence boundaries
+
+| ID | Claim or issue | Status | Audit note |
+|---|---|---|---|
+| C21-01 | HML is high-minus-low book-to-market, size-balanced | **Definition checked** | Consistent with Fama–French factor construction. HML is a relative long–short return, not a long-only value portfolio. |
+| C21-02 | Value characteristic, factor return, loading and premium are distinct | **Conceptually verified** | The summary separates accounting ratios, realised factor spreads, regression sensitivities and expected compensation. |
+| C21-03 | HML redundancy in FF5 | **Primary-paper qualification checked** | Fama and French (2015) report HML redundancy for describing average returns in their tested US sample and model. This is not a universal claim that value has no premium or diversification value in all markets and periods. |
+| C22-01 | RMW definition and profitability construction | **Definition checked** | The summary identifies RMW as robust minus weak operating profitability and notes that numerator, denominator, accounting lag, breakpoints and data vintage matter. |
+| C22-02 | Corrected Table 2A source erratum | **Source correction incorporated** | Master p.1433 states 31/32 original cells differed from the recovered published transcription. Corrected displayed spreads include small low-B/M 0.78 pp/month, small high-B/M 0.70 (difference 0.08, not 0.47), and big high-B/M 0.11 (not 0.26). The summary explicitly rejects the superseded values and notes intermediate groups need not be monotonic. |
+| C23-01 | CMA construction and asset-growth definition | **Definition checked; raw data not replicated** | The summary describes conservative-minus-aggressive asset growth, dated accounting inputs and the need to avoid look-ahead. Asset growth includes more than capital expenditure. |
+| C23-02 | Risk versus behavioural explanations of investment | **Conceptually qualified** | Both are presented as hypotheses requiring separate tests; the factor return alone does not identify a mechanism. |
+| C24-01 | FF5 return-attribution framework | **Conceptually verified** | Alpha, five factor contributions and residual are distinguished. Loadings are conditional regression slopes, not capital weights. |
+| C24-02 | Factor covariance and portfolio risk | **Conceptually verified** | The summary correctly explains that factor variance contributions depend on covariance, not simply on adding individual volatilities. |
+| C24-03 | R-squared and model comparison | **Methodological qualification verified** | Ordinary in-sample R-squared cannot fall when regressors are added; pricing errors, joint tests, uncertainty and out-of-sample performance are needed for comparison. |
+| C24-04 | GRS test and redundancy | **Conceptually qualified** | GRS concerns joint zero intercepts under assumptions. Rejection does not prove every factor is useless; spanning and alpha tests are sample- and asset-dependent. |
+| C25-01 | Momentum signal months t−12 to t−2 | **Definition checked** | Consistent with standard prior 2–12 month equity momentum convention. Exact universe, breakpoints and formation/execution lag still need source-specific validation. |
+| C25-02 | Cross-sectional versus time-series momentum | **Conceptually verified** | Relative ranking and directional own-history signals are explicitly distinguished. |
+| C25-03 | Momentum crash risk | **Conceptually qualified** | Summary explains sharp rebound exposure, especially the former-loser leg; not a guaranteed crash schedule or a complete risk model. |
+| C25-04 | Momentum and trend historical returns | **Not independently replicated** | Chapter-reported factor and trend simulations are not represented as newly downloaded or reproduced. Exact rules, universe, delistings, futures collateral and cost model remain required. |
+
+## Primary-source and data-source checks
+
+- Fama and French (2015), “A Five-Factor Asset Pricing Model,” *Journal of Financial Economics* 116, 1–22. The paper reports that FF5 improves on FF3 for many tested average-return patterns, identifies the small low-profitability/aggressive-investment weakness, and describes HML redundancy within its examined sample. <https://doi.org/10.1016/j.jfineco.2014.10.010>
+- Kenneth French Data Library: official factor definitions, historical archives and July-vintage archives for US FF3/FF5 and the 2×3 portfolios used to construct them. The library notes a September 2021 CRSP/Compustat link and universe-methodology transition; data vintage therefore matters. <https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html>
+- Fama and French (2012), “Size, Value, and Momentum in International Stock Returns,” *Journal of Financial Economics* 105, 457–472. The paper describes international value and momentum evidence and the conventional momentum signal. <https://doi.org/10.1016/j.jfineco.2012.05.011>
+- Fama and French (2018), “Choosing Factors,” *Journal of Financial Economics* 128, 234–252, compares nested and non-nested factor model choices including momentum. <https://doi.org/10.1016/j.jfineco.2018.02.012>
+
+## Changes made
+
+1. Added expanded-summary reading mode to Chapters 21–25.
+2. Added each expanded-mode button and registered it with the four-mode controller.
+3. Corrected the HTML title metadata from “Chapter 1” to the correct chapter number and title.
+4. Incorporated the important Table 2A correction already documented on Chapter 22's source-correction note.
+5. Preserved existing full chapter, Cliff Notes and 60-second content.
+
+## Structural checks and acceptance decision
+
+**Expanded summaries added; Chapters 21–25 are not certified at 9.5/10.** The post-write checks confirm the correct source-page ranges, one expanded panel and control per file, four reading modes in the controller, and no duplicate HTML IDs.
+
+Outstanding work includes raw-data reconstruction of HML/RMW/CMA and momentum series from exact archived vintages; full primary-paper table and statistical inference checks; reproduction of the Chapter 23 and 25 simulations; validation of the Chapter 22 erratum's complete corrected table against the recovered published source; full citation/link audit; and browser testing for reading-mode interaction, mobile layout, accessibility and live deployment. A correct factor definition is not the same as independent empirical replication.
