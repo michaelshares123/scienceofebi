@@ -35,6 +35,12 @@
 | C4-01 | 4 | RBA Mathews (2019): Australian share total nominal return 10.2%, 10-year government bonds 6.2%, CPI 3.9%, geometric annualised, 1917Q1–2019Q1 | **Verified (published table)** | RBA Bulletin Table 1 reports these exact figures and period. The RBA describes shares' real return as about 6%; the 10.2% figure is historical, nominal and geometric—not a forecast or a directly investable index return net of modern fees/tax. |
 | C4-02 | 4 | Bessembinder (2018) US 4% vs Bessembinder et al. (2023) global 2.4% | **Verified (different samples; keep distinct)** | US paper covers CRSP US common stocks, 1926–2016. Global study covers 64,000+ stocks over 1990–2020 and reports the top 2.4% account for all net global wealth creation. These percentages are not directly comparable as if drawn from one identical sample. |
 | C5-01 | 5 | Ang et al. (2006/2009), Fu (2009), Bali & Cakici (2008), Bali et al. (2011): idiosyncratic volatility / lottery-like characteristics and expected returns | **Partially verified (competing evidence)** | Ang et al. (2009) report a negative relation internationally; Fu (2009) reports a positive relation using conditional expected volatility; Bali & Cakici document sensitivity to measurement/specification. These are not interchangeable tests. Full-text design comparison, sample windows and variable definitions remain open. |
+| C5-02 | 5 | Volatility example: +5% each year versus −15%, +25%, −15%, +25%; terminal wealth about $121.55 versus $112.89 from $100 | **Verified (arithmetic)** | 100×1.05⁴ = $121.55; 100×0.85×1.25×0.85×1.25 = $112.89. Same 5% arithmetic mean, different compounded result. |
+| C5-03 | 5 | Rare-loss example: +2% with 99% probability, −98% with 1% probability; expected return +1% | **Verified (arithmetic; hypothetical probabilities)** | 0.99×2% + 0.01×(−98%) = +1.00%. The stated probabilities are illustrative assumptions, not empirical estimates. |
+| C5-04 | 5 | Purchasing-power example: 3% nominal interest and 6% inflation; real return −2.83%, purchasing power $48,585 from $50,000 | **Verified (arithmetic)** | 1.03/1.06−1 = −2.8302%; $51,500/1.06 ≈ $48,584.91. Before tax. |
+| C5-05 | 5 | Sequence example: $100,000, $10,000 start-of-year withdrawals, −20% then +25% versus reverse order; ending balances $77,500 and $82,000 | **Verified (arithmetic)** | Loss-first: (100−10)×0.8−10, then ×1.25 = $77,500; gain-first: (100−10)×1.25−10, then ×0.8 = $82,000 (amounts in thousands). Withdrawals are applied at start of each year. |
+| C5-06 | 5 | Tail example: 95 outcomes +1%, four −10%, one −50%; worst 5% average loss 18% | **Verified (discrete-tail convention stated)** | Mean loss among the five worst equally likely outcomes = (4×10%+50%)/5 = 18%. VaR boundary is −10% under the specified worst-five convention; discrete probability mass requires an explicit convention. |
+| C5-07 | 5 | Maya's reserve example after a 35% equity fall: $90,000 reserve + $210,000×65% = $226,500 | **Verified (arithmetic; hypothetical case)** | 90,000 + 136,500 = 226,500. This is a scenario balance, not a recommendation or probability estimate. |
 
 ## Primary sources checked in this pass
 
@@ -116,4 +122,19 @@
 - **Open empirical work:** Bessembinder (2018/2023), Farago & Hjalmarsson, Fama & French (2018), Pástor & Stambaugh, Jorion & Goetzmann, Barber & Odean, and the cited ABS/Damodaran/RBA series require source-by-source full-text or dataset-level review and, where feasible, independent reproduction. The arithmetic checks above do not independently reproduce the underlying empirical studies.
 
 **Chapter 4 reconciliation status:** source coverage and structural/conceptual reconciliation completed for master pages 78–110. This is not a full Chapter 4 certification: full empirical replication, reference-link verification, figure/data provenance audit, accessibility and live desktop/mobile rendering remain open.
+
+
+
+## Chapter 5 source-to-summary reconciliation — 29 December 2026
+
+**Source inspected:** complete Chapter 5 core text, master pages 111–140, and the technical tail-risk extension at master p. 141. The expanded-summary HTML was separately fetched and all 14 numbered topics, historical workshop, glossary and assessment structure were inspected.
+
+- The expanded summary covers the full 14-topic structure: risk versus uncertainty; volatility and its limits; permanent loss; purchasing power; sequence risk; market/funding liquidity; systematic/idiosyncratic risk; downside/tail risk; risk capacity/tolerance; consumption-state risk; competing empirical evidence; compensated/uncompensated risk; and risk relative to objectives.
+- It preserves the critical distinction between observed return variation and household funding risk, including the role of liabilities, withdrawals, liquidity, model uncertainty and the investor's broader balance sheet.
+- Independently recalculated core examples: constant 5% versus alternating −15%/+25% returns; the 99% +2% / 1% −98% rare-loss expected return; the 3% nominal / 6% inflation real return; the two withdrawal sequences; the discrete 5% expected-shortfall example; and the Maya reserve arithmetic.
+- The master p. 141 extension is arithmetically consistent: five equiprobable outcomes have a zero arithmetic mean; worst 20% loss is 30%; a 30% loss needs 42.86% recovery; −10% followed by −30% creates a 37% drawdown and requires 58.73% recovery.
+- The chapter explicitly labels the 7.5 percentage-point Pástor–Stambaugh liquidity spread and international residual-volatility results as reported findings rather than original replication results. The historical S&P 500 workshop is calculated from rounded annual observations, not a replication of the cited security-level studies. These limitations are preserved.
+- **Open empirical work:** full-text and data-level checks remain for Pástor–Stambaugh (2003, 2012), Acharya–Pedersen (2005), Parker–Julliard (2005), Ang et al. (2006, 2009), Fu (2009), Bali–Cakici (2008), Bali–Cakici–Whitelaw (2011), Frazzini–Pedersen (2014), Fama–Schwert (1977), and Bengen (1994). Their results are not independently replicated in this pass.
+
+**Chapter 5 reconciliation status:** source coverage and structural/conceptual reconciliation completed for master pages 111–141. This is not a full Chapter 5 certification: research replication, source-link verification, complete figure/data provenance, accessibility and live desktop/mobile rendering remain open.
 
