@@ -771,3 +771,69 @@ Material boundaries retained:
 The five chapters now display the master edition's current internal 9.50/10 score consistently, with a clear scope and limitation statement. This implementation change is complete and verified in the repository.
 
 **The independent quality audit remains open.** The score is not upgraded by this implementation pass. Outstanding gates include complete reference-link validation, all figure/caption and source-page checks, browser execution tests, responsive/mobile review, keyboard and screen-reader accessibility, independent academic review and learner testing. Keep reported empirical findings distinct from independently reproduced results.
+
+
+---
+
+## Chapter 6–10 audit — December 2026
+
+**Scope:** source-text fidelity, expanded-summary reconciliation, targeted deterministic calculations, latest research notes for Chapters 6–8, and static HTML checks. This is a substantive first pass, not a complete source audit or a 9.5/10 acceptance decision.
+
+### Source-text fidelity and structure
+
+- The repository's source-fidelity records report exact decoded HTML `<pre>` text matches for all **153 chapter pages**: Chapter 6 (47/47), Chapter 7 (33/33), Chapter 8 (29/29), Chapter 9 (26/26), Chapter 10 (18/18).
+- The comparison is text-only. It explicitly does **not** verify original artwork, charts, table layout, or visual rendering.
+- The supplement-fidelity record confirms the complete verbatim research-lab text is present outside the full-reading mode for all five chapters (master pages 1299–1303). This is presence verification, not full reconciliation of every later supplement.
+- All five live chapter files were checked for exactly one Full, Cliff Notes, Expanded Summary and 60-second mode panel; no duplicate HTML IDs; no broken same-page fragment links; and the education/no-financial-advice notice.
+- These are static checks. Browser execution, keyboard/screen-reader accessibility, mobile layout and visual figure verification remain open.
+
+### Chapter-specific findings
+
+| ID | Chapter | Finding | Status |
+|---|---|---|---|
+| C6-01 | 6 | Expected, required and realised returns are distinguished; forecast conventions and the latent nature of expectations are represented accurately in the expanded summary. | Verified conceptually |
+| C6-02 | 6 | Controlled sampling illustration: 18% / √5 = 8.05 pp; / √20 = 4.02 pp; / √100 = 1.80 pp. Approximate 95% ranges around a 7% mean are −8.8% to +22.8% (five years) and 3.5% to 10.5% (100 years). | Verified arithmetic; assumptions must remain prominent |
+| C6-03 | 6 | Equity premium is defined against a matched safe asset; the summary correctly distinguishes geometric share-minus-long-bond returns from a bill-relative arithmetic premium. | Verified conceptually |
+| C6-04 | 6 | Pástor–Stambaugh (2012) and Jondeau–Zhang–Zhu (2021) are presented as differing model specifications, not as a settled universal long-horizon result. | Partially verified; full-text methods review open |
+| C6-05 | 6 | Latest master p. 1387 reports a 98-year US equity-minus-bill arithmetic mean of 8.44 pp, SD 19.70 pp, and t interval 4.49–12.39 pp; block-bootstrap ranges are reported for 1-, 5- and 10-year blocks. | Reported result transcribed; raw-series and bootstrap reproduction open |
+| C7-01 | 7 | Two-asset 20% volatility illustration gives portfolio volatility 20.00%, 17.32%, 14.14%, 10.00% and 0.00% at correlations +1, +0.5, 0, −0.5 and −1, respectively, under equal weights and equal volatility. | Verified arithmetic; perfect hedge is explicitly conditional |
+| C7-02 | 7 | Diversification is described as reducing idiosyncratic exposure, not eliminating common market, liquidity, currency or factor risks. | Verified conceptually |
+| C7-03 | 7 | Latest master p. 1388 reports 98 matched annual US equity and 10-year Treasury observations; full-sample correlation 0.018 and 60/40 volatility 12.12%. Subperiod and outcome-conditioned groups are described as sample-dependent and descriptive. | Reported result transcribed; raw-series reproduction open |
+| C7-04 | 7 | The text warns that conditioning on realised future equity outcomes cannot create a tradable signal; Forbes–Rigobon and Longin–Solnik are not claimed as replications of this table. | Verified interpretation; full paper audit open |
+| C8-01 | 8 | The expanded summary distinguishes the theoretical efficient frontier from estimated portfolios and emphasises estimation risk, constraints and robustness. | Verified conceptually |
+| C8-02 | 8 | The original walk-forward comparison is explicitly labelled as an annual asset-class proxy exercise, not an ETF backtest or a replication of DeMiguel et al. | Verified scope qualification |
+| C8-03 | 8 | Latest master p. 1389 reports a common 1993–2022 holdout comparison: net CAGR 7.56% for 50/50, 5.76% for 10-year GMV and 6.27% for 20-year GMV; net SD 9.70%, 8.40% and 8.63%, respectively. | Reported result transcribed; archived-series and weight reconstruction open |
+| C8-04 | 8 | The new note says analytic GMV weights were checked against a 10,001-point feasible-grid search and explicitly limits the inference to the specified two-asset design. | Reported validation transcribed; independent reproduction open |
+| C9-01 | 9 | Liability-matched safety, two-fund separation assumptions, theoretical market portfolio versus equity proxy, and household-level Australian home-bias exposures are distinguished. | Verified conceptually |
+| C9-02 | 9 | 50/50 cash/risky example: expected wealth $105.50 and 8% volatility; 150% risky exposure funded at 3%: expected wealth $110.50 and 24% volatility. | Verified arithmetic; frictionless hypothetical |
+| C9-03 | 9 | Foreign return conversion: 1.08 × 0.90 − 1 = −2.8%; 1.08 × 1.10 − 1 = +18.8%. | Verified arithmetic |
+| C9-04 | 9 | December 2025 MSCI ACWI IMI Australia weight (~1.6%) is dated, and is not presented as a live current weight or a required allocation. | Scope qualification present; index source and methodology check open |
+| C10-01 | 10 | CAPM expected-return examples are arithmetically consistent with 3% cash and a 5% market premium: beta 0.7 → 6.5%; beta 1.5 → 10.5%; beta −0.4 → 1.0%. | Verified arithmetic |
+| C10-02 | 10 | The text distinguishes CML, SML and a time-series regression scatterplot; it does not equate a fitted regression intercept with manager skill. | Verified conceptually |
+| C10-03 | 10 | Financing example: beta 1.4 implies 11.4% at a 3% cash rate and 6% market premium; the example's 10.6% levered return is 0.8 pp lower because of the 2 pp borrowing spread on 40% debt. | Verified arithmetic |
+| C10-04 | 10 | The 1966–2025 small-cap regression is identified as a time-series fit against an S&P 500 proxy, distinct from Fama–French's cross-sectional ten-portfolio CAPM test. | Verified interpretation; raw data and original exhibit reproduction open |
+| C10-05 | 10 | Master p. 293 records that the chapter is reconstructed, original full historical scatter/rolling-beta charts were not transferred, and external review/full independent replication remain outstanding. | Material limitation retained; prevents 9.5 acceptance until addressed or adequately replaced |
+
+### New on-page evidence notes
+
+The five chapter pages now display a December 2026 editorial-status section with the current master-scorecard values and the relevant new evidence or source limitation:
+
+- Chapter 6: 8.33/10
+- Chapter 7: 8.17/10
+- Chapter 8: 8.17/10
+- Chapter 9: 8.25/10
+- Chapter 10: 8.25/10
+
+These are the current recorded internal editorial scores, not newly awarded scores. The new research in Chapters 6–8 does not itself justify a grade increase. Chapter 10's reconstruction limitation is now made prominent on the page.
+
+### Acceptance blockers
+
+- [ ] Reconstruct the Chapter 6–8 empirical exhibits from the exact archived source series, including bootstrap and walk-forward code, seeds, dates and return conventions.
+- [ ] Verify the underlying published papers and tables for the equity-premium, consumption-risk, crisis-dependence, international-diversification and CAPM claims.
+- [ ] Reconcile every figure and table visually against the master; text-presence matching is not figure verification.
+- [ ] Review Chapter 9's global-index weight, currency, 1987 and gearing evidence against original sources.
+- [ ] Recover or explicitly replace Chapter 10's unavailable original charts and independently reproduce the regression and simulation exhibits.
+- [ ] Validate all outbound reference URLs and master-page navigation.
+- [ ] Run real browser, responsive/mobile, keyboard and screen-reader checks; complete independent academic and learner review.
+
+**Current conclusion:** the five chapters have strong source-text preservation and coherent expanded summaries, and several core calculations pass deterministic checks. The remaining research and visual-validation gaps are material. None of Chapters 6–10 is certified at 9.5/10 in this pass.
