@@ -637,3 +637,49 @@ Outstanding work: reconstruct the international factor panels from archived regi
 **Expanded summaries added; Chapters 36–40 are not certified at 9.5/10.** Post-write verification confirms one expanded panel and one expanded control per file, four modes in the controller, correct page ranges and title metadata, and no duplicate HTML IDs.
 
 Outstanding work: independently reconstruct the manager and ETF comparisons from archived total-return series; verify the chapter's 2010–2025 bootstrap and 36/60/120-month coefficient experiments; fully reproduce the 606-month factor tables from exact archived factor files and all component series; independently rebuild AVUV/DFSV regressions and paired intervals; validate current issuer holdings, fees and tax documentation; and conduct browser, mobile, keyboard, screen-reader and live-deployment tests.
+
+
+# Expanded-summary audit — Chapters 41–42
+
+## Scope and source mapping
+
+| Chapter | Title | Master pages | Website file |
+|---|---|---:|---|
+| 41 | The strongest arguments for and against factor investing | 1123–1161 | `textbook/chapter-41.html` |
+| 42 | Final capstone: becoming an independent evidence-based investor | 1162–1271 | `textbook/chapter-42.html` |
+
+## Claim checks and evidence boundaries
+
+| ID | Claim or issue | Status | Audit note |
+|---|---|---|---|
+| C41-01 | Sharpe active-management arithmetic | **Conceptual qualification checked** | Aggregate active dollars equal the market portfolio before costs within the defined market; aggregate active dollars underperform after costs. Does not identify individual winners. |
+| C41-02 | Bessembinder concentration of long-run wealth creation | **Literature reference checked; source chapter figures not independently regenerated** | Concentration illustrates the risk of excluding future winners; exact estimates depend on sample and methodology. |
+| C41-03 | Harvey, Liu and Zhu (2016) multiple-testing hurdle | **Primary paper abstract checked** | Their framework argues newly proposed factors require a t-statistic above 3.0, rather than the conventional 2.0. This is a framework-specific threshold, not a universal law for every test. |
+| C41-04 | Factor replication debate | **Competing primary literature checked** | Jensen, Kelly and Pedersen (2023) report more favourable replication conclusions using a Bayesian framework and a broad 93-country dataset. This contrasts with, but does not mechanically refute, Harvey et al.; methods and estimands differ. |
+| C41-05 | Chapter historical and paired circular-bootstrap portfolio experiments | **Source-reported; not rebuilt** | Conditional experiments, not actual fund track records or objective future probabilities. |
+| C42-01 | US ETF comparison: VTI, DFAU, AVUV and DFSV | **Source-reported; raw data not rebuilt** | 46 monthly observations from March 2022 to December 2025. Short period; no robust long-run product ranking. |
+| C42-02 | CAPM, FF3, FF5 and momentum regression interpretation | **Methodology checked** | Betas are conditional historical sensitivities; alpha is model-dependent; adjusted R-squared is fit, not proof of skill or future performance. |
+| C42-03 | HAC intervals and paired coefficient tests | **Methodology checked** | HAC addresses specified dependence assumptions. Direct paired tests are needed; separate significance labels are insufficient. |
+| C42-04 | Capstone assessment and model answers | **Structure checked; pedagogical validation outstanding** | Twelve assessment tasks are present in the source chapter. Need independent marking, answer-key verification and accessibility/usability testing. |
+
+## Primary sources consulted
+
+- Harvey, C.R., Liu, Y. and Zhu, H. (2016), “... and the Cross-Section of Expected Returns,” *Review of Financial Studies* 29(1), 5–68. <https://doi.org/10.1093/rfs/hhv059>. The authors propose a higher significance hurdle for newly discovered factors to account for extensive multiple testing.
+- Jensen, T.I., Kelly, B. and Pedersen, L.H. (2023), “Is There a Replication Crisis in Finance?”, *Journal of Finance*. <https://doi.org/10.1111/jofi.13249>. Their Bayesian analysis reaches more favourable conclusions about factor replication and reports evidence across 93 countries. It is an important counterpoint, not a reason to ignore data mining or implementation constraints.
+- McLean, R.D. and Pontiff, J. (2016), “Does Academic Research Destroy Stock Return Predictability?”, *Journal of Finance* 71(1), 5–32. <https://doi.org/10.1111/jofi.12365>. Examines post-publication changes in return predictability.
+- Hou, K., Xue, C. and Zhang, L. (2020), “Replicating Anomalies,” *Review of Financial Studies* 33(5), 2019–2133. <https://doi.org/10.1093/rfs/hhy131>. Large-scale replication evidence using specified portfolio construction and statistical criteria.
+- S&P Dow Jones Indices, SPIVA methodology. <https://www.spglobal.com/spdji/en/research-insights/spiva/about-spiva/>. Relevant to benchmark selection and survivorship-bias controls when interpreting active fund performance.
+
+## Changes made
+
+1. Added expanded-summary reading mode to Chapters 41 and 42.
+2. Added expanded-mode control and registered it in the four-mode controller.
+3. Corrected document title metadata to the actual chapter number and title.
+4. Preserved full text, Cliff Notes and 60-second takeaway modes.
+5. Added this audit section, including competing interpretations of factor replication and explicit limits on the short ETF comparison.
+
+## Structural checks and acceptance decision
+
+**Expanded summaries added; Chapters 41–42 are not certified at 9.5/10.** Post-write verification confirms one expanded panel and one expanded control per file, four modes in the controller, correct page ranges and title metadata, and no duplicate HTML IDs.
+
+Outstanding work: independently reproduce the factor evidence and source chapter portfolio experiments; reconstruct the 46-month ETF total-return panel and all CAPM/FF3/FF5/momentum regressions from archived data; verify paired intervals and all assessment answers; audit all 42 expanded summaries against the full master source; validate references and page mapping; conduct browser, mobile, keyboard, screen-reader and live-deployment testing.
