@@ -185,3 +185,26 @@
 
 **Current audit conclusion:** the published numerical claims and scope descriptions are checked against publisher/author records. The raw CRSP and global security-level databases have not been independently reprocessed in this audit. Keep the distinction between a published result checked and a result independently replicated explicit in chapter text and research metadata.
 
+
+
+### Replication feasibility review: Bessembinder (2018) wealth-creation calculation — 29 December 2026
+
+**Author-provided replication materials located.** ASU's W. P. Carey research page publicly links (i) company-level wealth-creation spreadsheets, including an updated 1926–2025 workbook, and (ii) the author's SAS program. The page states that the SAS program requires monthly CRSP stock-return data from the University of Chicago. The 2019 SAS file itself says that replacing references to 2019 with 2016 reproduces the wealth-creation outcomes in the 2018 JFE paper. This is substantially better provenance than a secondary blog or infographic: the author provides both the calculation code and company-level output. Sources: https://wpcarey.asu.edu/department-finance/faculty-research/do-stocks-outperform-treasury-bills and https://wpcarey.asu.edu/sites/g/files/litvpz246/files/2021-10/wealthcreation_2019.sas_.txt.
+
+**Code-level method inspected.** The SAS program:
+- selects CRSP common shares with share codes 10, 11 or 12;
+- merges monthly risk-free returns from the Kenneth French data library;
+- combines ordinary and delisting returns as (1 + RET) × (1 + DLRET) − 1 when both are present, and uses DLRET when RET is missing;
+- calculates lagged market capitalisation from the prior month's absolute price and shares outstanding;
+- calculates each security's monthly dollar gain relative to the risk-free rate as excess return × lagged market capitalisation;
+- compounds each month's market and company dollar gains forward to the sample endpoint using subsequent Treasury-bill returns;
+- aggregates security-level gains across share classes to the company identifier PERMCO, and ranks firms by lifetime wealth creation.
+
+This is a useful independent specification check against the paper's description. It also identifies essential implementation choices that a reproduction must preserve: delisting returns, common-share filters, lagged rather than contemporaneous market capitalisation, the risk-free series, company-versus-security aggregation, and the endpoint used for compounding. The author page notes that company names are the most recent CRSP name associated with PERMCO and that individual share classes are calculated separately before being summed at company level.
+
+**Reproduction status: not yet independently reproduced.** The published SAS program is not self-contained: it expects licensed CRSP monthly data (the code comments identify a WRDS CRSP monthly-stock-file extract) and a locally prepared Kenneth French risk-free-rate CSV. The 2026 ASU page also links a 1926–2025 spreadsheet, but a downloadable output spreadsheet is not a substitute for the raw monthly security-level input data. The spreadsheet download could not be retrieved in this execution environment, so no spreadsheet rows, rankings, firm counts or aggregate dollar totals have been independently recalculated here. No CRSP/WRDS credentials or licensed CRSP input file were available in the project workspace. Do not label this paper “replicated.”
+
+**Audit decision.** Upgrade the data-provenance assessment from “no replication materials located” to **author code and output located; raw-data reproduction blocked by CRSP access**. A later reproduction can be run if a legally accessible CRSP extract is supplied or licensed. It should first reproduce the 2016 endpoint exactly, then compare the 2019/2025 updates as separate samples; do not silently substitute a newer endpoint for the 2016 published result. The global 2023 paper is a separate study and requires its own data/method audit.
+
+**Methodological caution from the code review.** The program's dollar-wealth calculation is not the same statistic as the percentage of stocks whose lifetime buy-and-hold return beat Treasury bills. The former weights each monthly excess return by lagged market capitalisation and compounds dollar gains to a common endpoint; the latter compares each security's linked lifetime buy-and-hold return with a matched Treasury-bill investment. These two results must remain separate in the textbook and dashboard.
+
