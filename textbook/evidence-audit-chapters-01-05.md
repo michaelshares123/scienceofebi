@@ -525,3 +525,60 @@ Outstanding work includes raw-data reconstruction of HML/RMW/CMA and momentum se
 **Expanded summaries added; Chapters 26–30 are not certified at 9.5/10.** Post-write checks confirm correct source-page ranges, one expanded panel and control per file, the four-mode controller, correct title metadata and no duplicate HTML IDs.
 
 Outstanding work: reproduce the BAB, QMJ, q-factor and anomaly replication results from exact source datasets and vintage; inspect full statistical tables and supplements; reproduce the chapter's worked resampling examples; validate all citations and hyperlinks; and perform browser, mobile, keyboard, screen-reader and live-deployment tests. The 452-anomaly statistic is attributed to the published authors' design and must not be represented as our own independent replication.
+
+
+# Expanded-summary audit — Chapters 31–35
+
+## Scope and source mapping
+
+| Chapter | Title | Master pages | Website file |
+|---|---|---:|---|
+| 31 | International evidence and external validity | 768–796 | `textbook/chapter-31.html` |
+| 32 | Estimating future factor premiums | 797–826 | `textbook/chapter-32.html` |
+| 33 | Factor underperformance and investor behaviour | 827–859 | `textbook/chapter-33.html` |
+| 34 | The implementation of factor strategies | 860–894 | `textbook/chapter-34.html` |
+| 35 | ETFs and systematic investment funds | 895–930 | `textbook/chapter-35.html` |
+
+## Claim checks and evidence boundaries
+
+| ID | Claim or issue | Status | Audit note |
+|---|---|---|---|
+| C31-01 | Four-region matched comparison covers 426 common USD months, July 1990–December 2025 | **Source range checked; series not rebuilt** | The same global shocks affect all regions; this is not four independent replications. |
+| C31-02 | Local and global factor benchmarks can yield different loadings and fit | **Methodological qualification checked** | Griffin (2002) finds domestic factor models explain more time-series variation and generally lower pricing errors than a world model in the tested international stock data. This is not a universal claim for every asset or later sample. |
+| C31-03 | USD asset loss −8%, USD appreciation +10%, AUD return +1.2% | **Arithmetic checked** | (1−0.08)(1+0.10)−1 = 1.2%; returns compound multiplicatively. |
+| C32-01 | Historical estimates use 750 monthly US observations | **Source description checked; raw series not rebuilt** | Arithmetic monthly means annualised are not geometric compound returns. |
+| C32-02 | Shrinkage of premium estimates | **Conceptually checked** | Estimate depends on sample uncertainty and prior assumptions; no unique objective shrinkage target. |
+| C32-03 | Positive expected premium may experience extended negative realised periods | **Conceptually checked** | Bootstrap results are conditional on historical sample and resampling design; not future-regime guarantees. |
+| C33-01 | Relative versus absolute return and relative wealth | **Conceptually checked** | Percentage-point active return differs from compounded portfolio/benchmark wealth ratio. |
+| C33-02 | Switching rules require exposure-matched static baseline | **Methodological check** | Prevents mistaking lower average risk exposure for successful timing. No chapter switching simulation independently rebuilt. |
+| C33-03 | Paired block bootstrap and cash-flow timing | **Methodologically qualified** | Paired resampling preserves observed co-movement and some serial dependence; results depend on block scheme and do not forecast novel regimes. |
+| C34-01 | Turnover and actual trade sizing | **Definition checked** | One-way turnover and total traded value differ. Use drifted pre-trade weights and state the convention. |
+| C34-02 | Factor implementation costs | **Primary source checked** | Li et al. (2019) model market impact using 49,867 trades worth US$56.6bn during 2009–2016; costs depend on liquidity, turnover and trade concentration. Not a current universal cost estimate. |
+| C34-03 | Capacity is strategy-specific | **Conceptually checked** | Depends on liquidity, trade size, turnover, execution and market conditions; AUM alone is insufficient. |
+| C35-01 | ETF secondary trading vs primary creation/redemption | **Mechanics checked** | Arbitrage can narrow premiums/discounts but is constrained by execution, liquidity, financing and market-hour differences. |
+| C35-02 | Tracking difference vs tracking error | **Definition checked** | Average/period return gap differs from variability of active returns; distributions and matched benchmark conventions matter. |
+| C35-03 | 35% LVR gearing example | **Arithmetic checked** | $100/(1−0.35) = $153.85 gross assets, approximately $53.85 borrowing before costs. |
+| C35-04 | EXUS issuer exhibit dated June 2026 | **Source date checked** | Historical issuer exhibit, not a current quote or refreshed product data. |
+| C35-05 | Australian ETF tax and holdings analysis | **General guidance only** | Product-specific issuer tax statements, AMIT adjustments, withholding, franking and current holdings must be checked before factual product claims. |
+
+## Primary sources consulted
+
+- Griffin, J.M. (2002), “Are the Fama and French Factors Global or Country Specific?”, *Review of Financial Studies* 15(3), 783–803. <https://doi.org/10.1093/rfs/15.3.783>. The study reports stronger in-sample and out-of-sample explanatory performance for domestic factor models than world factors in the tested international stocks.
+- Hou, Xue and Zhang (2020), “Replicating Anomalies,” *Review of Financial Studies* 33(5), 2019–2133. <https://doi.org/10.1093/rfs/hhy131>. The published paper reports 65% of 452 anomalies fail the single |t|≥1.96 hurdle under NYSE breakpoints and value-weighted returns, and 82% fail its multiple-testing hurdle of 2.78. This is a more precise source figure than the simplified 158/452 pass count; definitions and exclusions must be aligned when quoting it.
+- Li, F., Chow, T.-M., Pickard, A. and Garg, Y. (2019), “Transaction Costs of Factor-Investing Strategies,” *Financial Analysts Journal* 75(2). <https://doi.org/10.1080/0015198X.2019.1567190>. The study models market impact using index rebalancing trades and relates cost to liquidity demand, turnover and turnover concentration.
+- CFA Institute summary of Li et al. (2019), including the study's 49,867 trades / US$56.6bn dataset and its methodology-specific capacity illustrations. <https://rpc.cfainstitute.org/research/financial-analysts-journal/2019/ip-transaction-costs-of-factor-investing-strategies>.
+- Stankov, K., Schiereck, D. and Flögel, V. (2024), “Cost mitigation of factor investing in emerging equity markets,” *Journal of Asset Management* 25, 303–325. <https://doi.org/10.1057/s41260-024-00353-4>. The study explores liquidity-relative order limits in emerging-market implementation; its findings should not be mechanically transferred to Australian products.
+
+## Changes made
+
+1. Added expanded-summary reading mode to Chapters 31–35.
+2. Added the expanded-mode button and registered it with the four-mode controller in each file.
+3. Corrected title metadata from “Chapter 1” to each actual chapter number and title.
+4. Preserved full text, Cliff Notes and 60-second takeaways.
+5. Added this audit section, distinguishing arithmetic and definition checks from empirical results that remain source-reported.
+
+## Structural checks and acceptance decision
+
+**Expanded summaries added; Chapters 31–35 are not certified at 9.5/10.** Structural verification after write confirms one expanded panel and one control per file, four modes in the controller, correct page ranges and title metadata, and no duplicate HTML IDs.
+
+Outstanding work: reconstruct the international factor panels from archived regional data; independently verify the 750-month premium estimates and all shrinkage/valuation experiments; reproduce drawdown and paired-bootstrap results; calculate actual product-level implementation costs and capacity with dated holdings/trades; refresh ETF issuer data and tax documents; validate all citations and links; and conduct browser, mobile, keyboard, screen-reader and live-deployment testing.
